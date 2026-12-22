@@ -1,0 +1,18 @@
+name: devcontainer-ci
+on:
+  pull_request:
+    paths: [".devcontainer/**", ".github/workflows/devcontainer-ci.yml"]
+  push:
+    branches: [main]
+    paths: [".devcontainer/**"]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: shellcheck -x .devcontainer/scripts/*.sh .devcontainer/mediactl .devcontainer/tests/test_scripts.sh
+      - name: Generated files are current
+        run: python3 .devcontainer/scripts/gen_devcontainer.py --check
+      - name: Offline tests
+        run: bash .devcontainer/tests/test_scripts.sh

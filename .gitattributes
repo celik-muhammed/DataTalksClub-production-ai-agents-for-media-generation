@@ -1,0 +1,5 @@
+# >>> devcontainer-runtime >>>
+# Bash scripts must keep LF endings or they fail inside the Linux container.
+*.sh text eol=lf
+.devcontainer/** text eol=lf
+# <<< devcontainer-runtime <<<

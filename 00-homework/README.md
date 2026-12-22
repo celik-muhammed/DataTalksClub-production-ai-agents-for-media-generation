@@ -298,6 +298,14 @@ cost_per_asset(N=1000) = F / 1000 + c           # answer for Q7
 
 Q6 is the **median** of your 10 generation times, in seconds.
 
+### HW1 run log
+
+| Run | Date | Endpoint | Startup | Model load | Median gen (s) | Notes |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-22 | Sana, L40S, restarted (token `…X25W`) | not recorded | 54.51 s (wait in step 2) | **1.84** | First call 5.79 s (warm-up outlier), others 1.77–1.95 s. Stopped at step 5: no clock cell yet, so no Q7. Notebook replaced by run 2. |
+| 2 | | | auto (`FIXED_S`) | auto | | Submit these numbers. |
+
+
 ---
 
 ## Part 2 — Homework 2: Media Agent

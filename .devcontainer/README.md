@@ -68,3 +68,32 @@ Edit `.devcontainer/policy.json`, then `bash .devcontainer/mediactl gen`. Preced
 ## Security
 Secrets are never written to the repo or image; env AWS credentials are never copied to disk; the credentials file is mode 600 in a mode-700 volume.
 Rotate service-account keys and set expiry. Installers are fetched with curl; pin `UV_VERSION` for production use.
+
+## Plain `docker run` (no Dev Containers)
+
+Keep your usual image (e.g. `pytorch/pytorch`, root user) and add two named volumes so the
+Nebius login and AWS keys survive new containers:
+
+```bash
+docker run -it --gpus all \
+  --mount "type=bind,source=$PWD,target=/work" \
+  --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" \
+  --mount "type=volume,source=media-agents-aws,target=/root/.aws" \
+  --workdir /work --entrypoint /bin/bash \
+  pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
+```
+
+PowerShell: same command with `` ` `` line breaks and `$((Get-Location).Path)` instead of `$PWD`.
+
+Inside the container:
+
+```bash
+bash .devcontainer/scripts/bootstrap-plain-docker.sh   # every new container (installs aws + nebius)
+bash .devcontainer/mediactl auth                        # once per volume: Nebius login
+aws configure --profile nebius                          # once per volume: S3 key + secret
+bash .devcontainer/mediactl init                        # every start: AWS endpoint/region + profile
+bash .devcontainer/mediactl doctor                      # all PASS?
+```
+
+Start Jupyter from this same shell. The notebooks' `aws s3` calls use `AWS_PROFILE`, so
+`export AWS_PROFILE=nebius` first (or put it in `.env`).

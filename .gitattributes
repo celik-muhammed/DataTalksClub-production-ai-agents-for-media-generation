@@ -1,3 +1,13 @@
+# Normalize all text to LF in the repo (prevents CRLF diff noise)
+* text=auto eol=lf
+*.ipynb text eol=lf
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.csv -text
+
 # >>> devcontainer-runtime >>>
 # Bash scripts must keep LF endings or they fail inside the Linux container.
 *.sh text eol=lf

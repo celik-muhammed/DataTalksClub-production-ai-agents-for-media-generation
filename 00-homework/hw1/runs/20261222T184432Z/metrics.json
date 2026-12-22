@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "mode": "endpoint",
+  "startup_s": null,
+  "ready_wait_s": 54.51,
+  "load_s": null,
+  "latency_s": [
+    5.7869,
+    1.8772,
+    1.9178,
+    1.7969,
+    1.7667,
+    1.8391,
+    1.8361,
+    1.8202,
+    1.9459,
+    1.8108
+  ],
+  "billable_s": null,
+  "billing_basis": "unavailable",
+  "config": {
+    "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+    "prompts": {
+      "decision-trees": "a branching tree of yes/no nodes splitting colored dots into separate boxes, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "random-forest": "many small decision trees side by side with arrows merging into one vote, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "k-nearest-neighbors": "one new dot with a circle around its closest colored neighbor dots, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "support-vector-machines": "two clusters of dots separated by a straight line with dashed margin lines, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "linear-regression": "scattered dots along a rising trend with one straight fitted line, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "logistic-regression": "an S-shaped curve separating blue dots below from green dots above, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "k-means-clustering": "three clusters of colored dots, each with a star at its center, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "pca": "a tilted oval cloud of dots with two perpendicular arrows through its center, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "cross-validation": "a long horizontal bar split into five equal blocks, one block highlighted, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers",
+      "gradient-descent": "a ball rolling step by step down a bowl-shaped curve to its lowest point, hand-drawn whiteboard sketch, black marker lines with blue, green and red accents, clean white background, simple flat diagram, no people, no text, no letters, no numbers"
+    },
+    "seed": 7,
+    "params": {
+      "width": 512,
+      "height": 512,
+      "num_inference_steps": 20,
+      "guidance_scale": 4.5,
+      "negative_prompt": ""
+    }
+  },
+  "env": {
+    "driver": null,
+    "cuda": null,
+    "torch": null,
+    "diffusers": null,
+    "peak_vram_gb": null,
+    "gpu": "L40S",
+    "preset": "1gpu-8vcpu-32gb"
+  },
+  "assets": [
+    {
+      "file": "01-decision-trees.png",
+      "bytes": 210362,
+      "sha256": "4a3d0f082c1de1b3f73a94c1dd88c9abe6f3c317d8d38114f41e30f886a01d25"
+    },
+    {
+      "file": "02-random-forest.png",
+      "bytes": 101532,
+      "sha256": "1004891cf43ff566572aa1234357f5d9be92bf498e8e32590110942077242ef2"
+    },
+    {
+      "file": "03-k-nearest-neighbors.png",
+      "bytes": 171947,
+      "sha256": "e9b7995bb99136c69abb21f99494915e9b670cde42ac793dddc982c4a6526adc"
+    },
+    {
+      "file": "04-support-vector-machines.png",
+      "bytes": 121029,
+      "sha256": "ab681dbb2ec5d8c9266ba560ab9caffd1d6a28d04935dce6863c454e5a8d2195"
+    },
+    {
+      "file": "05-linear-regression.png",
+      "bytes": 58127,
+      "sha256": "5787cdab44318c987c670442486aac163be7da3bbda5885ad4a0635755b6005d"
+    },
+    {
+      "file": "06-logistic-regression.png",
+      "bytes": 122648,
+      "sha256": "67d0bc78abff54011369ca43ca763427519b4bd3c320cc9b93894ebac3ec949e"
+    },
+    {
+      "file": "07-k-means-clustering.png",
+      "bytes": 103354,
+      "sha256": "026163222cc81f9138834be73fbf409a40970da82012dbc12c61b3bcbe55241e"
+    },
+    {
+      "file": "08-pca.png",
+      "bytes": 124747,
+      "sha256": "ca7f853a6bc6dbdbc0281ea0b3181b6f31440a06f74f062aaba98cce1d57c4e3"
+    },
+    {
+      "file": "09-cross-validation.png",
+      "bytes": 157205,
+      "sha256": "fc082f67875ce9c33628f3051941d338ecfac36fdd6e04cef9bfd6e2a0e61a85"
+    },
+    {
+      "file": "10-gradient-descent.png",
+      "bytes": 72792,
+      "sha256": "4d598fa110850941211bf7f6b630a367c81b7469e6339e4c2b6d6fd597c3d55f"
+    }
+  ],
+  "status": "completed"
+}

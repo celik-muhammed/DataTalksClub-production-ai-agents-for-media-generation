@@ -8,7 +8,7 @@
 
 ## TL;DR
 
-1. **Set up once**: Docker container + `aws` and `nebius` CLIs + `.env` → [Part 0](#part-0--one-time-setup).
+1. **Set up once** (~20 min): container → CLIs → `.env` → Nebius login → bucket → storage key → `mediactl doctor` all PASS → [Part 0](#part-0--one-time-setup).
 2. **HW1**: generate 10 assets in one GPU run, time them, compute cost per asset at N = 1000 → [Part 1](#part-1--homework-1-gpu-media-worker).
 3. **HW2**: run the 2.3 and 2.4 notebooks with *Leo's bicycle* idea, answer 6 multiple-choice questions → [Part 2](#part-2--homework-2-media-agent).
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
@@ -22,16 +22,23 @@
 
 ## Table of contents
 
-- [Status tracker](#status-tracker)
-- [Glossary for beginners](#glossary-for-beginners)
-- [Part 0 — One-time setup](#part-0--one-time-setup)
-- [Part 1 — Homework 1: GPU Media Worker](#part-1--homework-1-gpu-media-worker)
-- [Part 2 — Homework 2: Media Agent](#part-2--homework-2-media-agent)
-- [Part 3 — Homework 3: Factory Scale Challenge](#part-3--homework-3-factory-scale-challenge)
-- [Clean up after every session](#clean-up-after-every-session)
-- [Troubleshooting](#troubleshooting)
-- [Keeping this fork in sync](#keeping-this-fork-in-sync)
-- [Safety rules](#safety-rules)
+| | Section | What's inside |
+|---|---|---|
+| 📋 | [Status tracker](#status-tracker) | all 17 answers in one table |
+| 📖 | [Glossary for beginners](#glossary-for-beginners) | Endpoint, Job, Spot, F/N + c |
+| 🛠️ | [Part 0 — One-time setup](#part-0--one-time-setup) | container, CLIs, login, bucket, keys |
+| 1️⃣ | [Part 1 — Homework 1](#part-1--homework-1-gpu-media-worker) | 10 assets, cost at N = 1000 |
+| 2️⃣ | [Part 2 — Homework 2](#part-2--homework-2-media-agent) | agent + GPU tools + judge |
+| 3️⃣ | [Part 3 — Homework 3](#part-3--homework-3-factory-scale-challenge) | 200 orders, interrupt, resume |
+| 🧹 | [Clean up](#clean-up-after-every-session) | stop what bills |
+| 🩺 | [Troubleshooting](#troubleshooting) | setup + notebook errors |
+| ✅ | [Submission checklist](#submission-checklist) | before you submit |
+| 🔄 | [Keeping this fork in sync](#keeping-this-fork-in-sync) | upstream merges |
+| 🔒 | [Safety rules](#safety-rules) | secrets and costs |
+| ➡️ | [What comes next](#what-comes-next) | Module 4, capstone |
+| 🔗 | [References](#references) | all sources |
+
+---
 
 ## Status tracker
 
@@ -58,6 +65,8 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | 3 | Q3 Total cost incl. recovery + reviews (USD) | | `total_cost_usd` |
 | 3 | Q4 Redrawn pictures | | `regenerated_count` |
 
+---
+
 ## Glossary for beginners
 
 | Word | Meaning |
@@ -70,10 +79,24 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | **Token Factory** | Nebius LLM API used by the agent and the judge. Needs `NEBIUS_API_KEY`. |
 | **Fixed cost F / variable cost c** | Startup + model load are paid once per run (F); generation is paid per asset (c). Cost per asset = **F/N + c**. Source: [lesson 05](../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md#from-time-to-money). |
 
+---
+
 ## Part 0 — One-time setup
 
-**Goal:** a container where `python`, `uv`, `nebius` and `aws` all work, inside Jupyter too.
-Full details: [`.devcontainer/README.md`](../.devcontainer/README.md).
+> **Goal:** one container where `python`, `uv`, `nebius` and `aws` all work, inside Jupyter too.
+> **Time:** about 20 minutes the first time, 1 minute after that.
+> **Details:** [`.devcontainer/README.md`](../.devcontainer/README.md)
+
+| # | Step | How often |
+|---|---|---|
+| 0.1 | [Get the code](#01-get-the-code) | once |
+| 0.2 | [Start the container](#02-start-the-container) | every session |
+| 0.3 | [Install tools and Python packages](#03-install-tools-and-python-packages) | every new container |
+| 0.4 | [Create `.env` with your project ID](#04-create-env-with-your-project-id) | once |
+| 0.5 | [Log in to Nebius](#05-log-in-to-nebius) | once per volume |
+| 0.6 | [Create a bucket](#06-create-a-bucket) | once |
+| 0.7 | [Storage key for the `aws` CLI](#07-storage-key-for-the-aws-cli) | once per volume |
+| 0.8 | [Check and start Jupyter](#08-check-and-start-jupyter) | every session |
 
 ### 0.1 Get the code
 
@@ -83,11 +106,14 @@ cd DataTalksClub-production-ai-agents-for-media-generation
 git switch homework
 ```
 
-### 0.2 Start the container (PowerShell, on the host)
+### 0.2 Start the container
+
+Run on the **host**, from the repo folder. PowerShell:
 
 ```powershell
 $ProjectDir = (Get-Location).Path
 docker run -it --gpus all `
+  -p 127.0.0.1:8888:8888 `
   --mount "type=bind,source=$ProjectDir,target=/work" `
   --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" `
   --mount "type=volume,source=media-agents-aws,target=/root/.aws" `
@@ -95,55 +121,155 @@ docker run -it --gpus all `
   pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
 ```
 
-> **Why the two volumes?** Only `/work` is your repo. Without volumes, your Nebius login and
-> AWS keys are lost every time the container is removed.
-
-### 0.3 Inside the container: tools and Python
+<details>
+<summary>Bash / macOS / Linux version</summary>
 
 ```bash
-bash .devcontainer/scripts/bootstrap-plain-docker.sh    # installs aws + nebius (every new container)
-curl -LsSf https://astral.sh/uv/install.sh | sh && source $HOME/.local/bin/env
-uv sync --extra gpu --extra notebooks                    # course Python packages
+docker run -it --gpus all \
+  -p 127.0.0.1:8888:8888 \
+  --mount "type=bind,source=$PWD,target=/work" \
+  --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" \
+  --mount "type=volume,source=media-agents-aws,target=/root/.aws" \
+  --workdir /work --entrypoint /bin/bash \
+  pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
 ```
+</details>
 
-### 0.4 Fill in `.env` (never commit it — it is git-ignored)
+> [!NOTE]
+> - `-p 127.0.0.1:8888:8888` lets your browser reach Jupyter, only from your own machine.
+> - The two **volumes** keep your Nebius login and AWS keys when the container is removed.
+>   Only `/work` (the repo) is your files; everything else in the container is thrown away.
+> - No local GPU? Drop `--gpus all`. The course GPUs run on Nebius, not on your laptop.
+
+### 0.3 Install tools and Python packages
 
 ```bash
-cp .devcontainer/env.example .env
-# then edit .env: at least NEBIUS_PROJECT_ID
-# Get it: console.nebius.com → expand the project list → ⋮ next to your project → Copy project ID
-# (source: https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id)
+bash .devcontainer/scripts/bootstrap-plain-docker.sh       # aws + nebius into /usr/local/bin
+curl -LsSf https://astral.sh/uv/install.sh | sh && source "$HOME/.local/bin/env"
+uv sync --extra gpu --extra notebooks                       # course packages into /work/.venv
+source /work/.venv/bin/activate
 ```
 
-Module 2 reads its own `.env` next to the code. Fields come from
-[`02-.../code/.env.example`](../02-multi-agent-media-workflows/code/.env.example):
+✅ `which aws nebius uv python` prints four paths.
 
-| Key | Where it comes from | Used in |
-|---|---|---|
-| `IMAGE_ENDPOINT`, `VIDEO_ENDPOINT`, `VIDEO_TOKEN` | Sana / Wan2.2 cookbook templates | 2.1 |
-| `NEBIUS_API_KEY` | Token Factory | 2.2, 2.4, 3.3, 3.4 |
-| `BUCKET` | your bucket **name** | 2.3, HW3 |
-| `S3_ENDPOINT_URL` *(optional)* | only if the bucket is not in `eu-north1` | 2.3 |
-
-### 0.5 Log in (once per volume)
+### 0.4 Create `.env` with your project ID
 
 ```bash
-bash .devcontainer/mediactl auth          # Nebius login, works without a browser
-aws configure --profile nebius            # Object Storage access key + secret
+cp .devcontainer/env.example .env          # git-ignored: never commit it
 ```
 
-Get the storage key as in [lesson 1.4, *Set up the CLI and the bucket*](../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md#set-up-the-cli-and-the-bucket).
+Open `.env` and set `NEBIUS_PROJECT_ID`. To find it: [console.nebius.com](https://console.nebius.com)
+→ expand the project list → **⋮** next to your project → **Copy project ID**
+([Nebius docs](https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id)).
 
-### 0.6 Check, then start Jupyter (every start)
+> [!TIP]
+> **Which `.env`?** Each module also has its own `code/.env` (see each `code/.env.example`).
+> `mediactl` reads `/work/.env` first, then `*/.env`, then `*/code/.env`; the **first** file that
+> sets a key wins. Keep shared values (`NEBIUS_PROJECT_ID`, `BUCKET`) **identical** everywhere.
+> Module 1 scripts do **not** load `.env` by themselves (see
+> [`01-.../code/.env.example`](../01-consistent-media-generation-on-serverless-gpus/code/.env.example));
+> load it into your shell with `set -a; source <file>; set +a`.
+
+### 0.5 Log in to Nebius
 
 ```bash
-bash .devcontainer/mediactl init
-bash .devcontainer/mediactl doctor        # all lines should say PASS
-export AWS_PROFILE=nebius                 # the notebooks call `aws s3 ...`
-uv run jupyter lab --ip=0.0.0.0 --allow-root --no-browser
+bash .devcontainer/mediactl auth           # no browser needed; open the printed link on your host
+nebius config get parent-id                # must equal your NEBIUS_PROJECT_ID
+nebius ai endpoint list                    # works (empty is fine) = login OK
 ```
 
-✅ **Done when:** `doctor` shows PASS for `tools`, `nebius` and `s3`.
+> **Why the Nebius CLI?** The course library `nebius-serverless` reads your project from the CLI
+> profile ([2.3 Setup](../02-multi-agent-media-workflows/03-gpu-tools.md#setup)), and the notebook
+> helpers call `nebius` themselves (`agent_endpoints()`, cleanup, `nebius ai job logs`).
+
+### 0.6 Create a bucket
+
+Names are shared by everyone, so pick a unique one (lowercase, digits, `-`).
+Course reference: [lesson 1.4](../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md#set-up-the-cli-and-the-bucket).
+
+```bash
+nebius storage bucket list                         # already have one? reuse it
+nebius storage bucket create --name <your-unique-bucket>
+sed -i '/^BUCKET=/d' .env && echo 'BUCKET=<your-unique-bucket>' >> .env   # name only, no s3://
+```
+
+`BucketAlreadyExists` → the name belongs to another account; add a suffix and try again.
+
+### 0.7 Storage key for the `aws` CLI
+
+The notebooks copy Job results with `aws s3 cp`, so `aws` needs a key. Keys belong to a
+**service account** that is in the **`editors`** group. Source:
+[service accounts](https://docs.nebius.com/iam/service-accounts/manage) ·
+[access keys](https://docs.nebius.com/iam/service-accounts/access-keys).
+
+> [!IMPORTANT]
+> Replace `<...>` with **real values**. Typing `<tenant-id>` literally makes bash fail with
+> `syntax error near unexpected token 'newline'`. Run all of 0.7 in **one** shell: the variables
+> are lost when the shell closes.
+
+**a) Service account**
+
+```bash
+nebius iam service-account create --name course-sa
+export SA_ID=$(nebius iam service-account get-by-name --name course-sa --format jsonpath='{.metadata.id}')
+echo "SA_ID=$SA_ID"                          # serviceaccount-...
+```
+
+**b) Add it to `editors`**
+
+```bash
+nebius iam v2 tenant list                     # copy the tenant metadata.id (tenant-...)
+export TENANT_ID=<tenant-...>
+export EDITORS_ID=$(nebius iam group get-by-name --name editors --parent-id "$TENANT_ID" --format jsonpath='{.metadata.id}')
+echo "EDITORS_ID=$EDITORS_ID"                 # group-... ; stop if empty
+nebius iam group-membership create --parent-id "$EDITORS_ID" --member-id "$SA_ID"
+```
+
+**c) Access key → `aws` profile `nebius`** (the secret never appears on screen)
+
+```bash
+export KEY_ID=$(nebius iam v2 access-key create --account-service-account-id "$SA_ID" \
+  --description 'AWS CLI key' --format jsonpath='{.metadata.id}')
+echo "KEY_ID=$KEY_ID"                          # must not be empty
+aws configure set aws_access_key_id \
+  "$(nebius iam v2 access-key get --id "$KEY_ID" --format jsonpath='{.status.aws_access_key_id}')" --profile nebius
+aws configure set aws_secret_access_key \
+  "$(nebius iam v2 access-key get --id "$KEY_ID" --format jsonpath='{.status.secret}')" --profile nebius
+aws configure list --profile nebius            # keys show as ****XXXX
+```
+
+> Use `iam v2 access-key`: the old `iam access-key` command is deprecated
+> ([CLI reference](https://docs.nebius.com/cli/reference/iam/access-key/create)).
+
+### 0.8 Check and start Jupyter
+
+```bash
+bash .devcontainer/mediactl init               # writes Nebius S3 endpoint + region into ~/.aws
+bash .devcontainer/mediactl doctor             # PASS tools / PASS nebius / PASS s3
+export AWS_PROFILE=nebius                      # notebooks run `aws s3 ...`
+uv run jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+```
+
+Open the `http://127.0.0.1:8888/lab?token=...` link that Jupyter prints.
+
+✅ **Part 0 is done when** `doctor` prints PASS for `tools`, `nebius` and `s3`.
+
+<details>
+<summary><b>Every-session checklist</b> (after the first time)</summary>
+
+```bash
+# host
+docker run ...                                   # 0.2
+# container
+bash .devcontainer/scripts/bootstrap-plain-docker.sh
+source "$HOME/.local/bin/env"; uv sync --extra gpu --extra notebooks; source .venv/bin/activate
+bash .devcontainer/mediactl init && bash .devcontainer/mediactl doctor
+export AWS_PROFILE=nebius
+uv run jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+```
+</details>
+
+---
 
 ## Part 1 — Homework 1: GPU Media Worker
 
@@ -171,6 +297,8 @@ cost_per_asset(N=1000) = F / 1000 + c           # answer for Q7
 ```
 
 Q6 is the **median** of your 10 generation times, in seconds.
+
+---
 
 ## Part 2 — Homework 2: Media Agent
 
@@ -200,6 +328,8 @@ notebooks [`03-gpu-tools.ipynb`](../02-multi-agent-media-workflows/code/03-gpu-t
 
 **Learning in public (optional):** run the agent on your HW1 idea with your own judge brief; post what the judge caught or missed.
 
+---
+
 ## Part 3 — Homework 3: Factory Scale Challenge
 
 **Source:** [HW3 page](../cohorts/2026/homework/03-batch-media-generation-at-scale/homework.md) ·
@@ -221,6 +351,8 @@ lessons [3.1](../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 8. **Measure**: elapsed time from the first submit to the final outcome (including waits); cost = every illustration attempt (incl. interrupted Job + replacement) + review fees.
 9. **Write `summary.json`** using the template on the HW3 page. `completed_records` = distinct orders with a complete PNG; `accepted_illustrations` = those that passed the judge.
 
+---
+
 ## Clean up after every session
 
 ```bash
@@ -231,17 +363,37 @@ nebius ai job list           # no unfinished Job
 Delete leftovers with the "Clean up" cell from lesson 2.3. Delete DevLabs you no longer need, remove
 temporary bucket data, and check **Billing → Usage** the next day.
 
+---
+
 ## Troubleshooting
+
+### Setup (Part 0)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `NEBIUS_PROJECT_ID: Set NEBIUS_PROJECT_ID (environment or .env)` | `.env` missing or the key is empty | [0.4](#04-create-env-with-your-project-id) |
+| `syntax error near unexpected token 'newline'` | a `<placeholder>` was pasted literally | replace every `<...>` with a real value |
+| `Invalid nid format '--format'` / `'' is invalid for memberId` | a variable was empty, so the next flag became its value | `echo` each variable; re-run in the same shell |
+| `BucketAlreadyExists` | another account owns that name | add a unique suffix ([0.6](#06-create-a-bucket)) |
+| `command tenant is deprecated` warning | old CLI command | use `nebius iam v2 tenant list` |
+| Browser can't open `localhost:8888` | port not published | add `-p 127.0.0.1:8888:8888` ([0.2](#02-start-the-container)) |
+| Login / keys gone after restart | container started without the volumes | use both `--mount type=volume` lines ([0.2](#02-start-the-container)) |
+
+### Notebooks (Parts 1–3)
 
 | Symptom | Fix | Source |
 |---|---|---|
 | `No project: there is no Nebius CLI profile` / `Project or region configuration is missing` | `bash .devcontainer/mediactl auth`, then restart the kernel | [2.3 failures](../02-multi-agent-media-workflows/03-gpu-tools.md#common-failures-and-recovery) |
-| `FileNotFoundError: 'nebius'` or `'aws'` | `bash .devcontainer/scripts/bootstrap-plain-docker.sh`; start Jupyter from that shell | [.devcontainer README](../.devcontainer/README.md) |
-| `CalledProcessError` from `aws s3 cp` | `aws configure --profile nebius`, `export AWS_PROFILE=nebius`, check `BUCKET` | 2.3 failures |
-| `BUCKET` / volume / "bucket not found" errors | Bucket **name only**, no `s3://`; `aws s3 ls s3://<bucket>` | 2.3 failures |
-| Endpoint `STOPPED` / connection error | Spot GPU was taken back — run again, or `pricing="on-demand"` | 2.3 failures |
+| `FileNotFoundError: 'nebius'` or `'aws'` | run `bootstrap-plain-docker.sh`; start Jupyter from that shell | [.devcontainer README](../.devcontainer/README.md) |
+| `CalledProcessError` from `aws s3 cp` | `export AWS_PROFILE=nebius`; check `BUCKET`; `mediactl doctor` | 2.3 failures |
+| `BUCKET` / volume / "bucket not found" errors | bucket **name only**, no `s3://`; `aws s3 ls s3://<bucket>` | 2.3 failures |
+| Endpoint `STOPPED` / connection error | spot GPU was taken back: run again, or `pricing="on-demand"` | 2.3 failures |
 | `RuntimeError: Job ... ended FAILED` | `nebius ai job logs <job-id>` | 2.3 failures |
-| `SSLError: CERTIFICATE_VERIFY_FAILED` | Add an empty `REQUESTS_CA_BUNDLE=` to `.env` and rerun setup | 2.3 failures |
+| `NotEnoughResources` | no free GPU: retry later or on-demand | 2.3 failures |
+| `SSLError: CERTIFICATE_VERIFY_FAILED` | add an empty `REQUESTS_CA_BUNDLE=` to `.env`, rerun setup | 2.3 failures |
+| `Invalid value for '--kids'` in Job logs | `kids.csv` not at that bucket path | [1.4 what breaks](../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md#what-breaks-and-how-to-fix-it) |
+
+---
 
 ## Keeping this fork in sync
 
@@ -254,8 +406,50 @@ git merge upstream/main
 
 `.gitattributes` keeps line endings LF, so these merges stay clean.
 
+---
+
 ## Safety rules
 
 - Never commit `.env`, access keys, Endpoint tokens or credential JSON files (they are git-ignored; still check `git status`).
 - Never put secrets in screenshots or Learning in Public posts.
 - Stop what you start. An idle Endpoint still bills.
+
+---
+
+## Submission checklist
+
+For each homework, before you press submit:
+
+- [ ] Every question answered from **your own run** (HW2: closest option).
+- [ ] Notebooks with outputs committed and pushed to `homework`; link ready.
+- [ ] HW3: `summary.json` filled (template on the [HW3 page](../cohorts/2026/homework/03-batch-media-generation-at-scale/homework.md#summaryjson-template)).
+- [ ] Learning in Public post link (optional; example posts are at the end of each homework page).
+- [ ] `git status` shows **no** `.env`, keys or credentials files.
+- [ ] [Clean up](#clean-up-after-every-session) done; nothing `RUNNING`.
+
+Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module1) ·
+[module2](https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module2) ·
+[module3](https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module3)
+
+---
+
+## What comes next
+
+- **Module 4** (21–27 Dec): [evaluation, observability, production](../04-evaluation-observability-production/README.md). No homework file yet.
+- **Capstone**: [projects/README.md](../projects/README.md) · [ideas](../projects/ideas.md) ·
+  [proposal template](../projects/proposal-template.md). Attempt 1 due **2027-01-15**.
+
+---
+
+## References
+
+| Topic | Link |
+|---|---|
+| Course repo (upstream) | <https://github.com/DataTalksClub/production-ai-agents-for-media-generation> |
+| Cohort dates and deadlines | [cohorts/2026/README.md](../cohorts/2026/README.md) · [cohort.yaml](../cohorts/2026/cohort.yaml) |
+| Container kit | [.devcontainer/README.md](../.devcontainer/README.md) |
+| Nebius project ID | <https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id> |
+| Service accounts + `editors` | <https://docs.nebius.com/iam/service-accounts/manage> |
+| Access keys (Object Storage) | <https://docs.nebius.com/iam/service-accounts/access-keys> |
+| Prices | <https://nebius.com/prices> |
+| Serverless AI Cookbook templates | <https://github.com/nebius/serverless-ai-cookbook/blob/main/templates/README.md> |

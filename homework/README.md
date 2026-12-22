@@ -110,7 +110,9 @@ uv sync --extra gpu --extra notebooks                    # course Python package
 
 ```bash
 cp .devcontainer/env.example .env
-# then edit .env: at least NEBIUS_PROJECT_ID (console → project ID, e.g. project-e0...)
+# then edit .env: at least NEBIUS_PROJECT_ID
+# Get it: console.nebius.com → expand the project list → ⋮ next to your project → Copy project ID
+# (source: https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id)
 ```
 
 Module 2 reads its own `.env` next to the code. Fields come from

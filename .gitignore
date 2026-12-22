@@ -20,3 +20,9 @@ serving_dir
 .venv/
 runs/
 out/
+# >>> devcontainer-runtime >>>
+.env
+credentials*.json
+awscliv2.zip
+aws/
+# <<< devcontainer-runtime <<<

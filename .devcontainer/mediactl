@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Single entry point:  bash .devcontainer/mediactl <command> [args]
+set -Eeuo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+S="${ROOT}/.devcontainer/scripts"
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+    init)    exec bash "${S}/init-runtime.sh" "$@" ;;
+    auth)    exec bash "${S}/auth-nebius-user.sh" "$@" ;;
+    runtime) exec bash "${S}/check-runtime.sh" "$@" ;;
+    cloud)   exec bash "${S}/check-cloud.sh" "$@" ;;
+    doctor)  bash "${S}/check-runtime.sh"; echo; exec bash "${S}/check-cloud.sh" "$@" ;;
+    gen)     exec python3 "${S}/gen_devcontainer.py" "$@" ;;
+    git)     exec bash "${S}/setup-git.sh" "$@" ;;
+    test)    exec bash "${ROOT}/.devcontainer/tests/test_scripts.sh" "$@" ;;
+    *) cat <<'USAGE'
+mediactl commands:
+  init [--force]   apply AWS settings, activate/create the Nebius profile (runs on every start)
+  auth             one-time interactive Nebius login (local)
+  runtime [--json] [--torch]   CPU/memory/GPU/tool report
+  cloud [--deep]   verify Nebius CLI + Object Storage
+  doctor           runtime + cloud
+  gen [--check]    regenerate devcontainer.json files from .devcontainer/policy.json
+  git              idempotently merge LF rules and secret ignores into .gitattributes/.gitignore
+  test             run the offline test-suite
+USAGE
+    [[ "$cmd" == help || "$cmd" == -h || "$cmd" == --help ]] || exit 2 ;;
+esac

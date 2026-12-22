@@ -1,0 +1,54 @@
+{
+  "name": "Production AI Agents for Generative Media",
+  "remote_user": "vscode",
+  "volume_scope": "per-clone",
+  "volume_prefix": "production-ai-agents",
+  "docker": "none",
+  "env_files": [
+    ".env",
+    "*/.env",
+    "*/code/.env"
+  ],
+  "hardening": {
+    "cap_drop_all": true,
+    "no_new_privileges": true,
+    "pids_limit": 2048
+  },
+  "extra_run_args": [],
+  "gpu": {
+    "run_args": [
+      "--gpus=all"
+    ]
+  },
+  "extras": {
+    "cpu": [
+      "notebooks"
+    ],
+    "gpu": [
+      "notebooks",
+      "gpu"
+    ]
+  },
+  "ports": [
+    8888
+  ],
+  "extensions": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-toolsai.jupyter"
+  ],
+  "runtime": {
+    "aws_profile": "nebius",
+    "aws_region": "eu-north1",
+    "s3_endpoint": null,
+    "aws_addressing_style": "auto",
+    "aws_retry_mode": "standard",
+    "aws_max_attempts": 5,
+    "aws_max_concurrent_requests": 10,
+    "aws_cli_connect_timeout": 10,
+    "aws_cli_read_timeout": 60,
+    "nebius_profile": "course",
+    "nebius_auth_mode": "auto",
+    "strict": false
+  }
+}

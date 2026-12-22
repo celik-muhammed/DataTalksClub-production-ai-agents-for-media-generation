@@ -1,0 +1,68 @@
+# syntax=docker/dockerfile:1.7
+# Notebook/agent environment. CPU by default; GPU extras come from the UV_EXTRAS build arg.
+# NOT the GPU Job worker image (01-.../code/docker/Dockerfile), which runs on Nebius and needs neither CLI.
+ARG UV_VERSION=latest
+FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv-image
+FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Comma-separated extras from the repo pyproject.toml (generated from policy.json).
+ARG UV_EXTRAS=notebooks
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl unzip gnupg git util-linux \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=uv-image /uv /uvx /usr/local/bin/
+
+# AWS CLI v2, system-wide (/usr/local/bin): visible to every shell and Jupyter kernel.
+RUN curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash -s -- --system \
+    && aws --version
+
+# Nebius CLI installed OUTSIDE ~/.nebius: that directory is a persistent volume which would
+# otherwise hide (or pin an old copy of) the binary after the first build.
+RUN mkdir -p /opt/nebius-cli \
+    && HOME=/opt/nebius-cli bash -c 'curl -sSL https://artifacts.nebius.cloud/cli/install.sh | bash' \
+    && ln -sf /opt/nebius-cli/.nebius/bin/nebius /usr/local/bin/nebius \
+    && nebius version
+
+# Mount points owned by the dev user, so first-use named volumes inherit writable ownership.
+RUN install -d -o vscode -g vscode -m 700 /home/vscode/.nebius /home/vscode/.aws \
+    && install -d -o vscode -g vscode /opt/venv
+
+# Linux hosts: match the host uid/gid so the bind-mounted repo stays writable (Compose passes HOST_UID/HOST_GID).
+# Docker Desktop (Windows/macOS) and the Dev Containers tool handle this themselves; the defaults are fine there.
+ARG USER_UID=1000
+ARG USER_GID=1000
+RUN if [ "${USER_UID}" != "0" ] && { [ "${USER_UID}" != "1000" ] || [ "${USER_GID}" != "1000" ]; }; then \
+        groupmod -g "${USER_GID}" vscode \
+        && usermod -u "${USER_UID}" -g "${USER_GID}" vscode \
+        && chown -R "${USER_UID}:${USER_GID}" /home/vscode /opt/venv; \
+    fi
+
+ENV UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:${PATH}"
+
+USER vscode
+WORKDIR /tmp/build
+COPY --chown=vscode:vscode pyproject.toml uv.lock* ./
+
+# Reproducible when uv.lock exists (--frozen). Notebook helpers are installed only if the project
+# does not already provide them, so locked versions are never disturbed.
+RUN --mount=type=cache,target=/tmp/uv-cache,mode=0777 \
+    set -eu; \
+    export UV_CACHE_DIR=/tmp/uv-cache; \
+    FLAGS=""; \
+    if [ -f uv.lock ]; then FLAGS="--frozen"; fi; \
+    for e in $(echo "${UV_EXTRAS}" | tr ',' ' '); do FLAGS="${FLAGS} --extra ${e}"; done; \
+    uv sync ${FLAGS} --no-install-project; \
+    for pair in ipykernel:ipykernel jupyterlab:jupyterlab nebius_serverless:nebius-serverless; do \
+        mod="${pair%%:*}"; pkg="${pair#*:}"; \
+        /opt/venv/bin/python -c "import importlib.util,sys; sys.exit(0 if importlib.util.find_spec('${mod}') else 1)" \
+            || uv pip install --python /opt/venv/bin/python "${pkg}"; \
+    done; \
+    /opt/venv/bin/python -m ipykernel install --user --name=project-venv --display-name='Python (.venv)'
+
+WORKDIR /workspaces

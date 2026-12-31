@@ -507,6 +507,8 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 |---|---|
 | [nebius.com](https://nebius.com/) | product pages |
 | [Nebius console](https://console.nebius.com/) | Jobs, Endpoints, buckets, quotas, billing |
+| [Jobs in the console](https://console.nebius.com/serverless/job) | watch the Jobs of homework 2 and 3 |
+| [Endpoints in the console](https://console.nebius.com/serverless/endpoint) | watch the Endpoints of homework 1 and 2 |
 | [Nebius prices](https://nebius.com/prices) | normal prices per hour |
 | [Nebius spot prices](https://nebius.com/spot-prices) | live spot prices. They can change every 15 minutes, so look right before a run |
 | [How spot prices work](https://docs.nebius.com/signup-billing/spot-prices) | read them with the CLI or the API |

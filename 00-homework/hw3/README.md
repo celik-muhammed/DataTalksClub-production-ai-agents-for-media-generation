@@ -106,22 +106,37 @@ git pull
 uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
 ```
 
-**2. The real run,** about 20 minutes:
+**2. The real run,** about 20 minutes. The command shows nothing until its end:
 
 ```bash
 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
 ```
 
-**3. Watch it** on the [Jobs page](https://console.nebius.com/serverless/job), or in a second terminal with
-`watch -n 10 nebius ai job list`.
-
-**4. Save it:**
+**3. Watch it** on the [Jobs page](https://console.nebius.com/serverless/job), or in a second terminal:
 
 ```bash
+watch -n 10 nebius ai job list
+```
+
+First you see one Job, which ends as `CANCELLED`. That is the planned interruption. After a short pause for the judge, four
+Jobs run at the same time.
+
+**4. Save it.** First look that no Job is open:
+
+```bash
+nebius ai job list
 git add 00-homework/hw3
 git commit -m "HW3: our factory run"
 git push origin homework
 ```
+
+| What you see | What it means |
+|---|---|
+| an error | Run the same command again. It goes on where it was. |
+| `stopped by the quality limit` | A real result and no error. Save it and look at the 10 pictures. |
+| `Nothing started: a GPU hour costs ...` | The spot price is above $3. Nothing was ordered, so try again later. |
+| `No clear price ...` | Look at the [live prices](https://nebius.com/spot-prices) and put `HW3_PRICE=<price>` before the command. |
+| the computer goes off | Each Job ends by itself after 15 minutes. |
 
 > [!IMPORTANT]
 > After an error run the same command again. It goes on with the same run, and nothing is ordered, drawn or judged twice.
@@ -153,7 +168,7 @@ git push origin homework
 ## Still open
 
 - [x] The new judge answers right.
-- [ ] The free check reads the price.
+- [x] The free check reads the price: $2.50 per hour on 1 January 2027.
 - [ ] The real run, then the four answers above.
 - [ ] Look at the judged pictures: is the judge right?
 - [ ] A short text for a post.

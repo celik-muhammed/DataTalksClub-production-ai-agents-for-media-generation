@@ -485,7 +485,7 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 
 - **Module 4** (21–27 Dec): [evaluation, observability, production](../04-evaluation-observability-production/README.md). No homework file yet.
 - **Capstone**: [projects/README.md](../projects/README.md) · [ideas](../projects/ideas.md) ·
-  [proposal template](../projects/proposal-template.md). Attempt 1 due **2027-01-15**.
+  [proposal template](../projects/proposal-template.md). Attempt 1 closes on **11 January 2027, 23:00 UTC** ([cohort.yaml](../cohorts/2026/cohort.yaml)).
 
 ---
 
@@ -499,5 +499,36 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 | Nebius project ID | <https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id> |
 | Service accounts + `editors` | <https://docs.nebius.com/iam/service-accounts/manage> |
 | Access keys (Object Storage) | <https://docs.nebius.com/iam/service-accounts/access-keys> |
-| Prices | <https://nebius.com/prices> |
 | Serverless AI Cookbook templates | <https://github.com/nebius/serverless-ai-cookbook/blob/main/templates/README.md> |
+
+### Sites
+
+| Site | What for |
+|---|---|
+| [nebius.com](https://nebius.com/) | product pages |
+| [Nebius console](https://console.nebius.com/) | Jobs, Endpoints, buckets, quotas, billing |
+| [Nebius prices](https://nebius.com/prices) | normal prices per hour |
+| [Nebius spot prices](https://nebius.com/spot-prices) | live spot prices. They can change every 15 minutes, so look right before a run |
+| [How spot prices work](https://docs.nebius.com/signup-billing/spot-prices) | read them with the CLI or the API |
+| [Token Factory](https://tokenfactory.nebius.com/) | language models for the agent and the judge, and the key `NEBIUS_API_KEY` |
+| [Token Factory examples](https://docs.tokenfactory.nebius.com/api-reference/examples/overview) | how to call it for text, pictures, embeddings and files |
+| [Tavily](https://app.tavily.com/) | web search for agents. Not found in the course files, kept for our projects |
+
+### Models on Hugging Face
+
+| Model | Makes | Where the course uses it |
+|---|---|---|
+| [Sana 1.6B, diffusers](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) | pictures | **homework 1, 2 and 3**: this is the version that the code loads |
+| [Wan2.2 I2V A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) | video from a picture | lesson 1.4, step `clip` |
+| [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | speech | lesson 1.4, step `greeting` |
+| [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | music | in the model list of module 1 |
+| [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | changes a picture | in the model list of module 1 |
+| [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) | text, looks at pictures | the judge of module 3, called through Token Factory |
+
+The names come from [`models.py`](../01-consistent-media-generation-on-serverless-gpus/code/models.py) and
+[`module2.py`](../03-batch-media-generation-at-scale/code/module2.py). More links, not found in the course files:
+
+- [Sana 1.6B, original version](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px) and
+  [all models of its makers](https://huggingface.co/Efficient-Large-Model). Our code needs the diffusers version above.
+- [Qwen2.5-Omni 7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B): understands text, pictures, sound and video, and answers with
+  text or speech.

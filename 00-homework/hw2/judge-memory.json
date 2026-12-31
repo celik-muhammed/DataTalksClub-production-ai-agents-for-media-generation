@@ -1,0 +1,650 @@
+{
+ "e784bfffd9592216": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "698eafe3554555ad4ce2cf44a21eac1fe587dcbcd2ca7e6524e4aab320669cbf",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its lower-left side and all green dots on its upper-right side.",
+   "Dashed black lines run parallel to the solid line, one on each of its two sides.",
+   "The only red-ringed dots sit directly on the dashed lines, and the space between the two dashed lines contains no other dots.",
+   "Exactly two dots are circled in red, one blue dot and one green dot."
+  ],
+  "tokens": 2770
+ },
+ "ab870e50ff046338": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "1e25cab9c9bd5d10f4eda4f448c4fcc84de28650590cca7122d5bc9078e7584a",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "no",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A solid diagonal line runs through the dots, but one blue dot sits above it and several green dots sit below it.",
+   "Two parallel dashed lines flank the solid black line, one above and one below.",
+   "Numerous blue and green dots lie in the band between the two dashed lines.",
+   "Exactly two dots are circled in red, one blue and one green."
+  ],
+  "tokens": 3480
+ },
+ "1c9e56879a52da4e": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "fc28848766a5a3282c0b49d2e6973ac4f9a9cff6a5e46913aba74fbcd7c7eea6",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "A dashed black line runs on the left of the solid line and another on its right, both parallel to it.",
+   "All dots lie on or outside the dashed lines; the two ringed dots sit exactly on the dashed lines, leaving the strip between them empty.",
+   "One blue dot near the left dashed line and one green dot near the right dashed line are surrounded by red rings, with no other ringed dots."
+  ],
+  "tokens": 4057
+ },
+ "d6cc5429d22cd847": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "9cad086853534c19c5b940361f889efd8459fb489be87209af8dc4879a24173a",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "Only one dashed line is visible, on the right side of the solid line; there is no dashed line on the left side.",
+   "There is only one dashed line, and the area between the solid line and it contains no dots.",
+   "Exactly two dots are circled in red: one blue dot and one green dot."
+  ],
+  "tokens": 2518
+ },
+ "592cff756ea81cde": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "259b07431fc3698e8bea1ba75b152e4e23b63850c1b736555ddff214eb83ee2a",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left and all green dots on its right.",
+   "Two parallel dashed lines flank the solid black line, one on each side.",
+   "A green dot sits between the solid line and the right dashed line, inside the margin region.",
+   "Two dots, one blue and one green, are each circled with a red ring."
+  ],
+  "tokens": 4741
+ },
+ "906f6b6336e1b994": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "51172940df6deb6016e492242dfd8f1664849137080029f00bf110bf9fee354e",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "A thick black solid line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "One dashed line runs parallel to the solid line on each of its two sides.",
+   "The two dashed lines pass directly through the red-ringed blue dot and the nearest green dot, with no dots lying in the band between them.",
+   "Only the blue dot near the left dashed line has a red ring; every other dot has none."
+  ],
+  "tokens": 6975
+ },
+ "ce85252ad7c03cc0": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "9bcf17bda0e37f25dd4e4ba2c47bf4faedd6ad33eb591791832e3c3030cdbc53",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "no",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "The thick solid line passes through the green cluster, with several green dots (including the red-ringed one) lying on the same left side as the blue dots.",
+   "A dashed line runs on the left of the solid line and another on its right, both parallel to it.",
+   "Several green dots, such as the red-ringed one and dots at the lower edge of the green cluster, sit in the band between the two dashed lines.",
+   "Exactly two dots are circled in red: one blue dot on the left and one green dot near the left dashed line."
+  ],
+  "tokens": 17053
+ },
+ "96e3238d5ef78978": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "82f33f0ffc74bace4f0820cbc5c9be6d262a6815b78a6c456961a1c01373f7cc",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A solid black diagonal line runs with all blue dots on its left side and all green dots on its right side.",
+   "One dashed line lies to the left of the solid line and another to the right, both running parallel to it.",
+   "The two red-ringed dots sit right on the dashed lines, with parts of them inside the strip between the two dashed lines.",
+   "Exactly two dots, one blue and one green, are each surrounded by a red ring."
+  ],
+  "tokens": 16186
+ },
+ "2a83888a2b558e86": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "698eafe3554555ad4ce2cf44a21eac1fe587dcbcd2ca7e6524e4aab320669cbf",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "One solid straight line runs diagonally between the blue dot cluster and the green dot cluster.",
+   "A dashed line is visible on both the left and right side of the solid line, running parallel to it.",
+   "No dots are visible in the strip between the two dashed lines; all dots are outside that region.",
+   "Exactly two dots have a red ring: one blue dot and one green dot."
+  ],
+  "tokens": 2629
+ },
+ "568a6ae08feac3be": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "1e25cab9c9bd5d10f4eda4f448c4fcc84de28650590cca7122d5bc9078e7584a",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A solid straight black line runs between the blue dots on one side and the green dots on the other side.",
+   "There is a dashed line above the solid line and another dashed line below it, both running parallel to the solid line.",
+   "There are dots located in the region between the two dashed lines, including the two dots with red rings on the solid line.",
+   "There are exactly two dots circled with red rings visible in the image."
+  ],
+  "tokens": 2913
+ },
+ "84eedff95c25f621": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "9bcf17bda0e37f25dd4e4ba2c47bf4faedd6ad33eb591791832e3c3030cdbc53",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A solid black diagonal line runs between blue dots on the left and green dots on the right.",
+   "There is a dashed line to the left of the solid line and another dashed line to the right of it, both parallel to the solid line.",
+   "Several green dots are located in the region between the two dashed lines.",
+   "One blue dot and one green dot each have a red ring around them."
+  ],
+  "tokens": 2165
+ },
+ "cfac4577c020bc82": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "9cad086853534c19c5b940361f889efd8459fb489be87209af8dc4879a24173a",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A single solid black diagonal line runs between blue dots on the left and green dots on the right.",
+   "There is one dashed line visible to the right of the solid line, but no dashed line on the left side.",
+   "Only one dashed line is visible in the image, not two.",
+   "One blue dot and one green dot each have a red ring around them."
+  ],
+  "tokens": 2987
+ },
+ "d06c686a7d32d68d": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "fc28848766a5a3282c0b49d2e6973ac4f9a9cff6a5e46913aba74fbcd7c7eea6",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A solid straight black line runs between the blue dots on the left and green dots on the right.",
+   "There is a dashed line to the left of the solid line and another dashed line to the right, both running parallel to it.",
+   "Several dots appear in the region between the two dashed lines near the center.",
+   "Exactly two dots have red rings around them—one blue and one green."
+  ],
+  "tokens": 5767
+ },
+ "bb5a3d91add0d73f": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "259b07431fc3698e8bea1ba75b152e4e23b63850c1b736555ddff214eb83ee2a",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "One solid black line runs between the cluster of blue dots on the left and the cluster of green dots on the right.",
+   "A dashed line runs to the left of the solid line and another dashed line runs to the right, both parallel to the solid line.",
+   "A blue dot with a red ring lies between the left dashed line and the solid line, and a green dot with a red ring lies between the solid line and the right dashed line.",
+   "Exactly two dots—one blue and one green—are circled with red rings."
+  ],
+  "tokens": 4175
+ },
+ "370f79116824fe97": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "51172940df6deb6016e492242dfd8f1664849137080029f00bf110bf9fee354e",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "One solid straight line runs diagonally with blue dots mostly on the left and green dots mostly on the right.",
+   "There is a dashed line to the left of the solid line and another dashed line to the right of the solid line, both parallel to it.",
+   "At least one blue dot with a red ring is located between the left dashed line and the solid line, placing it between the two dashed lines.",
+   "Only one dot, a blue dot, has a visible red ring around it."
+  ],
+  "tokens": 2700
+ },
+ "ab60ed9de4483b2a": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "82f33f0ffc74bace4f0820cbc5c9be6d262a6815b78a6c456961a1c01373f7cc",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "...",
+   "...",
+   "...",
+   "..."
+  ],
+  "tokens": 132672
+ },
+ "930afa77306ee1fd": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "1b35e021f9f3513d6c7ecec8c98251912f48b6eafc2593849c9cf4c9037c4e2b",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A solid horizontal black line runs across the middle, with blue dots below-left and green dots above-right.",
+   "Dashed black segments appear only below the solid line on both the left and right sides, with no dashed line above it.",
+   "Both dashed lines lie below the solid line at the same height, and the red dots sit on the solid line, not between dashes.",
+   "The leftmost and rightmost red dots are circled by red rings, while the middle red dot has no ring and one standalone red ring has no dot inside."
+  ],
+  "tokens": 5031
+ },
+ "feb17b882157b0ab": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "1b35e021f9f3513d6c7ecec8c98251912f48b6eafc2593849c9cf4c9037c4e2b",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A solid horizontal black line runs across the middle with all blue dots below it and all green dots above it.",
+   "Short black dashed segments run roughly parallel to the solid line, with dashes below it on the left and dashes above it on the right.",
+   "Red dots lie on the solid line, which sits between the dashed segments above and below it.",
+   "Red rings appear around three dots: the far-left dot, the second dot with a small ring above it, and the far-right dot with a large ring around it."
+  ],
+  "tokens": 6168
+ },
+ "dcadf1cd08baf81e": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "1b35e021f9f3513d6c7ecec8c98251912f48b6eafc2593849c9cf4c9037c4e2b",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "The blue dots lie in the lower-left below the solid horizontal line and the green dots lie in the upper-right above it, so a single solid straight line separates them.",
+   "Short dashed marks appear only below the solid horizontal line, with no dashed line above it.",
+   "The dots with red rings sit on the solid line itself, and there are not two dashed lines with dots in between.",
+   "Four dots along the horizontal line are circled in red (two on the left, two on the right)."
+  ],
+  "tokens": 4421
+ },
+ "0d5f09ba42f3ac4e": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "de3a038b5d07cd8ed42bb210c5e27ece4c5dc38e77a0af17c653378798cd2962",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A solid black line runs across the picture with blue dots below it and green dots above it.",
+   "Short dashed marks appear only below the solid line at both ends, with no dashed line above it.",
+   "The dashed segments lie just below the solid line, and the blue and green dots sit far away from that band.",
+   "Two red rings are visible sitting on the solid black line, one near each end."
+  ],
+  "tokens": 3408
+ },
+ "7a2d6c85d027c62d": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "02fe7f78a58f2225b6361d91c2f9755bb77395bc61b01b12e821128b2fb509ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick black solid line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "Two black dashed lines run parallel to the solid line, one on each side of it.",
+   "The only dots near the band are the two circled dots, which sit right on the dashed lines, and all other dots lie outside the two dashed lines.",
+   "Exactly two dots, one blue and one green, are each surrounded by a red ring."
+  ],
+  "tokens": 3226
+ },
+ "f9c1980e7eb825b3": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "02fe7f78a58f2225b6361d91c2f9755bb77395bc61b01b12e821128b2fb509ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "Two dashed black lines flank the solid line, one on each side, running parallel to it.",
+   "The strip between the two dashed lines is empty; the two red-ringed dots sit on the dashed lines themselves, not inside the strip.",
+   "Exactly two dots, one blue and one green, are each encircled by a red ring."
+  ],
+  "tokens": 6231
+ },
+ "b45c5718f03d4a9b": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "de3a038b5d07cd8ed42bb210c5e27ece4c5dc38e77a0af17c653378798cd2962",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick black straight line runs horizontally across the middle, with all green dots above it and all blue dots below it.",
+   "Only a few short dash fragments appear below the solid line near its left and right ends, and there is no dashed line above the solid line.",
+   "No colored dots lie between any dashed marks; the only ringed marks sit directly on the solid black line.",
+   "Exactly two red rings are visible, both drawn on the black line, while all blue and green dots are unringed."
+  ],
+  "tokens": 10079
+ },
+ "7648ec00e7f47d38": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "02fe7f78a58f2225b6361d91c2f9755bb77395bc61b01b12e821128b2fb509ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A single straight solid black line runs diagonally with every blue dot on its left side and every green dot on its right side.",
+   "There is one dashed black line on each side of the solid line, running parallel to it.",
+   "The two circled dots lie on the dashed lines themselves, and no dot is located between the two dashed lines.",
+   "Exactly two dots, one blue and one green, are marked with red rings and no other dot has one."
+  ],
+  "tokens": 17576
+ },
+ "cd9744ebc9943174": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "e2c78b7eca3a14b9415898fcb407f9e7dafae512da91789b5b82ba54cbd07178",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "There is one dashed black line on each side of the solid line, running parallel to it.",
+   "The two circled dots sit on the dashed lines themselves, and no dots lie in the strip between the two dashed lines.",
+   "One blue dot and one green dot are highlighted with red rings, exactly two dots in total."
+  ],
+  "tokens": 2499
+ },
+ "c9e079820a939f99": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "e2c78b7eca3a14b9415898fcb407f9e7dafae512da91789b5b82ba54cbd07178",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally between the blue dot cluster on the left and the green dot cluster on the right.",
+   "Two dashed lines run parallel to the solid line, one on each side of it.",
+   "The two red-ringed dots sit right on the dashed lines themselves, and the strip between the dashed lines contains only the solid line.",
+   "Exactly one blue dot and one green dot are surrounded by red rings, while all other dots have no ring."
+  ],
+  "tokens": 17366
+ },
+ "55960af37b54c736": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "de3a038b5d07cd8ed42bb210c5e27ece4c5dc38e77a0af17c653378798cd2962",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "A solid black horizontal line crosses the middle with all blue dots below it and all green dots above it.",
+   "Only short black dash fragments lie below the line near its two ends, with no dashed line above the solid line.",
+   "Between the dash fragments the middle holds only the solid line and the two red rings, with no dots.",
+   "The two red rings sit on the line with the black line passing through their centers, and no dots are inside them."
+  ],
+  "tokens": 77926
+ }
+}

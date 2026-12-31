@@ -1,0 +1,92 @@
+{
+  "idea": "svm.widest-street",
+  "questions": [
+    "Does one solid straight line separate the blue dots from the green dots?",
+    "Is there a dashed line on each side of the solid line, parallel to it?",
+    "Are there dots between the two dashed lines?",
+    "Do exactly 2 dots have a red ring?"
+  ],
+  "expected": [
+    true,
+    true,
+    false,
+    true
+  ],
+  "judge": "zai-org/GLM-5.3-Flash",
+  "test_of_the_judges": {
+    "zai-org/GLM-5.3-Flash": {
+      "errors": 0,
+      "false_pass": 0,
+      "false_retry": 0,
+      "right_answers": 29,
+      "all_answers": 31,
+      "tokens": 57780
+    },
+    "nvidia/Nemotron-3.5-Super-VL": {
+      "errors": 0,
+      "false_pass": 0,
+      "false_retry": 1,
+      "right_answers": 26,
+      "all_answers": 31,
+      "tokens": 156008
+    }
+  },
+  "pictures": [
+    {
+      "picture": "7d822c",
+      "way": "words",
+      "seed": 102,
+      "person": {
+        "answers": "nnnn",
+        "use": "n",
+        "note": "two solid lines form a cross, dashes only below",
+        "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
+      },
+      "person_verdict": "RETRY",
+      "judge_verdict": "RETRY"
+    },
+    {
+      "picture": "8c1093",
+      "way": "words",
+      "seed": 101,
+      "person": {
+        "answers": "ynnn",
+        "use": "n",
+        "note": "dashes only below, the rings are around no dots",
+        "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
+      },
+      "person_verdict": "RETRY",
+      "judge_verdict": "RETRY"
+    },
+    {
+      "picture": "ce435b",
+      "way": "plot",
+      "seed": 101,
+      "person": {
+        "answers": "yyny",
+        "use": "n",
+        "note": "an extra group of small green dots that is not in the exact plot",
+        "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
+      },
+      "person_verdict": "PASS",
+      "judge_verdict": "PASS"
+    },
+    {
+      "picture": "e56e0b",
+      "way": "plot",
+      "seed": 102,
+      "person": {
+        "answers": "yyny",
+        "use": "y",
+        "note": "",
+        "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
+      },
+      "person_verdict": "PASS",
+      "judge_verdict": "RETRY"
+    }
+  ],
+  "decision": {
+    "step": "again",
+    "pictures": []
+  }
+}

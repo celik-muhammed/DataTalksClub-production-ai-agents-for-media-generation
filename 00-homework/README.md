@@ -71,12 +71,12 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 
 | Word | Meaning |
 |---|---|
-| **Endpoint** | A GPU server that stays up and answers requests. **Bills every second it is `RUNNING`, even idle.** |
-| **Job** | A GPU task that runs a script once and stops by itself. Bills only while it runs. |
+| **[Endpoint](https://console.nebius.com/serverless/endpoint)** | A GPU server that stays up and answers requests. **Bills every second it is `RUNNING`, even idle.** |
+| **[Job](https://console.nebius.com/serverless/job)** | A GPU task that runs a script once and stops by itself. Bills only while it runs. |
 | **DevLab** | A JupyterLab on a GPU. Bills at the regular price; a *stopped* DevLab still bills its disk. |
-| **Spot / preemptible** | Cheaper GPU that Nebius can take back at any time. Your code must survive that (HW3). |
+| **[Spot](https://nebius.com/spot-prices) / preemptible** | Cheaper GPU that Nebius can take back at any time. Your code must survive that (HW3). |
 | **Bucket** | Nebius Object Storage, S3-compatible. The `aws` CLI talks to it. In `.env`, `BUCKET` is the **name only**, no `s3://`. |
-| **Token Factory** | Nebius LLM API used by the agent and the judge. Needs `NEBIUS_API_KEY`. |
+| **[Token Factory](https://tokenfactory.nebius.com/)** | Nebius LLM API used by the agent and the judge. Needs `NEBIUS_API_KEY`. [Examples](https://docs.tokenfactory.nebius.com/api-reference/examples/overview). |
 | **Fixed cost F / variable cost c** | Startup + model load are paid once per run (F); generation is paid per asset (c). Cost per asset = **F/N + c**. Source: [lesson 05](../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md#from-time-to-money). |
 
 ---
@@ -280,8 +280,8 @@ uv run jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 | Step | Do this | Note |
 |---|---|---|
 | 1 | Pick a creative idea (card, comic, product shot, …). | You can reuse it in HW3. |
-| 2 | Pick a model. **Easiest path:** Sana + the lesson 02 notebook — it records the times for you. | `code/nb-first-generation-local.ipynb` or `-devlab.ipynb` |
-| 3 | Prefer a **preemptible (spot)** GPU. | Cookbook templates and the lesson 04 Job are spot by default; a DevLab is regular price. |
+| 2 | Pick a model. **Easiest path:** [Sana](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) + the lesson 02 notebook — it records the times for you. | `code/nb-first-generation-local.ipynb` or `-devlab.ipynb` |
+| 3 | Prefer a **preemptible (spot)** GPU ([live prices](https://nebius.com/spot-prices)). | Cookbook templates and the lesson 04 Job are spot by default; a DevLab is regular price. |
 | 4 | Generate **10 assets in one run**: one startup, one model load, ten generations. | Same prompt or ten variations. |
 | 5 | Save the assets, then **stop the Endpoint / delete the DevLab**. | |
 | 6 | Record startup, model load, and each asset's time. | |
@@ -318,7 +318,7 @@ notebooks [`03-gpu-tools.ipynb`](../02-multi-agent-media-workflows/code/03-gpu-t
 [`04-judge-loop.ipynb`](../02-multi-agent-media-workflows/code/04-judge-loop.ipynb)
 
 > [!IMPORTANT]
-> Do **not** change the spot H100, Sana, the 832×480 keyframe size or the seed in `gen.py`.
+> Do **not** change the spot H100, [Sana](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers), the 832×480 keyframe size or the seed in `gen.py`.
 > `MAX_OPTIONS`, the reference verdicts in `CASES` and `Card(max_batches=...)` are only in the
 > notebooks and lesson pages — read them before starting.
 
@@ -384,7 +384,8 @@ lessons [3.1](../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 [3.3](../03-batch-media-generation-at-scale/03-optimizing-cost.md) ·
 [3.4](../03-batch-media-generation-at-scale/04-run-limits.md)
 
-**You need:** credits, a bucket, a Token Factory key, and **Spot quota checked before submitting**.
+**You need:** credits, a bucket, a [Token Factory](https://tokenfactory.nebius.com/) key, and **Spot quota checked before submitting**.
+Look at the [live spot price](https://nebius.com/spot-prices) before the run, and watch the run on the [Jobs page](https://console.nebius.com/serverless/job).
 
 1. **Prepare orders.** Start from [`kids.csv`](../examples/mediafactory/data/kids.csv) (200 rows). Keep each `id`; fill `wish`, `greeting`, `prompt`. Validate with `load_kids`. Steps: `--step text --step illustration`.
 2. **Set limits before launch:** budget, deadline, minimum judge pass rate. Justify the pass rate (3.3's judge passed 12 of 25; a 70% floor stopped the recorded 3.4 run after five).
@@ -404,6 +405,8 @@ lessons [3.1](../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 nebius ai endpoint list      # no Endpoint should be RUNNING
 nebius ai job list           # no unfinished Job
 ```
+
+The same in the browser: [Endpoints](https://console.nebius.com/serverless/endpoint) and [Jobs](https://console.nebius.com/serverless/job).
 
 Delete leftovers with the "Clean up" cell from lesson 2.3. Delete DevLabs you no longer need, remove
 temporary bucket data, and check **Billing → Usage** the next day.

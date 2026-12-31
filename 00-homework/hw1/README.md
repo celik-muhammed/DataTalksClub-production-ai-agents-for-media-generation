@@ -24,7 +24,7 @@ From [`answers.json`](runs/20261231T211131Z/answers.json) of the last run, on 1 
 | # | Question | Answer | Check |
 |---|---|---|---|
 | 1 | Idea | Cover pictures for the topics of my study site Learn-AI | fits |
-| 2 | Model | Sana 1.6B, `Efficient-Large-Model/Sana_1600M_1024px_diffusers` | the Endpoint reported this model |
+| 2 | Model | Sana 1.6B, [`Efficient-Large-Model/Sana_1600M_1024px_diffusers`](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) | the Endpoint reported this model |
 | 3 | Modality | Image | fits |
 | 4 | How it ran | Endpoint | fits |
 | 5 | GPU | L40S, preemptible, `1gpu-8vcpu-32gb` | the code ordered exactly this machine |
@@ -52,14 +52,14 @@ uv run --extra notebooks \
 | GPU | typed by hand | exactly the machine that the code orders |
 | Prompts, seed, settings | | unchanged, so the notebook can compare the pictures with 22 December |
 
-**What is it doing?** The console shows the Endpoint `hw1-sana-...` under Serverless, Endpoints. In a second terminal:
+**What is it doing?** The [Endpoints page](https://console.nebius.com/serverless/endpoint) of the console shows `hw1-sana-...`. In a second terminal:
 
 ```bash
 watch -n 10 nebius ai endpoint list
 ```
 
 - **No L40S is free:** the notebook gives up after 20 minutes and deletes the order. Try again later, or use an H100 with
-  today's spot price from [Nebius prices](https://nebius.com/prices): put `HW1_GPU=h100 HW1_PRICE=<price>` before the command.
+  today's price from [live spot prices](https://nebius.com/spot-prices): put `HW1_GPU=h100 HW1_PRICE=<price>` before the command.
 - **The computer was closed during the run:** the Endpoint can stay and cost money. Check with `nebius ai endpoint list`, and
   delete it with `nebius ai endpoint delete --id <id>`.
 

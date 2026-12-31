@@ -179,7 +179,7 @@ flowchart LR
 | The judge knows only the brief | Each idea has its own yes or no questions, and one right answer must be "no" |
 | 15 of 15 on three pictures proves little | A person labels first, without knowing how the picture was made |
 
-**Why not Sana as in the homework?** learn-media already has an engine with jobs, limits and receipts, and it uses FLUX.2 klein.
+**Why not [Sana](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) as in the homework?** learn-media already has an engine with jobs, limits and receipts, and it uses FLUX.2 klein.
 A second engine would repeat all of that. This way we also compare "words alone" with "words and exact plot", which is the
 question of the research project, and the pilot of learn-media can take these pictures over.
 
@@ -208,7 +208,7 @@ HW2_REAL=yes uv run --extra notebooks --with-editable "out/learn-media[data-scie
 **No machine free?** Then the job waits for about 30 minutes, ends with `NotEnoughResources` and costs nothing. The notebook
 stops and says so. Put `HW2_GPU=h100-spot` before the same command to use an H100 spot machine: about $0.25 (an estimate from
 the price of November). A spot price has no upper limit, so look at the
-[price of today](https://docs.nebius.com/signup-billing/spot-prices) first.
+[price of today](https://nebius.com/spot-prices) first.
 
 **Job deleted by hand?** Then the notebook stops, because it cannot know what the job has cost. Look at the cost under
 **Billing → Usage** and close the job in the book, here with $0:
@@ -232,7 +232,7 @@ uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" 
 
 > [!NOTE]
 > **Notebook 04 starts no Job and no Endpoint**, so the Jobs and Endpoints pages of Nebius show nothing. It runs on your
-> computer and sends the pictures to language models in Nebius Token Factory. Only notebook 03 starts a GPU Job.
+> computer and sends the pictures to language models in Nebius [Token Factory](https://tokenfactory.nebius.com/). Only notebook 03 starts a GPU Job.
 
 **What is it doing?** In a second terminal, count the saved answers:
 
@@ -311,7 +311,8 @@ The steps are in the [guide](../README.md#part-2--homework-2-media-agent).
 | [`04-judge-loop.ipynb`](04-judge-loop.ipynb) | no | only calls to the language models |
 
 > [!CAUTION]
-> After 2.3, check `nebius ai endpoint list` and `nebius ai job list`. Nothing may be `RUNNING`.
+> After 2.3, check `nebius ai endpoint list` and `nebius ai job list`, or the pages
+> [Endpoints](https://console.nebius.com/serverless/endpoint) and [Jobs](https://console.nebius.com/serverless/job) in the console. Nothing may be `RUNNING`.
 > Never commit `.env`. This repository is public.
 
 ## Sources

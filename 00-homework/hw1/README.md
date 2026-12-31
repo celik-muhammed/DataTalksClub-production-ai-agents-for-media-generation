@@ -5,6 +5,19 @@
 > Every number comes from a file in this repository or a linked page. Where something is an estimate
 > or an opinion, the text says so. Written with the help of an AI, checked on 2026-12-31.
 
+## Contents
+
+- [TL;DR](#tldr)
+- [My answers](#my-answers)
+- [Run it again](#run-it-again)
+- [How it works](#how-it-works)
+- [The numbers](#the-numbers)
+- [What I learned](#what-i-learned)
+- [Look at the pictures](#look-at-the-pictures)
+- [Warnings](#warnings)
+- [Still open](#still-open)
+- [Sources](#sources)
+
 ## TL;DR
 
 - **What:** 10 whiteboard-style pictures of machine-learning topics, made in one run with Sana on a rented GPU.

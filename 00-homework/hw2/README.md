@@ -5,6 +5,19 @@
 > Every number comes from a saved notebook output or a linked page. Where something is an estimate
 > or an opinion, the text says so. Written with the help of an AI, checked on 2026-12-31.
 
+## Contents
+
+- [TL;DR](#tldr)
+- [My answers](#my-answers)
+- [Look at the pictures](#look-at-the-pictures)
+- [Time and cost of the runs](#time-and-cost-of-the-runs)
+- [How it works](#how-it-works)
+- [What I learned](#what-i-learned)
+- [Our own project](#our-own-project)
+- [What was repaired](#what-was-repaired)
+- [Run it](#run-it)
+- [Sources](#sources)
+
 ## TL;DR
 
 - **What:** an agent that rents a GPU, makes a picture and stops the GPU again. A second model, the judge, checks each picture before a video is made.

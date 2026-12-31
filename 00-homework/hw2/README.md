@@ -155,7 +155,7 @@ The homework is the exercise. The same steps, used for real pictures about machi
 | [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 33 tests in [`test_media_tools.py`](test_media_tools.py) |
 | [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | tested with imitated models, not yet run for real |
 | [`judge_tools.py`](judge_tools.py) | test pictures with known answers, the judge, the decision | 24 tests in [`test_judge_tools.py`](test_judge_tools.py) |
-| [`labels-svm.json`](labels-svm.json) | the answers of the person | empty |
+| [`labels-svm.json`](labels-svm.json) | the answers of the person | proposed by an AI, confirmed by the owner. For the study a person has to answer first |
 
 ### The process
 

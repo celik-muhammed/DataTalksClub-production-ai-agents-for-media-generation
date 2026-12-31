@@ -1,22 +1,26 @@
 {
  "7d822c": {
-  "answers": "????",
-  "use": "?",
-  "note": ""
+  "answers": "nnnn",
+  "use": "n",
+  "note": "two solid lines form a cross, dashes only below",
+  "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
  },
  "8c1093": {
-  "answers": "????",
-  "use": "?",
-  "note": ""
+  "answers": "ynnn",
+  "use": "n",
+  "note": "dashes only below, the rings are around no dots",
+  "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
  },
  "ce435b": {
-  "answers": "????",
-  "use": "?",
-  "note": ""
+  "answers": "yyny",
+  "use": "n",
+  "note": "an extra group of small green dots that is not in the exact plot",
+  "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
  },
  "e56e0b": {
-  "answers": "????",
-  "use": "?",
-  "note": ""
+  "answers": "yyny",
+  "use": "y",
+  "note": "",
+  "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
  }
 }

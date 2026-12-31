@@ -82,11 +82,13 @@
         "by": "proposed by an AI, confirmed by the owner on 2026-12-31"
       },
       "person_verdict": "PASS",
-      "judge_verdict": "RETRY"
+      "judge_verdict": "PASS"
     }
   ],
   "decision": {
-    "step": "again",
-    "pictures": []
+    "step": "accept",
+    "pictures": [
+      "e56e0b"
+    ]
   }
 }

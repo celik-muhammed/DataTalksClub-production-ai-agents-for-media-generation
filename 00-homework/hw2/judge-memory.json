@@ -646,5 +646,29 @@
    "The two red rings sit on the line with the black line passing through their centers, and no dots are inside them."
   ],
   "tokens": 77926
+ },
+ "90f51e07ab7d8427": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "e2c78b7eca3a14b9415898fcb407f9e7dafae512da91789b5b82ba54cbd07178",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines?",
+   "Do exactly 2 dots have a red ring?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "Two dashed black lines run parallel to the solid line, one on each side of it.",
+   "The two red-ringed dots sit right on the dashed lines, with no dots lying in the gap between the two dashed lines.",
+   "One blue dot on the left dashed line and one green dot on the right dashed line each have a red ring around them."
+  ],
+  "tokens": 4189
  }
 }

@@ -37,6 +37,14 @@ Questions 4 to 6 are from the run on 15 December: [course notebook](../../02-mul
 Question 5 asks for the **full** brief. The saved course notebook still has the **short** one from question 4, and its cells were not run again.
 With the short brief a signature is allowed, so the judge accepted that picture in the earlier run. 5 + 5 + 0 = 10 fits this exactly.
 
+### The run of 31 December stopped early
+
+The model `GLM-5.3-Flash` was overloaded, so questions 4 to 6 have no new numbers yet. The notebook now waits and asks again.
+Another model must not answer instead, because the homework wants the same judge for everybody.
+
+One result is useful: with the full brief, `Nemotron-3.5-Super-VL` judged all three test pictures correctly, also the one with the
+signature. With the short brief it had missed that one. This is one call per picture, so it is a hint, not a proof.
+
 ## Look at the pictures
 
 The brief asks for a red bicycle **with a big bow on its handlebars**, a green lawn, a sunny morning and balloons tied to a fence.
@@ -112,6 +120,7 @@ flowchart TD
 | Problem | Repair | Checked how |
 |---|---|---|
 | A judge that never answered won the ranking. Section 4 then stopped with error 404. | It is left out now, in [`04-judge-loop.ipynb`](04-judge-loop.ipynb) | Failed before and ran to the end after, with imitated models |
+| Error 529 "System is overloaded" stopped question 4 in the run of 31 December | The judge waits and asks the **same** model again, up to about 6 minutes per call | Real client against a local server that answered 529 |
 | Question 5 used the short brief | The notebook puts the full brief back and checks it | Same test |
 | `aws`: "Unable to locate credentials" | [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb) uses the profile `nebius` if none is set | With an imitated cloud |
 | `%%time` in the cell of the media agent stops it with `'await' outside function` | Line removed | Failed before, runs after |

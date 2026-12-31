@@ -151,9 +151,11 @@ The homework is the exercise. The same steps, used for real pictures about machi
 
 | File | What it does | State |
 |---|---|---|
-| [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | dry run done on 31 December. The first real job found no free L40S and cost $0 |
+| [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | ✅ real run on 31 December: 4 pictures, one job, about $0.30 (estimate) |
 | [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 33 tests in [`test_media_tools.py`](test_media_tools.py) |
-| `04-judge-loop-project.ipynb` | a person labels first, then a judge | planned |
+| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | tested with imitated models, not yet run for real |
+| [`judge_tools.py`](judge_tools.py) | test pictures with known answers, the judge, the decision | 24 tests in [`test_judge_tools.py`](test_judge_tools.py) |
+| [`labels-svm.json`](labels-svm.json) | the answers of the person | empty |
 
 ### The process
 
@@ -219,6 +221,30 @@ uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" 
 It refuses to close a job that the cloud still knows.
 
 **What is it doing?** In a second terminal: `tail -f out/learn-media/runs/hw2-progress.txt`
+
+**Notebook 04, the judge.** No GPU, about 28 calls to language models. First write your answers into `labels-svm.json`,
+because the judge's answers about our pictures stay hidden until then:
+
+```bash
+uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
+  python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/04-judge-loop-project.ipynb
+```
+
+### Why the judge is built like this
+
+| Choice | Reason | Source |
+|---|---|---|
+| Test the judge on pictures with known answers | "test a judge on images with known verdicts before you trust it" | [lesson 2.4](../../02-multi-agent-media-workflows/04-judge-loop.md) |
+| Fewest wrong `PASS` first, then right answers, then tokens | a wrong `PASS` is the worse mistake | lesson 2.4 |
+| One pinned model, no fallback | a fallback is "a model you didn't test" | lesson 2.4 |
+| Rules in code | "Nothing in the prompt makes it do that" | lesson 2.4 |
+| A model with an error cannot win | "leave that model out: it can't be your judge" | lesson 2.4 |
+| The test pictures are drawn by code | our own addition: the right answers are computed, so no label can be wrong by opinion | [`judge_tools.py`](judge_tools.py) |
+| The judge only answers questions, code gives the verdict | our own addition: we see which question failed | [`judge_tools.py`](judge_tools.py) |
+
+> [!NOTE]
+> The test pictures look like exact plots. A judge that passes this test can still be wrong about hand-drawn pictures.
+> That is why your own answers count as well.
 
 > [!IMPORTANT]
 > Keep the folder `out/learn-media`. Its `store/` and `runs/` hold the pictures, the receipts and the money that is spent.

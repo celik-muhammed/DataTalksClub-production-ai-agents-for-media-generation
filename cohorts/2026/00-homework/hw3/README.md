@@ -1,7 +1,7 @@
 # Homework 3: Factory Scale Challenge (my notes)
 
-> Notes on [Homework 3](../../cohorts/2026/homework/03-batch-media-generation-at-scale/homework.md)
-> and [Module 3](../../03-batch-media-generation-at-scale/README.md).
+> Notes on [Homework 3](../../homework/03-batch-media-generation-at-scale/homework.md)
+> and [Module 3](../../../../03-batch-media-generation-at-scale/README.md).
 > Every number comes from a saved notebook output or a linked page. Where something is an estimate
 > or an opinion, the text says so. Written with the help of an AI, checked on 2027-01-01.
 
@@ -128,13 +128,13 @@ The reason for each limit stands in [notebook 05, part C](05-factory-project.ipy
 
 ```bash
 git pull
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
 ```
 
 **2. The real run,** about 20 minutes. The command shows nothing until its end:
 
 ```bash
-HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
 ```
 
 **3. Watch it** on the [Jobs page](https://console.nebius.com/serverless/job), or in a second terminal:
@@ -150,7 +150,7 @@ Jobs run at the same time.
 
 ```bash
 nebius ai job list
-git add 00-homework/hw3
+git add cohorts/2026/00-homework/hw3
 git commit -m "HW3: our factory run"
 git push origin homework
 ```
@@ -179,7 +179,7 @@ git push origin homework
 | A busy judge (error 529) would stop the run | The same judge is asked again, for up to about 6 minutes | same tests |
 
 > [!NOTE]
-> The old model is also named in the files of [module 4](../../04-evaluation-observability-production/README.md). They need the
+> The old model is also named in the files of [module 4](../../../../04-evaluation-observability-production/README.md). They need the
 > same change before you use the judge there.
 
 ## What I learned
@@ -204,11 +204,11 @@ git push origin homework
 
 | Source | Used for |
 |---|---|
-| [Homework 3](../../cohorts/2026/homework/03-batch-media-generation-at-scale/homework.md) | questions, rules, `summary.json` |
-| [Lesson 3.1](../../03-batch-media-generation-at-scale/01-batch-jobs.md) | groups and Jobs at the same time |
-| [Lesson 3.2](../../03-batch-media-generation-at-scale/02-spot-and-interruption.md) | cancel, go on, fingerprints |
-| [Lesson 3.3](../../03-batch-media-generation-at-scale/03-optimizing-cost.md) | cost of an accepted picture |
-| [Lesson 3.4](../../03-batch-media-generation-at-scale/04-run-limits.md) | limits |
+| [Homework 3](../../homework/03-batch-media-generation-at-scale/homework.md) | questions, rules, `summary.json` |
+| [Lesson 3.1](../../../../03-batch-media-generation-at-scale/01-batch-jobs.md) | groups and Jobs at the same time |
+| [Lesson 3.2](../../../../03-batch-media-generation-at-scale/02-spot-and-interruption.md) | cancel, go on, fingerprints |
+| [Lesson 3.3](../../../../03-batch-media-generation-at-scale/03-optimizing-cost.md) | cost of an accepted picture |
+| [Lesson 3.4](../../../../03-batch-media-generation-at-scale/04-run-limits.md) | limits |
 | [Spot prices](https://nebius.com/spot-prices) | price of today |
 | [GLM-5.3-Flash](https://nebius.com/models/zai-org/GLM-5.3-Flash.md) | price of the judge |
 | [Removed models](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) | why the judge changed |

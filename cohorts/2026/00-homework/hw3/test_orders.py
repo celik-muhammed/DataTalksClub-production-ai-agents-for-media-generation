@@ -11,7 +11,7 @@ import pytest
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [
     str(HERE),
-    str(HERE.parents[1] / "01-consistent-media-generation-on-serverless-gpus/code"),
+    str(HERE.parents[3] / "01-consistent-media-generation-on-serverless-gpus/code"),
 ]
 
 import orders as od

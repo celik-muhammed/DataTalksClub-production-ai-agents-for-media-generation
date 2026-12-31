@@ -1,7 +1,7 @@
 # Homework 1: GPU Media Worker (my notes)
 
-> Notes on [Homework 1](../../cohorts/2026/homework/01-consistent-media-generation-on-serverless-gpus/homework.md)
-> and [Module 1](../../01-consistent-media-generation-on-serverless-gpus/README.md).
+> Notes on [Homework 1](../../homework/01-consistent-media-generation-on-serverless-gpus/homework.md)
+> and [Module 1](../../../../01-consistent-media-generation-on-serverless-gpus/README.md).
 > Every number comes from a file in this repository or a linked page. Where something is an estimate
 > or an opinion, the text says so. Written with the help of an AI, checked on 2026-12-31.
 
@@ -55,7 +55,7 @@ took about 5 minutes and cost at most $0.064.
 
 ```bash
 uv run --extra notebooks \
-  python -m nbconvert --to notebook --execute --inplace 00-homework/hw1/hw1-gpu-media-worker.ipynb
+  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw1/hw1-gpu-media-worker.ipynb
 ```
 
 | What | Before | Now |
@@ -110,7 +110,7 @@ flowchart LR
 | [22 Dec 18:59](runs/20261222T185953Z/metrics.json) | started again | 7.32 s (26.69 s in total, wrong) | 5.82 s | 1.87 s |
 | [31 Dec 21:11](runs/20261231T211131Z/metrics.json) | new, ordered by code | 37.60 s (**188.55 s** in total) | 5.77 s | 1.86 s |
 
-The formula is from [lesson 05](../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md#from-time-to-money):
+The formula is from [lesson 05](../../../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md#from-time-to-money):
 
 ```text
 cost per picture = F / N + c
@@ -126,7 +126,7 @@ N = 1000:  0.0393 / 1000 + 0.00039 = $0.000428
 
 1. **A picture that exists is not a picture that is right.** `status: completed` only says that ten files were saved.
 2. **A seed repeats a picture. It does not make a set match.** All ten used seed 7 and one style, but three ignored the white background.
-   [Lesson 01b](../../01-consistent-media-generation-on-serverless-gpus/01-consistency.md) explains the five kinds of consistency.
+   [Lesson 01b](../../../../01-consistent-media-generation-on-serverless-gpus/01-consistency.md) explains the five kinds of consistency.
 3. **Startup matters for small batches.** It is 9% of the cost at N = 1000 and 91% at N = 10.
 4. **Use the median, and write down the first picture too.** The median hides the slow start.
 5. **Measure from the moment you press the button.** If the clock starts late, the cost looks too low. That happened to us, so now code starts the clock.
@@ -182,7 +182,7 @@ start is paid once per run.**
 
 - [x] Measure one real start: 188.55 s.
 - [ ] Check that the **old** Endpoint of 22 December is deleted. The new one is: the notebook looked after it deleted it.
-- [ ] Optional: compare with a paid API. The [module page](../../01-consistent-media-generation-on-serverless-gpus/README.md#homework-1-gpu-media-worker)
+- [ ] Optional: compare with a paid API. The [module page](../../../../01-consistent-media-generation-on-serverless-gpus/README.md#homework-1-gpu-media-worker)
       asks for this, but the form does not. Sources and formula: lesson 05, `N = ceil(F / (p - c))`, where `p` is the API price per picture.
 - [ ] `metrics.json` has no exact model version and no driver version, so another machine may give other pictures.
 
@@ -202,11 +202,11 @@ start is paid once per run.**
 
 | Source | Used for |
 |---|---|
-| [Homework 1](../../cohorts/2026/homework/01-consistent-media-generation-on-serverless-gpus/homework.md) | questions and rules |
-| [Lesson 01b](../../01-consistent-media-generation-on-serverless-gpus/01-consistency.md) | seeds and consistency |
-| [Lesson 02](../../01-consistent-media-generation-on-serverless-gpus/02-first-generation.md) | Endpoint, settings, what costs money |
-| [Lesson 04](../../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md) | Endpoint or Job |
-| [Lesson 05](../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md) | cost formula |
+| [Homework 1](../../homework/01-consistent-media-generation-on-serverless-gpus/homework.md) | questions and rules |
+| [Lesson 01b](../../../../01-consistent-media-generation-on-serverless-gpus/01-consistency.md) | seeds and consistency |
+| [Lesson 02](../../../../01-consistent-media-generation-on-serverless-gpus/02-first-generation.md) | Endpoint, settings, what costs money |
+| [Lesson 04](../../../../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md) | Endpoint or Job |
+| [Lesson 05](../../../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md) | cost formula |
 | [Nebius prices](https://docs.nebius.com/compute/resources/pricing) | price per hour |
 | [Nebius stop and start](https://docs.nebius.com/serverless/maintenance/stop-start) | what a restart does |
 | [My notebook](hw1-gpu-media-worker.ipynb) and [`runs/`](runs/) | all measured numbers |

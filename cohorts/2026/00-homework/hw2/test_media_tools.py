@@ -3,7 +3,7 @@
 Run them from the main folder of the repository::
 
     uv run --with pytest --with-editable "$LEARN_MEDIA[data-science,nebius]" \
-        pytest 00-homework/hw2/test_media_tools.py
+        pytest cohorts/2026/00-homework/hw2/test_media_tools.py
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart  # noqa: 
 from pydantic_ai.models.function import FunctionModel  # noqa: E402
 
 SVM, VOTE = "svm.widest-street", "nearest-neighbors.five-vote"
-MAIN = HERE.parents[1]
+MAIN = HERE.parents[3]
 
 
 class PaidMachine:

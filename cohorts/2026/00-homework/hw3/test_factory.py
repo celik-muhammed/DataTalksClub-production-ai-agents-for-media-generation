@@ -14,7 +14,7 @@ from urllib.error import HTTPError
 import pytest
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parents[1] / "03-batch-media-generation-at-scale" / "code")]
+sys.path[:0] = [str(HERE), str(HERE.parents[3] / "03-batch-media-generation-at-scale" / "code")]
 
 import factory as fa
 import orders as od

@@ -1,0 +1,617 @@
+# My Homework Guide — Production AI Agents for Generative Media (2026)
+
+> Personal, step-by-step guide for Homeworks 1–3, written for beginners.
+> Every step links to the course page it comes from. **The official homework pages always win**
+> if anything here disagrees: [HW1](../homework/01-consistent-media-generation-on-serverless-gpus/homework.md) ·
+> [HW2](../homework/02-multi-agent-media-workflows/homework.md) ·
+> [HW3](../homework/03-batch-media-generation-at-scale/homework.md)
+
+## TL;DR
+
+1. **Set up once** (~20 min): container → CLIs → `.env` → Nebius login → bucket → storage key → `mediactl doctor` all PASS → [Part 0](#part-0--one-time-setup).
+2. **HW1**: generate 10 assets in one GPU run, time them, compute cost per asset at N = 1000 → [Part 1](#part-1--homework-1-gpu-media-worker).
+3. **HW2**: run the 2.3 and 2.4 notebooks with *Leo's bicycle* idea, answer 6 multiple-choice questions → [Part 2](#part-2--homework-2-media-agent).
+4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
+5. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
+
+**State on 1 January 2027:** HW1 and HW2 are done, and the first run of HW3 stopped at our quality limit → [Where everything is](#where-everything-is).
+
+> [!WARNING]
+> **Deadlines** (from [`cohort.yaml`](../cohort.yaml), all UTC):
+> The homeworks were due on 2026-12-11 (HW1) and 2026-12-21 (HW2 and HW3). **These dates have passed.** The form of HW3 is closed.
+> The projects are next. Their attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC.
+
+## Table of contents
+
+| | Section | What's inside |
+|---|---|---|
+| 🗂️ | [Where everything is](#where-everything-is) | notes and notebooks of each homework |
+| 📋 | [Status tracker](#status-tracker) | all 17 answers in one table |
+| 📖 | [Glossary for beginners](#glossary-for-beginners) | Endpoint, Job, Spot, F/N + c |
+| 🛠️ | [Part 0 — One-time setup](#part-0--one-time-setup) | container, CLIs, login, bucket, keys |
+| 1️⃣ | [Part 1 — Homework 1](#part-1--homework-1-gpu-media-worker) | 10 assets, cost at N = 1000 |
+| 2️⃣ | [Part 2 — Homework 2](#part-2--homework-2-media-agent) | agent + GPU tools + judge |
+| 3️⃣ | [Part 3 — Homework 3](#part-3--homework-3-factory-scale-challenge) | 200 orders, interrupt, resume |
+| 🧹 | [Clean up](#clean-up-after-every-session) | stop what bills |
+| 🩺 | [Troubleshooting](#troubleshooting) | setup + notebook errors |
+| ✅ | [Submission checklist](#submission-checklist) | before you submit |
+| 🔄 | [Keeping this fork in sync](#keeping-this-fork-in-sync) | upstream merges |
+| 🔒 | [Safety rules](#safety-rules) | secrets and costs |
+| ➡️ | [What comes next](#what-comes-next) | Module 4, capstone |
+| 🔗 | [References](#references) | all sources |
+
+---
+
+## Where everything is
+
+| Homework | Notes | Notebooks | State |
+|---|---|---|---|
+| 1 | [hw1/README.md](hw1/README.md) | [our run](hw1/hw1-gpu-media-worker.ipynb) | ✅ done |
+| 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
+| 2, our project | [same notes](hw2/README.md#our-own-project) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
+| 3, course | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
+| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 factory](hw3/05-factory-project.ipynb) | ✅ first run, stopped by our quality limit |
+
+Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
+
+**How one homework leads to the next:**
+
+```mermaid
+flowchart LR
+    A["HW1<br/>the start costs more<br/>than the pictures"] --> B["HW2<br/>one Job for many,<br/>a judge looks"]
+    B --> C["HW3<br/>big Jobs, samples,<br/>limits in code"]
+    C --> D["The three<br/>course projects"]
+```
+
+---
+
+## Status tracker
+
+Fill this in as you go. Write down **your own measured values**: the homeworks say
+"any honest answer counts" (HW1, HW3), and HW2 says "select the closest option".
+
+| HW | Question | My answer | Evidence (cell / file) |
+|---|---|---|---|
+| 1 | Q1 Idea (2–3 sentences) | Cover pictures for the topics of Learn-AI | [answers.json](hw1/runs/20261231T211131Z/answers.json), notes in [hw1](hw1/README.md) |
+| 1 | Q2 Model | Sana 1.6B | same file |
+| 1 | Q3 Modality | Image | same file |
+| 1 | Q4 How run (Endpoint / DevLab / Job) | Endpoint | same file |
+| 1 | Q5 GPU | L40S | same file |
+| 1 | Q6 Median generation time (s) | 1.86 | same file |
+| 1 | Q7 Projected cost per asset at N = 1000 (USD) | 0.000428 | same file |
+| 2 | Q1 Tool calls with an Endpoint | 3 | [answers.json](hw2/answers.json), notes in [hw2](hw2/README.md) |
+| 2 | Q2 Images from a Job | 4 | same file |
+| 2 | Q3 Cost per image with a Job | $0.03 (0.0306) | same file |
+| 2 | Q4 PASS count, shorter brief | 2 | same file |
+| 2 | Q5 Matching verdicts out of 15 | 15 | same file |
+| 2 | Q6 Reviews with one batch | 2, no video | same file |
+| 3 | Q1 Elapsed minutes | 10.01, stopped after 10 pictures | [summary.json](hw3/runs/hw3-covers-1-dc024968f588/summary.json), notes in [hw3](hw3/README.md) |
+| 3 | Q2 Peak parallel Spot Jobs | 1 | same file |
+| 3 | Q3 Total cost incl. recovery + reviews (USD) | 0.3446 | same file |
+| 3 | Q4 Redrawn pictures | 0 | same file |
+
+---
+
+## Glossary for beginners
+
+| Word | Meaning |
+|---|---|
+| **[Endpoint](https://console.nebius.com/serverless/endpoint)** | A GPU server that stays up and answers requests. **Bills every second it is `RUNNING`, even idle.** |
+| **[Job](https://console.nebius.com/serverless/job)** | A GPU task that runs a script once and stops by itself. Bills only while it runs. |
+| **DevLab** | A JupyterLab on a GPU. Bills at the regular price; a *stopped* DevLab still bills its disk. |
+| **[Spot](https://nebius.com/spot-prices) / preemptible** | Cheaper GPU that Nebius can take back at any time. Your code must survive that (HW3). |
+| **Bucket** | Nebius Object Storage, S3-compatible. The `aws` CLI talks to it. In `.env`, `BUCKET` is the **name only**, no `s3://`. |
+| **[Token Factory](https://tokenfactory.nebius.com/)** | Nebius LLM API used by the agent and the judge. Needs `NEBIUS_API_KEY`. [Examples](https://docs.tokenfactory.nebius.com/api-reference/examples/overview). |
+| **Fixed cost F / variable cost c** | Startup + model load are paid once per run (F); generation is paid per asset (c). Cost per asset = **F/N + c**. Source: [lesson 05](../../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md#from-time-to-money). |
+
+---
+
+## Part 0 — One-time setup
+
+> **Goal:** one container where `python`, `uv`, `nebius` and `aws` all work, inside Jupyter too.
+> **Time:** about 20 minutes the first time, 1 minute after that.
+> **Details:** [`.devcontainer/README.md`](../../../.devcontainer/README.md)
+
+| # | Step | How often |
+|---|---|---|
+| 0.1 | [Get the code](#01-get-the-code) | once |
+| 0.2 | [Start the container](#02-start-the-container) | every session |
+| 0.3 | [Install tools and Python packages](#03-install-tools-and-python-packages) | every new container |
+| 0.4 | [Create `.env` with your project ID](#04-create-env-with-your-project-id) | once |
+| 0.5 | [Log in to Nebius](#05-log-in-to-nebius) | once per volume |
+| 0.6 | [Create a bucket](#06-create-a-bucket) | once |
+| 0.7 | [Storage key for the `aws` CLI](#07-storage-key-for-the-aws-cli) | once per volume |
+| 0.8 | [Check and start Jupyter](#08-check-and-start-jupyter) | every session |
+
+### 0.1 Get the code
+
+```bash
+git clone https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation.git
+cd DataTalksClub-production-ai-agents-for-media-generation
+git switch homework
+```
+
+### 0.2 Start the container
+
+Run on the **host**, from the repo folder. PowerShell:
+
+```powershell
+$ProjectDir = (Get-Location).Path
+docker run -it --gpus all `
+  -p 127.0.0.1:8888:8888 `
+  --mount "type=bind,source=$ProjectDir,target=/work" `
+  --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" `
+  --mount "type=volume,source=media-agents-aws,target=/root/.aws" `
+  --workdir /work --entrypoint /bin/bash `
+  pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
+```
+
+<details>
+<summary>Bash / macOS / Linux version</summary>
+
+```bash
+docker run -it --gpus all \
+  -p 127.0.0.1:8888:8888 \
+  --mount "type=bind,source=$PWD,target=/work" \
+  --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" \
+  --mount "type=volume,source=media-agents-aws,target=/root/.aws" \
+  --workdir /work --entrypoint /bin/bash \
+  pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
+```
+</details>
+
+> [!NOTE]
+> - `-p 127.0.0.1:8888:8888` lets your browser reach Jupyter, only from your own machine.
+> - The two **volumes** keep your Nebius login and AWS keys when the container is removed.
+>   Only `/work` (the repo) is your files; everything else in the container is thrown away.
+> - No local GPU? Drop `--gpus all`. The course GPUs run on Nebius, not on your laptop.
+
+### 0.3 Install tools and Python packages
+
+```bash
+bash .devcontainer/scripts/bootstrap-plain-docker.sh       # aws + nebius into /usr/local/bin
+curl -LsSf https://astral.sh/uv/install.sh | sh && source "$HOME/.local/bin/env"
+uv sync --extra gpu --extra notebooks                       # course packages into /work/.venv
+source /work/.venv/bin/activate
+```
+
+✅ `which aws nebius uv python` prints four paths.
+
+### 0.4 Create `.env` with your project ID
+
+```bash
+cp .devcontainer/env.example .env          # git-ignored: never commit it
+```
+
+Open `.env` and set `NEBIUS_PROJECT_ID`. To find it: [console.nebius.com](https://console.nebius.com)
+→ expand the project list → **⋮** next to your project → **Copy project ID**
+([Nebius docs](https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id)).
+
+> [!TIP]
+> **Which `.env`?** Each module also has its own `code/.env` (see each `code/.env.example`).
+> `mediactl` reads `/work/.env` first, then `*/.env`, then `*/code/.env`; the **first** file that
+> sets a key wins. Keep shared values (`NEBIUS_PROJECT_ID`, `BUCKET`) **identical** everywhere.
+> Module 1 scripts do **not** load `.env` by themselves (see
+> [`01-.../code/.env.example`](../../../01-consistent-media-generation-on-serverless-gpus/code/.env.example));
+> load it into your shell with `set -a; source <file>; set +a`.
+
+### 0.5 Log in to Nebius
+
+```bash
+bash .devcontainer/mediactl auth           # no browser needed; open the printed link on your host
+nebius config get parent-id                # must equal your NEBIUS_PROJECT_ID
+nebius ai endpoint list                    # works (empty is fine) = login OK
+```
+
+> **Why the Nebius CLI?** The course library `nebius-serverless` reads your project from the CLI
+> profile ([2.3 Setup](../../../02-multi-agent-media-workflows/03-gpu-tools.md#setup)), and the notebook
+> helpers call `nebius` themselves (`agent_endpoints()`, cleanup, `nebius ai job logs`).
+
+### 0.6 Create a bucket
+
+Names are shared by everyone, so pick a unique one (lowercase, digits, `-`).
+Course reference: [lesson 1.4](../../../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md#set-up-the-cli-and-the-bucket).
+
+```bash
+nebius storage bucket list                         # already have one? reuse it
+nebius storage bucket create --name <your-unique-bucket>
+sed -i '/^BUCKET=/d' .env && echo 'BUCKET=<your-unique-bucket>' >> .env   # name only, no s3://
+```
+
+`BucketAlreadyExists` → the name belongs to another account; add a suffix and try again.
+
+### 0.7 Storage key for the `aws` CLI
+
+The notebooks copy Job results with `aws s3 cp`, so `aws` needs a key. Keys belong to a
+**service account** that is in the **`editors`** group. Source:
+[service accounts](https://docs.nebius.com/iam/service-accounts/manage) ·
+[access keys](https://docs.nebius.com/iam/service-accounts/access-keys).
+
+> [!IMPORTANT]
+> Replace `<...>` with **real values**. Typing `<tenant-id>` literally makes bash fail with
+> `syntax error near unexpected token 'newline'`. Run all of 0.7 in **one** shell: the variables
+> are lost when the shell closes.
+
+**a) Service account**
+
+```bash
+nebius iam service-account create --name course-sa
+export SA_ID=$(nebius iam service-account get-by-name --name course-sa --format jsonpath='{.metadata.id}')
+echo "SA_ID=$SA_ID"                          # serviceaccount-...
+```
+
+**b) Add it to `editors`**
+
+```bash
+nebius iam v2 tenant list                     # copy the tenant metadata.id (tenant-...)
+export TENANT_ID=<tenant-...>
+export EDITORS_ID=$(nebius iam group get-by-name --name editors --parent-id "$TENANT_ID" --format jsonpath='{.metadata.id}')
+echo "EDITORS_ID=$EDITORS_ID"                 # group-... ; stop if empty
+nebius iam group-membership create --parent-id "$EDITORS_ID" --member-id "$SA_ID"
+```
+
+**c) Access key → `aws` profile `nebius`** (the secret never appears on screen)
+
+```bash
+export KEY_ID=$(nebius iam v2 access-key create --account-service-account-id "$SA_ID" \
+  --description 'AWS CLI key' --format jsonpath='{.metadata.id}')
+echo "KEY_ID=$KEY_ID"                          # must not be empty
+aws configure set aws_access_key_id \
+  "$(nebius iam v2 access-key get --id "$KEY_ID" --format jsonpath='{.status.aws_access_key_id}')" --profile nebius
+aws configure set aws_secret_access_key \
+  "$(nebius iam v2 access-key get --id "$KEY_ID" --format jsonpath='{.status.secret}')" --profile nebius
+aws configure list --profile nebius            # keys show as ****XXXX
+```
+
+> Use `iam v2 access-key`: the old `iam access-key` command is deprecated
+> ([CLI reference](https://docs.nebius.com/cli/reference/iam/access-key/create)).
+
+### 0.8 Check and start Jupyter
+
+```bash
+bash .devcontainer/mediactl init               # writes Nebius S3 endpoint + region into ~/.aws
+bash .devcontainer/mediactl doctor             # PASS tools / PASS nebius / PASS s3
+export AWS_PROFILE=nebius                      # notebooks run `aws s3 ...`
+uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+```
+
+Open the `http://127.0.0.1:8888/lab?token=...` link that Jupyter prints.
+
+✅ **Part 0 is done when** `doctor` prints PASS for `tools`, `nebius` and `s3`.
+
+<details>
+<summary><b>Every-session checklist</b> (after the first time)</summary>
+
+```bash
+# host
+docker run ...                                   # 0.2
+# container
+bash .devcontainer/scripts/bootstrap-plain-docker.sh
+source "$HOME/.local/bin/env"; uv sync --extra gpu --extra notebooks; source .venv/bin/activate
+bash .devcontainer/mediactl init && bash .devcontainer/mediactl doctor
+export AWS_PROFILE=nebius
+uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+```
+</details>
+
+---
+
+## Part 1 — Homework 1: GPU Media Worker
+
+**Source:** [HW1 page](../homework/01-consistent-media-generation-on-serverless-gpus/homework.md) ·
+[lesson 02](../../../01-consistent-media-generation-on-serverless-gpus/02-first-generation.md) ·
+[lesson 05](../../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md)
+
+| Step | Do this | Note |
+|---|---|---|
+| 1 | Pick a creative idea (card, comic, product shot, …). | You can reuse it in HW3. |
+| 2 | Pick a model. **Easiest path:** [Sana](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) + the lesson 02 notebook — it records the times for you. | `code/nb-first-generation-local.ipynb` or `-devlab.ipynb` |
+| 3 | Prefer a **preemptible (spot)** GPU ([live prices](https://nebius.com/spot-prices)). | Cookbook templates and the lesson 04 Job are spot by default; a DevLab is regular price. |
+| 4 | Generate **10 assets in one run**: one startup, one model load, ten generations. | Same prompt or ten variations. |
+| 5 | Save the assets, then **stop the Endpoint / delete the DevLab**. | |
+| 6 | Record startup, model load, and each asset's time. | |
+| 7 | Compute the cost with the price **your run paid** ([Nebius prices](https://nebius.com/prices)). | |
+
+**Cost math** (from lesson 05):
+
+```text
+price_per_s = price_per_hour / 3600
+F = (startup_s + load_s) * price_per_s          # fixed, once per run
+c = median(generation_s) * price_per_s          # per asset
+cost_per_asset(N=1000) = F / 1000 + c           # answer for Q7
+```
+
+Q6 is the **median** of your 10 generation times, in seconds.
+
+### HW1 run log
+
+| Run | Date | Endpoint | Startup | Model load | Median gen (s) | Notes |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-22 | Sana, L40S, restarted (token `…X25W`) | not recorded | 54.51 s (wait in step 2) | **1.84** | First call 5.79 s (warm-up outlier), others 1.77–1.95 s. Stopped at step 5: no clock cell yet, so no Q7. Notebook replaced by run 2. |
+| 2 | 2026-12-22 | Sana, L40S, restarted | 19.37 s (wrong) | 7.32 s | 1.87 | The clock was started by hand, too late. |
+| 3 | 2027-01-01 | Sana, L40S, new, ordered by code | 150.95 s | 37.60 s | **1.86** | **Use these numbers.** Q7 = $0.000428. At most $0.064 for the run. |
+
+
+---
+
+## Part 2 — Homework 2: Media Agent
+
+**Source:** [HW2 page](../homework/02-multi-agent-media-workflows/homework.md) ·
+lessons [2.1](../../../02-multi-agent-media-workflows/01-environment-preparation.md) →
+[2.4](../../../02-multi-agent-media-workflows/04-judge-loop.md) ·
+notebooks [`03-gpu-tools.ipynb`](../../../02-multi-agent-media-workflows/code/03-gpu-tools.ipynb),
+[`04-judge-loop.ipynb`](../../../02-multi-agent-media-workflows/code/04-judge-loop.ipynb)
+
+> [!IMPORTANT]
+> Do **not** change the spot H100, [Sana](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers), the 832×480 keyframe size or the seed in `gen.py`.
+> `MAX_OPTIONS`, the reference verdicts in `CASES` and `Card(max_batches=...)` are only in the
+> notebooks and lesson pages — read them before starting.
+
+**Setup:** in the 2.3 notebook, replace Emma's idea with Leo's (copy it exactly from the HW2 page).
+
+| Q | Notebook / section | Change | What to read |
+|---|---|---|---|
+| 1 | 2.3, section 1 (Endpoint agent) | Keep `finally: stop_endpoints()` | Count `TOOL CALL` lines |
+| 2 | 2.3, section 2 (Job agent) | First line of `job_instructions` → ask for **6** prompts | `len(options)` after the run (the first call is refused with `ModelRetry`) |
+| 3 | same run as Q2 | — | `seconds / 3600 * 2.07 / len(paths)` |
+| 4 | 2.4 | "Must not show" → `people or faces`; judge = `image_judge_for(token_factory_model(MODEL_NAME))`; run once per image in `CASES` | Number of `PASS` |
+| 5 | 2.4 | Put the full "Must not show" line back; run the judge 5× per image (loop on the HW page) | `matches` out of 15 |
+| 6 | 2.4, section 4 | `card = Card(max_batches=1)` | `len(card.reviews)`; also look at `card.clips` |
+
+> After every brief change, **re-run the cells from the brief down to the judge**, or the old brief stays in use.
+
+### Pull, run and push the judge notebook
+
+Run this in the main folder of the repository. It answers Q4, Q5 and Q6. It needs no GPU, only your
+`NEBIUS_API_KEY` in `02-multi-agent-media-workflows/code/.env`.
+
+**1. Pull**
+
+```bash
+git switch homework
+git status
+git pull
+```
+
+If `git status` lists changed files, run `git stash` before `git pull`. It puts your changes aside, and
+`git stash pop` brings them back later.
+
+**2. Run**
+
+```bash
+uv sync --extra notebooks
+uv run python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
+```
+
+Or open the notebook in Jupyter and choose **Restart Kernel and Run All Cells**.
+
+**3. Push the results**
+
+```bash
+git add cohorts/2026/00-homework/hw2/04-judge-loop.ipynb cohorts/2026/00-homework/hw2/answers.json
+git commit -m "HW2: real run of the judge notebook"
+git push
+```
+
+> [!CAUTION]
+> Never commit `.env`. This repository is public. More notes: [hw2/README.md](hw2/README.md).
+
+**Learning in public (optional):** run the agent on your HW1 idea with your own judge brief; post what the judge caught or missed.
+
+---
+
+## Part 3 — Homework 3: Factory Scale Challenge
+
+**Source:** [HW3 page](../homework/03-batch-media-generation-at-scale/homework.md) ·
+[Module 3 README](../../../03-batch-media-generation-at-scale/README.md#run-from-your-own-nebius-account) ·
+lessons [3.1](../../../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
+[3.2](../../../03-batch-media-generation-at-scale/02-spot-and-interruption.md) ·
+[3.3](../../../03-batch-media-generation-at-scale/03-optimizing-cost.md) ·
+[3.4](../../../03-batch-media-generation-at-scale/04-run-limits.md)
+
+> [!IMPORTANT]
+> The course's judge, `google/gemma-3-27b-it`, does not exist in Token Factory any more. Nebius
+> [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) on 21 December 2026. Our notebook 05 uses
+> the replacement `zai-org/GLM-5.3-Flash`. More: [hw3/README.md](hw3/README.md#what-was-repaired).
+
+**You need:** credits, a bucket, a [Token Factory](https://tokenfactory.nebius.com/) key, and **Spot quota checked before submitting**.
+Look at the [live spot price](https://nebius.com/spot-prices) before the run, and watch the run on the [Jobs page](https://console.nebius.com/serverless/job).
+
+1. **Prepare orders.** Start from [`kids.csv`](../../../examples/mediafactory/data/kids.csv) (200 rows). Keep each `id`; fill `wish`, `greeting`, `prompt`. Validate with `load_kids`. Steps: `--step text --step illustration`.
+2. **Set limits before launch:** budget, deadline, minimum judge pass rate. Justify the pass rate (3.3's judge passed 12 of 25; a 70% floor stopped the recorded 3.4 run after five).
+3. **Split** into groups (e.g. 8 × 25). One Spot GPU → one group at a time. Each Job: a timeout and `--preemptible --follows-spot-price`.
+4. **Interrupt one group**: after a few PNGs reach the bucket, cancel that Job and wait for it to stop. Save the IDs with a complete PNG.
+5. **Resume**: give the replacement Job **only the missing IDs**.
+6. **Prove it**: read the IDs the replacement actually drew from its illustration timings. IDs on both lists = redraws. Check the original PNGs keep the same fingerprints (as in 3.2).
+7. **Judge**: use `review_picture` from [`batch_costs.py`](../../../03-batch-media-generation-at-scale/code/batch_costs.py) with your own brief (code on the HW3 page). Create the judge once and reuse it.
+8. **Measure**: elapsed time from the first submit to the final outcome (including waits); cost = every illustration attempt (incl. interrupted Job + replacement) + review fees.
+9. **Write `summary.json`** using the template on the HW3 page. `completed_records` = distinct orders with a complete PNG; `accepted_illustrations` = those that passed the judge.
+
+### Pull, run and push the homework 3 notebooks
+
+Run these from the repository folder. First get the newest files:
+
+```bash
+git pull
+```
+
+**1. The course notebooks.** 01 and 02 start paid GPU Jobs. Run them one after the other:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/01-batch-jobs.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/02-spot-resume.ipynb
+```
+
+03 and 04 replay the course's recorded example. They are free and start no GPU:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/03-batch-costs.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/04-run-limits.ipynb
+```
+
+**2. Our own notebook, 05.** The first command only checks login, bucket, judge and today's price. The second one is the
+real run and costs money:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
+HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
+```
+
+**Watch the Jobs** in a second terminal, or on the [Jobs page](https://console.nebius.com/serverless/job):
+
+```bash
+watch -n 10 nebius ai job list
+nebius ai job cancel <job-id>     # only if you stop a notebook early
+```
+
+**3. Save the results:**
+
+```bash
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: notebooks run"
+git push origin homework
+```
+
+---
+
+## Clean up after every session
+
+```bash
+nebius ai endpoint list      # no Endpoint should be RUNNING
+nebius ai job list           # no unfinished Job
+```
+
+The same in the browser: [Endpoints](https://console.nebius.com/serverless/endpoint) and [Jobs](https://console.nebius.com/serverless/job).
+
+Delete leftovers with the "Clean up" cell from lesson 2.3. Delete DevLabs you no longer need, remove
+temporary bucket data, and check **Billing → Usage** the next day.
+
+---
+
+## Troubleshooting
+
+### Setup (Part 0)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `NEBIUS_PROJECT_ID: Set NEBIUS_PROJECT_ID (environment or .env)` | `.env` missing or the key is empty | [0.4](#04-create-env-with-your-project-id) |
+| `syntax error near unexpected token 'newline'` | a `<placeholder>` was pasted literally | replace every `<...>` with a real value |
+| `Invalid nid format '--format'` / `'' is invalid for memberId` | a variable was empty, so the next flag became its value | `echo` each variable; re-run in the same shell |
+| `BucketAlreadyExists` | another account owns that name | add a unique suffix ([0.6](#06-create-a-bucket)) |
+| `command tenant is deprecated` warning | old CLI command | use `nebius iam v2 tenant list` |
+| Browser can't open `localhost:8888` | port not published | add `-p 127.0.0.1:8888:8888` ([0.2](#02-start-the-container)) |
+| `aws`: `Unable to locate credentials` | `aws` looks in the default profile, but the key is in the profile `nebius` | `export AWS_PROFILE=nebius`. Do not use `aws login`: it is for Amazon accounts |
+| `Failed to spawn: jupyter` (os error 2) | the start file of Jupyter in `.venv` is missing or names a folder that is gone, for example after a move | `python -m nbconvert` in place of `jupyter nbconvert`; full repair: `uv sync --extra notebooks --reinstall` |
+| `AccessError: Authentication or permission failed` | the Nebius login has probably expired, or the profile has the wrong project | `nebius iam whoami --no-browser`, open the link, then start Jupyter again from the same shell |
+| Login / keys gone after restart | container started without the volumes | use both `--mount type=volume` lines ([0.2](#02-start-the-container)) |
+
+### Notebooks (Parts 1–3)
+
+| Symptom | Fix | Source |
+|---|---|---|
+| `No project: there is no Nebius CLI profile` / `Project or region configuration is missing` | `bash .devcontainer/mediactl auth`, then restart the kernel | [2.3 failures](../../../02-multi-agent-media-workflows/03-gpu-tools.md#common-failures-and-recovery) |
+| `FileNotFoundError: 'nebius'` or `'aws'` | run `bootstrap-plain-docker.sh`; start Jupyter from that shell | [.devcontainer README](../../../.devcontainer/README.md) |
+| `CalledProcessError` from `aws s3 cp` | `export AWS_PROFILE=nebius`; check `BUCKET`; `mediactl doctor` | 2.3 failures |
+| `BUCKET` / volume / "bucket not found" errors | bucket **name only**, no `s3://`; `aws s3 ls s3://<bucket>` | 2.3 failures |
+| Endpoint `STOPPED` / connection error | spot GPU was taken back: run again, or `pricing="on-demand"` | 2.3 failures |
+| `RuntimeError: Job ... ended FAILED` | `nebius ai job logs <job-id>` | 2.3 failures |
+| `NotEnoughResources` | no free GPU: retry later or on-demand | 2.3 failures |
+| `google/gemma-3-27b-it is unavailable on this account` | the model was removed: use `zai-org/GLM-5.3-Flash`, as in [`factory.py`](hw3/factory.py) | [Nebius notice](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) |
+| Error 529 `System is overloaded` | the model is busy: our notebooks wait and ask the same model again | [hw2 notes](hw2/README.md#what-was-repaired) |
+| `SSLError: CERTIFICATE_VERIFY_FAILED` | add an empty `REQUESTS_CA_BUNDLE=` to `.env`, rerun setup | 2.3 failures |
+| `Invalid value for '--kids'` in Job logs | `kids.csv` not at that bucket path | [1.4 what breaks](../../../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md#what-breaks-and-how-to-fix-it) |
+
+---
+
+## Keeping this fork in sync
+
+```bash
+git fetch upstream
+git push origin upstream/main:main   # fork main = upstream main
+git switch homework
+git merge upstream/main
+```
+
+`.gitattributes` keeps line endings LF, so these merges stay clean.
+
+---
+
+## Safety rules
+
+- Never commit `.env`, access keys, Endpoint tokens or credential JSON files (they are git-ignored; still check `git status`).
+- Never put secrets in screenshots or Learning in Public posts.
+- Stop what you start. An idle Endpoint still bills.
+
+---
+
+## Submission checklist
+
+For each homework, before you press submit:
+
+- [ ] Every question answered from **your own run** (HW2: closest option).
+- [ ] Notebooks with outputs committed and pushed to `homework`; link ready.
+- [ ] HW3: `summary.json` filled (template on the [HW3 page](../homework/03-batch-media-generation-at-scale/homework.md#summaryjson-template)).
+- [ ] Learning in Public post link (optional; example posts are at the end of each homework page).
+- [ ] `git status` shows **no** `.env`, keys or credentials files.
+- [ ] [Clean up](#clean-up-after-every-session) done; nothing `RUNNING`.
+
+Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module1) ·
+[module2](https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module2) ·
+[module3](https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module3)
+
+---
+
+## What comes next
+
+- **Module 4** (21–27 Dec): [evaluation, observability, production](../../../04-evaluation-observability-production/README.md). Its files
+  still name the removed judge `google/gemma-3-27b-it`, so they need the replacement first.
+- **Capstone**: [projects/README.md](../../../projects/README.md) · [ideas](../../../projects/ideas.md) ·
+  [proposal template](../../../projects/proposal-template.md). The attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC ([cohort.yaml](../cohort.yaml)).
+
+---
+
+## References
+
+| Topic | Link |
+|---|---|
+| Course repo (upstream) | <https://github.com/DataTalksClub/production-ai-agents-for-media-generation> |
+| Cohort dates and deadlines | [cohorts/2026/README.md](../README.md) · [cohort.yaml](../cohort.yaml) |
+| Container kit | [.devcontainer/README.md](../../../.devcontainer/README.md) |
+| Nebius project ID | <https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id> |
+| Service accounts + `editors` | <https://docs.nebius.com/iam/service-accounts/manage> |
+| Access keys (Object Storage) | <https://docs.nebius.com/iam/service-accounts/access-keys> |
+| Serverless AI Cookbook templates | <https://github.com/nebius/serverless-ai-cookbook/blob/main/templates/README.md> |
+
+### Sites
+
+| Site | What for |
+|---|---|
+| [nebius.com](https://nebius.com/) | product pages |
+| [Nebius console](https://console.nebius.com/) | Jobs, Endpoints, buckets, quotas, billing |
+| [Jobs in the console](https://console.nebius.com/serverless/job) | watch the Jobs of homework 2 and 3 |
+| [Endpoints in the console](https://console.nebius.com/serverless/endpoint) | watch the Endpoints of homework 1 and 2 |
+| [Nebius prices](https://nebius.com/prices) | normal prices per hour |
+| [Nebius spot prices](https://nebius.com/spot-prices) | live spot prices. They can change every 15 minutes, so look right before a run |
+| [How spot prices work](https://docs.nebius.com/signup-billing/spot-prices) | read them with the CLI or the API |
+| [Token Factory](https://tokenfactory.nebius.com/) | language models for the agent and the judge, and the key `NEBIUS_API_KEY` |
+| [Token Factory examples](https://docs.tokenfactory.nebius.com/api-reference/examples/overview) | how to call it for text, pictures, embeddings and files |
+| [Tavily](https://app.tavily.com/) | web search for agents. Not found in the course files, kept for our projects |
+
+### Models on Hugging Face
+
+| Model | Makes | Where the course uses it |
+|---|---|---|
+| [Sana 1.6B, diffusers](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) | pictures | **homework 1, 2 and 3**: this is the version that the code loads |
+| [Wan2.2 I2V A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) | video from a picture | lesson 1.4, step `clip` |
+| [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | speech | lesson 1.4, step `greeting` |
+| [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | music | in the model list of module 1 |
+| [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | changes a picture | in the model list of module 1 |
+| [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) | text, looks at pictures | the old judge of module 3. Nebius [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) from Token Factory on 21 December 2026. Our notebook 05 uses GLM-5.3-Flash |
+
+The names come from [`models.py`](../../../01-consistent-media-generation-on-serverless-gpus/code/models.py) and
+[`module2.py`](../../../03-batch-media-generation-at-scale/code/module2.py). More links, not found in the course files:
+
+- [Sana 1.6B, original version](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px) and
+  [all models of its makers](https://huggingface.co/Efficient-Large-Model). Our code needs the diffusers version above.
+- [Qwen2.5-Omni 7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B): understands text, pictures, sound and video, and answers with
+  text or speech.

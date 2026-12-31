@@ -520,7 +520,7 @@ def main(arguments: list[str] | None = None) -> int:
     close.add_argument("--usd", type=float, required=True, help="what it cost, see Billing")
     close.add_argument("--why", required=True, help="the reason, it stays in the book")
     chosen = parser.parse_args(arguments)
-    repo = Path(__file__).resolve().parents[2]
+    repo = Path(__file__).resolve().parents[4]
     try:
         engine = find_engine(repo / "out" / "learn-media", repo.parent / "learn-media")
         # The check asks for the job by its id. It needs the program nebius, but no bucket.

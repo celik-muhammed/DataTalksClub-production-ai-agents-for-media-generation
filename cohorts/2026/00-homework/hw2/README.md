@@ -1,7 +1,7 @@
 # Homework 2: Media Agent (my notes)
 
-> Notes on [Homework 2](../../cohorts/2026/homework/02-multi-agent-media-workflows/homework.md)
-> and [Module 2](../../02-multi-agent-media-workflows/README.md).
+> Notes on [Homework 2](../../homework/02-multi-agent-media-workflows/homework.md)
+> and [Module 2](../../../../02-multi-agent-media-workflows/README.md).
 > Every number comes from a saved notebook output or a linked page. Where something is an estimate
 > or an opinion, the text says so. Written with the help of an AI, checked on 2026-12-31.
 
@@ -209,14 +209,14 @@ git clone --branch claude/nebius-pilot https://github.com/celik-muhammed/learn-m
 
 ```bash
 uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
-  python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
+  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools-project.ipynb
 ```
 
 **Real run.** About $0.18 (an estimate), never more than $1.56 for its one job:
 
 ```bash
 HW2_REAL=yes uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
-  python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
+  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools-project.ipynb
 ```
 
 **No machine free?** Then the job waits for about 30 minutes, ends with `NotEnoughResources` and costs nothing. The notebook
@@ -229,7 +229,7 @@ the price of November). A spot price has no upper limit, so look at the
 
 ```bash
 uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
-  python 00-homework/hw2/media_tools.py close hw2-21f906f3-002 --usd 0 --why "deleted before it got a machine"
+  python cohorts/2026/00-homework/hw2/media_tools.py close hw2-21f906f3-002 --usd 0 --why "deleted before it got a machine"
 ```
 
 It refuses to close a job that the cloud still knows.
@@ -241,7 +241,7 @@ because the judge's answers about our pictures stay hidden until then:
 
 ```bash
 uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
-  python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/04-judge-loop-project.ipynb
+  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop-project.ipynb
 ```
 
 > [!NOTE]
@@ -251,7 +251,7 @@ uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" 
 **What is it doing?** In a second terminal, count the saved answers:
 
 ```bash
-watch -n 2 'grep -c "\"model\"" 00-homework/hw2/judge-memory.json'
+watch -n 2 'grep -c "\"model\"" cohorts/2026/00-homework/hw2/judge-memory.json'
 ```
 
 The file keeps the answers of earlier runs, so look at how much the number grows. After a change of the questions,
@@ -271,7 +271,7 @@ a full run adds 30:
 
 | Choice | Reason | Source |
 |---|---|---|
-| Test the judge on pictures with known answers | "test a judge on images with known verdicts before you trust it" | [lesson 2.4](../../02-multi-agent-media-workflows/04-judge-loop.md) |
+| Test the judge on pictures with known answers | "test a judge on images with known verdicts before you trust it" | [lesson 2.4](../../../../02-multi-agent-media-workflows/04-judge-loop.md) |
 | Fewest wrong `PASS` first, then right answers, then tokens | a wrong `PASS` is the worse mistake | lesson 2.4 |
 | One pinned model, no fallback | a fallback is "a model you didn't test" | lesson 2.4 |
 | Rules in code | "Nothing in the prompt makes it do that" | lesson 2.4 |
@@ -342,8 +342,8 @@ The steps are in the [guide](../README.md#part-2--homework-2-media-agent).
 
 | Source | Used for |
 |---|---|
-| [Homework 2](../../cohorts/2026/homework/02-multi-agent-media-workflows/homework.md) and [its form](../../cohorts/2026/homework/02-multi-agent-media-workflows/homework.yaml) | questions, options, scoring |
-| [Lesson 2.2](../../02-multi-agent-media-workflows/02-agent.md) | first agent, `view_image` |
-| [Lesson 2.3](../../02-multi-agent-media-workflows/03-gpu-tools.md) | Endpoint, Job, bucket errors, what costs money |
-| [Lesson 2.4](../../02-multi-agent-media-workflows/04-judge-loop.md) | judge, gate, "leave that model out" |
-| [Lesson 05](../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md) | H100 spot price of $2.07, a snapshot from November |
+| [Homework 2](../../homework/02-multi-agent-media-workflows/homework.md) and [its form](../../homework/02-multi-agent-media-workflows/homework.yaml) | questions, options, scoring |
+| [Lesson 2.2](../../../../02-multi-agent-media-workflows/02-agent.md) | first agent, `view_image` |
+| [Lesson 2.3](../../../../02-multi-agent-media-workflows/03-gpu-tools.md) | Endpoint, Job, bucket errors, what costs money |
+| [Lesson 2.4](../../../../02-multi-agent-media-workflows/04-judge-loop.md) | judge, gate, "leave that model out" |
+| [Lesson 05](../../../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md) | H100 spot price of $2.07, a snapshot from November |

@@ -28,7 +28,7 @@ from pathlib import Path
 __all__ = ["ANIMALS", "COLUMNS", "TOPICS", "brief", "build", "read", "topic_of", "write"]
 
 HERE = Path(__file__).resolve().parent
-KIDS = HERE.parents[1] / "examples" / "mediafactory" / "data" / "kids.csv"
+KIDS = HERE.parents[3] / "examples" / "mediafactory" / "data" / "kids.csv"
 ORDERS = HERE / "orders.csv"
 COLUMNS = ("id", "name", "age", "wishlist", "wish", "greeting", "prompt")
 

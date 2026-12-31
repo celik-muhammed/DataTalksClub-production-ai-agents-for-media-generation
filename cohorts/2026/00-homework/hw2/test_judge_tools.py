@@ -3,7 +3,7 @@
 Run them from the main folder of the repository::
 
     uv run --with pytest --extra notebooks --with "scikit-learn>=1.5" \
-        pytest 00-homework/hw2/test_judge_tools.py
+        pytest cohorts/2026/00-homework/hw2/test_judge_tools.py
 """
 
 from __future__ import annotations

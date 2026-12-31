@@ -153,8 +153,8 @@ The homework is the exercise. The same steps, used for real pictures about machi
 |---|---|---|
 | [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | ✅ real run on 31 December: 4 pictures, one job, about $0.30 (estimate) |
 | [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 33 tests in [`test_media_tools.py`](test_media_tools.py) |
-| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | real runs on 31 December. Four questions: `e56e0b` accepted. Five questions: none accepted, because question 3 is unclear, see [below](#what-the-first-real-run-showed) |
-| [`judge_tools.py`](judge_tools.py) | test pictures with known answers, the judge, the decision | 28 tests in [`test_judge_tools.py`](test_judge_tools.py) |
+| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | real runs on 31 December. Four questions: `e56e0b` accepted. Five questions: none accepted, because question 3 was unclear, see [below](#what-the-first-real-run-showed). **Run it once more**, question 3 is repaired |
+| [`judge_tools.py`](judge_tools.py) | test pictures with known answers, the judge, the decision | 30 tests in [`test_judge_tools.py`](test_judge_tools.py) |
 | [`labels-svm.json`](labels-svm.json) | the answers of the person | proposed by an AI, confirmed by the owner (answer 5 not yet). For the study a person has to answer first |
 
 ### The process
@@ -273,7 +273,7 @@ a full run adds 30:
 | GLM said "exactly 2 rings" for the picture with three | It refused that picture only because of a second, also wrong, answer. So counting is its weak side |
 | Picture `ce435b` got `PASS` three times, but it has an extra group of dots | Our four questions did not ask about extra dots. Repaired with a fifth question and a test picture with an extra group. In the second run GLM found the extra group in the test picture and in all three looks at `ce435b` |
 | One call gave no answer, and our code counted that as a mistake of the picture | Repaired: it stays `OPEN`, and only this answer is asked again |
-| Second run: the good picture `e56e0b` got `RETRY`, because one of three looks said that dots are between the dashed lines | The judge meant the two ringed dots **on** the dashed lines. It made the same mistake with the correct test picture `right-2`. Question 3 does not say if such dots count, so the question has to change, not the picture |
+| Second run: the good picture `e56e0b` got `RETRY`, because one of three looks said that dots are between the dashed lines | The judge meant the two ringed dots **on** the dashed lines. It made the same mistake with the correct test picture `right-2`. Question 3 did not say if such dots count, so we changed the question, not the picture: "A dot on a dashed line does not count." Not yet tried with the real judge |
 
 > [!NOTE]
 > The test pictures look like exact plots. A judge that passes this test can still be wrong about hand-drawn pictures.

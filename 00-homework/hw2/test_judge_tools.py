@@ -235,3 +235,19 @@ def test_a_wrong_label_is_said(tmp_path, wrong):
 )
 def test_the_next_step(verdicts, use, left, step):
     assert jt.next_step(verdicts, use, left)["step"] == step
+
+
+def test_the_questions_are_repaired_and_the_record_stays_as_it_is():
+    right = (True, True, False, True)
+    asks = ["Line?", "Dashed?", jt.SVM_STREET_QUESTION, "Two rings?"]
+    record = [{"ask": a, "yes": y} for a, y in zip(asks, right, strict=True)]
+    found = jt.svm_questions(record)
+    assert [q["yes"] for q in found] == [*right, False]
+    assert found[2]["ask"].endswith(jt.SVM_STREET_RULE)
+    assert found[4]["ask"] == jt.SVM_EXTRA_QUESTION
+    assert [q["ask"] for q in record] == asks
+
+
+def test_changed_questions_of_learn_media_are_not_repaired_silently():
+    with pytest.raises(ValueError, match="other questions now"):
+        jt.svm_questions([{"ask": "New?", "yes": True}] * 4)

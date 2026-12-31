@@ -48,9 +48,12 @@ __all__ = [
     "final_verdict",
     "next_step",
     "SVM_EXTRA_QUESTION",
+    "SVM_STREET_QUESTION",
+    "SVM_STREET_RULE",
     "read_labels",
     "score",
     "svm_controls",
+    "svm_questions",
     "verdict",
 ]
 
@@ -67,6 +70,11 @@ SVM_EXTRA_QUESTION = (
     "Besides the one group of blue dots and the one group of green dots, "
     "is there another separate group of three or more dots?"
 )
+
+# The ringed dots of a right picture lie on the dashed lines. A judge took them for dots
+# between the lines, also in a correct test picture, so the question has to name the rule.
+SVM_STREET_QUESTION = "Are there dots between the two dashed lines?"
+SVM_STREET_RULE = "A dot on a dashed line does not count."
 
 BUSY = {429, 503, 529}
 WAITS_S = (5, 10, 20, 40, 60, 60, 60, 60, 60)  # about 6 minutes, as in 04-judge-loop.ipynb
@@ -98,6 +106,32 @@ CHANGES: dict[str, dict[str, Any]] = {
     "one-ring": {"rings": 1},
     "extra-group": {"extra": True},
 }
+
+
+def svm_questions(record: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Repair the questions of ``svm.widest-street`` until learn-media has done it itself.
+
+    Parameters
+    ----------
+    record : sequence of mapping
+        The questions of learn-media, each with ``ask`` and ``yes`` (the right answer).
+
+    Returns
+    -------
+    list of dict
+        The same questions, with the rule for dots on a line and with the fifth question.
+
+    Raises
+    ------
+    ValueError
+        If learn-media has changed its questions. Then this repair has to be looked at again.
+    """
+    asks = [q["ask"] for q in record]
+    if len(asks) != 4 or asks[2] != SVM_STREET_QUESTION:
+        raise ValueError(f"learn-media has other questions now, look at svm_questions: {asks}")
+    clear = [dict(q) for q in record]
+    clear[2]["ask"] = f"{SVM_STREET_QUESTION} {SVM_STREET_RULE}"
+    return [*clear, {"ask": SVM_EXTRA_QUESTION, "yes": False}]
 
 
 def svm_controls(changes: Mapping[str, dict[str, Any]] = CHANGES) -> list[Control]:

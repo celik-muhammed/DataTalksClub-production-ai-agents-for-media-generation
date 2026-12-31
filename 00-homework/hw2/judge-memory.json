@@ -1480,5 +1480,788 @@
    "Four red dots lie spread along the horizontal axis, separate from the blue and green clusters."
   ],
   "tokens": 42499
+ },
+ "28e8516d7ab6c884": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "698eafe3554555ad4ce2cf44a21eac1fe587dcbcd2ca7e6524e4aab320669cbf",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A solid black diagonal line runs from top-left to bottom-right with all blue dots on its left side and all green dots on its right side.",
+   "Two parallel dashed lines flank the solid black line, one on each side.",
+   "The only dots near the dashed lines are the two ringed dots, which sit on the dashed lines; all other dots are far outside the strip.",
+   "One blue dot and one green dot each have a red ring around them.",
+   "The picture contains only the blue cluster on the left and the green cluster on the right, with no other dots."
+  ],
+  "tokens": 2604
+ },
+ "26c7350aabf3ff7a": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "759ea5e248ad74b33c364aeaf21767137bf9108115be3e4d8c4c0d68eca3e9ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "There is one dashed black line on each side of the solid line, running parallel to it.",
+   "The only dots in the strip between the two dashed lines are the two ringed dots lying on the dashed lines themselves; all other dots are outside.",
+   "Exactly two dots have red rings: one blue dot and one green dot.",
+   "The picture contains only one cluster of blue dots and one cluster of green dots, with no other separate group."
+  ],
+  "tokens": 3402
+ },
+ "7586ac3575223f69": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "8726ddf3a9b67e14a9e07b0914665b714ba00d7dbc82b6185865b0fe4f3fa5a0",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A solid black diagonal line runs down the image with all blue dots on its left side and all green dots on its right side.",
+   "Only one dashed line is visible, parallel to and on the right side of the solid line, with no dashed line on the left side.",
+   "There is only one dashed line, so there are no two dashed lines with dots between them; the ringed green dot sits on the single dashed line.",
+   "Exactly two dots have red rings: one blue dot and one green dot.",
+   "Besides the blue cluster on the left and green cluster on the right, only two single ringed dots (one blue, one green) exist, with no other group of three or more dots."
+  ],
+  "tokens": 2750
+ },
+ "ec43f7f44923a06c": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "266f0e3548bafd4525c0b936d0d57e4d28db1561eb64a49733414e852fda06c0",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left and all green dots on its right.",
+   "A dashed line runs parallel to the solid line on each of its two sides.",
+   "One isolated green dot sits between the solid line and the right dashed line, while the two ringed dots lie on the dashed lines themselves.",
+   "Exactly two dots, one blue and one green, are each surrounded by a red ring.",
+   "Only three single stray dots lie between the blue cluster and the green cluster, with no additional cluster of three or more dots."
+  ],
+  "tokens": 8682
+ },
+ "96cd125be088cbd4": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "871b7f44f4386417f16d5800e7dac3b0df9c86984a8e7d9d441d55d31f1fbe93",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "A solid black diagonal line runs between the blue dot cluster on the left and the green dot cluster on the right.",
+   "Two dashed lines flank the solid line, one on each side, running parallel to it.",
+   "The only dots near the band are a red-ringed blue dot on the left dashed line and a red-ringed green dot on the right dashed line; the space between the dashed lines is otherwise empty.",
+   "Three dots have red rings: two blue dots and one green dot.",
+   "Besides the blue cluster and the green cluster there are only three single dots, each with a red ring, not a group of three or more."
+  ],
+  "tokens": 5559
+ },
+ "b01a0cbc0cf12674": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "6e003cddbb78f400f1651603890511c6bc95f5e2625616886c9d1a3f673d47fa",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "Two dashed lines run parallel to the solid line, one on each side of it.",
+   "The red-ringed blue dot sits on the left dashed line and one green dot sits on the right dashed line, with no dots strictly inside the gap between the dashed lines.",
+   "Only one dot, a blue one near the left dashed line, has a red ring around it.",
+   "There is only one cluster of blue dots and one cluster of green dots, with no other separate group of dots."
+  ],
+  "tokens": 2738
+ },
+ "11f009d64a6cac7f": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "d95daf70e5da29dfdab60bd7b4635b816e7b3f0d79faa07ff8888b1bcdba3a65",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally down the image with all blue dots on its left side and all green dots on its right side.",
+   "Two dashed black lines flank the solid line, one on each side, slanting in the same direction as it.",
+   "The two circled dots sit right on the dashed lines, and no other dots appear in the strip between the two dashed lines.",
+   "Exactly two dots, one blue and one green, are each surrounded by a red ring.",
+   "A separate cluster of about six green dots sits in the top-right corner, apart from the main green cluster and the blue cluster."
+  ],
+  "tokens": 7490
+ },
+ "4d97b7e23f8ec96c": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "f5fe37dbe0043e1dece6c07109086091fbe5e87d002158c37752fdf1bd2bd219",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "no",
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "The solid black diagonal line cuts through the green cluster, leaving several green dots (including the red-ringed one) on the same side as the blue dots.",
+   "A dashed line runs on each side of the solid black line, slanting parallel to it.",
+   "Several green dots, such as the isolated one at the upper left of the green cluster, sit strictly between the two dashed lines.",
+   "Exactly two dots are circled in red: one blue dot and one green dot.",
+   "Besides the main blue cluster and the main green cluster there are only two single green dots, with no other group of three or more."
+  ],
+  "tokens": 26697
+ },
+ "1ab31cb795c1424a": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "f57dd86d9d96702fc6b3748fcc5a0a5bdffc13995e292038377c6f1074dfe7cf",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "no",
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "The solid line cuts through both clusters, with several blue dots clearly above it and several green dots clearly below it.",
+   "A dashed line runs parallel to the solid line on each side, one above and one below it.",
+   "Many dots, including both red-ringed dots, lie in the band between the two dashed lines.",
+   "Exactly two dots, one blue and one green, are each surrounded by a red ring.",
+   "All dots are blue or green and belong to the lower-left blue group or the upper-right green group, with no third group."
+  ],
+  "tokens": 84309
+ },
+ "4352b7c8dd9a8720": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "698eafe3554555ad4ce2cf44a21eac1fe587dcbcd2ca7e6524e4aab320669cbf",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A single solid black diagonal line runs between the cluster of blue dots on the left and the cluster of green dots on the right.",
+   "There is a dashed line to the left of the solid line and another dashed line to the right of the solid line, both parallel to it.",
+   "The region strictly between the two dashed lines contains no dots; the visible dots with red rings appear to lie on the dashed lines themselves.",
+   "Exactly two dots have red rings: one blue dot on the left dashed line and one green dot on the right dashed line.",
+   "There are only two dot groups visible: a blue group on the left and a green group on the right; no separate group of three or more additional dots exists."
+  ],
+  "tokens": 2694
+ },
+ "b687ddad90355c22": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "f57dd86d9d96702fc6b3748fcc5a0a5bdffc13995e292038377c6f1074dfe7cf",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A solid black diagonal line divides the plot with blue dots mainly below-left and green dots mainly above-right.",
+   "Two dashed black lines run parallel to the solid line, one on each side.",
+   "Multiple dots are located in the band between the two dashed parallel lines.",
+   "Two dots, one blue and one green, are each surrounded by a red ring.",
+   "The visible dots form only blue and green clusters with no separate group of three or more other dots."
+  ],
+  "tokens": 3349
+ },
+ "c93dd70736595ddd": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "8726ddf3a9b67e14a9e07b0914665b714ba00d7dbc82b6185865b0fe4f3fa5a0",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A single solid black diagonal line runs between the cluster of blue dots on the left and the cluster of green dots on the right.",
+   "Only one dashed diagonal line is visible, and it lies to the right of the solid line; there is no dashed line on the left side of the solid line.",
+   "There is only one dashed line in the image, not two, so there are no dots located between two dashed lines.",
+   "Exactly two dots have a red ring: one blue dot on the left side and one green dot on the right side near the dashed line.",
+   "All dots visible belong to either the blue group or the green group, and there is no additional separate group of three or more dots."
+  ],
+  "tokens": 2573
+ },
+ "7742904d97bec13c": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "f5fe37dbe0043e1dece6c07109086091fbe5e87d002158c37752fdf1bd2bd219",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A single thick black solid diagonal line runs through the center, with all blue dots on its left side and all green dots on its right side.",
+   "A dashed line runs parallel to the solid line on its left side, and another dashed line runs parallel to the solid line on its right side.",
+   "Several green dots are located in the strip between the left dashed line and the right dashed line, specifically between the solid line and the right dashed line.",
+   "Exactly two dots have a red ring around them: one blue dot in the lower-left area and one green dot near the middle-right area.",
+   "All dots belong to either the blue group or the green group; there is no third separate group of three or more dots."
+  ],
+  "tokens": 5976
+ },
+ "ddf28749fe51808d": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "759ea5e248ad74b33c364aeaf21767137bf9108115be3e4d8c4c0d68eca3e9ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A single thick solid diagonal line runs between the cluster of blue dots on the left and the cluster of green dots on the right.",
+   "There is a dashed line to the left of the solid line and another dashed line to the right of it, both running parallel to the solid line.",
+   "Several blue dots appear to lie in the region between the left dashed line and the solid line, which is between the two dashed lines, and none of these are clearly on a dashed line.",
+   "Two dots, one blue and one green, each have a red ring drawn around them.",
+   "The image contains only a cluster of blue dots and a cluster of green dots; there are no other dots or separate groups visible."
+  ],
+  "tokens": 9679
+ },
+ "9a6c4cf5835760e2": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "266f0e3548bafd4525c0b936d0d57e4d28db1561eb64a49733414e852fda06c0",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "no",
+   "yes",
+   "yes",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A solid diagonal line runs between the clusters, but one green dot appears on the blue side of it.",
+   "Dashed lines run parallel to the solid line on both its left and right sides.",
+   "At least one green dot is located in the space between the two dashed lines.",
+   "Exactly two dots, one blue and one green, are surrounded by red rings.",
+   "Only blue and green dots are visible, forming two clusters with no third group."
+  ],
+  "tokens": 7886
+ },
+ "5dc3c6e73f1b64f4": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "871b7f44f4386417f16d5800e7dac3b0df9c86984a8e7d9d441d55d31f1fbe93",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "A solid straight diagonal line runs between the cluster of blue dots on the left and the cluster of green dots on the right.",
+   "There is a dashed line to the left of the solid line and another dashed line to the right of the solid line, both parallel to it.",
+   "The region strictly between the two dashed lines contains the solid line but no clearly visible dots.",
+   "Three dots are circled with red rings: two blue dots and one green dot.",
+   "Only two groups of dots are visible: one blue group and one green group; no separate group of three or more dots exists besides these."
+  ],
+  "tokens": 6622
+ },
+ "37bf1d5d12bbb435": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "d95daf70e5da29dfdab60bd7b4635b816e7b3f0d79faa07ff8888b1bcdba3a65",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A single thick solid black line runs diagonally between the blue dots on the left and the green dots on the right.",
+   "A dashed black line runs parallel on the left side of the solid line and another dashed black line runs parallel on the right side.",
+   "The narrow region between the two dashed lines contains no dots, only the solid line itself.",
+   "Exactly two dots have red rings: one blue dot on the left dashed line and one green dot on the right dashed line.",
+   "There is one cluster of blue dots and one cluster of green dots, with no other separate group of three or more dots visible."
+  ],
+  "tokens": 3074
+ },
+ "359d0ebcd45a89e3": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "picture": "6e003cddbb78f400f1651603890511c6bc95f5e2625616886c9d1a3f673d47fa",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "yes",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "A single solid diagonal line runs through the center, with blue dots on its left and green dots on its right.",
+   "A dashed line runs parallel to the solid line on the left, and another dashed line runs parallel to the solid line on the right.",
+   "The region between the two dashed lines contains at least one dot (the red-ringed blue dot) that is not on either dashed line.",
+   "Only one dot is visible with a red ring around it.",
+   "Only two clusters are visible: one blue group on the left and one green group on the right; no third group of three or more dots exists."
+  ],
+  "tokens": 7084
+ },
+ "3079ab5f42a4bffb": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "1b35e021f9f3513d6c7ecec8c98251912f48b6eafc2593849c9cf4c9037c4e2b",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "no",
+   "yes"
+  ],
+  "seen": [
+   "A solid horizontal line runs across the picture with all the blue dots below it and all the green dots above it.",
+   "Dashes run parallel just below the solid line on the left and right, but there is no dashed line above the solid line.",
+   "Only one dashed line (below the solid line) is visible, and no dots sit in a region between two dashed lines.",
+   "Three of the red dots on the line are circled with red rings (leftmost, second and rightmost), while the third red dot has no ring.",
+   "Besides the blue cluster and the green cluster, four red dots lie along the horizontal line as a separate set."
+  ],
+  "tokens": 32708
+ },
+ "4fddd13ea72600d5": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "1b35e021f9f3513d6c7ecec8c98251912f48b6eafc2593849c9cf4c9037c4e2b",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A blue cluster sits in the lower-left and a green cluster in the upper-right, with the solid vertical axis line between them separating the two.",
+   "Dashed segments run just below the solid horizontal line on both its left and right portions, with no dashed line above it.",
+   "The red dots lie on the solid horizontal line, above the dashed segments, and no dots appear between the dashed lines.",
+   "Red rings encircle the leftmost and rightmost red dots on the axis, while the middle red dot is unringed and the red oval near the left shows no clear dot inside it.",
+   "Besides the blue and green clusters, only a few red dots spread far apart along the horizontal axis are visible, not a clustered group."
+  ],
+  "tokens": 49693
+ },
+ "34cc5b9117b18f08": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "de3a038b5d07cd8ed42bb210c5e27ece4c5dc38e77a0af17c653378798cd2962",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A solid black horizontal line crosses the middle of the picture with all blue dots below it and all green dots above it.",
+   "Short black dashed marks appear only below the solid line, at the left and right ends, with no dashed marks above the line.",
+   "The only dashed marks form a single level below the line, and the only dots near the line sit on it inside red rings, with no dots between dashed lines.",
+   "Exactly two dots on the black line, one near the left end and one near the right end, are each encircled by a red ring.",
+   "Besides the blue cluster in the lower left and the green cluster in the upper right, only two red-ringed dots on the line are present."
+  ],
+  "tokens": 5055
+ },
+ "ef4980b56f4910ac": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "de3a038b5d07cd8ed42bb210c5e27ece4c5dc38e77a0af17c653378798cd2962",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A solid black horizontal line crosses the middle of the image, with all the blue dots below it and all the green dots above it.",
+   "Short dashed marks are visible only below the solid line near its left and right ends, and no dashed line appears above the solid line.",
+   "The two dashed segments sit just below the solid line near its ends, and no dots lie in the region between them.",
+   "Exactly two red rings with white centers are drawn on the solid line, one near each end, and no other red rings appear in the picture.",
+   "The picture shows only one cluster of green dots in the upper right and one cluster of blue dots in the lower left, besides the two red rings on the line."
+  ],
+  "tokens": 7895
+ },
+ "78efe066f5b1ba6c": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "02fe7f78a58f2225b6361d91c2f9755bb77395bc61b01b12e821128b2fb509ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A solid black diagonal line runs down the middle with all blue dots on its left and all green dots on its right.",
+   "One dashed line runs parallel to the solid line on each of its two sides.",
+   "Only the two red-ringed dots touch the dashed lines, and the open space between the two dashed lines contains no other dots.",
+   "Exactly two dots, one blue and one green, are circled with red rings.",
+   "Besides the lower-left blue cluster and the central green cluster, there is a separate cluster of about a dozen green dots in the upper right."
+  ],
+  "tokens": 12509
+ },
+ "b6d59dabf2075037": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "02fe7f78a58f2225b6361d91c2f9755bb77395bc61b01b12e821128b2fb509ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A thick solid black diagonal line runs down the middle, with all blue dots on its left and all green dots on its right.",
+   "Two black dashed lines run diagonally, one on each side of the solid line, parallel to it.",
+   "Only the two red-ringed dots (one blue, one green) touch the dashed margin lines, and no other dots lie strictly between the two dashed lines.",
+   "Exactly two dots are circled in red: one blue dot and one green dot.",
+   "All dots are either part of the blue cluster on the left or the green clusters on the right; no third group of dots of another color appears."
+  ],
+  "tokens": 3297
+ },
+ "871a6657ef9a07c4": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "02fe7f78a58f2225b6361d91c2f9755bb77395bc61b01b12e821128b2fb509ca",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "yes"
+  ],
+  "seen": [
+   "A solid black diagonal line runs between the blue dots on the left and the green dots on the right.",
+   "There is one dashed line on each side of the solid line, running parallel to it and to each other.",
+   "The two red-ringed dots sit on the dashed lines themselves, and no other dots lie strictly between the two dashed lines.",
+   "Exactly two dots, one blue and one green, are each surrounded by a red ring.",
+   "Besides the blue cluster and the middle green cluster, there is a second separate cluster of about fifteen green dots at the top right."
+  ],
+  "tokens": 6446
+ },
+ "4b91e92da2f0f117": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "e2c78b7eca3a14b9415898fcb407f9e7dafae512da91789b5b82ba54cbd07178",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 0,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "Two black dashed lines flank the solid line, one on each side, running parallel to it.",
+   "The only dots in the margin area are the two red-ringed dots, which sit on the dashed lines themselves.",
+   "One blue dot and one green dot each have a red ring around it.",
+   "Every dot belongs to either the single blue cluster on the left or the single green cluster on the right."
+  ],
+  "tokens": 3277
+ },
+ "07af5bb210e38600": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "e2c78b7eca3a14b9415898fcb407f9e7dafae512da91789b5b82ba54cbd07178",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 1,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A thick solid black line runs diagonally with all blue dots on its left side and all green dots on its right side.",
+   "Two black dashed lines run on either side of the solid line, roughly parallel to it.",
+   "The only dots near the margins are the two red-ringed dots, which sit on the dashed lines themselves, not in the gap between them.",
+   "Exactly two dots, one blue and one green, are marked with red rings.",
+   "All dots belong to the blue cluster on the left (including one lone blue dot) or the green cluster on the right, with no third group of three or more dots."
+  ],
+  "tokens": 3687
+ },
+ "22bf98c944cb863c": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "e2c78b7eca3a14b9415898fcb407f9e7dafae512da91789b5b82ba54cbd07178",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ],
+  "seen": [
+   "A thick black solid line runs diagonally with all blue dots on its left and all green dots on its right.",
+   "Two black dashed lines run parallel to the solid line, one on each side of it.",
+   "The only dots near the margins are the two ringed dots, which sit on the dashed lines; all other dots lie outside the dashed lines.",
+   "Exactly two dots, one blue and one green, are marked with red rings.",
+   "Besides the blue cluster on the left and the green cluster on the right, there are no other groups of dots."
+  ],
+  "tokens": 4541
+ },
+ "b71863a2f5db658c": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "picture": "de3a038b5d07cd8ed42bb210c5e27ece4c5dc38e77a0af17c653378798cd2962",
+  "questions": [
+   "Does one solid straight line separate the blue dots from the green dots?",
+   "Is there a dashed line on each side of the solid line, parallel to it?",
+   "Are there dots between the two dashed lines? A dot on a dashed line does not count.",
+   "Do exactly 2 dots have a red ring?",
+   "Besides the one group of blue dots and the one group of green dots, is there another separate group of three or more dots?"
+  ],
+  "turn": 2,
+  "answers": [
+   "yes",
+   "no",
+   "no",
+   "no",
+   "no"
+  ],
+  "seen": [
+   "A thick solid black line runs horizontally across the middle with every blue dot below it and every green dot above it.",
+   "Only a few short dash marks lie below the solid line near its left and right ends, with nothing dashed above the line.",
+   "Between the dash marks the only features are the two empty red rings on the solid line, while all blue and green dots sit far above or below.",
+   "Two red rings sit on the solid line, but their centers are plain white and contain no dots.",
+   "Besides the blue cluster at the bottom left and the green cluster at the top right, only a single tiny black dot appears near the right-hand dashes."
+  ],
+  "tokens": 30916
  }
 }

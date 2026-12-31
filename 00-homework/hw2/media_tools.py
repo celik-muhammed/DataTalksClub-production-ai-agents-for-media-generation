@@ -21,10 +21,13 @@ test_media_tools.py : The tests. They need no key, no GPU and no money.
 
 from __future__ import annotations
 
+import argparse
 import fcntl
 import hashlib
 import json
+import math
 import os
+import sys
 import tempfile
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
@@ -36,13 +39,13 @@ from typing import Any
 from learn_media import price, run, settings, tasks
 from learn_media.jobs import Book
 from learn_media.machines import CloudError, DryRun, Machine
-from learn_media.nebius import Nebius
+from learn_media.nebius import Nebius, _NotThere
 from learn_media.report import build
 from learn_media.store import Store
 from learn_media.topic import Topic
 from pydantic_ai import ModelRetry
 
-__all__ = ["MediaTools", "Policy", "find_engine"]
+__all__ = ["MediaTools", "Policy", "close_lost_job", "find_engine"]
 
 NOT_SEEN = "Nobody has looked at these pictures yet. Do not describe them."
 
@@ -255,6 +258,15 @@ class MediaTools:
         except price.LimitError as error:
             # No other wording gets around the limit, so this is an answer and not a retry.
             return self._log("make_pictures", asked, {"state": "refused", "why": str(error)})
+        except _NotThere as error:
+            # Somebody deleted the job. Only a person can say what it has cost.
+            jobs = ", ".join(self.open_jobs())
+            why = (
+                f"The cloud does not know a job of this wave any more. Open here: {jobs}. "
+                f"Close it: python {Path(__file__).name} close JOB --usd COST --why REASON"
+            )
+            self._log("make_pictures", asked, {"state": "broken", "why": why})
+            raise CloudError(why) from error
         except (CloudError, run.RunError, OSError) as error:
             self._log("make_pictures", asked, {"state": "broken", "why": str(error)})
             raise  # a person must look: log in, choose a bucket, or start again
@@ -436,6 +448,57 @@ class MediaTools:
         return answer
 
 
+def close_lost_job(
+    engine: Path, job: str, usd: float, why: str, *, machine: Machine | None = None
+) -> dict[str, Any]:
+    """Close a job in the books that is gone from the cloud, for example after a delete.
+
+    Parameters
+    ----------
+    engine : Path
+        The folder of learn-media.
+    job : str
+        The name of the job, such as ``hw2-21f906f3-002``.
+    usd : float
+        What it has cost. Look at Billing, Usage. 0 if it never got a machine.
+    why : str
+        The reason. It stays in the book.
+    machine : Machine, optional
+        Only tests need it.
+
+    Returns
+    -------
+    dict
+        The closed entry.
+
+    Raises
+    ------
+    ValueError
+        If the job is not open, the cloud still knows it, or a value is wrong. A job that the
+        cloud still knows is never closed here, because it may cost money.
+    """
+    if not (math.isfinite(usd) and usd >= 0) or not why.strip():
+        raise ValueError("Give the cost, 0 or more, and a reason.")
+    book = Book(Path(engine) / "runs" / job.rpartition("-")[0] / "jobs")
+    entry = next((e for e in book.open() if e["job"] == job), None)
+    if entry is None:
+        raise ValueError(f"There is no open job {job}.")
+    machine = machine or Nebius(settings.load(Path(engine) / "learn-media.toml"))
+    try:
+        known = entry["id"] or machine.find(job, book.pack(entry))
+        if known:
+            machine.look(known)
+            raise ValueError(f"The cloud still knows {job}. Start the notebook again instead.")
+    except _NotThere:
+        pass
+    entry.update(
+        state="ended", result="stopped", why=f"closed by a person: {why.strip()}",
+        seconds=0.0, usd=usd, load_seconds=None, made=[], failed={},
+    )  # fmt: skip
+    book.save(entry)
+    return entry
+
+
 def _lines(path: Path) -> dict[str, str]:
     """Return the line of each idea by its id, unchanged. A broken line is left out."""
     found = {}
@@ -445,3 +508,29 @@ def _lines(path: Path) -> dict[str, str]:
         except (ValueError, KeyError, TypeError):
             continue
     return found
+
+
+def main(arguments: list[str] | None = None) -> int:
+    """Close a lost job from the command line. Return 0 if it worked, else 1."""
+    parser = argparse.ArgumentParser(description="Repair the book of jobs of the project.")
+    close = parser.add_subparsers(required=True).add_parser(
+        "close", help="close a job that is gone from the cloud"
+    )
+    close.add_argument("job", help="such as hw2-21f906f3-002")
+    close.add_argument("--usd", type=float, required=True, help="what it cost, see Billing")
+    close.add_argument("--why", required=True, help="the reason, it stays in the book")
+    chosen = parser.parse_args(arguments)
+    repo = Path(__file__).resolve().parents[2]
+    try:
+        engine = find_engine(repo / "out" / "learn-media", repo.parent / "learn-media")
+        # The check asks for the job by its id. It needs the program nebius, but no bucket.
+        close_lost_job(engine, chosen.job, chosen.usd, chosen.why)
+    except (CloudError, ValueError, OSError) as error:
+        print(error, file=sys.stderr)
+        return 1
+    print(f"{chosen.job} is closed with ${chosen.usd:.2f}. Start the notebook again.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -23,7 +23,8 @@ pytest.importorskip("learn_media", reason="learn-media is not installed")
 
 from learn_media import worker  # noqa: E402
 from learn_media.machines import CloudError, JobInfo  # noqa: E402
-from media_tools import MediaTools, Policy, find_engine  # noqa: E402
+from learn_media.nebius import _NotThere  # noqa: E402
+from media_tools import MediaTools, Policy, close_lost_job, find_engine  # noqa: E402
 from pydantic_ai import Agent, ModelRetry  # noqa: E402
 from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart  # noqa: E402
 from pydantic_ai.models.function import FunctionModel  # noqa: E402
@@ -174,6 +175,33 @@ def test_an_empty_job_that_was_left_open_leaves_room_for_one_more(engine, paid):
     paid.start = now_there_is_one
     assert after.make_pictures([SVM], "job 2 ends empty, job 3 works")["state"] == "ready"
     assert len(paid.started) == 3
+
+
+def test_a_deleted_job_is_named_and_a_person_can_close_it(engine, paid):
+    look = paid.look
+
+    def gone(job):
+        raise _NotThere("nebius ai job get: NotFound")
+
+    paid.empty, paid.look = True, gone
+    with pytest.raises(CloudError, match="close JOB"):
+        make(engine, paid).make_pictures([SVM], "one")
+    (job,) = make(engine, paid).open_jobs()
+    paid.look = look
+    with pytest.raises(ValueError, match="still knows"):  # it may cost money, so it stays open
+        close_lost_job(engine, job, 0.0, "x", machine=paid)
+    paid.look = gone
+    for usd, why in ((-1.0, "x"), (float("nan"), "x"), (0.0, " ")):
+        with pytest.raises(ValueError, match="cost"):
+            close_lost_job(engine, job, usd, why, machine=paid)
+    close_lost_job(engine, job, 0.25, "deleted by hand", machine=paid)
+    with pytest.raises(ValueError, match="no open job"):
+        close_lost_job(engine, job, 0.0, "x", machine=paid)
+    paid.empty, paid.look = False, look
+    after = make(engine, paid)
+    assert after.spent() == 0.25
+    assert after.make_pictures([SVM], "again")["state"] == "ready"
+    assert after.spent() == 1.25
 
 
 def test_empty_jobs_have_an_end(engine, paid):

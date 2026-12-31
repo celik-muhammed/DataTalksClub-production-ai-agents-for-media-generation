@@ -152,7 +152,7 @@ The homework is the exercise. The same steps, used for real pictures about machi
 | File | What it does | State |
 |---|---|---|
 | [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | dry run done on 31 December. The first real job found no free L40S and cost $0 |
-| [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 32 tests in [`test_media_tools.py`](test_media_tools.py) |
+| [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 33 tests in [`test_media_tools.py`](test_media_tools.py) |
 | `04-judge-loop-project.ipynb` | a person labels first, then a judge | planned |
 
 ### The process
@@ -207,6 +207,16 @@ HW2_REAL=yes uv run --extra notebooks --with-editable "out/learn-media[data-scie
 stops and says so. Put `HW2_GPU=h100-spot` before the same command to use an H100 spot machine: about $0.25 (an estimate from
 the price of November). A spot price has no upper limit, so look at the
 [price of today](https://docs.nebius.com/signup-billing/spot-prices) first.
+
+**Job deleted by hand?** Then the notebook stops, because it cannot know what the job has cost. Look at the cost under
+**Billing → Usage** and close the job in the book, here with $0:
+
+```bash
+uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
+  python 00-homework/hw2/media_tools.py close hw2-21f906f3-002 --usd 0 --why "deleted before it got a machine"
+```
+
+It refuses to close a job that the cloud still knows.
 
 **What is it doing?** In a second terminal: `tail -f out/learn-media/runs/hw2-progress.txt`
 

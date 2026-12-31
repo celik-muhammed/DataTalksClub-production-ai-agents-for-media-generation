@@ -1,0 +1,29 @@
+{
+  "Q1 idea": "I want to generate a cover illustration for each machine-learning topic on my open-source study site, Learn-AI (for example Decision Trees, k-Means and PCA), so learners get a visual hook before they read. I chose this topic because the site already offers sources, explanations and questions but needs consistent visuals, and generating them on a serverless GPU lets me measure what one illustration costs before I scale to every topic. I can reuse the same style and prompt pattern in Homework 3.",
+  "Q2 model": "Sana (Efficient-Large-Model/Sana_1600M_1024px_diffusers) on a Nebius Serverless Endpoint",
+  "Q3 modality": "Image",
+  "Q4 how run": "Endpoint",
+  "Q5 GPU": "L40S",
+  "Q6 median generation time (s)": 1.86,
+  "Q7 projected cost per asset at N=1000 (USD)": 0.000428,
+  "run": {
+    "dir": "runs/20261231T211131Z",
+    "price_per_hour": 0.75,
+    "startup_s": 150.95,
+    "ready_wait_s": 37.6,
+    "order_to_delete_s": 305.5,
+    "latency_s": [
+      5.7734,
+      1.8444,
+      1.8872,
+      1.8713,
+      1.7576,
+      1.8219,
+      1.8505,
+      1.9548,
+      1.9558,
+      1.8557
+    ],
+    "identical_to_20261222T185953Z": 10
+  }
+}

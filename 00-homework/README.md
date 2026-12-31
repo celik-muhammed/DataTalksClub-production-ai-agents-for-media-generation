@@ -485,7 +485,7 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 
 - **Module 4** (21–27 Dec): [evaluation, observability, production](../04-evaluation-observability-production/README.md). No homework file yet.
 - **Capstone**: [projects/README.md](../projects/README.md) · [ideas](../projects/ideas.md) ·
-  [proposal template](../projects/proposal-template.md). Attempt 1 closes on **11 January 2027, 23:00 UTC** ([cohort.yaml](../cohorts/2026/cohort.yaml)).
+  [proposal template](../projects/proposal-template.md). The attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC ([cohort.yaml](../cohorts/2026/cohort.yaml)).
 
 ---
 

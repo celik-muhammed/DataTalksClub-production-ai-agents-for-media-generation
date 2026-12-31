@@ -14,7 +14,7 @@
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
 5. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
 
-**State on 1 January 2027:** HW1 and HW2 are done, and the first run of HW3 stopped at our quality limit → [Where everything is](#where-everything-is).
+**State on 1 January 2027:** all three homeworks are done, HW3 with a full run of 200 pictures → [Where everything is](#where-everything-is).
 
 > [!WARNING]
 > **Deadlines** (from [`cohort.yaml`](../cohort.yaml), all UTC):
@@ -56,7 +56,7 @@
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
 | 2, our project | [same notes](hw2/README.md#our-own-project) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
 | 3, course | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
-| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 first run](hw3/05-factory-project.ipynb) with our own cards: ✅ stopped by our quality limit. [06 second run](hw3/06-factory-course.ipynb) with the course's orders | ⏳ 06 is next |
+| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 first run](hw3/05-factory-project.ipynb) with our own cards: ✅ stopped by our quality limit. [06 full run](hw3/06-factory-course.ipynb) with the course's orders: ✅ 200 pictures | ✅ done |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 
@@ -91,9 +91,9 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | 2 | Q4 PASS count, shorter brief | 2 | same file |
 | 2 | Q5 Matching verdicts out of 15 | 15 | same file |
 | 2 | Q6 Reviews with one batch | 2, no video | same file |
-| 3 | Q1 Elapsed minutes | 10.01, stopped after 10 pictures | [summary.json](hw3/runs/hw3-covers-1-dc024968f588/summary.json), notes in [hw3](hw3/README.md) |
-| 3 | Q2 Peak parallel Spot Jobs | 1 | same file |
-| 3 | Q3 Total cost incl. recovery + reviews (USD) | 0.3446 | same file |
+| 3 | Q1 Elapsed minutes | 20.62 | [summary.json](hw3/runs/hw3-course-1-f491fec28dde/summary.json), notes in [hw3](hw3/README.md) |
+| 3 | Q2 Peak parallel Spot Jobs | 4 | same file |
+| 3 | Q3 Total cost incl. recovery + reviews (USD) | 1.5486 | same file |
 | 3 | Q4 Redrawn pictures | 0 | same file |
 
 ---
@@ -556,7 +556,7 @@ For each homework, before you press submit:
 
 - [ ] Every question answered from **your own run** (HW2: closest option).
 - [ ] Notebooks with outputs committed and pushed to `homework`; link ready.
-- [ ] HW3: `summary.json` filled (template on the [HW3 page](../homework/03-batch-media-generation-at-scale/homework.md#summaryjson-template)).
+- [x] HW3: `summary.json` filled (template on the [HW3 page](../homework/03-batch-media-generation-at-scale/homework.md#summaryjson-template)).
 - [ ] Learning in Public post link (optional; example posts are at the end of each homework page).
 - [ ] `git status` shows **no** `.env`, keys or credentials files.
 - [ ] [Clean up](#clean-up-after-every-session) done; nothing `RUNNING`.

@@ -20,29 +20,28 @@
 
 ## TL;DR
 
-- **What:** 200 covers for study cards about machine learning, drawn by several Spot Jobs at the same time. One Job is
-  interrupted on purpose, and nothing may be drawn twice.
-- **State:** all notebooks ran on 1 January 2027. **Our quality limit stopped our own run after 10 pictures**, because only 2
-  passed and 4 were needed. So 190 pictures were not paid for.
+- **What:** 200 pictures, drawn by several Spot Jobs at the same time. One Job is interrupted on purpose, and nothing may
+  be drawn twice.
+- **State: done on 1 January 2027.** All 200 orders have a picture, after 20.62 minutes and for about $1.55. 4 Jobs
+  worked at the same time, and nothing was drawn twice. 11 of 20 judged pictures passed.
+- **Before that,** our own study cards were stopped by our quality limit after 10 pictures.
 - **Main lesson so far:** the start is the price. One picture took about 400 s, 25 pictures in two Jobs about 7 minutes.
 - **The judge changed:** Nebius removed the course's judge on 21 December, see [below](#what-was-repaired).
 
 ## My answers
 
-The form closed on 22 December, so these answers are practice. They come from `summary.json` of our own run.
+The form closed on 22 December, so these answers are practice.
 
-First run, stopped by the quality limit ([`summary.json`](runs/hw3-covers-1-dc024968f588/summary.json), proof in [`evidence.json`](runs/hw3-covers-1-dc024968f588/evidence.json)):
-
-| # | Question | Field | Answer | A full run (estimate) |
+| # | Question | Field in [`summary.json`](runs/hw3-course-1-f491fec28dde/summary.json) | **Answer: full run** | First run, stopped |
 |---|---|---|---|---|
-| 1 | Minutes from the first order to the end | `actual_wall_min` | 10.01 | 15 to 20 |
-| 2 | Most Spot Jobs at the same time | `peak_parallel_jobs` | 1 | 4 |
-| 3 | Whole cost with recovery and judge | `total_cost_usd` | $0.3446 (estimate at $2.50 per hour) | about $1.70 |
-| 4 | Pictures drawn again | `regenerated_count` | 0 | 0 |
+| 1 | Minutes from the first order to the end | `actual_wall_min` | **20.62** | 10.01 |
+| 2 | Most Spot Jobs at the same time | `peak_parallel_jobs` | **4** | 1 |
+| 3 | Whole cost with recovery and judge | `total_cost_usd` | **$1.5486** | $0.3446 |
+| 4 | Pictures drawn again | `regenerated_count` | **0** | 0 |
 
-> [!NOTE]
-> The homework allows a stopped run: the reason stands in `outcome`. But only a full run shows that Jobs work at the same time
-> and that a Job goes on after the interruption. In this run the second part never started.
+The cost is an estimate: the time of each Job from its order to its end, at $2.50 per hour, plus $0.0127 for the judge. The
+proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The first run has its own
+[`summary.json`](runs/hw3-covers-1-dc024968f588/summary.json) and [`evidence.json`](runs/hw3-covers-1-dc024968f588/evidence.json).
 
 ## The files
 
@@ -53,8 +52,8 @@ First run, stopped by the quality limit ([`summary.json`](runs/hw3-covers-1-dc02
 | [`03-batch-costs.ipynb`](03-batch-costs.ipynb) | the course: how many orders per Job? | free | ✅ recorded example |
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ✅ first run, stopped by the quality limit |
-| [`06-factory-course.ipynb`](06-factory-course.ipynb) | **our second run**, with the 200 orders of the course | paid with `HW3_REAL=yes` | ⏳ free check done: 0 of 25 passed. The next free check uses trimmed pictures |
-| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 27 tests in [`test_factory.py`](test_factory.py) |
+| [`06-factory-course.ipynb`](06-factory-course.ipynb) | **our second run**, with the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ full run, all 200 pictures |
+| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
 
 ## What the course notebooks showed
@@ -119,6 +118,30 @@ is enough.
 git pull
 uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/06-factory-course.ipynb
 ```
+
+**The second look, with trimmed pictures: 12 of 25 passed, and 7 of the first 10.** So the paid run could start.
+
+### What the full run showed
+
+![The 20 pictures that the judge saw](runs/hw3-course-1-f491fec28dde/judged.jpg)
+
+| Job | Pictures | Waited for the start | Worked |
+|---|---:|---:|---:|
+| group 1, cancelled by us | 10 | 219 s | 286 s, with the pause and the cancel |
+| rest of group 1 | 40 | 215 s | 209 s |
+| group 2 | 50 | 215 s | 216 s |
+| group 3 | 50 | 210 s | 216 s |
+| group 4 | 50 | 208 s | 218 s |
+
+- **Nearly half of the GPU cost was waiting:** 1,065 of 2,212 seconds passed before a Job started.
+- **The interruption worked.** 10 pictures were saved, the next Job drew only the other 40, and the 10 files are unchanged.
+- **11 of 20 judged pictures passed** (55%): 7 of the first 10, and 4 of the second 10. The other 180 were not judged.
+- **200 orders are only 89 different pictures.** The course's list has 89 different gifts. Orders with the same gift have the
+  same prompt, and Sana drew exactly the same file for them.
+- **The judge contradicted itself.** `k74` and `k179` are the same file with the same checklist. One got `PASS` and the other
+  `RETRY`. So one look is not enough for a hard decision. In [homework 2](../hw2/README.md) we ask three times.
+
+All 200 pictures: [`all.jpg`](runs/hw3-course-1-f491fec28dde/all.jpg)
 
 ### Does it do what the homework asks?
 
@@ -233,6 +256,9 @@ git push origin homework
 5. **A model in the cloud can disappear.** Test the judge before you rent a GPU.
 6. **A small sample saves money.** Ten pictures for $0.34 showed that 200 would be a waste.
 7. **Do not order numbers from this model.** "Three houses" gave four.
+8. **Do not weaken the check, repair the picture.** A cut of 7% took the pass rate of 25 pictures from 0 to 48%.
+9. **Look for equal orders first.** 89 pictures would have been enough for these 200 orders.
+10. **One look of a judge can be luck.** The same file got `PASS` and `RETRY`.
 
 ## Still open
 
@@ -240,8 +266,8 @@ git push origin homework
 - [x] The free check reads the price: $2.50 per hour on 1 January 2027.
 - [x] The first real run and its four answers.
 - [x] The first free check of notebook 06: 0 of 25 passed, because of the painted signature.
-- [ ] The same free check with trimmed pictures.
-- [ ] The second run with all 200.
+- [x] The same free check with trimmed pictures: 12 of 25 passed.
+- [x] The second run with all 200.
 - [ ] A short text for a post.
 
 ## Sources

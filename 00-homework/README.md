@@ -397,6 +397,51 @@ Look at the [live spot price](https://nebius.com/spot-prices) before the run, an
 8. **Measure**: elapsed time from the first submit to the final outcome (including waits); cost = every illustration attempt (incl. interrupted Job + replacement) + review fees.
 9. **Write `summary.json`** using the template on the HW3 page. `completed_records` = distinct orders with a complete PNG; `accepted_illustrations` = those that passed the judge.
 
+### Pull, run and push the homework 3 notebooks
+
+Run these from the repository folder. First get the newest files:
+
+```bash
+git pull
+```
+
+**1. The course notebooks.** 01 and 02 start paid GPU Jobs. Run them one after the other:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/01-batch-jobs.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/02-spot-resume.ipynb
+```
+
+03 and 04 replay the course's recorded example. They are free and start no GPU:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/03-batch-costs.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/04-run-limits.ipynb
+```
+
+**2. Our own notebook, 05.** The first command only checks login, bucket, judge and today's price. The second one is the
+real run and costs money:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+```
+
+**Watch the Jobs** in a second terminal, or on the [Jobs page](https://console.nebius.com/serverless/job):
+
+```bash
+watch -n 10 nebius ai job list
+nebius ai job cancel <job-id>     # only if you stop a notebook early
+```
+
+**3. Save the results:**
+
+```bash
+git add 00-homework/hw3
+git commit -m "HW3: notebooks run"
+git push origin homework
+```
+
 ---
 
 ## Clean up after every session

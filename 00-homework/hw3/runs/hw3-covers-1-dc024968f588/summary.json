@@ -1,0 +1,27 @@
+{
+  "accepted_illustrations": 2,
+  "actual_wall_min": 10.01,
+  "completed_before_interruption": [
+    "k01",
+    "k02",
+    "k03",
+    "k04",
+    "k05",
+    "k06",
+    "k07",
+    "k08",
+    "k09",
+    "k10"
+  ],
+  "completed_records": 10,
+  "generated_on_resume": [],
+  "job_ids": [
+    "aijob-e00pfrq0g5qbbk54gx"
+  ],
+  "outcome": "stopped by the quality limit: 2 of 10 passed",
+  "peak_parallel_jobs": 1,
+  "records": 200,
+  "regenerated_count": 0,
+  "reviewed_illustrations": 10,
+  "total_cost_usd": 0.3446
+}

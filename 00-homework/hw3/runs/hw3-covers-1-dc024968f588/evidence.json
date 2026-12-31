@@ -1,0 +1,246 @@
+{
+  "drawn_again": [],
+  "jobs": {
+    "group-1": {
+      "created": "2026-12-31T22:32:34.860493Z",
+      "finished": "2026-12-31T22:40:43.527700+00:00",
+      "id": "aijob-e00pfrq0g5qbbk54gx",
+      "started": "2026-12-31T22:32:34.860493Z",
+      "state": "CANCELLED"
+    }
+  },
+  "judge": "zai-org/GLM-5.3-Flash",
+  "limits": {
+    "budget_usd": 3.0,
+    "extra_rounds": 1,
+    "job_minutes": 15,
+    "max_price": 3.0,
+    "min_pass": 0.4,
+    "minutes": 60.0,
+    "sample": 10
+  },
+  "orders_of_each_job": {
+    "group-1": [
+      "k01",
+      "k02",
+      "k03",
+      "k04",
+      "k05",
+      "k06",
+      "k07",
+      "k08",
+      "k09",
+      "k10",
+      "k11",
+      "k12",
+      "k13",
+      "k14",
+      "k15",
+      "k16",
+      "k17",
+      "k18",
+      "k19",
+      "k20",
+      "k21",
+      "k22",
+      "k23",
+      "k24",
+      "k25",
+      "k26",
+      "k27",
+      "k28",
+      "k29",
+      "k30",
+      "k31",
+      "k32",
+      "k33",
+      "k34",
+      "k35",
+      "k36",
+      "k37",
+      "k38",
+      "k39",
+      "k40",
+      "k41",
+      "k42",
+      "k43",
+      "k44",
+      "k45",
+      "k46",
+      "k47",
+      "k48",
+      "k49",
+      "k50"
+    ]
+  },
+  "pictures": {
+    "group-1": {
+      "k01": "22b53c02755a5b38ee7a4fe1cf474b742dc80b0059bec7f9c136ba30b796071d",
+      "k02": "a2345bafc3f94528c89a363e65060a9b5dd1443d244521b2ad7a26c600801522",
+      "k03": "e662da75ec37e94a1e4160ef8d30173b0f1f65417e95cf7e5def92ef599cdab9",
+      "k04": "d46ba6e1f3c963d4dcaa5e3976d4d38851f5e2cddbd06ba462b8cd1249d35ee4",
+      "k05": "d083401d396c53568da95e8995ee001a1bbbc4ee0f5faa7c7a2bfe695a6ed155",
+      "k06": "053c691271af484278578537026f2783b001ca07ef67226a0f8705f61d9bec32",
+      "k07": "eaa7852dbf43680177e9df08acbed1f4c5cd40cee71d39bac9852ddfac0845d5",
+      "k08": "e24a47698850cc817bd6fa0ea654e27573be9c3084ef952a2f1f6a966d9cdd4c",
+      "k09": "a606c9e445140a0f8578931937d9858766b1ce72f0b11ced51034ddfda83c07d",
+      "k10": "d02b2e1edc4b1c93884aadac7916e4752e3bf2b40527ffb1318343f5cfdb80f9"
+    }
+  },
+  "reviews": {
+    "k01": {
+      "fix": "Regenerate with a prompt that enforces the exact count and interaction, e.g.: \"Children's-book illustration, a cheerful orange fox standing on the right side of the scene, facing left toward exactly THREE small cozy houses clustered tightly side-by-side on a grassy hill, the fox raising one front paw high in a clear friendly wave toward the houses. Warm watercolor storybook style, soft palette, clean white background, no people, no text, no numbers, no logos.\"",
+      "id": "k01",
+      "image_sha256": "22b53c02755a5b38ee7a4fe1cf474b742dc80b0059bec7f9c136ba30b796071d",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k01/illustration.png",
+      "name": "Emma",
+      "reasons": [
+        "The fox is not clearly waving: its front paw is lowered/pointing toward the ground rather than raised in a wave.",
+        "The fox is oriented away from the houses (facing left), so it is not waving at them.",
+        "There are four houses in the scene instead of the three specified in the brief.",
+        "The houses are spread out along the path rather than standing close together as required."
+      ],
+      "tokens_in": 671,
+      "tokens_out": 894,
+      "verdict": "RETRY"
+    },
+    "k02": {
+      "fix": "No changes needed. The fox stands front-and-center in the middle of a wide street with rows of houses on both sides; there are no people, text, numbers, or logos anywhere in the scene.",
+      "id": "k02",
+      "image_sha256": "a2345bafc3f94528c89a363e65060a9b5dd1443d244521b2ad7a26c600801522",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k02/illustration.png",
+      "name": "Lucas",
+      "reasons": [],
+      "tokens_in": 679,
+      "tokens_out": 567,
+      "verdict": "PASS"
+    },
+    "k03": {
+      "fix": "Regenerate with a prompt that makes the fork explicit, e.g.: \"Children's-book illustration of an orange fox standing at a Y-shaped fork where a forest path clearly splits into two diverging trails, one heading left and one heading right, autumn forest, soft watercolor style. No people, no text, no lettering, no numbers, no logos, no watermark, no signature, no emblem.\"",
+      "id": "k03",
+      "image_sha256": "e662da75ec37e94a1e4160ef8d30173b0f1f65417e95cf7e5def92ef599cdab9",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k03/illustration.png",
+      "name": "Noah",
+      "reasons": [
+        "A small circular emblem/logo-like artifact is visible in the upper-right area on the tree trunk \u2014 this violates the 'no logos' constraint.",
+        "The fork is not clearly depicted: the trail reads as a single winding path with the fox standing at a bend, and only an ambiguous thin line to the right; there is no obvious split into two distinct branches."
+      ],
+      "tokens_in": 675,
+      "tokens_out": 1235,
+      "verdict": "RETRY"
+    },
+    "k04": {
+      "fix": "",
+      "id": "k04",
+      "image_sha256": "d46ba6e1f3c963d4dcaa5e3976d4d38851f5e2cddbd06ba462b8cd1249d35ee4",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k04/illustration.png",
+      "name": "Sofia",
+      "reasons": [],
+      "tokens_in": 671,
+      "tokens_out": 851,
+      "verdict": "PASS"
+    },
+    "k05": {
+      "fix": "Regenerate with the prompt explicitly specifying the basket count and the sorting action, e.g.: \"Children's-book illustration for a study card: a cute fox with a white-tipped tail placing colored balls into exactly three wooden baskets, one basket full of red balls, one of blue balls, one of green balls, a few loose balls on the grass, cheerful storybook style, no people, no text, no numbers, no logos.\"",
+      "id": "k05",
+      "image_sha256": "d083401d396c53568da95e8995ee001a1bbbc4ee0f5faa7c7a2bfe695a6ed155",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k05/illustration.png",
+      "name": "Mika",
+      "reasons": [
+        "Only two baskets are visible in the illustration, but the brief requires three baskets",
+        "The 'sorting' action is only loosely implied; the fox is looking at scattered balls rather than clearly placing a ball into a basket, so the sorting behavior should be made more explicit"
+      ],
+      "tokens_in": 665,
+      "tokens_out": 393,
+      "verdict": "RETRY"
+    },
+    "k06": {
+      "fix": "Regenerate with emphasis on the wall shadow: \"Children's-book illustration of a fox holding a flashlight, the flashlight beam throwing a long, dramatic shadow of the fox onto the wall behind it; clean image with no text, lettering, signature or watermark; flat empty wall.\" Consider adding \"no artist signature\" and \"shadow projected on vertical wall\" to the prompt.",
+      "id": "k06",
+      "image_sha256": "053c691271af484278578537026f2783b001ca07ef67226a0f8705f61d9bec32",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k06/illustration.png",
+      "name": "Aino",
+      "reasons": [
+        "Missing must-show element: the fox's shadow falls on the floor, not on the wall \u2014 no long shadow of the fox is visible projected onto the wall (the wall is brightly lit instead).",
+        "Must-not-show violation: an artist's signature/lettering is visible in the bottom-right corner of the image.",
+        "Possible must-not-show risk: the framed object on the wall contains faint vertical marks that could read as lettering/text."
+      ],
+      "tokens_in": 675,
+      "tokens_out": 847,
+      "verdict": "RETRY"
+    },
+    "k07": {
+      "fix": "Regenerate with exactly five pies clearly visible on the table surface, e.g. add a fifth pie on the main table beside the other three (or move the pie from the side stand onto the table and add one more). Also remove or plain-fy the shelf items so no container carries letters, numbers or symbols \u2014 either delete the shelf decoration entirely or render the containers with blank, unmarked labels.",
+      "id": "k07",
+      "image_sha256": "eaa7852dbf43680177e9df08acbed1f4c5cd40cee71d39bac9852ddfac0845d5",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k07/illustration.png",
+      "name": "Oliver",
+      "reasons": [
+        "Only four pies are visible, not five: one pie sits on a small side stand at the left and three pies are on the table. The brief requires a fox behind a table with five pies.",
+        "The red cylindrical container on the right-hand shelf carries a dark marking that reads as lettering/symbol, which violates the 'no lettering' constraint (the shelf items are also ambiguous props that risk text or logos)."
+      ],
+      "tokens_in": 667,
+      "tokens_out": 939,
+      "verdict": "RETRY"
+    },
+    "k08": {
+      "fix": "Regenerate with an explicit no-text instruction (e.g., \"no signature, no watermark, no letters, no text anywhere in the image\") and rework the pose wording, e.g.: \"children's book illustration, a fox bending over a trail of footprints on the ground, holding a magnifying glass directly over the prints and peering through the lens at them; no people, no text, no letters, no numbers, no logos, no signature.\"",
+      "id": "k08",
+      "image_sha256": "e24a47698850cc817bd6fa0ea654e27573be9c3084ef952a2f1f6a966d9cdd4c",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k08/illustration.png",
+      "name": "Freya",
+      "reasons": [
+        "Lettering is present: an artist signature (cursive text) is visible in the bottom-right corner, violating the 'must not show lettering' rule.",
+        "The 'looking through the magnifying glass' action is not clear: the lens is held up in the air beside the fox rather than positioned over the footprints, so the fox is not shown examining the prints through the glass."
+      ],
+      "tokens_in": 671,
+      "tokens_out": 658,
+      "verdict": "RETRY"
+    },
+    "k09": {
+      "fix": "Regenerate with the child removed and an explicit exclusion added, e.g.: \"Children's-book illustration for a study card. A cheerful fox sliding down a curved playground slide, mid-descent. The playground is empty with no people or children anywhere. No lettering, numbers or logos. Soft pastel palette, clean white background.\"",
+      "id": "k09",
+      "image_sha256": "a606c9e445140a0f8578931937d9858766b1ce72f0b11ced51034ddfda83c07d",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k09/illustration.png",
+      "name": "Leo",
+      "reasons": [
+        "A child (a person) is standing at the top of the slide, which violates 'Must not show: people'."
+      ],
+      "tokens_in": 665,
+      "tokens_out": 276,
+      "verdict": "RETRY"
+    },
+    "k10": {
+      "fix": "Regenerate with a prompt that keeps the rope and the flower as clearly separate objects and puts an end of the rope in the fox's paws, e.g.: \"Children's-book illustration, soft watercolor style, plain white background: a cheerful orange fox standing upright in a flower meadow, gripping one end of a long straight twisted jute rope with its front paws; the rope runs straight and unbroken diagonally up out of the frame with nothing attached to it; a separate tall daisy-like flower grows from the ground beside the fox; clean blank background, no text, no letters, no numbers, no logos, no signature.\"",
+      "id": "k10",
+      "image_sha256": "d02b2e1edc4b1c93884aadac7916e4752e3bf2b40527ffb1318343f5cfdb80f9",
+      "job_id": "aijob-e00pfrq0g5qbbk54gx",
+      "key": "runs/03-batch-media-generation-at-scale/hw3-covers-1-dc024968f588/group-1/cards/k10/illustration.png",
+      "name": "Isla",
+      "reasons": [
+        "The fox is not clearly holding an end of the long rope: the long diagonal rope dangles down and its end stops at the fox's muzzle/face rather than being gripped by a paw.",
+        "The only thing the fox's paws actually grip is the short twisted strand under the flower, which reads as the flower's stem (with the flower growing out of its top), not the free end of a long straight rope.",
+        "Rope and flower stem are visually merged, so the required 'one end of a long straight rope held by the fox' is not clearly depicted.",
+        "Minor: a faint squiggle resembling an artist's signature appears in the bottom-right corner and should be removed to satisfy the 'no lettering' rule."
+      ],
+      "tokens_in": 679,
+      "tokens_out": 1775,
+      "verdict": "RETRY"
+    }
+  },
+  "run_id": "hw3-covers-1-dc024968f588",
+  "usd_per_gpu_hour": 2.5,
+  "usd_per_million_judge_tokens": {
+    "input_per_m": 0.15,
+    "output_per_m": 0.5
+  }
+}

@@ -44,6 +44,12 @@
 
 ## Where everything is
 
+> [!NOTE]
+> This folder was `00-homework` before. That name is now a link to `cohorts/2026/00-homework`, so old commands still open and run
+> the files. Only Git needs the real place: write `git add cohorts/2026/00-homework`, not `git add 00-homework/hw3`.
+> If `00-homework` is a small text file on your computer, Git did not make the link. Repair:
+> `git config core.symlinks true && rm 00-homework && git checkout -- 00-homework`
+
 | Homework | Notes | Notebooks | State |
 |---|---|---|---|
 | 1 | [hw1/README.md](hw1/README.md) | [our run](hw1/hw1-gpu-media-worker.ipynb) | ✅ done |

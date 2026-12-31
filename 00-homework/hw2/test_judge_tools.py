@@ -145,6 +145,15 @@ def test_code_gives_the_verdict(answers, result):
     assert jt.verdict(answers, EXPECTED) == result
 
 
+def test_no_answer_is_not_a_mistake_of_the_picture():
+    good, bad = {"answers": ["yes", "yes", "no", "yes"]}, {"answers": ["no"] * 4}
+    gone = {"error": "busy"}
+    assert jt.final_verdict([good, good], EXPECTED) == "PASS"
+    assert jt.final_verdict([good, gone], EXPECTED) == "OPEN"
+    assert jt.final_verdict([gone, bad], EXPECTED) == "RETRY"
+    assert jt.final_verdict([], EXPECTED) == "OPEN"
+
+
 def test_an_answer_too_few_is_no_verdict():
     with pytest.raises(ValueError, match="exactly one"):
         jt.verdict(["yes"], EXPECTED)
@@ -209,6 +218,10 @@ def test_a_wrong_label_is_said(tmp_path, wrong):
         ({"a": "RETRY"}, {"a": "y"}, 1, "again"),  # and the judge can stop a picture, too
         ({"a": "RETRY"}, {"a": "n"}, 0, "plot"),
         ({}, {}, 0, "plot"),
+        # 31 December: the judge gave no answer for the only good picture. Do not pay for a new one.
+        ({"a": "RETRY", "b": "OPEN"}, {"a": "n", "b": "y"}, 2, "ask"),
+        ({"a": "PASS", "b": "OPEN"}, {"a": "y", "b": "y"}, 2, "accept"),
+        ({"a": "OPEN"}, {"a": "n"}, 2, "again"),
     ],
 )
 def test_the_next_step(verdicts, use, left, step):

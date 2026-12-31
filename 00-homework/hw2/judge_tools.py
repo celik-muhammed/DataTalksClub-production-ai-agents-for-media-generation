@@ -44,6 +44,7 @@ __all__ = [
     "Control",
     "Judge",
     "best_model",
+    "final_verdict",
     "next_step",
     "read_labels",
     "score",
@@ -301,6 +302,23 @@ def verdict(answers: Sequence[str], expected: Sequence[bool | None]) -> str:
     return "PASS" if all(fits) else "RETRY"
 
 
+def final_verdict(looks: Sequence[dict[str, Any]], expected: Sequence[bool | None]) -> str:
+    """Put several looks at one picture together.
+
+    Returns
+    -------
+    str
+        ``RETRY`` if one look found a mistake, ``PASS`` if every look passed, and ``OPEN`` if a
+        look has no answer. No answer is not a mistake of the picture.
+    """
+    if not looks:
+        return "OPEN"
+    answered = [verdict(one["answers"], expected) for one in looks if "error" not in one]
+    if "RETRY" in answered:
+        return "RETRY"
+    return "PASS" if len(answered) == len(looks) else "OPEN"
+
+
 def score(
     controls: Sequence[Control], looks: Sequence[dict[str, Any]], expected: Sequence[bool]
 ) -> dict[str, Any]:
@@ -391,9 +409,12 @@ def next_step(verdicts: Mapping[str, str], use: Mapping[str, str], rounds_left: 
     Returns
     -------
     dict
-        ``step`` is "accept", "again" or "plot", and ``pictures`` holds what may be used.
+        ``step`` is "accept", "ask", "again" or "plot", and ``pictures`` holds what it is about.
+        "ask" comes before "again": a missing answer is cheaper than a new picture.
     """
     good = [p for p, v in verdicts.items() if v == "PASS" and use.get(p) == "y"]
     if good:
         return {"step": "accept", "pictures": good}
+    if unknown := [p for p, v in verdicts.items() if v == "OPEN" and use.get(p) == "y"]:
+        return {"step": "ask", "pictures": unknown}
     return {"step": "again" if rounds_left > 0 else "plot", "pictures": []}

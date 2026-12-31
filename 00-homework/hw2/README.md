@@ -8,42 +8,59 @@
 ## TL;DR
 
 - **What:** an agent that rents a GPU, makes a picture and stops the GPU again. A second model, the judge, checks each picture before a video is made.
-- **Five of six answers are safe.** Questions 1 to 3 were run twice more on 31 December, and both runs gave the same options.
+- **All six answers are proven** by real runs on 31 December: **3, 4, $0.03, 2, 15 and 2**.
+- **Question 5 changed.** The old result of 10 used the wrong brief. The right run gives 15.
 - **Main lesson:** the agent praised a "big bow" that is not in the picture. It never sees its own picture, so a judge must look.
-- **To do:** run [`04-judge-loop.ipynb`](04-judge-loop.ipynb) once, for question 5. It needs no GPU.
 
 ![The five pictures of the second run on 31 December](pictures-run2.jpg)
 
 ## My answers
 
-Questions 1 to 3 are from the second run on 31 December: [notebook](03-gpu-tools.ipynb) and [`answers.json`](answers.json).
-Questions 4 to 6 are from the run on 15 December: [course notebook](../../02-multi-agent-media-workflows/code/04-judge-loop.ipynb).
+All numbers are from 31 December and stand in [`answers.json`](answers.json). Questions 1 to 3 come from
+[`03-gpu-tools.ipynb`](03-gpu-tools.ipynb), questions 4 to 6 from [`04-judge-loop.ipynb`](04-judge-loop.ipynb).
+The judge was `zai-org/GLM-5.3-Flash`, the `MODEL_NAME` of the course.
 
-| # | Question | Saved result | Closest option | Status |
-|---|---|---|---|---|
-| 1 | Tool calls with an Endpoint | `start_endpoint`, `generate_image`, `stop_endpoint` | 3 | ✅ same in all three runs |
-| 2 | Pictures from the Job | 4 (asked for 6, refused, then 4) | 4 | ✅ proven |
-| 3 | Cost per picture | 213.1 s / 3600 x $2.07 / 4 = $0.0306 | $0.03 | ✅ proven |
-| 4 | `PASS` with the short brief | `PASS`, `RETRY`, `PASS` | 2 | ✅ proven |
-| 5 | Matches out of 15 | 10 | unknown | ❌ wrong brief, run again |
-| 6 | Reviews with one batch | 2 | 2 | ✅ the number holds, but the video should not exist |
+| # | Question | Saved result | Closest option |
+|---|---|---|---|
+| 1 | Tool calls with an Endpoint | `start_endpoint`, `generate_image`, `stop_endpoint` | **3** |
+| 2 | Pictures from the Job | 4 (asked for 6, refused, then 4) | **4** |
+| 3 | Cost per picture | 213.1 s / 3600 x $2.07 / 4 = $0.0306 | **$0.03** |
+| 4 | `PASS` with the short brief | `PASS`, `RETRY`, `PASS` | **2** |
+| 5 | Matches out of 15, full brief | 5 + 5 + 5 = 15 | **15** |
+| 6 | Reviews with one batch | 2, both `RETRY`, and no video | **2** |
 
 > [!NOTE]
 > The form definition gives every question `answer_type: any`, so it accepts any option. A score of 7 shows that the form
 > was complete. It does not show that every answer is right.
 
-### Why question 5 is not valid
+### What each answer shows
 
-Question 5 asks for the **full** brief. The saved course notebook still has the **short** one from question 4, and its cells were not run again.
-With the short brief a signature is allowed, so the judge accepted that picture in the earlier run. 5 + 5 + 0 = 10 fits this exactly.
+| # | Why this number | Why not another one |
+|---|---|---|
+| 1 | One tool for each step: rent, draw, stop | `finally: stop_endpoints()` is code and not a tool call, so it does not count |
+| 2 | The limit `MAX_OPTIONS = 4` is in the code. The refused call started no Job | 10 would be 6 + 4, but the refused call made nothing |
+| 3 | About 142 of the 213 seconds passed before the Job was `RUNNING`. Four pictures share this start | $0.10 would need a Job of about 12 minutes |
+| 4 | Without the rule about text, the picture with the signature gets `PASS` | Emma's picture stays `RETRY`, because "people or faces" is still in the brief |
+| 5 | With the full brief the judge was right in all 15 calls | 10 was the result with the short brief, see below |
+| 6 | The first batch has two bad pictures. The second batch was refused, so nothing more could be reviewed | `card.clips` is `None`: without a `PASS` there is no video |
 
-### The run of 31 December stopped early
+### Why question 5 was 10 before
 
-The model `GLM-5.3-Flash` was overloaded, so questions 4 to 6 have no new numbers yet. The notebook now waits and asks again.
-Another model must not answer instead, because the homework wants the same judge for everybody.
+Question 5 asks for the **full** brief. The run of 15 December still had the **short** one from question 4.
+A signature was allowed there, which fits 5 + 5 + 0 = 10 exactly. The judge was stable, but it had the wrong rules.
 
-One result is useful: with the full brief, `Nemotron-3.5-Super-VL` judged all three test pictures correctly, also the one with the
-signature. With the short brief it had missed that one. This is one call per picture, so it is a hint, not a proof.
+> [!WARNING]
+> 15 of 15 covers only three pictures. It shows that the judge is stable on them. It does not show that it is right on new topics.
+
+### Which judge?
+
+One call per picture, with the full brief:
+
+| Model | Right | Wrong `PASS` | Tokens |
+|---|---|---|---|
+| `zai-org/GLM-5.3-Flash` (chosen) | 3 of 3 | 0 | 4604 |
+| `nvidia/Nemotron-3.5-Super-VL` | 3 of 3 | 0 | 5296 |
+| `MiniMaxAI/MiniMax-M3.1-Flash` | no answer, only errors | 0 | 0 |
 
 ## Look at the pictures
 
@@ -100,20 +117,45 @@ flowchart TD
 
 | Question | Decision | Why |
 |---|---|---|
-| **Why** a second model as judge? | The agent must not grade its own work | It wants to finish. The judge has one job. |
+| **Why** a separate judge? | The agent must not grade its own work | See "Three ways to check a picture" below. |
 | **Where** do the rules live? | In the code of the tools, not in the prompt | A model can ignore a prompt. It cannot pass the gate. |
 | **When** an Endpoint, **when** a Job? | One picture: Endpoint. Several at once: Job | A Job loads the model once and stops by itself. |
 | **Which** judge? | The model with the fewest wrong `PASS` | A wrong `PASS` pays for a long video. A wrong `RETRY` costs one more batch. |
 | **How** is the money limited? | 4 pictures per batch, 2 batches, 1 video, `finally` stops the Endpoint | The limits hold even if the agent makes a mistake. |
 
+### Three ways to check a picture
+
+| Way | Lesson | Who looks? | Can it be skipped? |
+|---|---|---|---|
+| Only the file path | first agent in 2.2, and 2.3 | nobody | there is no check |
+| `view_image` | end of 2.2 | the agent itself | yes, only the instruction asks for it |
+| `review_image` and a gate | 2.4 | a separate judge | no, the code refuses a video without a `PASS` |
+
+> [!CAUTION]
+> Before you copy `view_image` from lesson 2.2, repair three things. It always says `image/png`, also for a `.webp` file.
+> It opens every path that the agent names. And nothing limits how often the agent makes a new picture.
+
 ## What I learned
 
 1. **An agent describes what it asked for, not what it got.** Only a judge that sees the picture can check it.
-2. **The judge is only as good as the brief.** With the short brief it accepted a signature, and the agent made a video from that picture.
+2. **The judge is only as good as the brief.** With the short brief it accepted a signature. On 15 December the agent even made a video from that picture.
 3. **"No mistakes" can mean "no answer".** One judge failed with error 404 on all three pictures. It had 0 wrong `PASS`, so the ranking put it first.
 4. **After a change, run every cell that depends on it.** An old brief in memory gives a clean number for the wrong question.
 5. **Test the login and the bucket before you pay.** On 15 December the Job was paid, and then the copy failed.
-6. **Starting costs more than drawing.** Four pictures in one Job were cheaper than one picture from an Endpoint.
+6. **"No result" can be the right result.** In question 6 the agent stopped, made no video and said why.
+7. **Starting costs more than drawing.** Four pictures in one Job were cheaper than one picture from an Endpoint.
+
+## Ideas for our own project
+
+These are suggestions, not decisions yet.
+
+1. Jobs with several pictures instead of an Endpoint for each one.
+2. Limits on pictures, Jobs and money in the code, and saved in a file, so a restart does not forget them.
+3. Count the cost per **accepted** picture. If 1 of 4 is accepted, it costs $0.12 and not $0.03.
+4. Code adds the general rules (no text, no logos) to every brief. Each topic adds its own yes or no questions.
+5. Save the exact brief with every verdict. Then a mix-up like the one in question 5 is easy to see.
+6. A person labels some of our own pictures before the judge decides alone.
+7. No accepted picture means: stop, save the reasons and ask. Never take the "least bad" one.
 
 ## What was repaired
 
@@ -127,29 +169,18 @@ flowchart TD
 | `AccessError: Authentication or permission failed` in the middle of the run | The notebook tests the login first. `mediactl auth` tests it too and no longer says "Nothing to do" | Imitated cloud, and new tests of the scripts |
 
 > [!IMPORTANT]
-> These tests used **imitated** models and an imitated cloud. They show that the code works. They say nothing about the real answers.
+> These tests used **imitated** models and an imitated cloud. The real run of 31 December then went through to the end as well.
+> The model was busy again (error 529), and the waiting worked.
 
 ## Run it
 
-**Notebook 2.4, needed for question 5. No GPU, only calls to the language models (about 40).**
+Both notebooks are done. Run them again only if you want new results.
+The steps are in the [guide](../README.md#part-2--homework-2-media-agent).
 
-1. Get the newest branch: `git switch homework && git pull`
-2. Check that `02-multi-agent-media-workflows/code/.env` has your `NEBIUS_API_KEY`.
-3. Run it from the main folder of the repository:
-
-   ```bash
-   uv sync --extra notebooks
-   uv run jupyter nbconvert --to notebook --execute --inplace 00-homework/hw2/04-judge-loop.ipynb
-   ```
-
-4. Read the results in `00-homework/hw2/answers.json`, then save them:
-
-   ```bash
-   git add 00-homework/hw2/04-judge-loop.ipynb 00-homework/hw2/answers.json
-   git commit -m "HW2: real run of the judge notebook" && git push
-   ```
-
-**Notebook 2.3 is done.** Run it again only if you want new pictures: it uses a GPU and costs money.
+| Notebook | GPU | Costs |
+|---|---|---|
+| [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb) | yes | about $0.35 for the Endpoint and the Job (estimate) |
+| [`04-judge-loop.ipynb`](04-judge-loop.ipynb) | no | only calls to the language models |
 
 > [!CAUTION]
 > After 2.3, check `nebius ai endpoint list` and `nebius ai job list`. Nothing may be `RUNNING`.
@@ -160,6 +191,7 @@ flowchart TD
 | Source | Used for |
 |---|---|
 | [Homework 2](../../cohorts/2026/homework/02-multi-agent-media-workflows/homework.md) and [its form](../../cohorts/2026/homework/02-multi-agent-media-workflows/homework.yaml) | questions, options, scoring |
+| [Lesson 2.2](../../02-multi-agent-media-workflows/02-agent.md) | first agent, `view_image` |
 | [Lesson 2.3](../../02-multi-agent-media-workflows/03-gpu-tools.md) | Endpoint, Job, bucket errors, what costs money |
 | [Lesson 2.4](../../02-multi-agent-media-workflows/04-judge-loop.md) | judge, gate, "leave that model out" |
 | [Lesson 05](../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md) | H100 spot price of $2.07, a snapshot from November |

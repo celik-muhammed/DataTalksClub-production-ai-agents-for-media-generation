@@ -57,9 +57,9 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | 2 | Q1 Tool calls with an Endpoint | 3 | [answers.json](hw2/answers.json), notes in [hw2](hw2/README.md) |
 | 2 | Q2 Images from a Job | 4 | same file |
 | 2 | Q3 Cost per image with a Job | $0.03 (0.0306) | same file |
-| 2 | Q4 PASS count, shorter brief | 2 | [course notebook](../02-multi-agent-media-workflows/code/04-judge-loop.ipynb) |
-| 2 | Q5 Matching verdicts out of 15 | open: the old 10 used the wrong brief | run [hw2/04-judge-loop.ipynb](hw2/04-judge-loop.ipynb) |
-| 2 | Q6 Reviews with one batch | 2 | course notebook |
+| 2 | Q4 PASS count, shorter brief | 2 | same file |
+| 2 | Q5 Matching verdicts out of 15 | 15 | same file |
+| 2 | Q6 Reviews with one batch | 2, no video | same file |
 | 3 | Q1 Elapsed minutes | | `summary.json: actual_wall_min` |
 | 3 | Q2 Peak parallel Spot Jobs | | `peak_parallel_jobs` |
 | 3 | Q3 Total cost incl. recovery + reviews (USD) | | `total_cost_usd` |

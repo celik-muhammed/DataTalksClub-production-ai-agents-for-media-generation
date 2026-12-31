@@ -47,13 +47,13 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 
 | HW | Question | My answer | Evidence (cell / file) |
 |---|---|---|---|
-| 1 | Q1 Idea (2–3 sentences) | Cover pictures for the topics of Learn-AI | [answers.json](hw1/runs/20261222T185953Z/answers.json), notes in [hw1](hw1/README.md) |
+| 1 | Q1 Idea (2–3 sentences) | Cover pictures for the topics of Learn-AI | [answers.json](hw1/runs/20261231T211131Z/answers.json), notes in [hw1](hw1/README.md) |
 | 1 | Q2 Model | Sana 1.6B | same file |
 | 1 | Q3 Modality | Image | same file |
 | 1 | Q4 How run (Endpoint / DevLab / Job) | Endpoint | same file |
 | 1 | Q5 GPU | L40S | same file |
-| 1 | Q6 Median generation time (s) | 1.87 | same file |
-| 1 | Q7 Projected cost per asset at N = 1000 (USD) | 0.000396 | same file |
+| 1 | Q6 Median generation time (s) | 1.86 | same file |
+| 1 | Q7 Projected cost per asset at N = 1000 (USD) | 0.000428 | same file |
 | 2 | Q1 Tool calls with an Endpoint | 3 | [answers.json](hw2/answers.json), notes in [hw2](hw2/README.md) |
 | 2 | Q2 Images from a Job | 4 | same file |
 | 2 | Q3 Cost per image with a Job | $0.03 (0.0306) | same file |
@@ -303,7 +303,8 @@ Q6 is the **median** of your 10 generation times, in seconds.
 | Run | Date | Endpoint | Startup | Model load | Median gen (s) | Notes |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-22 | Sana, L40S, restarted (token `…X25W`) | not recorded | 54.51 s (wait in step 2) | **1.84** | First call 5.79 s (warm-up outlier), others 1.77–1.95 s. Stopped at step 5: no clock cell yet, so no Q7. Notebook replaced by run 2. |
-| 2 | | | auto (`FIXED_S`) | auto | | Submit these numbers. |
+| 2 | 2026-12-22 | Sana, L40S, restarted | 19.37 s (wrong) | 7.32 s | 1.87 | The clock was started by hand, too late. |
+| 3 | 2027-01-01 | Sana, L40S, new, ordered by code | 150.95 s | 37.60 s | **1.86** | **Use these numbers.** Q7 = $0.000428. At most $0.064 for the run. |
 
 
 ---

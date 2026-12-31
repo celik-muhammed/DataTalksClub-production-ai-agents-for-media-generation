@@ -8,17 +8,18 @@
 ## TL;DR
 
 - **What:** 10 whiteboard-style pictures of machine-learning topics, made in one run with Sana on a rented GPU.
-- **Speed:** the median is **1.87 s** per picture. The first one took 5.82 s, because the model warms up.
+- **Speed:** the median is **1.86 s** per picture. The first one took 5.77 s, because the model warms up.
 - **Cost:** about **$0.0004** per picture when one run makes 1000 of them.
-- **Same seed, same picture:** three runs gave byte-identical files.
+- **Start:** **188.55 s** from the order until the model answers. With ten pictures, that is most of the cost.
+- **Same seed, same picture:** four runs gave byte-identical files, the last one on a new Endpoint.
 - **Main lesson:** the pictures were fast and cheap, but **none shows its topic correctly** (an AI's opinion, please look yourself).
-- **Weakest number:** the startup time of 26.69 s. Do not plan with it, see [below](#the-startup-time-is-too-low).
+- **Corrected:** the startup time of 22 December (26.69 s) was wrong, see [below](#the-old-startup-time-was-too-low).
 
 ![Decision tree picture](runs/20261222T185953Z/01-decision-trees.png)
 
 ## My answers
 
-From [`answers.json`](runs/20261222T185953Z/answers.json) of the last run.
+From [`answers.json`](runs/20261231T211131Z/answers.json) of the last run, on 1 January 2027 (31 December in UTC).
 
 | # | Question | Answer | Check |
 |---|---|---|---|
@@ -26,17 +27,17 @@ From [`answers.json`](runs/20261222T185953Z/answers.json) of the last run.
 | 2 | Model | Sana 1.6B, `Efficient-Large-Model/Sana_1600M_1024px_diffusers` | the Endpoint reported this model |
 | 3 | Modality | Image | fits |
 | 4 | How it ran | Endpoint | fits |
-| 5 | GPU | L40S, preemptible, `1gpu-8vcpu-32gb` | typed by hand, not measured |
-| 6 | Median time | 1.87 s | recalculated, correct |
-| 7 | Cost at N = 1000 | $0.000396 | recalculated, correct for these inputs |
+| 5 | GPU | L40S, preemptible, `1gpu-8vcpu-32gb` | the code ordered exactly this machine |
+| 6 | Median time | 1.86 s | 1.87 s on 22 December |
+| 7 | Cost at N = 1000 | $0.000428 | $0.000396 on 22 December, with the wrong startup time |
 
 > [!NOTE]
 > The form accepts any honest answer about your own run. A full score says that the form is complete, not that the pictures are good.
 
 ## Run it again
 
-The new version of the [notebook](hw1-gpu-media-worker.ipynb) (1 January 2027) orders the GPU, measures, and deletes the GPU by itself.
-It has not run on a real GPU yet, so every number on this page is still from 22 December.
+The [notebook](hw1-gpu-media-worker.ipynb) orders the GPU, measures, and deletes the GPU by itself. The real run of 1 January 2027
+took about 5 minutes and cost at most $0.064.
 
 ```bash
 uv run --extra notebooks \
@@ -66,17 +67,15 @@ The code is in [`gpu_run.py`](gpu_run.py), with 11 tests in [`test_gpu_run.py`](
 
 ## How it works
 
-The picture shows the runs of 22 December.
-
 ```mermaid
 flowchart LR
-    P["10 topics<br/>+ one shared style"] --> N["Notebook<br/>on my computer"]
+    P["10 topics<br/>+ one shared style"] --> N["Notebook<br/>orders the GPU"]
     N -->|"prompt, seed 7, 512 x 512"| E["Endpoint<br/>Sana on an L40S"]
     E -->|"picture"| N
     N --> R["runs/time/<br/>10 PNG files"]
     N --> M["metrics.json<br/>times, settings, file hashes"]
     M --> A["answers.json<br/>median and cost"]
-    N -.->|"last step, always"| S["Stop the Endpoint"]
+    N -.->|"last step, always"| S["Delete the Endpoint"]
 ```
 
 | Question | Decision | Why |
@@ -94,15 +93,16 @@ flowchart LR
 |---|---|---|---|---|
 | [22 Dec 18:44](runs/20261222T184432Z/metrics.json) | just started | 54.51 s | 5.79 s | 1.84 s |
 | [22 Dec 18:53](runs/20261222T185328Z/metrics.json) | already warm | 0.24 s | 1.94 s | 1.83 s |
-| [22 Dec 18:59](runs/20261222T185953Z/metrics.json) | started again | 7.32 s (26.69 s in total) | 5.82 s | 1.87 s |
+| [22 Dec 18:59](runs/20261222T185953Z/metrics.json) | started again | 7.32 s (26.69 s in total, wrong) | 5.82 s | 1.87 s |
+| [31 Dec 21:11](runs/20261231T211131Z/metrics.json) | new, ordered by code | 37.60 s (**188.55 s** in total) | 5.77 s | 1.86 s |
 
 The formula is from [lesson 05](../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md#from-time-to-money):
 
 ```text
 cost per picture = F / N + c
-F = (startup + load) x price per second = 26.69 s x $0.75 / 3600 = $0.00556   paid once per run
-c = median time      x price per second = 1.874 s x $0.75 / 3600 = $0.00039   paid per picture
-N = 1000:  0.00556 / 1000 + 0.00039 = $0.000396
+F = (startup + load) x price per second = 188.55 s x $0.75 / 3600 = $0.0393   paid once per run
+c = median time      x price per second = 1.864 s x $0.75 / 3600 = $0.00039   paid per picture
+N = 1000:  0.0393 / 1000 + 0.00039 = $0.000428
 ```
 
 **Price check.** GPU $0.65 + 8 vCPU x $0.006 + 32 GiB x $0.0016 = $0.7492 per hour, so $0.75 is right
@@ -113,9 +113,9 @@ N = 1000:  0.00556 / 1000 + 0.00039 = $0.000396
 1. **A picture that exists is not a picture that is right.** `status: completed` only says that ten files were saved.
 2. **A seed repeats a picture. It does not make a set match.** All ten used seed 7 and one style, but three ignored the white background.
    [Lesson 01b](../../01-consistent-media-generation-on-serverless-gpus/01-consistency.md) explains the five kinds of consistency.
-3. **Startup matters for small batches.** It adds almost nothing at N = 1000 and a lot at N = 10.
+3. **Startup matters for small batches.** It is 9% of the cost at N = 1000 and 91% at N = 10.
 4. **Use the median, and write down the first picture too.** The median hides the slow start.
-5. **Measure from the moment you press the button.** If the clock starts late, the cost looks too low.
+5. **Measure from the moment you press the button.** If the clock starts late, the cost looks too low. That happened to us, so now code starts the clock.
 
 ## Look at the pictures
 
@@ -137,28 +137,25 @@ N = 1000:  0.00556 / 1000 + 0.00039 = $0.000396
 
 ## Warnings
 
-### The startup time is too low
+### The old startup time was too low
 
 > [!WARNING]
-> Do not use 26.69 s for planning.
->
-> - The Endpoint was **restarted**, not new. The same token ending is already in a
->   [notebook saved on 15 December](../../01-consistent-media-generation-on-serverless-gpus/code/nb-first-generation-local.ipynb).
-> - A restart is not faster by design. Nebius creates a new machine and downloads the image again
->   ([stop and start](https://docs.nebius.com/serverless/maintenance/stop-start)).
-> - In the first run, waiting for the model alone took 54.51 s. In
->   [Homework 2](../hw2/README.md) three new Sana Endpoints needed 154 to 165 s just to reach `RUNNING`. They ran on an H100, not on an L40S.
->
-> So the clock was probably started after the button was pressed.
+> Do not use the 26.69 s of 22 December. A person started the clock by hand, and probably after pressing the button.
+> A new start, measured by code, took 188.55 s: seven times as long.
 
-**How much does it matter?** An estimate with 154.6 s + 54.51 s, taken from two different runs on different GPUs:
-
-| Pictures per run | With 26.69 s | With about 209 s |
+| Pictures per run | With 26.69 s (wrong) | With 188.55 s (measured) |
 |---|---|---|
-| 10 | $0.0009 | $0.0047 |
+| 1 | $0.0060 | $0.0397 |
+| 10 | $0.0009 | $0.0043 |
+| 100 | $0.0004 | $0.0008 |
 | 1000 | $0.00040 | $0.00043 |
 
-The answer to question 7 stays about $0.0004. For ten pictures the real cost is about five times higher.
+The answer to question 7 hardly changes. For ten pictures the cost is 4.6 times higher. **Small batches are expensive, because the
+start is paid once per run.**
+
+> [!NOTE]
+> The formula leaves out two things: the slow first picture and the time to delete the Endpoint. The whole run took 305.5 s from
+> order to delete, so it cost at most $0.064, or $0.0064 for each of the ten pictures.
 
 ### Money and secrets
 
@@ -169,8 +166,8 @@ The answer to question 7 stays about $0.0004. For ten pictures the real cost is 
 
 ## Still open
 
-- [ ] Check that the Endpoint is stopped or deleted.
-- [ ] Measure one real start: run the new notebook once.
+- [x] Measure one real start: 188.55 s.
+- [ ] Check that the **old** Endpoint of 22 December is deleted. The new one is: the notebook looked after it deleted it.
 - [ ] Optional: compare with a paid API. The [module page](../../01-consistent-media-generation-on-serverless-gpus/README.md#homework-1-gpu-media-worker)
       asks for this, but the form does not. Sources and formula: lesson 05, `N = ceil(F / (p - c))`, where `p` is the API price per picture.
 - [ ] `metrics.json` has no exact model version and no driver version, so another machine may give other pictures.

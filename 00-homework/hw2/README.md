@@ -8,22 +8,22 @@
 ## TL;DR
 
 - **What:** an agent that rents a GPU, makes a picture and stops the GPU again. A second model, the judge, checks each picture before a video is made.
-- **Five of six answers are safe.** Questions 1 to 3 were run again on 31 December, with real pictures and a real cost.
+- **Five of six answers are safe.** Questions 1 to 3 were run twice more on 31 December, and both runs gave the same options.
 - **Main lesson:** the agent praised a "big bow" that is not in the picture. It never sees its own picture, so a judge must look.
 - **To do:** run [`04-judge-loop.ipynb`](04-judge-loop.ipynb) once, for question 5. It needs no GPU.
 
-![The five pictures of the run on 31 December](pictures.jpg)
+![The five pictures of the second run on 31 December](pictures-run2.jpg)
 
 ## My answers
 
-Questions 1 to 3 are from the run on 31 December: [notebook](03-gpu-tools.ipynb) and [`answers.json`](answers.json).
+Questions 1 to 3 are from the second run on 31 December: [notebook](03-gpu-tools.ipynb) and [`answers.json`](answers.json).
 Questions 4 to 6 are from the run on 15 December: [course notebook](../../02-multi-agent-media-workflows/code/04-judge-loop.ipynb).
 
 | # | Question | Saved result | Closest option | Status |
 |---|---|---|---|---|
-| 1 | Tool calls with an Endpoint | `start_endpoint`, `generate_image`, `stop_endpoint` | 3 | ✅ same in both runs |
+| 1 | Tool calls with an Endpoint | `start_endpoint`, `generate_image`, `stop_endpoint` | 3 | ✅ same in all three runs |
 | 2 | Pictures from the Job | 4 (asked for 6, refused, then 4) | 4 | ✅ proven |
-| 3 | Cost per picture | 210 s / 3600 x $2.07 / 4 = $0.0302 | $0.03 | ✅ proven |
+| 3 | Cost per picture | 213.1 s / 3600 x $2.07 / 4 = $0.0306 | $0.03 | ✅ proven |
 | 4 | `PASS` with the short brief | `PASS`, `RETRY`, `PASS` | 2 | ✅ proven |
 | 5 | Matches out of 15 | 10 | unknown | ❌ wrong brief, run again |
 | 6 | Reviews with one batch | 2 | 2 | ✅ the number holds, but the video should not exist |
@@ -44,26 +44,37 @@ The brief asks for a red bicycle **with a big bow on its handlebars**, a green l
 > [!IMPORTANT]
 > The remarks are an AI's opinion. Please look yourself.
 
-| Picture | Bow on the handlebars? |
-|---|---|
-| Endpoint | No. It is a basket with a bow pattern. |
-| Job, 1 | **Yes** |
-| Job, 2 | No bow |
-| Job, 3 | No bow |
-| Job, 4 | No bow, but a red basket |
-
-About the Endpoint picture the agent wrote: "It shows Leo's wished-for red bicycle with a big polka-dot bow on the handlebars".
-Its tool returns only the path of the file. The agent repeated its own prompt and never looked at the picture.
-
-## Time and cost of the run
-
-| Part | Endpoint | Job |
+| Picture | [First run](pictures-run1.jpg) | [Second run](pictures-run2.jpg) |
 |---|---|---|
-| Until `RUNNING` | 164.7 s | 142 s |
-| Whole time | about 6 minutes, 1 picture | 210 s, 4 pictures |
-| Cost at $2.07 per hour | about $0.21 (estimate) | $0.12 |
+| Endpoint | No bow, a basket with a bow pattern | Bow, a little below the handlebars |
+| Job, 1 | **Bow on the handlebars** | No bow |
+| Job, 2 | No bow | Big bow at the back wheel. A mark like a **signature** in the corner |
+| Job, 3 | No bow | No bow |
+| Job, 4 | No bow, a red basket | No bow |
 
-The Endpoint estimate uses the times in the file names: 322 s from the order to the saved picture, plus 41 s to stop.
+So 2 of 10 pictures have the bow where it belongs, or close to it. The mark in the corner also breaks "no text".
+
+**The agents did not notice.** Their tools return only the path of a file, so they repeat their own prompt:
+
+- First run, Endpoint: "a big polka-dot bow on the handlebars"
+  ([saved notebook](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/blob/0fade15/00-homework/hw2/03-gpu-tools.ipynb)). The picture shows a basket.
+- Second run, Job 3: "Close-up on the oversized satin bow". The picture shows a whole bicycle without a bow.
+
+> [!TIP]
+> The second Job agent also mixed sentences into its list of paths. Take the paths from the list `options`, which the code fills, never from the agent's answer.
+
+## Time and cost of the runs
+
+| Part | First run | Second run |
+|---|---|---|
+| Endpoint until `RUNNING` | 164.7 s | 154.3 s |
+| Endpoint, order to saved picture | 322 s | 363 s |
+| Endpoint, cost of 1 picture (estimate) | about $0.21 | about $0.23 |
+| Job until `RUNNING` | 142 s | 142.4 s |
+| Job, whole time for 4 pictures | 210 s | 213.1 s |
+| Job, cost of 4 pictures | $0.12 | $0.12 |
+
+The price is $2.07 per hour. The Endpoint estimate uses the times in the file names, plus 41 s to stop.
 The price is a snapshot from November. Only **Billing → Usage** shows what was really paid.
 
 ## How it works

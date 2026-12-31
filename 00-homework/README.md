@@ -573,7 +573,7 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 | [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | speech | lesson 1.4, step `greeting` |
 | [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | music | in the model list of module 1 |
 | [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | changes a picture | in the model list of module 1 |
-| [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) | text, looks at pictures | the judge of module 3, called through Token Factory |
+| [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) | text, looks at pictures | the old judge of module 3. Nebius [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) from Token Factory on 21 December 2026. Our notebook 05 uses GLM-5.3-Flash |
 
 The names come from [`models.py`](../01-consistent-media-generation-on-serverless-gpus/code/models.py) and
 [`module2.py`](../03-batch-media-generation-at-scale/code/module2.py). More links, not found in the course files:

@@ -8,6 +8,7 @@ import json
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -18,8 +19,11 @@ import factory as fa
 import orders as od
 from botocore.exceptions import ClientError
 from PIL import Image
+from pydantic_ai.exceptions import ModelHTTPError
 
+import batch_costs
 import batch_jobs
+import module2
 import spot_resume
 from module2 import LLMPrice
 
@@ -282,3 +286,46 @@ def test_jobs_that_follow_each_other_are_not_parallel():
     at = [datetime(2027, 1, 1, h, tzinfo=UTC) for h in range(4)]
     assert fa.peak([(at[0], at[1]), (at[1], at[2])]) == 1
     assert fa.peak([(at[0], at[2]), (at[1], at[3])]) == 2
+
+
+class Judge:
+    """An imitated judge that gives the verdicts in this order."""
+
+    def __init__(self, *verdicts):
+        self.verdicts = list(verdicts)
+
+    async def run(self, content):
+        verdict = self.verdicts.pop(0)
+        if isinstance(verdict, Exception):
+            raise verdict
+        return SimpleNamespace(output=SimpleNamespace(verdict=verdict, problems=["x"]))
+
+
+def busy(status):
+    return ModelHTTPError(status_code=status, model_name="judge")
+
+
+def test_a_judge_that_knows_the_answers_may_work_also_when_it_is_busy():
+    waited = []
+    asyncio.run(fa.check_judge(Judge(busy(529), "PASS", "RETRY"), od.brief, sleep=waited.append))
+    assert waited == [5]
+
+
+@pytest.mark.parametrize("says", [("PASS", "PASS"), ("RETRY", "RETRY")])
+def test_a_judge_that_always_says_the_same_may_not_work(says):
+    with pytest.raises(RuntimeError, match="The judge said"):
+        asyncio.run(fa.check_judge(Judge(*says), od.brief, sleep=lambda s: None))
+
+
+def test_another_error_of_the_judge_is_not_asked_again():
+    with pytest.raises(ModelHTTPError):
+        asyncio.run(fa.check_judge(Judge(busy(404)), od.brief, sleep=lambda s: 1 / 0))
+
+
+def test_the_new_judge_reaches_both_files_of_the_course(monkeypatch):
+    monkeypatch.setenv("NEBIUS_API_KEY", "test")
+    for module in (module2, batch_costs):
+        monkeypatch.setattr(module, "VISION_MODEL", "old")
+    judge = fa.make_judge("new/model")
+    assert (module2.VISION_MODEL, batch_costs.VISION_MODEL) == ("new/model", "new/model")
+    assert judge.model.model_name == "new/model"

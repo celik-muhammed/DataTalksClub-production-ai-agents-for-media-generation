@@ -28,14 +28,16 @@ from __future__ import annotations
 import json
 import time
 import urllib.request
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+import batch_costs
 import batch_jobs
+import module2
 from batch_costs import review_picture, write_json
 from batch_jobs import TERMINAL, SpotBatch
 from module2 import LLMPrice
@@ -51,11 +53,25 @@ from spot_resume import (
     wait_for_pictures,
 )
 
-__all__ = ["Factory", "Limits", "peak", "sheet", "spot_price", "split"]
+__all__ = ["Factory", "Limits", "check_judge", "make_judge", "peak", "sheet", "spot_price", "split"]
 
 PRICES = "https://api.nebius.cloud/billing/v1alpha1/spot-price"  # public, needs no login
 BUSY = {429, 503, 529}
-WAITS_S = (5, 10, 20, 40, 60, 60, 60)
+WAITS_S = (5, 10, 20, 40, 60, 60, 60, 60, 60)  # about 6 minutes, as in homework 2
+
+# The course's judge, google/gemma-3-27b-it, was removed from Token Factory on 21 December 2026.
+# Nebius names this model as the replacement, and in homework 2 it passed our test:
+# https://docs.tokenfactory.nebius.com/model-deprecations-december-2026
+# Old, only for information (lesson 3.3):
+# JUDGE = "google/gemma-3-27b-it"
+# JUDGE_PRICE = LLMPrice(input_per_m=0.10, output_per_m=0.30)
+JUDGE = "zai-org/GLM-5.3-Flash"
+JUDGE_PRICE = LLMPrice(input_per_m=0.15, output_per_m=0.50)  # nebius.com/models, 28 December 2026
+KNOWN = module2.MODULE2_CODE.parent / "assets" / "judge-fixtures" / "02-first-image.png"
+KNOWN_ANSWERS = {
+    "a golden telescope on a tripod in the snow": "PASS",
+    "a dog on a bicycle": "RETRY",
+}
 FIRST, REST = "group-1", "group-1-rest"
 
 type Order = dict[str, str]
@@ -124,6 +140,63 @@ def spot_price(region: str, platform: str, get: Callable[[str], dict[str, Any]] 
     return float(fits[0]["value"])
 
 
+def make_judge(model: str = JUDGE) -> Any:
+    """Return the course's judge with another model.
+
+    The instructions and the form of the answer are the course's. Its files read the name of the
+    model from a constant, so both places are set here and the files stay unchanged. The answer
+    comes through a tool call, as in lesson 2.4, because that is how this model was tested.
+    """
+    from pydantic_ai import Agent
+
+    module2.VISION_MODEL = batch_costs.VISION_MODEL = model  # the second one names saved verdicts
+    return Agent(
+        module2.judge_model(), output_type=module2.Review, instructions=module2.INSTRUCTIONS
+    )
+
+
+async def _patiently(ask: Callable[[], Awaitable[Any]], sleep: Callable[[float], None]) -> Any:
+    """Ask the judge. If it is busy, wait and ask the same judge again."""
+    from pydantic_ai.exceptions import ModelHTTPError
+
+    for wait in (*WAITS_S, None):
+        try:
+            return await ask()
+        except ModelHTTPError as error:
+            if error.status_code not in BUSY or wait is None:
+                raise
+            print(f"The judge is busy, asking again in {wait} s", flush=True)
+            sleep(wait)
+
+
+async def check_judge(
+    judge: Any,
+    brief: Callable[[Order], str],
+    *,
+    picture: Path = KNOWN,
+    answers: Mapping[str, str] = KNOWN_ANSWERS,
+    sleep: Callable[[float], None] = time.sleep,
+) -> None:
+    """Show the judge a picture with known answers, before any GPU is paid.
+
+    Raises
+    ------
+    RuntimeError
+        If a verdict is wrong. Then the judge may not decide about our pictures.
+    """
+    from pydantic_ai import BinaryContent
+
+    seen = BinaryContent(data=picture.read_bytes(), media_type="image/png")
+    for scene, right in answers.items():
+        text = brief({"wishlist": scene})
+        answer = (await _patiently(lambda text=text: judge.run([text, seen]), sleep)).output
+        if answer.verdict != right:
+            raise RuntimeError(
+                f"The judge said {answer.verdict} and not {right} for '{scene}': {answer.problems}"
+            )
+        print(f"The judge is right: {right} for '{scene}'")
+
+
 def split(orders: Sequence[Order], groups: int) -> list[list[Order]]:
     """Cut the orders into equal groups, in their order."""
     if groups < 1 or len(orders) % groups:
@@ -166,7 +239,7 @@ class Factory:
     orders : sequence of dict
         All orders.
     judge : pydantic_ai.Agent
-        The judge of the course, ``live_judge()``.
+        The judge, see `make_judge`.
     brief : callable
         Gives the text for the judge for one order.
     price : float
@@ -299,21 +372,14 @@ class Factory:
                 print(f"COULD NOT CANCEL {label}. Run: nebius ai job cancel {job}   ({error})")
 
     async def _review(self, order: Order) -> None:
-        """Judge one picture. If the judge is busy, wait and ask the same judge again."""
-        from pydantic_ai.exceptions import ModelHTTPError
-
+        """Judge one saved picture."""
         label = next(x for x, ids in self.saved().items() if order["id"] in ids)
-        for wait in (*WAITS_S, None):
-            try:
-                self.reviews[order["id"]] = await review_picture(
-                    self.batch, label, self.jobs[label], order, self.judge, brief=self.brief(order)
-                )
-                return
-            except ModelHTTPError as error:
-                if error.status_code not in BUSY or wait is None:
-                    raise
-                print(f"The judge is busy, asking again in {wait} s", flush=True)
-                self.sleep(wait)
+        self.reviews[order["id"]] = await _patiently(
+            lambda: review_picture(
+                self.batch, label, self.jobs[label], order, self.judge, brief=self.brief(order)
+            ),
+            self.sleep,
+        )
 
     async def _sample(self, orders: Sequence[Order]) -> None:
         for order in orders:
@@ -463,6 +529,8 @@ class Factory:
             "run_id": self.batch.run_id,
             "limits": self.limits.model_dump(),
             "usd_per_gpu_hour": self.price,
+            "judge": module2.VISION_MODEL,
+            "usd_per_million_judge_tokens": self.tokens.model_dump(),
             "jobs": times,
             "orders_of_each_job": {k: [o["id"] for o in v] for k, v in self.members.items()},
             "drawn_again": again,

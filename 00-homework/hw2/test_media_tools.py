@@ -38,7 +38,7 @@ class PaidMachine:
     name, fake, usd_per_hour, pause = "paid", False, 3600.0, 0.0
 
     def __init__(self, home: Path) -> None:
-        self.home, self.started, self.trouble = home, [], None
+        self.home, self.started, self.trouble, self.empty = home, [], None, False
 
     def find(self, job: str, pack: Path) -> str | None:
         return job if job in self.started else None
@@ -47,11 +47,15 @@ class PaidMachine:
         if self.trouble:
             raise CloudError(self.trouble)
         self.started.append(job)
+        if self.empty:
+            return job
         make = lambda task, plot: json.dumps(task).encode()  # noqa: E731
         worker.work(json.loads(pack.read_text()), store, lambda: make, fake=False)
         return job
 
     def look(self, job_id: str) -> JobInfo:
+        if self.empty:
+            return JobInfo("stopped", 0.0, "error", "NotEnoughResources: no machine is free")
         return JobInfo("done", 1.0)
 
     def stop(self, job_id: str) -> None: ...
@@ -138,6 +142,53 @@ def test_a_broken_cloud_reaches_the_person_and_the_wave_goes_on_later(engine, pa
     assert tools.spent() == 1.0
 
 
+def test_no_free_machine_stops_the_call_and_the_next_start_tries_again(engine, paid):
+    paid.empty = True
+    tools = make(engine, paid)
+    answer = tools.make_pictures([SVM], "one")
+    assert (answer["state"], answer["ready"]) == ("incomplete", 0)
+    assert "NotEnoughResources" in answer["why"]
+    assert tools.make_pictures([SVM], "the agent insists")["state"] == "refused"
+    assert len(paid.started) == 1
+    paid.empty = False  # a person has looked and starts the notebook again
+    assert make(engine, paid).make_pictures([SVM], "again")["state"] == "ready"
+    assert len(paid.started) == 2
+
+
+def test_an_empty_job_that_was_left_open_leaves_room_for_one_more(engine, paid):
+    """The night of 31 December: job 1 found no machine, job 2 was open when we stopped."""
+    paid.empty = True
+    make(engine, paid).make_pictures([SVM], "job 1")
+    tools = make(engine, paid)
+    look, paid.look = paid.look, lambda job: (_ for _ in ()).throw(CloudError("cut"))
+    with pytest.raises(CloudError):
+        tools.make_pictures([SVM], "job 2")
+    paid.look = look
+    after = make(engine, paid)
+    start = paid.start
+
+    def now_there_is_one(*order):
+        paid.empty = False
+        return start(*order)
+
+    paid.start = now_there_is_one
+    assert after.make_pictures([SVM], "job 2 ends empty, job 3 works")["state"] == "ready"
+    assert len(paid.started) == 3
+
+
+def test_empty_jobs_have_an_end(engine, paid):
+    paid.empty = True
+    for _ in range(4):
+        make(engine, paid, max_empty_jobs=2).make_pictures([SVM], "again")
+    assert len(paid.started) == 2
+
+
+def test_the_progress_can_be_read_while_a_notebook_runs(engine):
+    tools = make(engine)
+    tools.make_pictures([SVM], "x")
+    assert "4 files to make" in tools.progress_file.read_text()
+
+
 def test_an_open_wave_is_finished_before_another_one_begins(engine, paid):
     tools = make(engine, paid)
     paid.trouble = "the connection was cut"
@@ -191,7 +242,8 @@ def test_the_price_is_named_before_and_is_zero_for_what_is_there(engine, paid):
 @pytest.mark.parametrize(
     "policy",
     [{"ideas": ()}, {"ideas": (SVM, SVM)}, {"ideas": ("no.such",)}, {"limit_usd": -1},
-     {"limit_usd": float("nan")}, {"max_ideas_per_wave": 0}, {"project": "../x"},
+     {"limit_usd": float("nan")}, {"max_ideas_per_wave": 0}, {"max_empty_jobs": 0},
+     {"project": "../x"},
      {"project": "a" * 13}, {"ways": ("magic",)}],
 )  # fmt: skip
 def test_wrong_limits_stop_before_an_agent_runs(engine, policy):

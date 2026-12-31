@@ -64,6 +64,9 @@ class Policy:
         learn-media, so the pilot takes these pictures over and does not pay again.
     ways : tuple of str, default=("words", "plot")
         ``"words"`` gives the model only the prompt, ``"plot"`` also the exact plot.
+    max_empty_jobs : int, default=6
+        After so many jobs in a row without a new picture, a wave starts no more jobs.
+        One call never starts another job after an empty one: a person looks first.
     project : str, default="hw2"
         The beginning of the name of every wave. The limit counts per project.
     changes : dict, optional
@@ -78,6 +81,7 @@ class Policy:
     ideas: tuple[str, ...]
     limit_usd: float
     max_ideas_per_wave: int = 5
+    max_empty_jobs: int = 6
     seeds: tuple[int, ...] = (101, 102)
     ways: tuple[str, ...] = ("words", "plot")
     project: str = "hw2"
@@ -90,6 +94,8 @@ class Policy:
             raise ValueError("limit_usd: give 0 or more.")
         if self.max_ideas_per_wave < 1:
             raise ValueError("max_ideas_per_wave: give 1 or more.")
+        if not 1 <= self.max_empty_jobs <= 10:  # the engine takes no more than 10
+            raise ValueError("max_empty_jobs: give 1 to 10.")
         # The name of a wave is "<project>-[dry-]<8 signs>", and the engine takes 32 signs.
         name = self.project
         if not (name.isascii() and name.isalnum() and name.islower() and name[0].isalpha()):
@@ -142,7 +148,8 @@ class MediaTools:
     machine : callable, optional
         Returns the machine for a wave. Only tests need it.
     say : callable, default=print
-        Gets a line for each step of a job.
+        Gets a line for each step of a job. The lines also go into ``progress_file``,
+        because a notebook that runs in the background shows nothing before its end.
 
     Raises
     ------
@@ -160,12 +167,14 @@ class MediaTools:
         machine: Callable[[Path, settings.Settings], Machine] | None = None,
         say: Callable[[str], None] = print,
     ) -> None:
-        self.engine, self.policy, self.dry, self.say = Path(engine), policy, dry, say
+        self.engine, self.policy, self.dry, self._print = Path(engine), policy, dry, say
+        self._look_first = ""  # why a person must look before another job starts
         self._topic = self.engine / "topics" / topic
         self._runs = self.engine / "runs"
         self._machine = machine or self._usual_machine
         self._prefix = f"{policy.project}-dry-" if dry else f"{policy.project}-"
         self.log_file = self._runs / f"{self._prefix}agent.jsonl"
+        self.progress_file = self._runs / f"{self._prefix}progress.txt"
         self._store = Store(self.engine / "store", accept_fake=dry)
 
         # All ideas are planned once, here. So a wrong idea stops us before an agent runs.
@@ -224,6 +233,9 @@ class MediaTools:
             raise self._back("make_pictures", asked, f"Ask for at most {most} ideas in one wave.")
         if not reason.strip():
             raise self._back("make_pictures", asked, "Say in one sentence why you start this wave.")
+        if self._look_first:
+            why = f"A person must look first: {self._look_first}"
+            return self._log("make_pictures", asked, {"state": "refused", "why": why})
         try:
             with self._alone(), self._list_of(ideas) as path:
                 topic = Topic(self._topic, path)
@@ -231,7 +243,8 @@ class MediaTools:
                 self._no_other_is_open(name, asked)
                 # The engine counts one run. The other waves are taken off its limit first.
                 left = max(0.0, self.policy.limit_usd - self.spent(without=name))
-                values = self._settings(topic, left)
+                tries = self._tries(Book(self._runs / name / "jobs"))
+                values = self._settings(topic, left, tries)
                 this = run.open_run(name, topic, values, self._runs, self._store)
                 missing = sum(self._store.receipt(t.name) is None for t in this.plan.tasks)
                 paid = this.book.spent()
@@ -256,7 +269,7 @@ class MediaTools:
             "note": NOT_SEEN,
         }
         if this.stopped_because:
-            answer["why"] = this.stopped_because
+            answer["why"] = self._look_first = this.stopped_because
         return self._log("make_pictures", asked, answer)
 
     # For the notebook, not for the agent ------------------------------------------------
@@ -319,8 +332,31 @@ class MediaTools:
 
     # Inside -----------------------------------------------------------------------------
 
-    def _settings(self, topic: Topic, limit: float) -> settings.Settings:
+    def say(self, text: str) -> None:
+        """Show a line, and add it with its time to the progress file."""
+        self._print(text)
+        self._runs.mkdir(parents=True, exist_ok=True)
+        with self.progress_file.open("a", encoding="utf-8") as file:
+            file.write(f"{datetime.now().astimezone():%H:%M:%S} {text}\n")
+
+    def _tries(self, book: Book) -> int:
+        """Allow one more job than the empty ones so far, open ones counted as empty.
+
+        The engine alone would start a second job right after an empty one. When no machine
+        is free, that is another half hour of waiting, and nobody has seen the reason.
+        """
+        opened = len(book.open())
+        empty = 0
+        for entry in reversed([e for e in book.all() if e["state"] == "ended"]):
+            if entry["made"]:
+                break
+            empty += 1
+        failed = max((len(why) for why in book.failures().values()), default=0)
+        return min(max(empty, failed) + opened + 1, self.policy.max_empty_jobs)
+
+    def _settings(self, topic: Topic, limit: float, tries: int = 1) -> settings.Settings:
         own = {
+            "tries": tries,
             "limit_usd": limit,
             "seeds": list(self.policy.seeds),
             "ways": list(self.policy.ways),

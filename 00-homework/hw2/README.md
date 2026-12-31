@@ -151,8 +151,8 @@ The homework is the exercise. The same steps, used for real pictures about machi
 
 | File | What it does | State |
 |---|---|---|
-| [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | tested with an imitated cloud, not yet run for real |
-| [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 27 tests in [`test_media_tools.py`](test_media_tools.py) |
+| [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | dry run done on 31 December. The first real job found no free L40S and cost $0 |
+| [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 32 tests in [`test_media_tools.py`](test_media_tools.py) |
 | `04-judge-loop-project.ipynb` | a person labels first, then a judge | planned |
 
 ### The process
@@ -202,6 +202,13 @@ uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" 
 HW2_REAL=yes uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
   python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
 ```
+
+**No machine free?** Then the job waits for about 30 minutes, ends with `NotEnoughResources` and costs nothing. The notebook
+stops and says so. Put `HW2_GPU=h100-spot` before the same command to use an H100 spot machine: about $0.25 (an estimate from
+the price of November). A spot price has no upper limit, so look at the
+[price of today](https://docs.nebius.com/signup-billing/spot-prices) first.
+
+**What is it doing?** In a second terminal: `tail -f out/learn-media/runs/hw2-progress.txt`
 
 > [!IMPORTANT]
 > Keep the folder `out/learn-media`. Its `store/` and `runs/` hold the pictures, the receipts and the money that is spent.

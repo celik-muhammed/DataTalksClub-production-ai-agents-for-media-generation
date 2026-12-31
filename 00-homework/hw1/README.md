@@ -33,7 +33,40 @@ From [`answers.json`](runs/20261222T185953Z/answers.json) of the last run.
 > [!NOTE]
 > The form accepts any honest answer about your own run. A full score says that the form is complete, not that the pictures are good.
 
+## Run it again
+
+The new version of the [notebook](hw1-gpu-media-worker.ipynb) (1 January 2027) orders the GPU, measures, and deletes the GPU by itself.
+It has not run on a real GPU yet, so every number on this page is still from 22 December.
+
+```bash
+uv run --extra notebooks \
+  python -m nbconvert --to notebook --execute --inplace 00-homework/hw1/hw1-gpu-media-worker.ipynb
+```
+
+| What | Before | Now |
+|---|---|---|
+| Start of the clock | a person pressed two buttons | the same code orders the GPU and starts the clock |
+| Endpoint | created and stopped by hand | created by code, deleted also after an error |
+| Address and token | copied into `code/.env` | not needed, the code gets them |
+| GPU | typed by hand | exactly the machine that the code orders |
+| Prompts, seed, settings | | unchanged, so the notebook can compare the pictures with 22 December |
+
+**What is it doing?** The console shows the Endpoint `hw1-sana-...` under Serverless, Endpoints. In a second terminal:
+
+```bash
+watch -n 10 nebius ai endpoint list
+```
+
+- **No L40S is free:** the notebook gives up after 20 minutes and deletes the order. Try again later, or use an H100 with
+  today's spot price from [Nebius prices](https://nebius.com/prices): put `HW1_GPU=h100 HW1_PRICE=<price>` before the command.
+- **The computer was closed during the run:** the Endpoint can stay and cost money. Check with `nebius ai endpoint list`, and
+  delete it with `nebius ai endpoint delete --id <id>`.
+
+The code is in [`gpu_run.py`](gpu_run.py), with 11 tests in [`test_gpu_run.py`](test_gpu_run.py).
+
 ## How it works
+
+The picture shows the runs of 22 December.
 
 ```mermaid
 flowchart LR
@@ -137,7 +170,7 @@ The answer to question 7 stays about $0.0004. For ten pictures the real cost is 
 ## Still open
 
 - [ ] Check that the Endpoint is stopped or deleted.
-- [ ] Measure one real start: run the clock cell, then press **Start** at once.
+- [ ] Measure one real start: run the new notebook once.
 - [ ] Optional: compare with a paid API. The [module page](../../01-consistent-media-generation-on-serverless-gpus/README.md#homework-1-gpu-media-worker)
       asks for this, but the form does not. Sources and formula: lesson 05, `N = ceil(F / (p - c))`, where `p` is the API price per picture.
 - [ ] `metrics.json` has no exact model version and no driver version, so another machine may give other pictures.

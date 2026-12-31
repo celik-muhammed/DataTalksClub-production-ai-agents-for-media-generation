@@ -46,7 +46,7 @@ The form closed on 22 December, so these answers are practice. They come from `s
 | [`03-batch-costs.ipynb`](03-batch-costs.ipynb) | the course: how many orders per Job? | free | ✅ recorded example |
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ⏳ next |
-| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 22 tests in [`test_factory.py`](test_factory.py) |
+| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 26 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 7 tests in [`test_orders.py`](test_orders.py) |
 
 ## What the course notebooks showed
@@ -133,8 +133,9 @@ git push origin homework
 
 | Problem | Repair | Checked how |
 |---|---|---|
-| `google/gemma-3-27b-it is unavailable on this account`. Nebius [removed the model](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) on 21 December 2026 | Our notebook uses `zai-org/GLM-5.3-Flash`. The old name stays as a comment, and the files of the course are unchanged | tests with an imitated judge, the first real call is the free check |
+| `google/gemma-3-27b-it is unavailable on this account`. Nebius [removed the model](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) on 21 December 2026 | Our notebook uses `zai-org/GLM-5.3-Flash`. The old name stays as a comment, and the files of the course are unchanged | the real model gave two right answers on 1 January 2027 |
 | A judge could be wrong, and we would see it only after the first paid Job | The judge must first give two right answers about a known picture | same tests |
+| The public price page refused our program: `HTTP Error 403: Forbidden` | The program says its name now. If the page still refuses, the Nebius CLI reads the same prices | tests with an imitated page and CLI, the next free check shows it |
 | A busy judge (error 529) would stop the run | The same judge is asked again, for up to about 6 minutes | same tests |
 
 > [!NOTE]
@@ -151,7 +152,8 @@ git push origin homework
 
 ## Still open
 
-- [ ] The free check with the new judge.
+- [x] The new judge answers right.
+- [ ] The free check reads the price.
 - [ ] The real run, then the four answers above.
 - [ ] Look at the judged pictures: is the judge right?
 - [ ] A short text for a post.

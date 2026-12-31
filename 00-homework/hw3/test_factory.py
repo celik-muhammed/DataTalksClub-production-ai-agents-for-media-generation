@@ -9,6 +9,7 @@ import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.error import HTTPError
 
 import pytest
 
@@ -268,18 +269,47 @@ def price(region="eu-north1", platform="gpu-h100-sxm", value="2.07", unit="GPU h
     return {"region": region, "computeInstance": {"platform": platform}, "price": cost}
 
 
+GPU = ("eu-north1", "gpu-h100-sxm")
+
+
 def test_the_price_is_read_from_all_pages():
     pages = {
         False: {"items": [price(region="eu-north2", value="9")], "nextPageToken": "x"},
         True: {"items": [price(), price(platform="gpu-h200-sxm", value="8")]},
     }
-    assert fa.spot_price("eu-north1", "gpu-h100-sxm", lambda url: pages["pageToken" in url]) == 2.07
+    items = fa.prices_from_page(lambda url: pages["pageToken" in url])
+    assert len(items) == 3
+    assert fa.spot_price(*GPU, [lambda: items]) == 2.07
 
 
-@pytest.mark.parametrize("items", [[], [price(), price()], [price(unit="month")]])
+@pytest.mark.parametrize("snake", [False, True])
+def test_the_cli_helps_when_the_page_refuses(monkeypatch, snake):
+    def refuse():
+        raise HTTPError("url", 403, "Forbidden", None, None)
+
+    items = [fa._snake(price()) if snake else price()]
+    monkeypatch.setattr(batch_jobs, "cli", lambda *args: json.dumps({"items": items}))
+    assert fa.spot_price(*GPU, [refuse, fa.prices_from_cli]) == 2.07
+
+
+@pytest.mark.parametrize(
+    "items", [[], [price(), price()], [price(unit="month")], [{"region": GPU[0]}]]
+)
 def test_an_unclear_price_is_an_error(items):
-    with pytest.raises(LookupError):
-        fa.spot_price("eu-north1", "gpu-h100-sxm", lambda url: {"items": items})
+    with pytest.raises(LookupError, match="HW3_PRICE"):
+        fa.spot_price(*GPU, [lambda: items])
+
+
+def test_the_page_learns_which_program_asks(monkeypatch):
+    asked = []
+
+    def urlopen(request, timeout):
+        asked.append(request.get_header("User-agent"))
+        return io.BytesIO(b"{}")
+
+    monkeypatch.setattr(fa.urllib.request, "urlopen", urlopen)
+    assert fa.prices_from_page() == []
+    assert asked == ["hw3-factory/1.0"]
 
 
 def test_jobs_that_follow_each_other_are_not_parallel():

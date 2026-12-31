@@ -26,6 +26,7 @@ test_factory.py : The tests, with an imitated cloud.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.request
 from collections.abc import Awaitable, Callable, Mapping, Sequence
@@ -53,7 +54,18 @@ from spot_resume import (
     wait_for_pictures,
 )
 
-__all__ = ["Factory", "Limits", "check_judge", "make_judge", "peak", "sheet", "spot_price", "split"]
+__all__ = [
+    "Factory",
+    "Limits",
+    "check_judge",
+    "make_judge",
+    "peak",
+    "sheet",
+    "prices_from_cli",
+    "prices_from_page",
+    "spot_price",
+    "split",
+]
 
 PRICES = "https://api.nebius.cloud/billing/v1alpha1/spot-price"  # public, needs no login
 BUSY = {429, 503, 529}
@@ -109,35 +121,72 @@ class Limits(BaseModel):
     extra_rounds: int = Field(1, ge=0)
 
 
+def _snake(data: Any) -> Any:
+    """Write all keys as ``unit_title``. The page writes ``unitTitle`` and the CLI may not."""
+    if isinstance(data, dict):
+        return {re.sub(r"(?<!^)(?=[A-Z])", "_", k).lower(): _snake(v) for k, v in data.items()}
+    return [_snake(item) for item in data] if isinstance(data, list) else data
+
+
 def _get(url: str) -> dict[str, Any]:
-    with urllib.request.urlopen(url, timeout=30) as answer:
+    # The page answered 403 to a request that did not name its program.
+    request = urllib.request.Request(url, headers={"User-Agent": "hw3-factory/1.0"})
+    with urllib.request.urlopen(request, timeout=30) as answer:
         return json.load(answer)
 
 
-def spot_price(region: str, platform: str, get: Callable[[str], dict[str, Any]] = _get) -> float:
+def prices_from_page(get: Callable[[str], dict[str, Any]] = _get) -> list[dict[str, Any]]:
+    """Read all spot prices from the public page of Nebius."""
+    items, token = [], ""
+    while True:
+        page = get(f"{PRICES}?pageSize=100" + (f"&pageToken={token}" if token else ""))
+        items += page.get("items", [])
+        token = page.get("nextPageToken")
+        if not token:
+            return items
+
+
+def prices_from_cli() -> list[dict[str, Any]]:
+    """Read the same prices with the Nebius CLI and its login."""
+    command = ("billing", "v1alpha1", "spot-price", "list", "--all", "--format", "json")
+    return json.loads(batch_jobs.cli(*command))["items"]
+
+
+def spot_price(
+    region: str,
+    platform: str,
+    sources: Sequence[Callable[[], list[dict[str, Any]]]] = (prices_from_page, prices_from_cli),
+) -> float:
     """Read today's spot price for one GPU hour in US dollars.
+
+    The sources are asked in their order, until one of them names exactly one price.
+    Both ways are from https://docs.nebius.com/signup-billing/spot-prices.
 
     Raises
     ------
     LookupError
-        If Nebius names no price, or more than one, for this GPU in this region.
+        If no source names exactly one price for this GPU in this region.
     """
-    found, token = [], ""
-    while True:
-        page = get(f"{PRICES}?pageSize=100" + (f"&pageToken={token}" if token else ""))
-        found += [
-            item["price"]
-            for item in page.get("items", [])
-            if item.get("region") == region
-            and item.get("computeInstance", {}).get("platform") == platform
-        ]
-        token = page.get("nextPageToken")
-        if not token:
-            break
-    fits = [p for p in found if p["currency"].lower() == "usd" and p["unitTitle"] == "GPU hour"]
-    if len(fits) != 1:
-        raise LookupError(f"{len(fits)} prices for {platform} in {region}: {found}")
-    return float(fits[0]["value"])
+    problems = []
+    for source in sources:
+        try:
+            fits = [
+                item["price"]
+                for item in _snake(source())
+                if item.get("region") == region
+                and (item.get("compute_instance") or {}).get("platform") == platform
+                and item["price"]["currency"].lower() == "usd"
+                and item["price"]["unit_title"] == "GPU hour"
+            ]
+            if len(fits) == 1:
+                return float(fits[0]["value"])
+            problems.append(f"{source.__name__}: {len(fits)} prices")
+        except (OSError, RuntimeError, ValueError, LookupError, TypeError, AttributeError) as error:
+            problems.append(f"{source.__name__}: {type(error).__name__} {error}")
+    raise LookupError(
+        f"No clear price for {platform} in {region} ({'; '.join(problems)}). Look at "
+        "https://nebius.com/spot-prices and put HW3_PRICE=<price> before the command."
+    )
 
 
 def make_judge(model: str = JUDGE) -> Any:

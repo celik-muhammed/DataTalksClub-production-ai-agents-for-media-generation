@@ -38,7 +38,7 @@ from matplotlib.figure import Figure
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, BinaryContent, ModelRetry
 from pydantic_ai.exceptions import ModelAPIError, UnexpectedModelBehavior
-from scipy.cluster.hierarchy import fcluster, linkage
+from sklearn.cluster import DBSCAN
 from sklearn.svm import SVC
 
 __all__ = [
@@ -179,8 +179,8 @@ APART = 1.2  # dots with a larger gap than this look like two groups
 
 def _clusters(points: np.ndarray, least: int = 1) -> int:
     """Count the groups of at least ``least`` dots; a chain of small gaps joins a group."""
-    names = fcluster(linkage(points, "single"), APART, "distance")
-    return int((np.bincount(names)[1:] >= least).sum())
+    names = DBSCAN(eps=APART, min_samples=1).fit_predict(points)
+    return int((np.bincount(names) >= least).sum())
 
 
 def _left(normal: np.ndarray) -> np.ndarray:

@@ -145,17 +145,67 @@ flowchart TD
 6. **"No result" can be the right result.** In question 6 the agent stopped, made no video and said why.
 7. **Starting costs more than drawing.** Four pictures in one Job were cheaper than one picture from an Endpoint.
 
-## Ideas for our own project
+## Our own project
 
-These are suggestions, not decisions yet.
+The homework is the exercise. The same steps, used for real pictures about machine learning, stand in their own files:
 
-1. Jobs with several pictures instead of an Endpoint for each one.
-2. Limits on pictures, Jobs and money in the code, and saved in a file, so a restart does not forget them.
-3. Count the cost per **accepted** picture. If 1 of 4 is accepted, it costs $0.12 and not $0.03.
-4. Code adds the general rules (no text, no logos) to every brief. Each topic adds its own yes or no questions.
-5. Save the exact brief with every verdict. Then a mix-up like the one in question 5 is easy to see.
-6. A person labels some of our own pictures before the judge decides alone.
-7. No accepted picture means: stop, save the reasons and ask. Never take the "least bad" one.
+| File | What it does | State |
+|---|---|---|
+| [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | tested with an imitated cloud, not yet run for real |
+| [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 27 tests in [`test_media_tools.py`](test_media_tools.py) |
+| `04-judge-loop-project.ipynb` | a person labels first, then a judge | planned |
+
+### The process
+
+```mermaid
+flowchart LR
+    F["1. Facts<br/>computed, with source"] --> W["2. Wave<br/>agent, limit, job"]
+    W --> L["3. Labels<br/>by a person"]
+    L --> J["4. Judge<br/>measured against the labels"]
+    J --> D{"5. All questions<br/>right?"}
+    D -->|yes| R["Record with receipt"]
+    D -->|"no, tries left"| W
+    D -->|"no, none left"| X["Exact plot by code"]
+```
+
+| Lesson of the homework | What our project does |
+|---|---|
+| The agent praised a bow that was not there | The agent never describes a picture. The report comes from receipts |
+| A limit in the code held, a limit in the prompt did not | One limit for all waves together, saved in files, open jobs counted with their worst case |
+| Starting costs more than drawing | One job for many ideas. A finished picture is never made again |
+| An old brief gave a clean number for the wrong question | Prompt, plot, seed and model give a picture its name, so a change gives a new name |
+| The judge knows only the brief | Each idea has its own yes or no questions, and one right answer must be "no" |
+| 15 of 15 on three pictures proves little | A person labels first, without knowing how the picture was made |
+
+**Why not Sana as in the homework?** learn-media already has an engine with jobs, limits and receipts, and it uses FLUX.2 klein.
+A second engine would repeat all of that. This way we also compare "words alone" with "words and exact plot", which is the
+question of the research project, and the pilot of learn-media can take these pictures over.
+
+### Run it
+
+learn-media is a private repository, so clone it once, on your computer, in the main folder of this repository. `out/` is ignored by git:
+
+```bash
+git clone --branch claude/nebius-pilot https://github.com/celik-muhammed/learn-media out/learn-media
+```
+
+**Dry run.** No GPU, no money, only some calls to the language model:
+
+```bash
+uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
+  jupyter nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
+```
+
+**Real run.** About $0.18 (an estimate), never more than $1.56 for its one job:
+
+```bash
+HW2_REAL=yes uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
+  jupyter nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
+```
+
+> [!IMPORTANT]
+> Keep the folder `out/learn-media`. Its `store/` and `runs/` hold the pictures, the receipts and the money that is spent.
+> Without `runs/` the limit begins again at zero.
 
 ## What was repaired
 

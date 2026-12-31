@@ -153,9 +153,9 @@ The homework is the exercise. The same steps, used for real pictures about machi
 |---|---|---|
 | [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | ✅ real run on 31 December: 4 pictures, one job, about $0.30 (estimate) |
 | [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 33 tests in [`test_media_tools.py`](test_media_tools.py) |
-| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | ✅ real run on 31 December. Decision: picture `e56e0b` is accepted |
+| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | real run on 31 December with four questions: picture `e56e0b` is accepted. **Run it once more**, now with five questions |
 | [`judge_tools.py`](judge_tools.py) | test pictures with known answers, the judge, the decision | 28 tests in [`test_judge_tools.py`](test_judge_tools.py) |
-| [`labels-svm.json`](labels-svm.json) | the answers of the person | proposed by an AI, confirmed by the owner. For the study a person has to answer first |
+| [`labels-svm.json`](labels-svm.json) | the answers of the person | proposed by an AI, confirmed by the owner (answer 5 not yet). For the study a person has to answer first |
 
 ### The process
 
@@ -222,7 +222,7 @@ It refuses to close a job that the cloud still knows.
 
 **What is it doing?** In a second terminal: `tail -f out/learn-media/runs/hw2-progress.txt`
 
-**Notebook 04, the judge.** No GPU, about 28 calls to language models. First write your answers into `labels-svm.json`,
+**Notebook 04, the judge.** No GPU, about 30 calls to language models. First write your answers into `labels-svm.json`,
 because the judge's answers about our pictures stay hidden until then:
 
 ```bash
@@ -248,7 +248,7 @@ uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" 
 |---|---|
 | Only `GLM-5.3-Flash` may judge: 29 of 31 test answers right. `Nemotron-3.5-Super-VL` had 26 and refused a right picture | The test finds differences that three pictures did not show |
 | GLM said "exactly 2 rings" for the picture with three | It refused that picture only because of a second, also wrong, answer. So counting is its weak side |
-| Picture `ce435b` got `PASS` three times, but it has an extra group of dots | Our four questions do not ask about extra dots. A fifth question is needed |
+| Picture `ce435b` got `PASS` three times, but it has an extra group of dots | Our four questions did not ask about extra dots. Now there is a fifth question, and a test picture with an extra group. It is not yet tried with the real judge |
 | One call gave no answer, and our code counted that as a mistake of the picture | Repaired: it stays `OPEN`, and only this answer is asked again |
 
 > [!NOTE]

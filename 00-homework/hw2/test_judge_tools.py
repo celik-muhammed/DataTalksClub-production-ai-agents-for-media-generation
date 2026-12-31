@@ -23,8 +23,14 @@ from pydantic_ai.exceptions import ModelHTTPError  # noqa: E402
 from pydantic_ai.messages import ModelResponse, ToolCallPart  # noqa: E402
 from pydantic_ai.models.function import FunctionModel  # noqa: E402
 
-ASK = ["Is it separated?", "Two dashed lines?", "Dots in the street?", "Two rings?"]
-EXPECTED = (True, True, False, True)
+ASK = [
+    "Is it separated?",
+    "Two dashed lines?",
+    "Dots in the street?",
+    "Two rings?",
+    jt.SVM_EXTRA_QUESTION,
+]
+EXPECTED = (True, True, False, True, False)
 
 
 @pytest.fixture(scope="module")
@@ -52,7 +58,7 @@ def judge(tmp_path, reply, name="a/model"):
 
 
 def right(*_):
-    return [(1, "yes"), (2, "yes"), (3, "no"), (4, "yes")]
+    return [(1, "yes"), (2, "yes"), (3, "no"), (4, "yes"), (5, "no")]
 
 
 def look(made, png=b"png", turn=0):
@@ -63,12 +69,13 @@ def test_each_control_has_the_mistake_that_its_name_says(controls):
     assert {c.name: c.answers for c in controls} == {
         "right-1": EXPECTED,
         "right-2": EXPECTED,
-        "line-joins-the-groups": (False, True, True, True),
-        "line-in-the-wrong-place": (False, True, True, True),
-        "one-dashed-line": (True, False, None, True),
-        "dot-in-the-street": (True, True, True, True),
-        "three-rings": (True, True, False, False),
-        "one-ring": (True, True, False, False),
+        "line-joins-the-groups": (False, True, True, True, False),
+        "line-in-the-wrong-place": (False, True, True, True, False),
+        "one-dashed-line": (True, False, None, True, False),
+        "dot-in-the-street": (True, True, True, True, False),
+        "three-rings": (True, True, False, False, False),
+        "one-ring": (True, True, False, False, False),
+        "extra-group": (True, True, False, True, True),
     }
 
 
@@ -80,7 +87,7 @@ def test_the_controls_are_always_the_same_and_all_different(controls):
 
 def test_the_judge_sees_questions_but_never_the_right_answers(tmp_path):
     made, calls = judge(tmp_path, right)
-    assert look(made)["answers"] == ["yes", "yes", "no", "yes"]
+    assert look(made)["answers"] == ["yes", "yes", "no", "yes", "no"]
     text = calls[0][0].parts[0].content[0]
     assert text == "\n".join(f"{n}. {q}" for n, q in enumerate(ASK, 1))
 
@@ -99,7 +106,7 @@ def test_the_same_question_is_asked_once_also_after_a_restart(tmp_path):
 def test_a_changed_question_is_asked_again(tmp_path):
     made, calls = judge(tmp_path, right)
     look(made)
-    asyncio.run(made.look(b"png", [*ASK[:3], "Three rings?"]))
+    asyncio.run(made.look(b"png", [*ASK[:4], "Three rings?"]))
     assert len(calls) == 2
 
 
@@ -119,7 +126,7 @@ def test_a_model_that_is_gone_gives_an_error_that_is_not_remembered(tmp_path):
 
 def test_an_incomplete_answer_is_sent_back(tmp_path):
     made, calls = judge(tmp_path, lambda n, _: right()[:3] if n == 1 else right())
-    assert len(look(made)["answers"]) == 4
+    assert len(look(made)["answers"]) == 5
     assert len(calls) == 2
 
 
@@ -136,9 +143,9 @@ def test_calls_that_run_together_lose_nothing(tmp_path):
 @pytest.mark.parametrize(
     ("answers", "result"),
     [
-        (["yes", "yes", "no", "yes"], "PASS"),
-        (["yes", "yes", "yes", "yes"], "RETRY"),
-        (["yes", "yes", "no", "unsure"], "RETRY"),
+        (["yes", "yes", "no", "yes", "no"], "PASS"),
+        (["yes", "yes", "no", "yes", "yes"], "RETRY"),
+        (["yes", "yes", "no", "yes", "unsure"], "RETRY"),
     ],
 )
 def test_code_gives_the_verdict(answers, result):
@@ -146,7 +153,7 @@ def test_code_gives_the_verdict(answers, result):
 
 
 def test_no_answer_is_not_a_mistake_of_the_picture():
-    good, bad = {"answers": ["yes", "yes", "no", "yes"]}, {"answers": ["no"] * 4}
+    good, bad = {"answers": ["yes", "yes", "no", "yes", "no"]}, {"answers": ["no"] * 5}
     gone = {"error": "busy"}
     assert jt.final_verdict([good, good], EXPECTED) == "PASS"
     assert jt.final_verdict([good, gone], EXPECTED) == "OPEN"
@@ -169,11 +176,13 @@ def test_lazy_judges_fail_the_controls(controls):
 
     best = jt.score(controls, looks(controls, perfect), EXPECTED)
     assert (best["false_pass"], best["false_retry"]) == (0, 0)
-    assert best["right_answers"] == best["all_answers"] == 31  # one question makes no sense
+    assert best["right_answers"] == best["all_answers"] == 44  # one question makes no sense
 
-    blind = jt.score(controls, looks(controls, lambda c: ["yes", "yes", "no", "yes"]), EXPECTED)
-    assert blind["false_pass"] == 6
-    always_yes = jt.score(controls, looks(controls, lambda c: ["yes"] * 4), EXPECTED)
+    blind = jt.score(
+        controls, looks(controls, lambda c: ["yes", "yes", "no", "yes", "no"]), EXPECTED
+    )
+    assert blind["false_pass"] == 7
+    always_yes = jt.score(controls, looks(controls, lambda c: ["yes"] * 5), EXPECTED)
     assert always_yes["false_retry"] == 2
 
 

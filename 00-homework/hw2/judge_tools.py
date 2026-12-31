@@ -38,6 +38,7 @@ from matplotlib.figure import Figure
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, BinaryContent, ModelRetry
 from pydantic_ai.exceptions import ModelAPIError, UnexpectedModelBehavior
+from scipy.cluster.hierarchy import fcluster, linkage
 from sklearn.svm import SVC
 
 __all__ = [
@@ -46,6 +47,7 @@ __all__ = [
     "best_model",
     "final_verdict",
     "next_step",
+    "SVM_EXTRA_QUESTION",
     "read_labels",
     "score",
     "svm_controls",
@@ -58,6 +60,13 @@ Answer only from what is visible in this picture, not from what such a picture u
 For each question, first write in one short sentence what you see, then answer yes or no.
 If it cannot be seen clearly, answer unsure. The right answer can be yes or no.
 """.strip()
+
+# The four questions of learn-media do not see dots that a model has made up. On 31 December
+# a picture with such dots passed three times. The right answer is "no".
+SVM_EXTRA_QUESTION = (
+    "Besides the one group of blue dots and the one group of green dots, "
+    "is there another separate group of three or more dots?"
+)
 
 BUSY = {429, 503, 529}
 WAITS_S = (5, 10, 20, 40, 60, 60, 60, 60, 60)  # about 6 minutes, as in 04-judge-loop.ipynb
@@ -87,6 +96,7 @@ CHANGES: dict[str, dict[str, Any]] = {
     "dot-in-the-street": {"intruder": True},
     "three-rings": {"rings": 3},
     "one-ring": {"rings": 1},
+    "extra-group": {"extra": True},
 }
 
 
@@ -101,7 +111,8 @@ def svm_controls(changes: Mapping[str, dict[str, Any]] = CHANGES) -> list[Contro
     Returns
     -------
     list of Control
-        The answers belong to the four questions of the idea, in their order.
+        The answers belong to the four questions of the idea, in their order, and to
+        ``SVM_EXTRA_QUESTION`` after them.
     """
     return [Control(name, *_street(**change)) for name, change in changes.items()]
 
@@ -114,8 +125,9 @@ def _street(
     edges: tuple[int, ...] = (-1, 1),
     intruder: bool = False,
     rings: int = 2,
+    extra: bool = False,
 ) -> tuple[bytes, tuple[bool | None, ...]]:
-    """Draw one street, and answer the four questions from the numbers of the drawing."""
+    """Draw one street, and answer the five questions from the numbers of the drawing."""
     points, groups, model = _groups(seed)
     normal, offset = model.coef_[0], model.intercept_[0]
     half = 1 / np.linalg.norm(normal)  # half of the width of the street
@@ -125,6 +137,10 @@ def _street(
     if intruder:
         points = np.vstack([points, foot + 0.45 * half * normal + 0.8 * _left(normal)])
         groups = np.append(groups, 1)
+    if extra:  # smaller, like those that the picture model made up
+        spots = 0.32 * np.random.default_rng(seed).standard_normal((10, 2)) + (3.6, 4.1)
+        points = np.vstack([points, np.clip(spots, None, 4.8)])
+        groups = np.append(groups, [1] * len(spots))
     others = [i for i in np.argsort(-np.abs((points - foot) @ normal)) if i not in ringed]
     ringed = (ringed + others)[:rings]
 
@@ -152,7 +168,19 @@ def _street(
     separates = left.max() < 0 < right.min() or right.max() < 0 < left.min()
     between = bool((np.abs(away) < half * 0.98).any())
     both = set(edges) == {-1, 1}
-    return out.getvalue(), (bool(separates), both, between if both else None, len(ringed) == 2)
+    more = any(_clusters(points[groups == g], least=3) > 1 for g in (0, 1))
+    return out.getvalue(), (
+        bool(separates), both, between if both else None, len(ringed) == 2, more,
+    )  # fmt: skip
+
+
+APART = 1.2  # dots with a larger gap than this look like two groups
+
+
+def _clusters(points: np.ndarray, least: int = 1) -> int:
+    """Count the groups of at least ``least`` dots; a chain of small gaps joins a group."""
+    names = fcluster(linkage(points, "single"), APART, "distance")
+    return int((np.bincount(names)[1:] >= least).sum())
 
 
 def _left(normal: np.ndarray) -> np.ndarray:
@@ -163,14 +191,17 @@ def _groups(seed: int) -> tuple[np.ndarray, np.ndarray, SVC]:
     """Return two groups whose picture nobody can misread: two dots on the edges, no near miss."""
     random = np.random.default_rng(seed)
     groups = np.repeat([0, 1], 16)
-    for _ in range(1000):
+    for _ in range(5000):
         middles = np.array([(-2.2, -1.4), (2.2, 1.4)])[groups]
         points = middles + 0.8 * random.standard_normal((32, 2))
         model = SVC(kernel="linear", C=1e6, tol=1e-7).fit(points, groups)
         beside = np.abs(model.decision_function(points)) - 1
         gap = np.delete(beside, model.support_).min() / np.linalg.norm(model.coef_)
         wide = 1 / np.linalg.norm(model.coef_) > 0.6
-        if len(model.support_) == 2 and wide and gap > 0.3 and np.abs(points).max() < 4.6:
+        one = all(_clusters(points[groups == g]) == 1 for g in (0, 1))
+        high = points[:, 1].max() < 2.7  # room for the extra group
+        clear = len(model.support_) == 2 and wide and gap > 0.3 and one and high
+        if clear and np.abs(points).max() < 4.6:
             return points, groups, model
     raise RuntimeError("No clear picture was found.")  # pragma: no cover
 

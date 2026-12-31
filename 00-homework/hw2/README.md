@@ -153,7 +153,7 @@ The homework is the exercise. The same steps, used for real pictures about machi
 |---|---|---|
 | [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | ✅ real run on 31 December: 4 pictures, one job, about $0.30 (estimate) |
 | [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 33 tests in [`test_media_tools.py`](test_media_tools.py) |
-| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | real run on 31 December, one answer of the judge is still missing |
+| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | ✅ real run on 31 December. Decision: picture `e56e0b` is accepted |
 | [`judge_tools.py`](judge_tools.py) | test pictures with known answers, the judge, the decision | 28 tests in [`test_judge_tools.py`](test_judge_tools.py) |
 | [`labels-svm.json`](labels-svm.json) | the answers of the person | proposed by an AI, confirmed by the owner. For the study a person has to answer first |
 

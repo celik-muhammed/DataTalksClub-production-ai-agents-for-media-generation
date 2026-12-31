@@ -21,42 +21,42 @@ projects:
   - slug: capstone0
     title: "Capstone Project (Attempt 0)"
     description: cohorts/2026/projects/capstone.md
-    submission_due: "2027-01-07T23:59:59Z"
-    review_due: "2027-01-12T23:59:59Z"
+    submission_due: "2027-01-11T23:00:00Z"
+    review_due: "2027-01-18T23:00:00Z"
     peers: 3
     criteria_set: mediagen-capstone
   - slug: project-attempt-1
     title: "Capstone Project (Attempt 1)"
     description: cohorts/2026/projects/capstone.md
-    submission_due: "2027-01-15T23:59:59Z"
-    review_due: "2027-01-22T23:59:59Z"
+    submission_due: "2027-01-18T23:00:00Z"
+    review_due: "2027-01-25T23:00:00Z"
     peers: 3
     criteria_set: mediagen-capstone
   - slug: project-attempt-2
     title: "Capstone Project (Attempt 2)"
     description: cohorts/2026/projects/capstone.md
-    submission_due: "2027-01-29T23:59:59Z"
-    review_due: "2027-02-05T23:59:59Z"
+    submission_due: "2027-02-01T23:00:00Z"
+    review_due: "2027-02-08T23:00:00Z"
     peers: 3
     criteria_set: mediagen-capstone
   - slug: research-attempt-0
     title: "Research Project (Attempt 0)"
     description: cohorts/2026/projects/capstone.md
-    submission_due: "2027-01-07T23:59:59Z"
-    review_due: "2027-01-12T23:59:59Z"
+    submission_due: "2027-01-11T23:00:00Z"
+    review_due: "2027-01-18T23:00:00Z"
     peers: 3
     criteria_set: mediagen-capstone-research
   - slug: research-attempt-1
     title: "Research Project (Attempt 1)"
     description: cohorts/2026/projects/capstone.md
-    submission_due: "2027-01-15T23:59:59Z"
-    review_due: "2027-01-22T23:59:59Z"
+    submission_due: "2027-01-18T23:00:00Z"
+    review_due: "2027-01-25T23:00:00Z"
     peers: 3
     criteria_set: mediagen-capstone-research
   - slug: research-attempt-2
     title: "Research Project (Attempt 2)"
     description: cohorts/2026/projects/capstone.md
-    submission_due: "2027-01-29T23:59:59Z"
-    review_due: "2027-02-05T23:59:59Z"
+    submission_due: "2027-02-01T23:00:00Z"
+    review_due: "2027-02-08T23:00:00Z"
     peers: 3
     criteria_set: mediagen-capstone-research

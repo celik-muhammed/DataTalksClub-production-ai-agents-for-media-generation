@@ -1,0 +1,62 @@
+{
+  "run_id": "spot34-live-1207-1511",
+  "judge_model": "google/gemma-3-27b-it",
+  "rubric": "Filmed Module 3.4 whole-brief judge, first checkpoint",
+  "decision_rule": "Review the illustration against the supplied brief. PASS only if everything under Must show is clearly visible and nothing under Must not show appears. Otherwise RETRY, list the problems and suggest a fix for the prompt.",
+  "reviews": [
+    {
+      "id": "k01",
+      "image_sha256": "0d9b435063485c6170f45245753d280dfefc9c25a0ae06529d86f719824a00c3",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The brief asks for a 'small decorated Christmas tree' but the trees in the image are quite large and not decorated."
+      ],
+      "brief_sha256": "39a5add733d5998636ea6139ddc9d8cfaa6a693fdd88ad7d22beeac49a69b718",
+      "receipt_sha256": "2563a03d70829d712cdbba4a2bed89257d775fb3c3a7054b641b9625e94e50e0"
+    },
+    {
+      "id": "k02",
+      "image_sha256": "0c530c641f83b5ddd99a3b99576ebc90d588f6c5bcf33ccff47fefbcc94cb936",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The train appears to be metal, not wood as requested."
+      ],
+      "brief_sha256": "6047cdcf59e1c5b1bc2d3ae49f9b982c7c232a378ca82b9941b065c20ab45d44",
+      "receipt_sha256": "7ec093472bf5c7e7963a564a63d2c276936ef40c4237799b0827ffa5c9ced869"
+    },
+    {
+      "id": "k03",
+      "image_sha256": "65abdf8ee5003f83d85d34221d9e10f910e9c01a1d96b8114f8056760a63d8c5",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The scene is centered on the robot, but the brief also asked for a small decorated Christmas tree, twinkling lights, and wrapped presents *around* the robot. These elements are present, but feel secondary and less integrated into the scene."
+      ],
+      "brief_sha256": "20a1d5ede8662cba0891514cec2ac2419639cd523415bd1704adad31ec818f20",
+      "receipt_sha256": "09a9fc948cd02304434e8378204e6af3b80d65727ddaba8a1527152920c4ebe2"
+    },
+    {
+      "id": "k04",
+      "image_sha256": "55e0a32e03f55aa1a5953a887f72b5fe10ae24501716e0909eab81a4e207455a",
+      "verdict": "RETRY",
+      "reasons": [
+        "The illustration does not show a paint set, which is the hero object.",
+        "There is a signature in the bottom right corner."
+      ],
+      "brief_sha256": "3d468a7416563aaf4b1eb0458db0c32dff06d187e36b012ad53514bff257d411",
+      "receipt_sha256": "84ecd2e2842e68baf822426f0e92fc928fa8ae22a3ed30cba79ac4c95c5905b3"
+    },
+    {
+      "id": "k05",
+      "image_sha256": "c85bf73b73c5baa7aeb50cf055898239ea94b7446c302da156956abc2bca0bfd",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image."
+      ],
+      "brief_sha256": "a38aed585267cb32c89f2701f43ed83fdf16eab7794a73a234d4113f59611e4e",
+      "receipt_sha256": "37e574dc6bf6fa6d11fb5bdb4445125403291229ab375eea2eed080627fa7c33"
+    }
+  ]
+}

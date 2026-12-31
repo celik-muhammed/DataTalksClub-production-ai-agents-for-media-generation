@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1.9
+# Build from the repository root. See 04-evaluation-observability-production/02-fine-tune-style.md.
+FROM pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
+
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_BREAK_SYSTEM_PACKAGES=1 HF_HOME=/cache/huggingface
+WORKDIR /app
+
+# Keep the trainer and library on the same release. The trainer is Apache-2.0 licensed.
+ADD --checksum=sha256:2a95d27ff1b3a238df7d9eaac1f870fb909df581375b5841694e59dd22f7614f https://raw.githubusercontent.com/huggingface/diffusers/v0.39.0/examples/dreambooth/train_dreambooth_lora_sana.py /app/train_dreambooth_lora_sana.py
+RUN python -m pip install diffusers==0.39.0 transformers==5.13.1 accelerate==1.14.0 \
+    peft==0.22.0 datasets==5.2.0 tensorboard==2.22.0 sentencepiece==0.2.1 protobuf==6.33.6 \
+    pillow==12.2.0 pydantic==2.14.3 ftfy==6.3.1
+COPY 01-consistent-media-generation-on-serverless-gpus/code/common.py 01-consistent-media-generation-on-serverless-gpus/code/models.py /app/
+COPY 04-evaluation-observability-production/code/style_worker.py /app/
+RUN python train_dreambooth_lora_sana.py --help > /dev/null
+# Exercise the same training logger before starting a paid Job.
+RUN python - <<'PY'
+from tempfile import TemporaryDirectory
+from accelerate import Accelerator
+
+with TemporaryDirectory() as folder:
+    training = Accelerator(cpu=True, log_with="tensorboard", project_dir=folder)
+    training.init_trackers("build-check", config={"training_steps": 1})
+    training.log({"loss": 1.0}, step=1)
+    training.end_training()
+PY
+ENTRYPOINT ["python", "/app/style_worker.py"]

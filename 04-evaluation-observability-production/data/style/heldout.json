@@ -1,0 +1,22 @@
+[
+  {
+    "id": "telescope",
+    "prompt": "An illustration of a telescope mounted on a three-legged tripod in the course cut-paper style. Use bold cut silhouettes in navy, rust and ochre on warm cream paper. No lettering or signature.",
+    "seed": 806
+  },
+  {
+    "id": "watering-can",
+    "prompt": "An illustration of a watering can with a long spout and a loop handle in the course cut-paper style. Use bold cut silhouettes in navy, rust and ochre on warm cream paper. No lettering or signature.",
+    "seed": 149
+  },
+  {
+    "id": "mittens",
+    "prompt": "An illustration of a pair of wool mittens joined by a cord in the course cut-paper style. Use bold cut silhouettes in navy, rust and ochre on warm cream paper. No lettering or signature.",
+    "seed": 722
+  },
+  {
+    "id": "steam-train",
+    "prompt": "An illustration of a toy steam train with a smokestack and three wheels visible in the course cut-paper style. Use bold cut silhouettes in navy, rust and ochre on warm cream paper. No lettering or signature.",
+    "seed": 317
+  }
+]

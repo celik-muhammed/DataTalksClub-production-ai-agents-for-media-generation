@@ -38,7 +38,7 @@ Pick one way to run this lesson:
 - **Option A (default): Jupyter on your laptop + an Endpoint.** You deploy Sana as an **Endpoint**, a container that serves HTTP requests at a public URL, and call it from [code/nb-first-generation-local.ipynb](code/nb-first-generation-local.ipynb). No local GPU needed.
 - **Option B: JupyterLab on a GPU.** You run the model inside a [GPU DevLab](https://docs.nebius.com/serverless/quickstart/devlabs), JupyterLab on a GPU VM, with [code/nb-first-generation-devlab.ipynb](code/nb-first-generation-devlab.ipynb). Pick it if you want the model in your own Python process.
 
-Complete the **Setup** section of the [module README](../01-consistent-media-generation-on-serverless-gpus/README.md) once: steps 1–3 (account and credits) for both options, steps 4–5 (clone, `uv`, Jupyter) for Option A.
+Complete the [Module 1 setup](README.md#setup) once. Both options need steps 1–4 (account, credits and a project in `eu-north1`). Option A also needs steps 5–6 (clone, `uv`, Jupyter).
 
 **What bills, in short:** an Endpoint bills while it's `RUNNING`, idle or not; a DevLab bills its GPU while it runs and its disk until you delete it. The docs describe no idle auto-stop, so the last step of every run, including a failed one, is to stop the Endpoint or delete the DevLab. [Details at the end](#what-bills). <!-- c:M1-193 c:M1-207 c:M1-209 -->
 
@@ -48,7 +48,7 @@ Complete the **Setup** section of the [module README](../01-consistent-media-gen
 
 Each model has a template in the [Serverless AI Cookbook](https://github.com/nebius/serverless-ai-cookbook/tree/main/templates). A template's console link opens the Endpoint form with the container, GPU and settings already filled in. For a walkthrough of the form, see [Getting started with Serverless AI endpoints](https://docs.nebius.com/serverless/quickstart/endpoints). <!-- c:M1-174 -->
 
-1. Open the [Sana template in the console](https://console.nebius.com/serverless/endpoint/create?template=sana). It sets one L40S GPU, a preemptible VM (cheaper, but Nebius can take the GPU back) and token authentication. <!-- c:M1-199 -->
+1. Select your `eu-north1` (Finland) project in the console, creating one there if needed. Open the [Sana template](https://console.nebius.com/serverless/endpoint/create?template=sana) and confirm the project and platform. It sets one preemptible L40S (`gpu-l40s-a`) and token authentication. If the L40S is missing, check the project region before changing the GPU. The Sana template has a recorded H100 run, and its PyTorch build failed on a B200. See the [course credits and GPU availability guide](https://datatalks.club/docs/courses/production-ai-agents-generative-media/nebius-credits). <!-- c:M1-199 -->
 2. Generate the token in the form and **copy it before you click Create**. It's shown once; if you lose it, you create a new Endpoint. Treat it like a password. [Sana template](https://github.com/nebius/serverless-ai-cookbook/blob/main/templates/endpoint-sana/README.md) <!-- c:M1-201 -->
 3. Click **Create**, then copy the Endpoint's HTTPS URL from its page.
 
@@ -169,7 +169,7 @@ You're done when:
 
 Use this path if you want to run the same experiments, practice scenes and share card directly on a GPU without creating an Endpoint: `ImageGenerator.local()` loads Sana once into your notebook's GPU memory and watches peak VRAM. The GPU bills the whole time the DevLab runs, including while you read and type.
 
-1. Create a DevLab from the **JupyterLab** template in the web console: [DevLabs quickstart](https://docs.nebius.com/serverless/quickstart/devlabs#web-console). In **Platform**, pick an L40S if your region offers it; Sana fits on it. From the CLI, always pass `--platform`: without it the CLI picks a default GPU platform for you ([Managing DevLabs](https://docs.nebius.com/serverless/devlabs/manage)). <!-- c:M1-208 --> Copy and keep the **Jupyter token**: that is what you type to open Jupyter. Leave **Bearer token authentication** off. That switch sits in front of Jupyter; with it on, the browser shows `Unauthorized` and the Jupyter token never gets a chance to sign you in.
+1. Select your `eu-north1` project and create a DevLab from the **JupyterLab** template in the [web console](https://docs.nebius.com/serverless/quickstart/devlabs#web-console). In **Platform**, pick an L40S for Sana or an H100 to match the recorded run. If using the CLI, pass the platform explicitly with `--platform` ([Managing DevLabs](https://docs.nebius.com/serverless/devlabs/manage)). <!-- c:M1-208 --> Copy the **Jupyter token** for sign-in and leave **Bearer token authentication** off. With that switch on, the browser shows `Unauthorized` before Jupyter can accept your token.
 2. Open the DevLab's HTTPS URL, sign in with your Jupyter token, and open a **Terminal**. Run this once. It installs `uv`, clones the course repository, and creates the GPU kernel. Lesson 04 uses the same block. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
 
    ```bash

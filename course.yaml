@@ -9,7 +9,7 @@ cohorts:
 description: |
   Production AI Agents for Generative Media is a free, project-based course on building production AI systems in which agents orchestrate GPU-powered image, video and audio models. Across four modules you build one system, a Personalized Media Factory: a brief goes in, an agent plans the asset, GPU models on serverless infrastructure generate it, a check regenerates what isn't good enough, and the factory scales from one record to a thousand with a cost per asset.
 
-  Each module ends with a homework assignment, and the course finishes with a peer-reviewed capstone: a production multimodal agent of your own, shared publicly.
+  Modules 1–3 end with homework assignments. Module 4 has no homework. For the 2026 cohort, Sunday, 27 December is the last day of teaching. The course finishes with a peer-reviewed capstone: a production multimodal agent of your own, shared publicly.
 outcome: Build, scale and monitor agents that run image, video and audio models on serverless GPUs, and know what each asset costs.
 starting_point: You build software or ML systems and want to add image, video or audio generation that runs reliably at scale.
 prerequisites: You know Python, Docker basics, HTTP APIs and the command line. Prior LLM or MLOps course experience helps but isn't required, and no diffusion theory is needed.
@@ -35,3 +35,20 @@ instructors:
     url: https://linkedin.com/in/marouanekhoukh/
   - name: Aleksandr Iziumov
     url: https://linkedin.com/in/aiziumov/
+syllabus:
+  - title: "Module 0: Welcome"
+  - title: "Module 1: Consistent Media Generation on Serverless GPUs"
+    slug: 01-consistent-media-generation-on-serverless-gpus
+    summary: "Run image, video and audio models on serverless GPUs, for serving and for batch, and measure what one asset costs."
+  - title: "Module 2: Multi-Agent Media Workflows"
+    slug: 02-multi-agent-media-workflows
+    summary: "Give an agent GPU workloads as tools, keep the agent on CPU, and build a planner, generator and reviewer loop that regenerates an asset instead of accepting the first output."
+  - title: "Module 3: Batch Media Generation at Scale"
+    slug: 03-batch-media-generation-at-scale
+    summary: "Run the same generation for every record over parallel Jobs, survive interrupted Spot runs, lower the cost of usable outputs, and stop a run that breaks a spending or quality limit."
+  - title: "Module 4: Evaluation, Observability and Production"
+    slug: 04-evaluation-observability-production
+    summary: "Measure asset quality, optionally tune a style, trace what each record cost and why it took that long, and decide whether the factory is ready to ship."
+  - title: "Capstone Project"
+    project: capstone0
+    summary: "Choose the Standard track to build a media generation system or the Research track to run an experiment."

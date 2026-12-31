@@ -1,4 +1,5 @@
 ---
+video_url: "https://youtu.be/G7vDChY0egE"
 code:
   - label: SLO check, readiness review and go/no-go (notebook)
     path: code/nb-production-readiness.ipynb

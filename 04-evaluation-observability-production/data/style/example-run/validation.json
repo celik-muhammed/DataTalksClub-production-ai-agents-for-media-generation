@@ -1,0 +1,44 @@
+{
+  "run": "validation-20261210-03",
+  "date": "2026-12-10",
+  "gpu": "1 × H100 SXM, Spot",
+  "training_precision": "fp32",
+  "status": "COMPLETED",
+  "created_at": "2026-12-10T18:45:59.265653Z",
+  "started_at": "2026-12-10T18:49:38.235618114Z",
+  "finished_at": "2026-12-10T18:53:29.257652936Z",
+  "observed_gpu_usd_per_hour": "2.339",
+  "max_gpu_usd_per_hour": "2.37",
+  "container_manifest": "sha256:0f7b23737348669fe12668dc7a89a3b6cbaca819a654e59d6041c9d83e4c8577",
+  "adapter_sha256": "552dd6531001f8a07ac1b18a27e3fa5a6f355a3d4e4d8cab2f3fb86c4ff098ef",
+  "training_steps_with_logs": 120,
+  "steps_with_nonfinite_loss": 0,
+  "lora_b_matrices": 120,
+  "nonzero_lora_b_matrices": 120,
+  "png_sha256": {
+    "telescope": {
+      "base": "50824a8430492c8a9748def08d418aef4ae5242ae10f59a5c6c79de42e559fde",
+      "tuned": "7df8cf6076ed213d1a3654da805281401b6bc5a2100c60ffb2593587d6c5727c"
+    },
+    "watering-can": {
+      "base": "5d9df79b2254b20ff82d46096ffc6fab32fa8d271ad09d2f72d237cb7ad32e0e",
+      "tuned": "63047e8ac4618995432ef31d02e39866a7aad1cf69ec59d5ad6ef928bb74e680"
+    },
+    "mittens": {
+      "base": "f403e9725d40bb551adeee09391f02faec228a09af00075bf8cd7c3051befc8e",
+      "tuned": "4da54bc1cdbbf9d3218939f2510b64673aff539fc43e1d24deebe20d23946764"
+    },
+    "steam-train": {
+      "base": "07a93d9e0c78a96130a44f9ceebf58dc74e59727f8f9fbe9b86bbfa0aacde70d",
+      "tuned": "bf68b1d49431b2b36dfe7287baf045c4faf738176762537503ead5ef3f4b5761"
+    }
+  },
+  "pair_notes": {
+    "telescope": "Both telescopes stand on three legs. The tuned tube has simpler highlights, though it still looks polished beside the cut-paper teapot.",
+    "watering-can": "Both cans have a long spout and a small loop. The large overhead handle opens into a floating arc in the tuned picture.",
+    "mittens": "The tuned mittens have broader shapes and fewer markings, the clearest move toward the reference. Neither pair has the requested connecting cord.",
+    "steam-train": "Count the wheels and zoom in on the lower-right corner. Both trains have a smokestack, five visible wheels instead of three, and a signature-like mark."
+  },
+  "reference_sha256": "ea11fc36eff8f3dc605e0abceefbe6e210231f144be8c7639aac3fa3fda5c031",
+  "visual_summary": "The tuned mittens look closer to the reference, though the cord is still missing. Both trains have five visible wheels. The brief asks for three."
+}

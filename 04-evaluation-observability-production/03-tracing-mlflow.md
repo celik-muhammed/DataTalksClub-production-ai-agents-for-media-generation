@@ -1,4 +1,5 @@
 ---
+video_url: "https://youtu.be/yv2raARlE68"
 code:
   - label: Tracing a run with MLflow (notebook)
     path: code/nb-tracing-mlflow.ipynb

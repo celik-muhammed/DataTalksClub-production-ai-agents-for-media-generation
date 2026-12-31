@@ -3,11 +3,16 @@
 > [!NOTE]
 > You need a Nebius project with credits, an Object Storage bucket, and a Token Factory key for the picture judge. Check your account and Spot quota before submitting Jobs. [Module 3 setup](../../../../03-batch-media-generation-at-scale/README.md#run-from-your-own-nebius-account)
 
-Generate **one illustration per order for 200 orders**. Use the Spot quota you already have. One available GPU is enough. Partway through a Job, stop the worker. Can a replacement finish the batch without drawing the same picture twice?
+### What you must do
+
+1. **Prepare 200 orders and aim for one illustration per order.** You can reuse a Homework 1 idea that had no orders. Treat each CSV row as a request for a personalized version of your idea. Keep the 200 row IDs and fill in the required text fields.
+2. **Interrupt one Spot Job and resume its unfinished orders.** Use the quota you already have. One available GPU is enough. Cancel one Job after it saves several pictures, then give its replacement the IDs that still need a complete PNG.
+3. **Judge at least one saved illustration against your brief.** One review for the whole run is enough. If you judge more pictures, calculate the pass rate as passes divided by pictures reviewed. Record both counts and report the outcome if your quality limit stops the run. You can leave judge failures in the output and record them as failures. Regenerating them is optional.
+4. **Submit your run evidence.** Save one `summary.json` for the whole run and answer the four questions from your measured results.
 
 ### Prepare the orders
 
-1. Choose an idea you can personalize, such as a storybook scene or holiday illustration for each child. You can reuse your Homework 1 idea.
+1. Choose an idea you can personalize, such as a storybook scene or holiday illustration for each child.
 2. Start with the [200-order CSV](../../../../examples/mediafactory/data/kids.csv). Keep each row’s ID and fill in the worker’s required text fields: `wish`, `greeting`, and `prompt`. Check the rows with `load_kids`. Use the same steps as lesson 3.1: `--step text --step illustration`. The text step saves the greeting and prompt in `card.json`; Sana reads the prompt and draws `illustration.png`. [Lesson 3.1](../../../../03-batch-media-generation-at-scale/01-batch-jobs.md)
 3. Before launch, choose a budget, deadline and minimum judge pass rate for the illustrations. If a limit stops the run, report how far you got. [Run limits](../../../../03-batch-media-generation-at-scale/04-run-limits.md)
 
@@ -16,7 +21,7 @@ Generate **one illustration per order for 200 orders**. Use the Spot quota you a
 1. **Split the orders.** Eight groups of 25 is one option. With one available Spot GPU, run one group at a time. With two, you can run two at once. Apply the same limit to the replacement Job. Use a timeout and `--preemptible --follows-spot-price` on each Job. [Check available quota](../../../../03-batch-media-generation-at-scale/01-batch-jobs.md#quotas-set-how-many-jobs-run-at-once)
 2. **Interrupt one group.** After a few pictures reach the bucket, cancel that Job and wait for it to stop. Save the IDs of the orders in that group with a complete, readable PNG. For example, if the first five pictures in a group of 25 are complete, give the replacement Job only the other 20 IDs.
 3. **Prove what happened.** Read the order IDs the replacement worker actually drew from its illustration timings. Compare them with your saved list. Count every ID on both lists as a redraw. Like lesson 3.2, check that the original pictures still have the same file fingerprints after recovery. [Interrupt and resume](../../../../03-batch-media-generation-at-scale/02-spot-and-interruption.md)
-4. **Read the results.** Use [`review_picture` in `batch_costs.py`](../../../../03-batch-media-generation-at-scale/code/batch_costs.py) to review one saved picture. Count saved pictures and judge passes separately. Measure elapsed time from the first submission through the final outcome, including waits. Add GPU costs for every illustration attempt, including the interrupted Job and its replacement, plus the picture review fees. [Cost example](../../../../03-batch-media-generation-at-scale/03-optimizing-cost.md)
+4. **Read the results.** Use [`review_picture` in `batch_costs.py`](../../../../03-batch-media-generation-at-scale/code/batch_costs.py) for your review sample. Count saved pictures, reviewed pictures and judge passes separately. Measure elapsed time from the first submission through the final outcome, including waits. Add GPU costs for every illustration attempt, including the interrupted Job and its replacement, plus the picture review fees. [Cost example](../../../../03-batch-media-generation-at-scale/03-optimizing-cost.md)
 
 ### Judge a picture against your own brief
 

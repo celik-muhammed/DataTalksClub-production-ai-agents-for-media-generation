@@ -1,0 +1,50 @@
+{
+  "run_id": "dtc33-filming-01",
+  "judge_model": "google/gemma-3-27b-it",
+  "rubric": "Module 3.3 recorded v1 judge, all-25 Job",
+  "reviews": [
+    {
+      "id": "k01",
+      "image_sha256": "0d9b435063485c6170f45245753d280dfefc9c25a0ae06529d86f719824a00c3",
+      "verdict": "PASS",
+      "reasons": [],
+      "brief_sha256": "39a5add733d5998636ea6139ddc9d8cfaa6a693fdd88ad7d22beeac49a69b718"
+    },
+    {
+      "id": "k02",
+      "image_sha256": "0c530c641f83b5ddd99a3b99576ebc90d588f6c5bcf33ccff47fefbcc94cb936",
+      "verdict": "PASS",
+      "reasons": [],
+      "brief_sha256": "6047cdcf59e1c5b1bc2d3ae49f9b982c7c232a378ca82b9941b065c20ab45d44"
+    },
+    {
+      "id": "k03",
+      "image_sha256": "65abdf8ee5003f83d85d34221d9e10f910e9c01a1d96b8114f8056760a63d8c5",
+      "verdict": "RETRY",
+      "reasons": [
+        "Signature present",
+        "Style slightly advanced for target age"
+      ],
+      "brief_sha256": "20a1d5ede8662cba0891514cec2ac2419639cd523415bd1704adad31ec818f20"
+    },
+    {
+      "id": "k04",
+      "image_sha256": "55e0a32e03f55aa1a5953a887f72b5fe10ae24501716e0909eab81a4e207455a",
+      "verdict": "RETRY",
+      "reasons": [
+        "The image does not contain the required paint set.",
+        "The image adheres to the 'must not' constraints.",
+        "The image partially matches the shot description, but misses key elements.",
+        "The scene is appropriate and appealing for a 6-year-old audience."
+      ],
+      "brief_sha256": "3d468a7416563aaf4b1eb0458db0c32dff06d187e36b012ad53514bff257d411"
+    },
+    {
+      "id": "k05",
+      "image_sha256": "c85bf73b73c5baa7aeb50cf055898239ea94b7446c302da156956abc2bca0bfd",
+      "verdict": "PASS",
+      "reasons": [],
+      "brief_sha256": "a38aed585267cb32c89f2701f43ed83fdf16eab7794a73a234d4113f59611e4e"
+    }
+  ]
+}

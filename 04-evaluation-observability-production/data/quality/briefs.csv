@@ -1,0 +1,31 @@
+id,split,image,brief
+k01,golden,images/k01.png,"Christmas illustration for a child aged 7. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a telescope, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a telescope
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k02,golden,images/k02.png,"Christmas illustration for a child aged 5. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a wooden train set, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a wooden train set
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k03,golden,images/k03.png,"Christmas illustration for a child aged 9. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a robot kit, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a robot kit
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k04,golden,images/k04.png,"Christmas illustration for a child aged 6. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a paint set, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a paint set
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k05,golden,images/k05.png,"Christmas illustration for a child aged 8. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a microscope, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a microscope
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k06,sample,images/k06.png,"Christmas illustration for a child aged 4. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a plush reindeer, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a plush reindeer
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k07,sample,images/k07.png,"Christmas illustration for a child aged 10. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a soccer ball, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a soccer ball
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k08,sample,images/k08.png,"Christmas illustration for a child aged 7. Scene: A magical Christmas storybook illustration, centered composition. The hero object: ice skates, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: ice skates
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k09,sample,images/k09.png,"Christmas illustration for a child aged 6. Scene: A magical Christmas storybook illustration, centered composition. The hero object: building blocks, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: building blocks
+Must not show: people, faces, lettering, signatures, logos or brand names."
+k10,sample,images/k10.png,"Christmas illustration for a child aged 8. Scene: A magical Christmas storybook illustration, centered composition. The hero object: a storybook, glowing softly, placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.
+Must show: a storybook
+Must not show: people, faces, lettering, signatures, logos or brand names."

@@ -306,15 +306,20 @@ This is the recommended way to run the batch: one command, no notebook, and noth
 
 You need the Nebius CLI, an Object Storage bucket and, for the `aws s3` commands, an access key. Set them up once. Run every command in this lesson from the module folder, `01-consistent-media-generation-on-serverless-gpus/`.
 
-1. Install and log in to the [Nebius CLI](https://docs.nebius.com/cli/install).
-2. Create a bucket: `nebius storage bucket create --name <your-bucket>`. [How to create buckets](https://docs.nebius.com/object-storage/buckets/manage#how-to-create-buckets)
-3. Create an access key for a service account and configure the AWS CLI with it, following the [Object Storage quickstart](https://docs.nebius.com/object-storage/quickstart). The endpoint is `https://storage.<region>.nebius.cloud`, for example `https://storage.eu-north1.nebius.cloud`. This step is optional: the key lets you put the kids' list in the bucket and look at the results from your laptop. The web console does all of that too ([Use the web console instead](#use-the-web-console-instead-of-the-aws-cli)).
-4. Set three variables in your shell:
+1. Install the [Nebius CLI](https://docs.nebius.com/cli/install) on Ubuntu or macOS and sign in with `nebius profile create`. On Windows, run `wsl --install -d Ubuntu` in PowerShell, then install and run the CLIs in Ubuntu. If you use Git Bash, run `wsl -d Ubuntu` from it to enter the Linux shell first. The Nebius installer has no native Windows build and does not run in Git Bash itself. The Docker option is below.
+2. Select your `eu-north1` (Finland) project, creating one there if needed. Run `nebius config get parent-id` and check that it matches the Finland project ID in the console. Create the bucket in that project. If another region shows zero Object Storage quota, create the bucket in Finland. Keep the Job and bucket in the same project and region. This Job was tested on H100 (`gpu-h100-sxm`); the Wan2.2 clip step exceeds the L40S's VRAM. See the [course credits guide](https://datatalks.club/docs/courses/production-ai-agents-generative-media/nebius-credits).
+
+   ```bash
+   read -r -p "New bucket name: " BUCKET
+   nebius storage bucket create --name "$BUCKET"
+   ```
+
+3. If you want to upload files and retrieve results from your terminal, [install the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the same environment. Create a service account and grant it access to the bucket as described in the [Object Storage quickstart](https://docs.nebius.com/object-storage/quickstart). Follow [Configure the AWS CLI](#configure-the-aws-cli-for-nebius-object-storage) before uploading. You can also [use the web console for file transfers](#use-the-web-console-instead-of-the-aws-cli) and skip the AWS CLI and access key.
+4. Set the worker image and run ID in the same shell:
 
 ```bash
 # the course's prebuilt worker, pinned to a release tag
 export WORKER_IMAGE=docker.io/mnrozhkov/santa-worker:v0.1.0
-export BUCKET=<your-bucket>
 export RUN_ID=job-001
 ```
 
@@ -323,9 +328,65 @@ The image is public on [Docker Hub](https://hub.docker.com/r/mnrozhkov/santa-wor
 5. Upload the kids' list to the bucket. The Job reads it from there, so you can change the list without rebuilding the image:
 
 ```bash
-aws s3 cp assets/kids.csv s3://$BUCKET/inputs/kids.csv \
+aws s3 cp assets/kids.csv "s3://$BUCKET/inputs/kids.csv" \
   --endpoint-url https://storage.eu-north1.nebius.cloud
 ```
+
+#### Configure the AWS CLI for Nebius Object Storage
+
+Run each block in Bash. When prompted, paste the service account's ID from IAM. The first command returns the Nebius access key resource. Copy its `metadata.id` for the next prompt.
+
+```bash
+read -r -p "Service account ID: " SA_ID
+KEY_CREATE_JSON=$(mktemp)
+nebius iam v2 access-key create --name genmedia-course-aws \
+  --account-service-account-id "$SA_ID" --description "Course AWS CLI key" \
+  --secret-delivery-mode inline --format json > "$KEY_CREATE_JSON"
+printf 'Read metadata.id locally from %s\n' "$KEY_CREATE_JSON"
+```
+
+Both commands save JSON to private temporary files. Open the second file locally and use `status.aws_access_key_id` and `status.secret` at the `aws configure` prompts. Use `eu-north1` for the default region. Delete both temporary files after configuration and keep the key out of Git and screenshots. If the CLI form does not return the secret, use the access-key creation and download flow in the Nebius console.
+
+```bash
+read -r -p "Nebius access key resource ID: " ACCESS_KEY_ID
+KEY_JSON=$(mktemp)
+nebius iam v2 access-key get --id "$ACCESS_KEY_ID" --format json > "$KEY_JSON"
+printf 'Read the key fields locally from %s\n' "$KEY_JSON"
+aws configure --profile nebius-course
+aws configure set endpoint_url https://storage.eu-north1.nebius.cloud --profile nebius-course
+export AWS_PROFILE=nebius-course
+aws s3 ls "s3://$BUCKET/" --endpoint-url https://storage.eu-north1.nebius.cloud
+```
+
+The CLI flags were checked on Linux. Authenticated key creation and Windows login were not tested.
+
+#### Run the CLI in Docker
+
+With Docker Desktop running Linux containers, open a terminal in the module directory. Start an Ubuntu container with that directory mounted at `/work`. Use the first command in Bash or the second in PowerShell.
+
+```bash
+docker run -it --name nebius-course --mount "type=bind,source=$PWD,target=/work" --workdir /work ubuntu:24.04 bash
+```
+
+```powershell
+docker run -it --name nebius-course --mount "type=bind,source=$($PWD.Path),target=/work" --workdir /work ubuntu:24.04 bash
+```
+
+Inside the container, install both CLIs and put Nebius on the shell's `PATH`:
+
+```bash
+apt-get update
+apt-get install -y --no-install-recommends ca-certificates curl unzip gnupg
+curl -fsSL https://artifacts.nebius.cloud/cli/install.sh | bash
+export PATH="$HOME/.nebius/bin:$PATH"
+curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash -s -- --system
+nebius version
+aws --version
+```
+
+Create a profile inside the container with `nebius profile create --no-browser`. Open the URL it prints on your host. If the browser cannot reach the container's loopback callback, follow [Nebius's browserless authentication guide](https://docs.nebius.com/cli/no-browser) or create a profile with a [service account credentials file](https://docs.nebius.com/cli/configure#how-to-set-up-the-cli-for-a-service-account) stored outside `/work`. Continue with step 2 inside the container. If you also run notebooks there, start Jupyter from the shell that finds both `nebius` and `aws`. To reuse the container later, run `docker start -ai nebius-course` and set `PATH` and `AWS_PROFILE` again if needed.
+
+The Nebius binary ran in Ubuntu 24.04 on Docker. The full install sequence, Windows Docker Desktop and browser authentication are unverified.
 
 ### Pick the price
 

@@ -1,0 +1,63 @@
+{
+  "run_id": "spot33-live-1207-1350",
+  "judge_model": "google/gemma-3-27b-it",
+  "rubric": "Filmed Module 3.3 whole-brief judge, all-25 Job",
+  "decision_rule": "Review the illustration against the supplied brief. PASS only if everything under Must show is clearly visible and nothing under Must not show appears. Otherwise RETRY, list the problems and suggest a fix for the prompt.",
+  "reviews": [
+    {
+      "id": "k06",
+      "image_sha256": "e67dd54520a981ddcc5cb390248dbe0ceb3a87f48a53103e6d981fdf86cc1fae",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The reindeer is not plush, it appears to be a cartoon reindeer."
+      ],
+      "brief_sha256": "029d1d162e98f66be9a78588f461e347ca724b5decad99b771dec1cc3b6009bc",
+      "receipt_sha256": "b2cbf694e0d600e92b823adf41c8ae8f0f98490fd5b4fb77e3bc2b6a064ce9c9"
+    },
+    {
+      "id": "k07",
+      "image_sha256": "1eec0acba289aa7ff9f245a95802dab781049b4444cde305805f5472ef7d66f8",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The illustration does not have a soft glow around the soccer ball as requested."
+      ],
+      "brief_sha256": "843154730f386383afcd1d7002f79f5f69ccdf4db9cb6cc7e6abf1cc3309b324",
+      "receipt_sha256": "c0c96847f0b7d9bd6220a77e5567ac9fcb5339ff4d34566b9fa5b04e95ea4506"
+    },
+    {
+      "id": "k08",
+      "image_sha256": "36619b8ae802506528a58ba7abaae15d6328c84aa61c5f95415748ac05239157",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The composition isn't centered, the tree is slightly to the right."
+      ],
+      "brief_sha256": "8f23603b3ff40e539617105a71b72cefd55b147211665f1129f87e4c5e410533",
+      "receipt_sha256": "0f77244a4ae1ed6a7023ae6b7485a9932e1f187e707085b0594c4c42242bd437"
+    },
+    {
+      "id": "k09",
+      "image_sha256": "3d35aeeae9aebf2da9657416cc5bd865462a6f541fec64a46e86d8f1d9e3ef07",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "There are twinkling lights that could be interpreted as lettering or symbols."
+      ],
+      "brief_sha256": "38b9a1074c5e210ad50e716a0ad1b7007fb82657a20d20ed64d48db342ab5bdc",
+      "receipt_sha256": "52679ec8b9bd25a4ec8d8f76fc6b4681d55b1babe808642c4a851c1b7d04387c"
+    },
+    {
+      "id": "k10",
+      "image_sha256": "e4c9bc2c2f86a34b1d6a7561ba733bf556e0d47f9f1d30f19c871497a7ee5068",
+      "verdict": "RETRY",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The storybook is open, not a closed storybook as implied by 'storybook'."
+      ],
+      "brief_sha256": "c88ad0babe771313b92f81970eeefc731529d69f6f8b6f88e97b30332723048e",
+      "receipt_sha256": "fe4bbebedd4eb722c1a3bbc7cae56ed2d1c2528e20886092eedc17bd219a1012"
+    }
+  ]
+}

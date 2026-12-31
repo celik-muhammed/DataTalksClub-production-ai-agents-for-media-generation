@@ -141,7 +141,7 @@ Mon 21 - Sun 27 Dec 2026 · Measure → Improve → Understand → Decide
 * 4.2 Fine-Tuning for Consistent Style (optional)
 * 4.3 Tracing Runs with MLflow
 * 4.4 Production Readiness and Go/No-Go
-* No homework: you apply Module 4 in your capstone (**capstone brief**)
+* Module 4 has no homework. Sunday, 27 December 2026 is the last day of teaching. Apply Module 4 in your capstone.
 
 ### [Capstone Project](/projects)
 

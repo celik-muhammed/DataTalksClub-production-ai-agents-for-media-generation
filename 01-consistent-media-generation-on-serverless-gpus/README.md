@@ -98,18 +98,21 @@ One page per lesson at the module root, all code flat in `code/` (files import e
 
 ## Setup
 
-Do this once, before any lesson in this module. Every lesson needs steps 1–3, whether you call an Endpoint from your laptop or work in JupyterLab on a GPU.
+Do this once, before any lesson in this module. Both the Endpoint and GPU DevLab paths need steps 1–4.
 
 1. **Join the [Nebius AI Builder Program](https://dev.nebius.com/builders).** AI Cloud and Token Factory codes arrive in separate emails. Use the AI Cloud code for the GPU workloads in this module.
 2. **Create a [Nebius AI Cloud account](https://console.nebius.com/).** Follow the instructions in your AI Cloud promo code email. You can use the course promo code without adding a bank card.
 3. **Apply your Builder Program promo code:** in the console, go to [Billing](https://console.nebius.com/billing/), click **Apply promo code**, enter the code and click **Apply promo code**. Your balance increases by the code's amount; check it in the [transactions list](https://console.nebius.com/billing/transactions). Apply the code before its expiration date. [How to use a promo code](https://docs.nebius.com/signup-billing/payments/promo-codes#how-to-use-a-promo-code)
-4. **Clone this repository** and install [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uv` installs Python 3.12 for you).
-5. **Start Jupyter** from the repository root:
+4. **Create and select a project in `eu-north1` (Finland).** In the Nebius console, open the project selector and create a project with that region, or select an existing project in Finland. Use that project for Endpoints, DevLabs and Jobs. For batch lessons, create the Object Storage bucket in the same project and region. Other regions may omit the L40S or show an Object Storage quota of zero, which prevents bucket creation. See the [course credits and GPU availability guide](https://datatalks.club/docs/courses/production-ai-agents-generative-media/nebius-credits).
+5. **Clone this repository** and install [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uv` installs Python 3.12 for you).
+6. **Start Jupyter** from the repository root:
 
    ```bash
    uv sync --extra notebooks
    uv run jupyter lab
    ```
+
+Use the GPU platform listed in the [model table](#models-used-in-this-module). The course uses L40S (`gpu-l40s-a`) for the Sana and Kokoro templates and H100 (`gpu-h100-sxm`) for the other templates. The recorded first-generation runs used an H100, and the full batch worker was tested on H100. Lesson 05 also benchmarks the batch worker on H200 and RTX PRO 6000. The Sana template's PyTorch build failed on a B200 with `no kernel image is available for execution on the device`.
 
 Endpoint URL and token: the notebooks ask for them and save them to `code/.env`, which only you can read and Git ignores. Never commit tokens or paste them into chats or screenshots.
 

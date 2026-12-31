@@ -25,6 +25,8 @@ test_factory.py : The tests, with an imitated cloud.
 
 from __future__ import annotations
 
+import copy
+import io
 import json
 import re
 import time
@@ -66,6 +68,8 @@ __all__ = [
     "prices_from_page",
     "spot_price",
     "split",
+    "trim",
+    "trimmed",
 ]
 
 PRICES = "https://api.nebius.cloud/billing/v1alpha1/spot-price"  # public, needs no login
@@ -247,6 +251,52 @@ async def check_judge(
         print(f"The judge is right: {right} for '{scene}'")
 
 
+def trim(data: bytes, keep: float) -> bytes:
+    """Cut a strip off the right and the bottom of a PNG, where Sana paints a signature.
+
+    ``keep`` is the share of each side that stays. The rest is enlarged to the old size, because the
+    course's check accepts only that size. A PNG that is not complete comes back unchanged, so that
+    this check still finds it.
+    """
+    from PIL import Image
+
+    if not 0 < keep <= 1:
+        raise ValueError(f"keep must be above 0 and at most 1, not {keep}")
+    try:
+        batch_costs.validate_png(data)
+    except (OSError, ValueError):
+        return data
+    out = io.BytesIO()
+    with Image.open(io.BytesIO(data)) as picture:
+        width, height = picture.size
+        left = picture.crop((0, 0, round(width * keep), round(height * keep)))
+        left.resize((width, height), Image.Resampling.LANCZOS).save(out, "PNG")
+    return out.getvalue()
+
+
+class _TrimmingReader:
+    """Read pictures from the bucket and trim them. It cannot write."""
+
+    def __init__(self, s3: Any, keep: float) -> None:
+        self._s3, self._keep = s3, keep
+
+    def get_object(self, **where: Any) -> dict[str, Any]:
+        found = self._s3.get_object(**where)
+        with found["Body"] as stream:
+            return {**found, "Body": io.BytesIO(trim(stream.read(), self._keep))}
+
+
+def trimmed(batch: SpotBatch, keep: float) -> SpotBatch:
+    """Return the same run, but its pictures are read without the strip. The bucket stays as it is.
+
+    The course's `review_picture` names a verdict after the bytes that the judge saw. So a
+    trimmed picture gets its own verdict, and the one of the whole picture is not used for it.
+    """
+    view = copy.copy(batch)
+    view.s3 = _TrimmingReader(batch.s3, keep)
+    return view
+
+
 async def judge_saved(
     batch: SpotBatch,
     jobs: Mapping[str, tuple[str, Sequence[Order]]],
@@ -322,6 +372,8 @@ class Factory:
     limits : Limits, optional
     groups : int, optional
         How many groups, so also how many Jobs run at the same time.
+    keep : float, optional
+        The share of each side that the judge and the reader see, see `trim`. 1 cuts nothing.
     now, sleep : callable, optional
         Replaced in the tests.
     """
@@ -337,10 +389,12 @@ class Factory:
         tokens: LLMPrice,
         limits: Limits | None = None,
         groups: int = 4,
+        keep: float = 1.0,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self.batch, self.orders, self.judge, self.brief = batch, list(orders), judge, brief
+        self.keep, self.seen = keep, trimmed(batch, keep) if keep != 1 else batch
         self.price_now, self.tokens, self.limits = price, tokens, limits or Limits()
         # The cost of a run keeps its first price, also if the notebook runs again tomorrow.
         self.price = _read(batch.folder / "price.json").get("usd_per_gpu_hour", price)
@@ -449,7 +503,7 @@ class Factory:
         label = next(x for x, ids in self.saved().items() if order["id"] in ids)
         self.reviews[order["id"]] = await _patiently(
             lambda: review_picture(
-                self.batch, label, self.jobs[label], order, self.judge, brief=self.brief(order)
+                self.seen, label, self.jobs[label], order, self.judge, brief=self.brief(order)
             ),
             self.sleep,
         )
@@ -480,7 +534,7 @@ class Factory:
         """Load one picture for each order, in their order, and None where one is missing."""
         where = {i: label for label, found in self.saved().items() for i in found}
         return [
-            self.batch.image(where[o["id"]], o["id"]) if o["id"] in where else None
+            self.seen.image(where[o["id"]], o["id"]) if o["id"] in where else None
             for o in self.orders
         ]
 
@@ -603,6 +657,7 @@ class Factory:
             "limits": self.limits.model_dump(),
             "usd_per_gpu_hour": self.price,
             "judge": module2.VISION_MODEL,
+            "judged_share_of_each_side": self.keep,
             "usd_per_million_judge_tokens": self.tokens.model_dump(),
             "jobs": times,
             "orders_of_each_job": {k: [o["id"] for o in v] for k, v in self.members.items()},

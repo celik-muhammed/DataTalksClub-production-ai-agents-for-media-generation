@@ -53,7 +53,7 @@ First run, stopped by the quality limit ([`summary.json`](runs/hw3-covers-1-dc02
 | [`03-batch-costs.ipynb`](03-batch-costs.ipynb) | the course: how many orders per Job? | free | ✅ recorded example |
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ✅ first run, stopped by the quality limit |
-| [`06-factory-course.ipynb`](06-factory-course.ipynb) | **our second run**, with the 200 orders of the course | paid with `HW3_REAL=yes` | ⏳ the free check is next |
+| [`06-factory-course.ipynb`](06-factory-course.ipynb) | **our second run**, with the 200 orders of the course | paid with `HW3_REAL=yes` | ⏳ free check done: 0 of 25 passed. The next free check uses trimmed pictures |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 27 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
 
@@ -104,6 +104,16 @@ picture has one gift and nothing to count.
 
 **It has a free look into the future:** notebook 01 drew the first 25 of the same orders. The judge looks at these saved pictures
 first. If fewer than 4 of the first 10 pass, no Job is ordered.
+
+**The first look, on 1 January 2027: 0 of 25 passed, so nothing was ordered.** Sana paints a small signature into the bottom
+right corner of every picture, and the checklist forbids signatures. The course's
+[example run](../../../../04-evaluation-observability-production/04-production-readiness.md) had the same result and says:
+"rewording the prompt will not fix it: the image step needs to change".
+
+**What we change** (the owner's decision): a strip of 7% is cut off the right and the bottom, and the
+rest is enlarged to the old size, before the judge looks. The
+checklist stays as strict as it was, and the drawn picture stays unchanged in the bucket. The next free check shows if it
+is enough.
 
 ```bash
 git pull
@@ -229,7 +239,8 @@ git push origin homework
 - [x] The new judge answers right.
 - [x] The free check reads the price: $2.50 per hour on 1 January 2027.
 - [x] The first real run and its four answers.
-- [ ] The free check of notebook 06 with the course's orders.
+- [x] The first free check of notebook 06: 0 of 25 passed, because of the painted signature.
+- [ ] The same free check with trimmed pictures.
 - [ ] The second run with all 200.
 - [ ] A short text for a post.
 

@@ -365,6 +365,52 @@ def test_saved_pictures_are_judged_with_their_own_job_and_brief(monkeypatch):
     ]
 
 
+def signed(mark="black"):
+    """Draw a white picture with a mark in the bottom right corner."""
+    picture, out = Image.new("RGB", (512, 512), "white"), io.BytesIO()
+    picture.paste(mark, (484, 484, 512, 512))
+    picture.save(out, "PNG")
+    return out.getvalue()
+
+
+def white(data):
+    with Image.open(io.BytesIO(data)) as picture:
+        assert picture.size == (512, 512)
+        return picture.convert("RGB").getextrema() == ((255, 255),) * 3
+
+
+def test_trim_cuts_the_corner_and_keeps_the_size():
+    small = fa.trim(signed(), 0.93)
+    assert white(small) and not white(signed())
+    assert small == fa.trim(signed(), 0.93)  # the same bytes, so a verdict is paid once
+    assert fa.trim(signed()[:-12], 0.93) == signed()[:-12]  # not complete
+    with pytest.raises(ValueError, match="keep"):
+        fa.trim(signed(), 0)
+
+
+def test_the_judge_sees_the_trimmed_copy_and_the_bucket_stays(cloud, monkeypatch):
+    """Use the course's own review, which refuses a picture of another size."""
+    seen = []
+
+    async def review_once(judge, brief, data, trace):
+        seen.append(white(data))
+        return {"verdict": "PASS", "reasons": [], "tokens_in": 1, "tokens_out": 1}
+
+    monkeypatch.setattr(batch_costs, "review_once", review_once)
+    monkeypatch.setattr(sys.modules[__name__], "png", lambda text: signed())
+    made = fa.Factory(
+        Batch(cloud), ORDERS, None, od.brief, price=2, tokens=LLMPrice(input_per_m=1, output_per_m=1),
+        keep=0.93, now=lambda: cloud.t, sleep=cloud.move,
+    )  # fmt: skip
+    summary = run(made)
+    assert seen == [True] * 20 and summary["accepted_illustrations"] == 20
+    assert summary["completed_records"] == 200 and summary["regenerated_count"] == 0
+    stored = [data for key, (data, _) in cloud.files.items() if key.endswith("illustration.png")]
+    assert len(stored) >= 200 and set(stored) == {signed()}
+    proof = json.loads((cloud.folder / "evidence.json").read_text())
+    assert proof["judged_share_of_each_side"] == 0.93
+
+
 def test_another_error_of_the_judge_is_not_asked_again():
     with pytest.raises(ModelHTTPError):
         asyncio.run(fa.check_judge(Judge(busy(404)), od.brief, sleep=lambda s: 1 / 0))

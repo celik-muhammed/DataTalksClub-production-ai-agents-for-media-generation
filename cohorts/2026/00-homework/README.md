@@ -50,7 +50,7 @@
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
 | 2, our project | [same notes](hw2/README.md#our-own-project) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
 | 3, course | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
-| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 factory](hw3/05-factory-project.ipynb) | ✅ first run, stopped by our quality limit |
+| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 first run](hw3/05-factory-project.ipynb) with our own cards: ✅ stopped by our quality limit. [06 second run](hw3/06-factory-course.ipynb) with the course's orders | ⏳ 06 is next |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 

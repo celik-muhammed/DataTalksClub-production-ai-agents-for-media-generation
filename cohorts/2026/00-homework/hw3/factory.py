@@ -58,6 +58,7 @@ __all__ = [
     "Factory",
     "Limits",
     "check_judge",
+    "judge_saved",
     "make_judge",
     "peak",
     "sheet",
@@ -244,6 +245,29 @@ async def check_judge(
                 f"The judge said {answer.verdict} and not {right} for '{scene}': {answer.problems}"
             )
         print(f"The judge is right: {right} for '{scene}'")
+
+
+async def judge_saved(
+    batch: SpotBatch,
+    jobs: Mapping[str, tuple[str, Sequence[Order]]],
+    judge: Any,
+    brief: Callable[[Order], str],
+    sleep: Callable[[float], None] = time.sleep,
+) -> dict[str, dict[str, Any]]:
+    """Judge pictures of an earlier run. This needs no GPU, and a verdict is paid only once.
+
+    ``jobs`` holds the label of each Job, its ID and its orders.
+    """
+    reviews = {}
+    for label, (job, orders) in jobs.items():
+        for order in orders:
+            reviews[order["id"]] = await _patiently(
+                lambda label=label, job=job, order=order: review_picture(
+                    batch, label, job, order, judge, brief=brief(order)
+                ),
+                sleep,
+            )
+    return reviews
 
 
 def split(orders: Sequence[Order], groups: int) -> list[list[Order]]:

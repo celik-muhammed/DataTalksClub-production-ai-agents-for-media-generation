@@ -25,11 +25,13 @@ import json
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-__all__ = ["ANIMALS", "COLUMNS", "TOPICS", "brief", "build", "read", "topic_of", "write"]
+__all__ = ["ANIMALS", "COLUMNS", "TOPICS", "brief", "build", "course", "read", "topic_of", "write"]
 
 HERE = Path(__file__).resolve().parent
 KIDS = HERE.parents[3] / "examples" / "mediafactory" / "data" / "kids.csv"
 ORDERS = HERE / "orders.csv"
+# The course's own 200 orders, complete with wish, greeting and prompt (lesson 1.4 and module 3)
+COURSE = HERE.parents[3] / "01-consistent-media-generation-on-serverless-gpus/assets/kids.csv"
 COLUMNS = ("id", "name", "age", "wishlist", "wish", "greeting", "prompt")
 
 # topic: (scene, what it helps to remember)
@@ -186,6 +188,23 @@ def read(path: Path = ORDERS) -> list[dict[str, str]]:
     """Read a CSV file with orders or with the rows of the course."""
     with path.open(newline="", encoding="utf-8") as stream:
         return list(csv.DictReader(stream))
+
+
+def course(path: Path = COURSE) -> list[dict[str, str]]:
+    """Read the course's own orders and check that each one is complete.
+
+    Raises
+    ------
+    ValueError
+        If there are not 200 different orders, or a field is empty.
+    """
+    orders = read(path)
+    if len(orders) != 200 or len({order["id"] for order in orders}) != 200:
+        raise ValueError(f"{path} does not hold 200 different orders")
+    empty = [o["id"] for o in orders if not all((o.get(c) or "").strip() for c in COLUMNS)]
+    if empty:
+        raise ValueError(f"Fields are empty in {empty}")
+    return orders
 
 
 def write(orders: Sequence[Mapping[str, str]], path: Path = ORDERS) -> None:

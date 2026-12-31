@@ -53,8 +53,9 @@ First run, stopped by the quality limit ([`summary.json`](runs/hw3-covers-1-dc02
 | [`03-batch-costs.ipynb`](03-batch-costs.ipynb) | the course: how many orders per Job? | free | ✅ recorded example |
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ✅ first run, stopped by the quality limit |
-| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 26 tests in [`test_factory.py`](test_factory.py) |
-| [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 7 tests in [`test_orders.py`](test_orders.py) |
+| [`06-factory-course.ipynb`](06-factory-course.ipynb) | **our second run**, with the 200 orders of the course | paid with `HW3_REAL=yes` | ⏳ the free check is next |
+| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 27 tests in [`test_factory.py`](test_factory.py) |
+| [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
 
 ## What the course notebooks showed
 
@@ -94,6 +95,37 @@ Order: `k01` to `k05` above, `k06` to `k10` below. The judge gave `PASS` to `k02
 - **The judge is strict, but mostly right** (an AI's opinion after a look at all ten).
 - **It is not perfect:** it saw a small round mark in `k03` and refused it, but did not name a similar one in `k04`.
 - **The orders are too hard for this model.** It draws one animal in one place well. It does not count well.
+
+### The second run: the orders of the course
+
+Decided by the owner on 1 January 2027. [Notebook 06](06-factory-course.ipynb) uses the course's
+[`kids.csv`](../../../../01-consistent-media-generation-on-serverless-gpus/assets/kids.csv) with its 200 prompts, and the checklist of lesson 3.3 for the judge. Each
+picture has one gift and nothing to count.
+
+**It has a free look into the future:** notebook 01 drew the first 25 of the same orders. The judge looks at these saved pictures
+first. If fewer than 4 of the first 10 pass, no Job is ordered.
+
+```bash
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/06-factory-course.ipynb
+```
+
+### Does it do what the homework asks?
+
+| The homework wants | Where it happens |
+|---|---|
+| 200 orders with ID, `wish`, `greeting` and `prompt` | the course's file, checked by `course()` in [`orders.py`](orders.py) and by the worker's `load_kids` |
+| budget, deadline and pass rate before the start | `Limits`: $3, 60 minutes, 4 of the first 10 |
+| groups, a timeout, `--preemptible --follows-spot-price` | 4 groups of 50, 15 minutes, ordered with the course's own `submit` |
+| cancel one Job after some pictures and wait until it stops | group 1, after 10 saved pictures |
+| the next Job gets only the missing IDs | 40 orders in `group-1-rest` |
+| prove it with the worker's own times and with fingerprints | `generated_on_resume`, `regenerated_count`, `evidence.json` |
+| at least one picture judged with your brief | two samples of 10, with `review_picture` |
+| cost of every Job, also the interrupted one, plus the judge | `total_cost_usd` |
+| one `summary.json` for the whole run | written at the end, also after a stop |
+
+**One thing differs from the course, and it has to:** the judge is `zai-org/GLM-5.3-Flash`, because Nebius removed the
+course's model. Its instructions, its checklist and the form of its answer are the course's.
 
 ### The plan
 
@@ -197,7 +229,8 @@ git push origin homework
 - [x] The new judge answers right.
 - [x] The free check reads the price: $2.50 per hour on 1 January 2027.
 - [x] The first real run and its four answers.
-- [ ] Easier orders, then a second run with all 200.
+- [ ] The free check of notebook 06 with the course's orders.
+- [ ] The second run with all 200.
 - [ ] A short text for a post.
 
 ## Sources

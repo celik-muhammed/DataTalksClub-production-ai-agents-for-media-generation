@@ -347,6 +347,24 @@ def test_a_judge_that_always_says_the_same_may_not_work(says):
         asyncio.run(fa.check_judge(Judge(*says), od.brief, sleep=lambda s: None))
 
 
+def test_saved_pictures_are_judged_with_their_own_job_and_brief(monkeypatch):
+    asked = []
+
+    async def review(batch, label, job, order, judge, *, brief):
+        asked.append((label, job, order["id"], brief))
+        if len(asked) == 1:
+            raise busy(529)
+        return {"verdict": "PASS"}
+
+    monkeypatch.setattr(fa, "review_picture", review)
+    jobs = {"a": ("job-a", ORDERS[:1]), "b": ("job-b", ORDERS[1:3])}
+    done = fa.judge_saved(None, jobs, None, lambda o: f"brief {o['id']}", sleep=lambda s: None)
+    assert list(asyncio.run(done)) == ["k01", "k02", "k03"]
+    assert asked[1:] == [("a", "job-a", "k01", "brief k01")] + [
+        ("b", "job-b", i, f"brief {i}") for i in ("k02", "k03")
+    ]
+
+
 def test_another_error_of_the_judge_is_not_asked_again():
     with pytest.raises(ModelHTTPError):
         asyncio.run(fa.check_judge(Judge(busy(404)), od.brief, sleep=lambda s: 1 / 0))

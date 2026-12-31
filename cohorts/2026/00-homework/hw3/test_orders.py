@@ -61,3 +61,20 @@ def test_wrong_input_is_refused(kids):
         od.build(kids[:5])
     with pytest.raises(ValueError, match="twice"):
         od.build([kids[0]] * 200)
+
+
+def test_the_orders_of_the_course_are_complete():
+    orders = od.course()
+    assert orders[0]["wishlist"] == "a telescope"
+    assert all(o["wishlist"] in o["prompt"] for o in orders)
+
+
+def test_an_order_without_a_prompt_is_refused(tmp_path):
+    orders = od.course()
+    orders[7]["prompt"] = " "
+    od.write(orders, tmp_path / "bad.csv")
+    with pytest.raises(ValueError, match="k08"):
+        od.course(tmp_path / "bad.csv")
+    od.write(orders[:5], tmp_path / "few.csv")
+    with pytest.raises(ValueError, match="200"):
+        od.course(tmp_path / "few.csv")

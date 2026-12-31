@@ -153,7 +153,7 @@ The homework is the exercise. The same steps, used for real pictures about machi
 |---|---|---|
 | [`03-gpu-tools-project.ipynb`](03-gpu-tools-project.ipynb) | an agent makes pictures for *support vector machines* | ✅ real run on 31 December: 4 pictures, one job, about $0.30 (estimate) |
 | [`media_tools.py`](media_tools.py) | the three tools of the agent, one limit, a log | 33 tests in [`test_media_tools.py`](test_media_tools.py) |
-| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | real run on 31 December with four questions: picture `e56e0b` is accepted. **Run it once more**, now with five questions |
+| [`04-judge-loop-project.ipynb`](04-judge-loop-project.ipynb) | tests a judge, compares it with a person, decides | real runs on 31 December. Four questions: `e56e0b` accepted. Five questions: none accepted, because question 3 is unclear, see [below](#what-the-first-real-run-showed) |
 | [`judge_tools.py`](judge_tools.py) | test pictures with known answers, the judge, the decision | 28 tests in [`test_judge_tools.py`](test_judge_tools.py) |
 | [`labels-svm.json`](labels-svm.json) | the answers of the person | proposed by an AI, confirmed by the owner (answer 5 not yet). For the study a person has to answer first |
 
@@ -230,6 +230,29 @@ uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" 
   python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/04-judge-loop-project.ipynb
 ```
 
+> [!NOTE]
+> **Notebook 04 starts no Job and no Endpoint**, so the Jobs and Endpoints pages of Nebius show nothing. It runs on your
+> computer and sends the pictures to language models in Nebius Token Factory. Only notebook 03 starts a GPU Job.
+
+**What is it doing?** In a second terminal, count the saved answers:
+
+```bash
+watch -n 2 'grep -c "\"model\"" 00-homework/hw2/judge-memory.json'
+```
+
+The file keeps the answers of earlier runs, so look at how much the number grows. After a change of the questions,
+a full run adds 30:
+
+| Step | New answers |
+|---|---|
+| first model, 9 test pictures | 9 |
+| second model, 9 test pictures | 9 |
+| the best model, your 4 pictures, 3 times each | 12 |
+
+- **The number stands still:** the model is probably busy. The notebook asks again, for up to about 6 minutes per answer.
+- **You stopped it:** saved answers are not lost. Start the same command again, and only the missing ones are asked.
+- **It ends below 30:** an answer is missing, no judge passed the test, or the questions did not change.
+
 ### Why the judge is built like this
 
 | Choice | Reason | Source |
@@ -248,8 +271,9 @@ uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" 
 |---|---|
 | Only `GLM-5.3-Flash` may judge: 29 of 31 test answers right. `Nemotron-3.5-Super-VL` had 26 and refused a right picture | The test finds differences that three pictures did not show |
 | GLM said "exactly 2 rings" for the picture with three | It refused that picture only because of a second, also wrong, answer. So counting is its weak side |
-| Picture `ce435b` got `PASS` three times, but it has an extra group of dots | Our four questions did not ask about extra dots. Now there is a fifth question, and a test picture with an extra group. It is not yet tried with the real judge |
+| Picture `ce435b` got `PASS` three times, but it has an extra group of dots | Our four questions did not ask about extra dots. Repaired with a fifth question and a test picture with an extra group. In the second run GLM found the extra group in the test picture and in all three looks at `ce435b` |
 | One call gave no answer, and our code counted that as a mistake of the picture | Repaired: it stays `OPEN`, and only this answer is asked again |
+| Second run: the good picture `e56e0b` got `RETRY`, because one of three looks said that dots are between the dashed lines | The judge meant the two ringed dots **on** the dashed lines. It made the same mistake with the correct test picture `right-2`. Question 3 does not say if such dots count, so the question has to change, not the picture |
 
 > [!NOTE]
 > The test pictures look like exact plots. A judge that passes this test can still be wrong about hand-drawn pictures.

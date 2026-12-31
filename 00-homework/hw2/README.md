@@ -193,14 +193,14 @@ git clone --branch claude/nebius-pilot https://github.com/celik-muhammed/learn-m
 
 ```bash
 uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
-  jupyter nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
+  python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
 ```
 
 **Real run.** About $0.18 (an estimate), never more than $1.56 for its one job:
 
 ```bash
 HW2_REAL=yes uv run --extra notebooks --with-editable "out/learn-media[data-science,nebius]" \
-  jupyter nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
+  python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/03-gpu-tools-project.ipynb
 ```
 
 > [!IMPORTANT]

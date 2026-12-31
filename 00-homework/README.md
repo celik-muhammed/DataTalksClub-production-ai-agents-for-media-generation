@@ -354,7 +354,7 @@ If `git status` lists changed files, run `git stash` before `git pull`. It puts 
 
 ```bash
 uv sync --extra notebooks
-uv run jupyter nbconvert --to notebook --execute --inplace 00-homework/hw2/04-judge-loop.ipynb
+uv run python -m nbconvert --to notebook --execute --inplace 00-homework/hw2/04-judge-loop.ipynb
 ```
 
 Or open the notebook in Jupyter and choose **Restart Kernel and Run All Cells**.
@@ -422,6 +422,7 @@ temporary bucket data, and check **Billing → Usage** the next day.
 | `command tenant is deprecated` warning | old CLI command | use `nebius iam v2 tenant list` |
 | Browser can't open `localhost:8888` | port not published | add `-p 127.0.0.1:8888:8888` ([0.2](#02-start-the-container)) |
 | `aws`: `Unable to locate credentials` | `aws` looks in the default profile, but the key is in the profile `nebius` | `export AWS_PROFILE=nebius`. Do not use `aws login`: it is for Amazon accounts |
+| `Failed to spawn: jupyter` (os error 2) | the start file of Jupyter in `.venv` is missing or names a folder that is gone, for example after a move | `python -m nbconvert` in place of `jupyter nbconvert`; full repair: `uv sync --extra notebooks --reinstall` |
 | `AccessError: Authentication or permission failed` | the Nebius login has probably expired, or the profile has the wrong project | `nebius iam whoami --no-browser`, open the link, then start Jupyter again from the same shell |
 | Login / keys gone after restart | container started without the volumes | use both `--mount type=volume` lines ([0.2](#02-start-the-container)) |
 

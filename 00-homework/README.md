@@ -71,12 +71,12 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 
 | Word | Meaning |
 |---|---|
-| **Endpoint** | A GPU server that stays up and answers requests. **Bills every second it is `RUNNING`, even idle.** |
-| **Job** | A GPU task that runs a script once and stops by itself. Bills only while it runs. |
+| **[Endpoint](https://console.nebius.com/serverless/endpoint)** | A GPU server that stays up and answers requests. **Bills every second it is `RUNNING`, even idle.** |
+| **[Job](https://console.nebius.com/serverless/job)** | A GPU task that runs a script once and stops by itself. Bills only while it runs. |
 | **DevLab** | A JupyterLab on a GPU. Bills at the regular price; a *stopped* DevLab still bills its disk. |
-| **Spot / preemptible** | Cheaper GPU that Nebius can take back at any time. Your code must survive that (HW3). |
+| **[Spot](https://nebius.com/spot-prices) / preemptible** | Cheaper GPU that Nebius can take back at any time. Your code must survive that (HW3). |
 | **Bucket** | Nebius Object Storage, S3-compatible. The `aws` CLI talks to it. In `.env`, `BUCKET` is the **name only**, no `s3://`. |
-| **Token Factory** | Nebius LLM API used by the agent and the judge. Needs `NEBIUS_API_KEY`. |
+| **[Token Factory](https://tokenfactory.nebius.com/)** | Nebius LLM API used by the agent and the judge. Needs `NEBIUS_API_KEY`. [Examples](https://docs.tokenfactory.nebius.com/api-reference/examples/overview). |
 | **Fixed cost F / variable cost c** | Startup + model load are paid once per run (F); generation is paid per asset (c). Cost per asset = **F/N + c**. Source: [lesson 05](../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md#from-time-to-money). |
 
 ---
@@ -280,8 +280,8 @@ uv run jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 | Step | Do this | Note |
 |---|---|---|
 | 1 | Pick a creative idea (card, comic, product shot, …). | You can reuse it in HW3. |
-| 2 | Pick a model. **Easiest path:** Sana + the lesson 02 notebook — it records the times for you. | `code/nb-first-generation-local.ipynb` or `-devlab.ipynb` |
-| 3 | Prefer a **preemptible (spot)** GPU. | Cookbook templates and the lesson 04 Job are spot by default; a DevLab is regular price. |
+| 2 | Pick a model. **Easiest path:** [Sana](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) + the lesson 02 notebook — it records the times for you. | `code/nb-first-generation-local.ipynb` or `-devlab.ipynb` |
+| 3 | Prefer a **preemptible (spot)** GPU ([live prices](https://nebius.com/spot-prices)). | Cookbook templates and the lesson 04 Job are spot by default; a DevLab is regular price. |
 | 4 | Generate **10 assets in one run**: one startup, one model load, ten generations. | Same prompt or ten variations. |
 | 5 | Save the assets, then **stop the Endpoint / delete the DevLab**. | |
 | 6 | Record startup, model load, and each asset's time. | |
@@ -318,7 +318,7 @@ notebooks [`03-gpu-tools.ipynb`](../02-multi-agent-media-workflows/code/03-gpu-t
 [`04-judge-loop.ipynb`](../02-multi-agent-media-workflows/code/04-judge-loop.ipynb)
 
 > [!IMPORTANT]
-> Do **not** change the spot H100, Sana, the 832×480 keyframe size or the seed in `gen.py`.
+> Do **not** change the spot H100, [Sana](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers), the 832×480 keyframe size or the seed in `gen.py`.
 > `MAX_OPTIONS`, the reference verdicts in `CASES` and `Card(max_batches=...)` are only in the
 > notebooks and lesson pages — read them before starting.
 
@@ -384,7 +384,8 @@ lessons [3.1](../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 [3.3](../03-batch-media-generation-at-scale/03-optimizing-cost.md) ·
 [3.4](../03-batch-media-generation-at-scale/04-run-limits.md)
 
-**You need:** credits, a bucket, a Token Factory key, and **Spot quota checked before submitting**.
+**You need:** credits, a bucket, a [Token Factory](https://tokenfactory.nebius.com/) key, and **Spot quota checked before submitting**.
+Look at the [live spot price](https://nebius.com/spot-prices) before the run, and watch the run on the [Jobs page](https://console.nebius.com/serverless/job).
 
 1. **Prepare orders.** Start from [`kids.csv`](../examples/mediafactory/data/kids.csv) (200 rows). Keep each `id`; fill `wish`, `greeting`, `prompt`. Validate with `load_kids`. Steps: `--step text --step illustration`.
 2. **Set limits before launch:** budget, deadline, minimum judge pass rate. Justify the pass rate (3.3's judge passed 12 of 25; a 70% floor stopped the recorded 3.4 run after five).
@@ -396,6 +397,51 @@ lessons [3.1](../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 8. **Measure**: elapsed time from the first submit to the final outcome (including waits); cost = every illustration attempt (incl. interrupted Job + replacement) + review fees.
 9. **Write `summary.json`** using the template on the HW3 page. `completed_records` = distinct orders with a complete PNG; `accepted_illustrations` = those that passed the judge.
 
+### Pull, run and push the homework 3 notebooks
+
+Run these from the repository folder. First get the newest files:
+
+```bash
+git pull
+```
+
+**1. The course notebooks.** 01 and 02 start paid GPU Jobs. Run them one after the other:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/01-batch-jobs.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/02-spot-resume.ipynb
+```
+
+03 and 04 replay the course's recorded example. They are free and start no GPU:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/03-batch-costs.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/04-run-limits.ipynb
+```
+
+**2. Our own notebook, 05.** The first command only checks login, bucket, judge and today's price. The second one is the
+real run and costs money:
+
+```bash
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+```
+
+**Watch the Jobs** in a second terminal, or on the [Jobs page](https://console.nebius.com/serverless/job):
+
+```bash
+watch -n 10 nebius ai job list
+nebius ai job cancel <job-id>     # only if you stop a notebook early
+```
+
+**3. Save the results:**
+
+```bash
+git add 00-homework/hw3
+git commit -m "HW3: notebooks run"
+git push origin homework
+```
+
 ---
 
 ## Clean up after every session
@@ -404,6 +450,8 @@ lessons [3.1](../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 nebius ai endpoint list      # no Endpoint should be RUNNING
 nebius ai job list           # no unfinished Job
 ```
+
+The same in the browser: [Endpoints](https://console.nebius.com/serverless/endpoint) and [Jobs](https://console.nebius.com/serverless/job).
 
 Delete leftovers with the "Clean up" cell from lesson 2.3. Delete DevLabs you no longer need, remove
 temporary bucket data, and check **Billing → Usage** the next day.
@@ -485,7 +533,7 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 
 - **Module 4** (21–27 Dec): [evaluation, observability, production](../04-evaluation-observability-production/README.md). No homework file yet.
 - **Capstone**: [projects/README.md](../projects/README.md) · [ideas](../projects/ideas.md) ·
-  [proposal template](../projects/proposal-template.md). Attempt 1 due **2027-01-15**.
+  [proposal template](../projects/proposal-template.md). The attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC ([cohort.yaml](../cohorts/2026/cohort.yaml)).
 
 ---
 
@@ -499,5 +547,38 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 | Nebius project ID | <https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id> |
 | Service accounts + `editors` | <https://docs.nebius.com/iam/service-accounts/manage> |
 | Access keys (Object Storage) | <https://docs.nebius.com/iam/service-accounts/access-keys> |
-| Prices | <https://nebius.com/prices> |
 | Serverless AI Cookbook templates | <https://github.com/nebius/serverless-ai-cookbook/blob/main/templates/README.md> |
+
+### Sites
+
+| Site | What for |
+|---|---|
+| [nebius.com](https://nebius.com/) | product pages |
+| [Nebius console](https://console.nebius.com/) | Jobs, Endpoints, buckets, quotas, billing |
+| [Jobs in the console](https://console.nebius.com/serverless/job) | watch the Jobs of homework 2 and 3 |
+| [Endpoints in the console](https://console.nebius.com/serverless/endpoint) | watch the Endpoints of homework 1 and 2 |
+| [Nebius prices](https://nebius.com/prices) | normal prices per hour |
+| [Nebius spot prices](https://nebius.com/spot-prices) | live spot prices. They can change every 15 minutes, so look right before a run |
+| [How spot prices work](https://docs.nebius.com/signup-billing/spot-prices) | read them with the CLI or the API |
+| [Token Factory](https://tokenfactory.nebius.com/) | language models for the agent and the judge, and the key `NEBIUS_API_KEY` |
+| [Token Factory examples](https://docs.tokenfactory.nebius.com/api-reference/examples/overview) | how to call it for text, pictures, embeddings and files |
+| [Tavily](https://app.tavily.com/) | web search for agents. Not found in the course files, kept for our projects |
+
+### Models on Hugging Face
+
+| Model | Makes | Where the course uses it |
+|---|---|---|
+| [Sana 1.6B, diffusers](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers) | pictures | **homework 1, 2 and 3**: this is the version that the code loads |
+| [Wan2.2 I2V A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) | video from a picture | lesson 1.4, step `clip` |
+| [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | speech | lesson 1.4, step `greeting` |
+| [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | music | in the model list of module 1 |
+| [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | changes a picture | in the model list of module 1 |
+| [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) | text, looks at pictures | the judge of module 3, called through Token Factory |
+
+The names come from [`models.py`](../01-consistent-media-generation-on-serverless-gpus/code/models.py) and
+[`module2.py`](../03-batch-media-generation-at-scale/code/module2.py). More links, not found in the course files:
+
+- [Sana 1.6B, original version](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px) and
+  [all models of its makers](https://huggingface.co/Efficient-Large-Model). Our code needs the diffusers version above.
+- [Qwen2.5-Omni 7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B): understands text, pictures, sound and video, and answers with
+  text or speech.

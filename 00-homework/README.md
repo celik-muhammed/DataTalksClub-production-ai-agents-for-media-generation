@@ -334,6 +334,42 @@ notebooks [`03-gpu-tools.ipynb`](../02-multi-agent-media-workflows/code/03-gpu-t
 
 > After every brief change, **re-run the cells from the brief down to the judge**, or the old brief stays in use.
 
+### Pull, run and push the judge notebook
+
+Run this in the main folder of the repository. It answers Q4, Q5 and Q6. It needs no GPU, only your
+`NEBIUS_API_KEY` in `02-multi-agent-media-workflows/code/.env`.
+
+**1. Pull**
+
+```bash
+git switch homework
+git status
+git pull
+```
+
+If `git status` lists changed files, run `git stash` before `git pull`. It puts your changes aside, and
+`git stash pop` brings them back later.
+
+**2. Run**
+
+```bash
+uv sync --extra notebooks
+uv run jupyter nbconvert --to notebook --execute --inplace 00-homework/hw2/04-judge-loop.ipynb
+```
+
+Or open the notebook in Jupyter and choose **Restart Kernel and Run All Cells**.
+
+**3. Push the results**
+
+```bash
+git add 00-homework/hw2/04-judge-loop.ipynb 00-homework/hw2/answers.json
+git commit -m "HW2: real run of the judge notebook"
+git push
+```
+
+> [!CAUTION]
+> Never commit `.env`. This repository is public. More notes: [hw2/README.md](hw2/README.md).
+
 **Learning in public (optional):** run the agent on your HW1 idea with your own judge brief; post what the judge caught or missed.
 
 ---

@@ -16,6 +16,7 @@
 - [Look at the pictures](#look-at-the-pictures)
 - [Warnings](#warnings)
 - [Still open](#still-open)
+- [What came of it](#what-came-of-it)
 - [Sources](#sources)
 
 ## TL;DR
@@ -187,6 +188,15 @@ start is paid once per run.**
 
 > [!TIP]
 > **For the next projects:** write down for each picture what must be visible, check it before you publish, and never let the file status stand for quality.
+
+## What came of it
+
+| Finding here | What the next homeworks do |
+|---|---|
+| The start is 91% of the cost with ten pictures | [Homework 2](../hw2/README.md) and [homework 3](../hw3/README.md) draw many pictures in one Job |
+| None of the ten pictures shows its topic (an AI's opinion) | Homework 2 adds a judge that looks at each picture |
+| Diagrams went wrong | The study cards of homework 3 ask for scenes. Exact plots are drawn by code |
+| A clock started by hand was wrong | Code takes all times |
 
 ## Sources
 

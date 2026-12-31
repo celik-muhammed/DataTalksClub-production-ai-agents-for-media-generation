@@ -15,6 +15,7 @@
 - [What I learned](#what-i-learned)
 - [Our own project](#our-own-project)
 - [What was repaired](#what-was-repaired)
+- [What came of it](#what-came-of-it)
 - [Run it](#run-it)
 - [Sources](#sources)
 
@@ -312,6 +313,15 @@ a full run adds 30:
 > [!IMPORTANT]
 > These tests used **imitated** models and an imitated cloud. The real run of 31 December then went through to the end as well.
 > The model was busy again (error 529), and the waiting worked.
+
+## What came of it
+
+| Finding here | What homework 3 does |
+|---|---|
+| GLM-5.3-Flash passed our test with 44 of 44 answers | It is the judge of [homework 3](../hw3/README.md) too. Nebius [removed the course's judge](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) and names the same model as its replacement |
+| A judge must be tested before it decides | Two known answers are checked before a GPU is paid |
+| A busy model answers with error 529 | The same model is asked again, for up to about 6 minutes |
+| One look can miss a mistake | Homework 3 has only one look for each picture, so its pass rate is an estimate |
 
 ## Run it
 

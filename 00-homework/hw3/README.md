@@ -1,0 +1,170 @@
+# Homework 3: Factory Scale Challenge (my notes)
+
+> Notes on [Homework 3](../../cohorts/2026/homework/03-batch-media-generation-at-scale/homework.md)
+> and [Module 3](../../03-batch-media-generation-at-scale/README.md).
+> Every number comes from a saved notebook output or a linked page. Where something is an estimate
+> or an opinion, the text says so. Written with the help of an AI, checked on 2027-01-01.
+
+## Contents
+
+- [TL;DR](#tldr)
+- [My answers](#my-answers)
+- [The files](#the-files)
+- [What the course notebooks showed](#what-the-course-notebooks-showed)
+- [Our own project](#our-own-project)
+- [Run it](#run-it)
+- [What was repaired](#what-was-repaired)
+- [What I learned](#what-i-learned)
+- [Still open](#still-open)
+- [Sources](#sources)
+
+## TL;DR
+
+- **What:** 200 covers for study cards about machine learning, drawn by several Spot Jobs at the same time. One Job is
+  interrupted on purpose, and nothing may be drawn twice.
+- **State:** the four course notebooks ran on 1 January 2027. **Our own run is still to come.**
+- **Main lesson so far:** the start is the price. One picture took about 400 s, 25 pictures in two Jobs about 7 minutes.
+- **The judge changed:** Nebius removed the course's judge on 21 December, see [below](#what-was-repaired).
+
+## My answers
+
+The form closed on 22 December, so these answers are practice. They come from `summary.json` of our own run.
+
+| # | Question | Field | Answer | Expected (estimate) |
+|---|---|---|---|---|
+| 1 | Minutes from the first order to the end | `actual_wall_min` | *after the run* | 15 to 20 |
+| 2 | Most Spot Jobs at the same time | `peak_parallel_jobs` | *after the run* | 4 |
+| 3 | Whole cost with recovery and judge | `total_cost_usd` | *after the run* | $0.55 to $1.36, it depends on the spot price |
+| 4 | Pictures drawn again | `regenerated_count` | *after the run* | 0 |
+
+## The files
+
+| File | What it does | GPU | State |
+|---|---|---|---|
+| [`01-batch-jobs.ipynb`](01-batch-jobs.ipynb) | the course: one Job, then two at the same time | paid | ✅ real run |
+| [`02-spot-resume.ipynb`](02-spot-resume.ipynb) | the course: cancel a Job and go on | paid | ✅ real run |
+| [`03-batch-costs.ipynb`](03-batch-costs.ipynb) | the course: how many orders per Job? | free | ✅ recorded example |
+| [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
+| [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ⏳ next |
+| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 22 tests in [`test_factory.py`](test_factory.py) |
+| [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 7 tests in [`test_orders.py`](test_orders.py) |
+
+## What the course notebooks showed
+
+| Notebook | Result |
+|---|---|
+| 01 | 25 of 25 pictures. Both Jobs worked at the same time for 182.5 s |
+| 02 | 5 pictures saved before the cancel, 20 drawn after it, none twice |
+| 03 (recorded) | one accepted picture costs $0.2034 with 1 order per Job, and $0.0087 with 25 orders per Job |
+| 04 (recorded) | stopped after 5 pictures: 3 passed (60%), 70% were needed |
+
+**The times of one real Job,** 13 pictures on a Spot H100:
+
+| Part | Seconds | Share |
+|---|---:|---:|
+| from the order until the start | 213 | 53% |
+| worker: load the model and draw | 186 | 47% |
+| together | 400 | 100% |
+
+## Our own project
+
+20 topics times 10 animals. Each picture shows a scene that helps to remember the topic, for example *a fox walking in
+the middle of a wide street between two rows of houses* for support vector machines. Scenes and no diagrams, because in
+[homework 1](../hw1/README.md) none of ten diagrams was right (an AI's opinion).
+
+```mermaid
+flowchart TD
+    O["200 orders"] --> A["Job 1 draws 10"]
+    A --> X["We cancel it<br/>= the interruption"]
+    X --> J{"4 of these<br/>10 pass?"}
+    J -- no --> S["Stop"]
+    J -- yes --> P["4 Jobs at the same time:<br/>40 missing + 3 x 50"]
+    P --> M{"Pictures missing?"}
+    M -- "yes, once" --> P2["One more Job"]
+    M -- no --> R["Judge looks<br/>at 10 others"]
+    P2 --> R
+    R --> Z["summary.json<br/>evidence.json"]
+```
+
+| Question | Decision | Why |
+|---|---|---|
+| **What** do we draw? | covers with scenes | The model seems to draw scenes better than diagrams. |
+| **How many** Jobs? | 4 groups of 50 | Each Job pays its own start, so never one Job per picture. |
+| **When** does the judge look? | after the cancel | A waiting GPU costs money. |
+| **Which** judge? | GLM-5.3-Flash | Nebius names it as the replacement, and it passed our test in [homework 2](../hw2/README.md). |
+| **Where** is the proof? | in the bucket and in `evidence.json` | Fingerprints show that no saved picture has changed. |
+| **How** is the money limited? | $3, 60 minutes, no start above $3 per hour, 15 minutes per Job | The limits stand in code. The last one also holds when the computer is off. |
+
+The reason for each limit stands in [notebook 05, part C](05-factory-project.ipynb).
+
+## Run it
+
+**1. The free check.** It orders nothing. It tests the login, the bucket, the price and the judge:
+
+```bash
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+```
+
+**2. The real run,** about 20 minutes:
+
+```bash
+HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace 00-homework/hw3/05-factory-project.ipynb
+```
+
+**3. Watch it** on the [Jobs page](https://console.nebius.com/serverless/job), or in a second terminal with
+`watch -n 10 nebius ai job list`.
+
+**4. Save it:**
+
+```bash
+git add 00-homework/hw3
+git commit -m "HW3: our factory run"
+git push origin homework
+```
+
+> [!IMPORTANT]
+> After an error run the same command again. It goes on with the same run, and nothing is ordered, drawn or judged twice.
+
+> [!CAUTION]
+> At the end no Job may be open: `nebius ai job list`. Never commit `.env`. This repository is public.
+
+## What was repaired
+
+| Problem | Repair | Checked how |
+|---|---|---|
+| `google/gemma-3-27b-it is unavailable on this account`. Nebius [removed the model](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) on 21 December 2026 | Our notebook uses `zai-org/GLM-5.3-Flash`. The old name stays as a comment, and the files of the course are unchanged | tests with an imitated judge, the first real call is the free check |
+| A judge could be wrong, and we would see it only after the first paid Job | The judge must first give two right answers about a known picture | same tests |
+| A busy judge (error 529) would stop the run | The same judge is asked again, for up to about 6 minutes | same tests |
+
+> [!NOTE]
+> The old model is also named in the files of [module 4](../../04-evaluation-observability-production/README.md). They need the
+> same change before you use the judge there.
+
+## What I learned
+
+1. **The start is the price.** More than half of a Job with 13 pictures was waiting for the machine.
+2. **Jobs at the same time save time, but no money.** Each one pays its own start.
+3. **The saved picture is the checkpoint.** What is missing in the bucket is what must be ordered.
+4. **`COMPLETED` does not mean good.** Several pictures in notebook 01 miss their gift (an AI's opinion).
+5. **A model in the cloud can disappear.** Test the judge before you rent a GPU.
+
+## Still open
+
+- [ ] The free check with the new judge.
+- [ ] The real run, then the four answers above.
+- [ ] Look at the judged pictures: is the judge right?
+- [ ] A short text for a post.
+
+## Sources
+
+| Source | Used for |
+|---|---|
+| [Homework 3](../../cohorts/2026/homework/03-batch-media-generation-at-scale/homework.md) | questions, rules, `summary.json` |
+| [Lesson 3.1](../../03-batch-media-generation-at-scale/01-batch-jobs.md) | groups and Jobs at the same time |
+| [Lesson 3.2](../../03-batch-media-generation-at-scale/02-spot-and-interruption.md) | cancel, go on, fingerprints |
+| [Lesson 3.3](../../03-batch-media-generation-at-scale/03-optimizing-cost.md) | cost of an accepted picture |
+| [Lesson 3.4](../../03-batch-media-generation-at-scale/04-run-limits.md) | limits |
+| [Spot prices](https://nebius.com/spot-prices) | price of today |
+| [GLM-5.3-Flash](https://nebius.com/models/zai-org/GLM-5.3-Flash.md) | price of the judge |
+| [Removed models](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) | why the judge changed |

@@ -14,16 +14,18 @@
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
 5. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
 
+**State on 1 January 2027:** HW1 and HW2 are done, HW3 waits for our own run → [Where everything is](#where-everything-is).
+
 > [!WARNING]
 > **Deadlines** (from [`cohort.yaml`](../cohorts/2026/cohort.yaml), all UTC):
-> HW1 due **2026-12-11 23:59**, HW2 and HW3 due **2026-12-21 23:59**.
-> If a date has passed, check the [course platform](https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module1)
-> to see whether late submissions are still open. The capstone (Attempt 1 due 2027-01-15) reuses this work.
+> The homeworks were due on 2026-12-11 (HW1) and 2026-12-21 (HW2 and HW3). **These dates have passed.** The form of HW3 is closed.
+> The projects are next. Their attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC.
 
 ## Table of contents
 
 | | Section | What's inside |
 |---|---|---|
+| 🗂️ | [Where everything is](#where-everything-is) | notes and notebooks of each homework |
 | 📋 | [Status tracker](#status-tracker) | all 17 answers in one table |
 | 📖 | [Glossary for beginners](#glossary-for-beginners) | Endpoint, Job, Spot, F/N + c |
 | 🛠️ | [Part 0 — One-time setup](#part-0--one-time-setup) | container, CLIs, login, bucket, keys |
@@ -37,6 +39,29 @@
 | 🔒 | [Safety rules](#safety-rules) | secrets and costs |
 | ➡️ | [What comes next](#what-comes-next) | Module 4, capstone |
 | 🔗 | [References](#references) | all sources |
+
+---
+
+## Where everything is
+
+| Homework | Notes | Notebooks | State |
+|---|---|---|---|
+| 1 | [hw1/README.md](hw1/README.md) | [our run](hw1/hw1-gpu-media-worker.ipynb) | ✅ done |
+| 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
+| 2, our project | [same notes](hw2/README.md#our-own-project) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
+| 3, course | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
+| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 factory](hw3/05-factory-project.ipynb) | ⏳ our run is next |
+
+Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
+
+**How one homework leads to the next:**
+
+```mermaid
+flowchart LR
+    A["HW1<br/>the start costs more<br/>than the pictures"] --> B["HW2<br/>one Job for many,<br/>a judge looks"]
+    B --> C["HW3<br/>big Jobs, samples,<br/>limits in code"]
+    C --> D["The three<br/>course projects"]
+```
 
 ---
 
@@ -60,10 +85,10 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | 2 | Q4 PASS count, shorter brief | 2 | same file |
 | 2 | Q5 Matching verdicts out of 15 | 15 | same file |
 | 2 | Q6 Reviews with one batch | 2, no video | same file |
-| 3 | Q1 Elapsed minutes | | `summary.json: actual_wall_min` |
-| 3 | Q2 Peak parallel Spot Jobs | | `peak_parallel_jobs` |
-| 3 | Q3 Total cost incl. recovery + reviews (USD) | | `total_cost_usd` |
-| 3 | Q4 Redrawn pictures | | `regenerated_count` |
+| 3 | Q1 Elapsed minutes | *after our run* | `summary.json: actual_wall_min`, notes in [hw3](hw3/README.md) |
+| 3 | Q2 Peak parallel Spot Jobs | *after our run* | `peak_parallel_jobs` |
+| 3 | Q3 Total cost incl. recovery + reviews (USD) | *after our run* | `total_cost_usd` |
+| 3 | Q4 Redrawn pictures | *after our run* | `regenerated_count` |
 
 ---
 
@@ -247,7 +272,7 @@ aws configure list --profile nebius            # keys show as ****XXXX
 bash .devcontainer/mediactl init               # writes Nebius S3 endpoint + region into ~/.aws
 bash .devcontainer/mediactl doctor             # PASS tools / PASS nebius / PASS s3
 export AWS_PROFILE=nebius                      # notebooks run `aws s3 ...`
-uv run jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
 
 Open the `http://127.0.0.1:8888/lab?token=...` link that Jupyter prints.
@@ -265,7 +290,7 @@ bash .devcontainer/scripts/bootstrap-plain-docker.sh
 source "$HOME/.local/bin/env"; uv sync --extra gpu --extra notebooks; source .venv/bin/activate
 bash .devcontainer/mediactl init && bash .devcontainer/mediactl doctor
 export AWS_PROFILE=nebius
-uv run jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
 </details>
 
@@ -384,6 +409,11 @@ lessons [3.1](../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 [3.3](../03-batch-media-generation-at-scale/03-optimizing-cost.md) ·
 [3.4](../03-batch-media-generation-at-scale/04-run-limits.md)
 
+> [!IMPORTANT]
+> The course's judge, `google/gemma-3-27b-it`, does not exist in Token Factory any more. Nebius
+> [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) on 21 December 2026. Our notebook 05 uses
+> the replacement `zai-org/GLM-5.3-Flash`. More: [hw3/README.md](hw3/README.md#what-was-repaired).
+
 **You need:** credits, a bucket, a [Token Factory](https://tokenfactory.nebius.com/) key, and **Spot quota checked before submitting**.
 Look at the [live spot price](https://nebius.com/spot-prices) before the run, and watch the run on the [Jobs page](https://console.nebius.com/serverless/job).
 
@@ -486,6 +516,8 @@ temporary bucket data, and check **Billing → Usage** the next day.
 | Endpoint `STOPPED` / connection error | spot GPU was taken back: run again, or `pricing="on-demand"` | 2.3 failures |
 | `RuntimeError: Job ... ended FAILED` | `nebius ai job logs <job-id>` | 2.3 failures |
 | `NotEnoughResources` | no free GPU: retry later or on-demand | 2.3 failures |
+| `google/gemma-3-27b-it is unavailable on this account` | the model was removed: use `zai-org/GLM-5.3-Flash`, as in [`factory.py`](hw3/factory.py) | [Nebius notice](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) |
+| Error 529 `System is overloaded` | the model is busy: our notebooks wait and ask the same model again | [hw2 notes](hw2/README.md#what-was-repaired) |
 | `SSLError: CERTIFICATE_VERIFY_FAILED` | add an empty `REQUESTS_CA_BUNDLE=` to `.env`, rerun setup | 2.3 failures |
 | `Invalid value for '--kids'` in Job logs | `kids.csv` not at that bucket path | [1.4 what breaks](../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md#what-breaks-and-how-to-fix-it) |
 
@@ -531,7 +563,8 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 
 ## What comes next
 
-- **Module 4** (21–27 Dec): [evaluation, observability, production](../04-evaluation-observability-production/README.md). No homework file yet.
+- **Module 4** (21–27 Dec): [evaluation, observability, production](../04-evaluation-observability-production/README.md). Its files
+  still name the removed judge `google/gemma-3-27b-it`, so they need the replacement first.
 - **Capstone**: [projects/README.md](../projects/README.md) · [ideas](../projects/ideas.md) ·
   [proposal template](../projects/proposal-template.md). The attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC ([cohort.yaml](../cohorts/2026/cohort.yaml)).
 

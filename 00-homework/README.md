@@ -47,19 +47,19 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 
 | HW | Question | My answer | Evidence (cell / file) |
 |---|---|---|---|
-| 1 | Q1 Idea (2–3 sentences) | | |
-| 1 | Q2 Model | | |
-| 1 | Q3 Modality | | |
-| 1 | Q4 How run (Endpoint / DevLab / Job) | | |
-| 1 | Q5 GPU | | |
-| 1 | Q6 Median generation time (s) | | |
-| 1 | Q7 Projected cost per asset at N = 1000 (USD) | | |
-| 2 | Q1 Tool calls with an Endpoint | | `TOOL CALL` lines |
-| 2 | Q2 Images from a Job | | `len(options)` |
-| 2 | Q3 Cost per image with a Job | | `seconds / 3600 * 2.07 / len(paths)` |
-| 2 | Q4 PASS count, shorter brief | | judge output |
-| 2 | Q5 Matching verdicts out of 15 | | `matches` |
-| 2 | Q6 Reviews with one batch | | `len(card.reviews)` |
+| 1 | Q1 Idea (2–3 sentences) | Cover pictures for the topics of Learn-AI | [answers.json](hw1/runs/20261222T185953Z/answers.json), notes in [hw1](hw1/README.md) |
+| 1 | Q2 Model | Sana 1.6B | same file |
+| 1 | Q3 Modality | Image | same file |
+| 1 | Q4 How run (Endpoint / DevLab / Job) | Endpoint | same file |
+| 1 | Q5 GPU | L40S | same file |
+| 1 | Q6 Median generation time (s) | 1.87 | same file |
+| 1 | Q7 Projected cost per asset at N = 1000 (USD) | 0.000396 | same file |
+| 2 | Q1 Tool calls with an Endpoint | 3 | [answers.json](hw2/answers.json), notes in [hw2](hw2/README.md) |
+| 2 | Q2 Images from a Job | 4 | same file |
+| 2 | Q3 Cost per image with a Job | $0.03 (0.0302) | same file |
+| 2 | Q4 PASS count, shorter brief | 2 | [course notebook](../02-multi-agent-media-workflows/code/04-judge-loop.ipynb) |
+| 2 | Q5 Matching verdicts out of 15 | open: the old 10 used the wrong brief | run [hw2/04-judge-loop.ipynb](hw2/04-judge-loop.ipynb) |
+| 2 | Q6 Reviews with one batch | 2 | course notebook |
 | 3 | Q1 Elapsed minutes | | `summary.json: actual_wall_min` |
 | 3 | Q2 Peak parallel Spot Jobs | | `peak_parallel_jobs` |
 | 3 | Q3 Total cost incl. recovery + reviews (USD) | | `total_cost_usd` |
@@ -421,6 +421,8 @@ temporary bucket data, and check **Billing → Usage** the next day.
 | `BucketAlreadyExists` | another account owns that name | add a unique suffix ([0.6](#06-create-a-bucket)) |
 | `command tenant is deprecated` warning | old CLI command | use `nebius iam v2 tenant list` |
 | Browser can't open `localhost:8888` | port not published | add `-p 127.0.0.1:8888:8888` ([0.2](#02-start-the-container)) |
+| `aws`: `Unable to locate credentials` | `aws` looks in the default profile, but the key is in the profile `nebius` | `export AWS_PROFILE=nebius`. Do not use `aws login`: it is for Amazon accounts |
+| `AccessError: Authentication or permission failed` | the Nebius login has probably expired, or the profile has the wrong project | `nebius iam whoami --no-browser`, open the link, then start Jupyter again from the same shell |
 | Login / keys gone after restart | container started without the volumes | use both `--mount type=volume` lines ([0.2](#02-start-the-container)) |
 
 ### Notebooks (Parts 1–3)

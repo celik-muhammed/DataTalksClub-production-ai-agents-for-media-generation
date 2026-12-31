@@ -14,7 +14,11 @@ init_context "$REPO_DIR"
 : "${NEBIUS_PROJECT_ID:?Set NEBIUS_PROJECT_ID (environment or .env)}"
 
 if nebius_activate "$NEBIUS_PROFILE"; then
-    log "Profile '${NEBIUS_PROFILE}' already exists and is now active. Nothing to do."
+    log "Profile '${NEBIUS_PROFILE}' already exists and is now active. Checking the login."
+    # A profile can exist while its login has expired. This call logs in again if needed.
+    nebius iam whoami --no-browser \
+        || die "The login of profile '${NEBIUS_PROFILE}' does not work. See the message above."
+    log "The login works."
     exit 0
 fi
 

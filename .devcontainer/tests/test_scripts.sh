@@ -44,7 +44,15 @@ run() { # run <script> [args]; env knobs are passed through the caller's environ
 }
 INIT="$REPO/.devcontainer/scripts/init-runtime.sh"
 CLOUD="$REPO/.devcontainer/scripts/check-cloud.sh"
+AUTH="$REPO/.devcontainer/scripts/auth-nebius-user.sh"
 calls() { grep -c -- "$1" "$T/state/calls" 2>/dev/null || true; }
+
+# --- 0. login: an existing profile is not enough -----------------------------
+new_env; echo course > "$T/state/profiles"
+NEBIUS_PROJECT_ID=project-x run "$AUTH" >/dev/null 2>&1; eq "auth: existing profile with a working login" 0 $?
+out="$(NEBIUS_PROJECT_ID=project-x STUB_NEBIUS_FAIL=1 run "$AUTH" 2>&1)"; nz "auth: existing profile with an expired login fails" $?
+has "auth: the expired login is named" "does not work" "$out"
+out="$(STUB_AWS_HAS_CREDS=1 run "$INIT" 2>&1)"; has "init: says how to use the AWS profile" "export AWS_PROFILE=" "$out"
 
 # --- 1. .env parsing ---------------------------------------------------------
 new_env

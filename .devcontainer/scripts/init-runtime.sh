@@ -150,4 +150,7 @@ apply_aws_config
 aws_credential_source
 setup_nebius
 log "Ready: aws=${AWS_SOURCE} (profile ${AWS_PROFILE}, ${AWS_DEFAULT_REGION}); nebius=${NEBIUS_SOURCE} (profile ${NEBIUS_PROFILE})."
+if [[ "$AWS_SOURCE" == "profile" ]]; then
+    log "For 'aws' in your own shell, run: export AWS_PROFILE=${AWS_PROFILE}"
+fi
 finish

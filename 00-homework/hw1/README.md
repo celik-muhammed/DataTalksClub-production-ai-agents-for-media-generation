@@ -114,11 +114,11 @@ N = 1000:  0.00556 / 1000 + 0.00039 = $0.000396
 > - A restart is not faster by design. Nebius creates a new machine and downloads the image again
 >   ([stop and start](https://docs.nebius.com/serverless/maintenance/stop-start)).
 > - In the first run, waiting for the model alone took 54.51 s. In
->   [Homework 2](../../02-multi-agent-media-workflows/code/03-gpu-tools.ipynb) a new Sana Endpoint needed 154.6 s just to reach `RUNNING`.
+>   [Homework 2](../hw2/README.md) two new Sana Endpoints needed 154.6 s and 164.7 s just to reach `RUNNING`. They ran on an H100, not on an L40S.
 >
 > So the clock was probably started after the button was pressed.
 
-**How much does it matter?** An estimate with 154.6 s + 54.51 s, taken from two different runs:
+**How much does it matter?** An estimate with 154.6 s + 54.51 s, taken from two different runs on different GPUs:
 
 | Pictures per run | With 26.69 s | With about 209 s |
 |---|---|---|

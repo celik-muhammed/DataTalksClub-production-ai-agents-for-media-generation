@@ -22,7 +22,8 @@
 
 - **What:** 200 covers for study cards about machine learning, drawn by several Spot Jobs at the same time. One Job is
   interrupted on purpose, and nothing may be drawn twice.
-- **State:** the four course notebooks ran on 1 January 2027. **Our own run is still to come.**
+- **State:** all notebooks ran on 1 January 2027. **Our quality limit stopped our own run after 10 pictures**, because only 2
+  passed and 4 were needed. So 190 pictures were not paid for.
 - **Main lesson so far:** the start is the price. One picture took about 400 s, 25 pictures in two Jobs about 7 minutes.
 - **The judge changed:** Nebius removed the course's judge on 21 December, see [below](#what-was-repaired).
 
@@ -30,12 +31,18 @@
 
 The form closed on 22 December, so these answers are practice. They come from `summary.json` of our own run.
 
-| # | Question | Field | Answer | Expected (estimate) |
+First run, stopped by the quality limit ([`summary.json`](runs/hw3-covers-1-dc024968f588/summary.json), proof in [`evidence.json`](runs/hw3-covers-1-dc024968f588/evidence.json)):
+
+| # | Question | Field | Answer | A full run (estimate) |
 |---|---|---|---|---|
-| 1 | Minutes from the first order to the end | `actual_wall_min` | *after the run* | 15 to 20 |
-| 2 | Most Spot Jobs at the same time | `peak_parallel_jobs` | *after the run* | 4 |
-| 3 | Whole cost with recovery and judge | `total_cost_usd` | *after the run* | $0.55 to $1.36, it depends on the spot price |
-| 4 | Pictures drawn again | `regenerated_count` | *after the run* | 0 |
+| 1 | Minutes from the first order to the end | `actual_wall_min` | 10.01 | 15 to 20 |
+| 2 | Most Spot Jobs at the same time | `peak_parallel_jobs` | 1 | 4 |
+| 3 | Whole cost with recovery and judge | `total_cost_usd` | $0.3446 (estimate at $2.50 per hour) | about $1.70 |
+| 4 | Pictures drawn again | `regenerated_count` | 0 | 0 |
+
+> [!NOTE]
+> The homework allows a stopped run: the reason stands in `outcome`. But only a full run shows that Jobs work at the same time
+> and that a Job goes on after the interruption. In this run the second part never started.
 
 ## The files
 
@@ -45,7 +52,7 @@ The form closed on 22 December, so these answers are practice. They come from `s
 | [`02-spot-resume.ipynb`](02-spot-resume.ipynb) | the course: cancel a Job and go on | paid | ✅ real run |
 | [`03-batch-costs.ipynb`](03-batch-costs.ipynb) | the course: how many orders per Job? | free | ✅ recorded example |
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
-| [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ⏳ next |
+| [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ✅ first run, stopped by the quality limit |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 26 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 7 tests in [`test_orders.py`](test_orders.py) |
 
@@ -71,6 +78,24 @@ The form closed on 22 December, so these answers are practice. They come from `s
 20 topics times 10 animals. Each picture shows a scene that helps to remember the topic, for example *a fox walking in
 the middle of a wide street between two rows of houses* for support vector machines. Scenes and no diagrams, because in
 [homework 1](../hw1/README.md) none of ten diagrams was right (an AI's opinion).
+
+### What the first run showed
+
+![The ten pictures that the judge saw](runs/hw3-covers-1-dc024968f588/judged.jpg)
+
+Order: `k01` to `k05` above, `k06` to `k10` below. The judge gave `PASS` to `k02` and `k04`.
+
+| What went wrong | Pictures |
+|---|---|
+| a wrong number of things | `k01` four houses, not three · `k05` two baskets, not three · `k07` four pies, not five |
+| an action or a detail is missing | `k03` the fork is not clear · `k06` no long shadow · `k08` the lens is not over the footprints · `k10` the rope |
+| something that nobody ordered | `k09` a child · `k06`, `k08` and `k10` small marks like a signature |
+
+- **The judge is strict, but mostly right** (an AI's opinion after a look at all ten).
+- **It is not perfect:** it saw a small round mark in `k03` and refused it, but did not name a similar one in `k04`.
+- **The orders are too hard for this model.** It draws one animal in one place well. It does not count well.
+
+### The plan
 
 ```mermaid
 flowchart TD
@@ -164,13 +189,15 @@ git push origin homework
 3. **The saved picture is the checkpoint.** What is missing in the bucket is what must be ordered.
 4. **`COMPLETED` does not mean good.** Several pictures in notebook 01 miss their gift (an AI's opinion).
 5. **A model in the cloud can disappear.** Test the judge before you rent a GPU.
+6. **A small sample saves money.** Ten pictures for $0.34 showed that 200 would be a waste.
+7. **Do not order numbers from this model.** "Three houses" gave four.
 
 ## Still open
 
 - [x] The new judge answers right.
 - [x] The free check reads the price: $2.50 per hour on 1 January 2027.
-- [ ] The real run, then the four answers above.
-- [ ] Look at the judged pictures: is the judge right?
+- [x] The first real run and its four answers.
+- [ ] Easier orders, then a second run with all 200.
 - [ ] A short text for a post.
 
 ## Sources

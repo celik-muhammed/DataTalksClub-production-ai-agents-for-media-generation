@@ -14,7 +14,7 @@
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
 5. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
 
-**State on 1 January 2027:** HW1 and HW2 are done, HW3 waits for our own run → [Where everything is](#where-everything-is).
+**State on 1 January 2027:** HW1 and HW2 are done, and the first run of HW3 stopped at our quality limit → [Where everything is](#where-everything-is).
 
 > [!WARNING]
 > **Deadlines** (from [`cohort.yaml`](../cohorts/2026/cohort.yaml), all UTC):
@@ -50,7 +50,7 @@
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
 | 2, our project | [same notes](hw2/README.md#our-own-project) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
 | 3, course | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
-| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 factory](hw3/05-factory-project.ipynb) | ⏳ our run is next |
+| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 factory](hw3/05-factory-project.ipynb) | ✅ first run, stopped by our quality limit |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 
@@ -85,10 +85,10 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | 2 | Q4 PASS count, shorter brief | 2 | same file |
 | 2 | Q5 Matching verdicts out of 15 | 15 | same file |
 | 2 | Q6 Reviews with one batch | 2, no video | same file |
-| 3 | Q1 Elapsed minutes | *after our run* | `summary.json: actual_wall_min`, notes in [hw3](hw3/README.md) |
-| 3 | Q2 Peak parallel Spot Jobs | *after our run* | `peak_parallel_jobs` |
-| 3 | Q3 Total cost incl. recovery + reviews (USD) | *after our run* | `total_cost_usd` |
-| 3 | Q4 Redrawn pictures | *after our run* | `regenerated_count` |
+| 3 | Q1 Elapsed minutes | 10.01, stopped after 10 pictures | [summary.json](hw3/runs/hw3-covers-1-dc024968f588/summary.json), notes in [hw3](hw3/README.md) |
+| 3 | Q2 Peak parallel Spot Jobs | 1 | same file |
+| 3 | Q3 Total cost incl. recovery + reviews (USD) | 0.3446 | same file |
+| 3 | Q4 Redrawn pictures | 0 | same file |
 
 ---
 

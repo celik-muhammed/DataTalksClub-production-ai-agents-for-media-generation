@@ -61,7 +61,7 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
-| [`08-films-project.ipynb`](08-films-project.ipynb) | **our own project goes on**: 10 films, true plots with an AI opening | paid with `HW3_REAL=yes` | ⏳ tested with an imitated cloud |
+| [`08-films-project.ipynb`](08-films-project.ipynb) | **our own project goes on**: one film of 25.6 seconds, true plots with an AI opening | paid with `HW3_REAL=yes` | ⏳ the true part is done, the AI opening is missing |
 | [`studio/`](studio/PROJECT.md) | the code of 07 and 08: pictures, texts, voice, checks, data set, films | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
@@ -290,20 +290,23 @@ git push origin homework
 
 ### The films, notebook 08
 
-Each film starts with 5 seconds of an AI scene. Then the camera goes over the true poster, and the voice explains it. The
-recordings of notebook 07 have to be there first.
+One film of 20 to 30 seconds. It starts with 5 seconds of an AI scene. Then the camera goes over the true poster, and the voice
+explains it. The recordings of notebook 07 have to be there first.
 
 ```bash
 git pull
-# one film to try it, about $0.20 to $0.35 (estimate)
-HW3_POLICY=films-small HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
-# then all ten, after all 200 recordings are there, about $0.50 to $0.70 (estimate)
-HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
+# one film, about $0.32, or $0.60 with a repair (estimates). It stops at $0.75
+HW3_RUN=hw3-films-small-2 HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
 nebius ai job list
 git add cohorts/2026/00-homework/hw3
 git commit -m "HW3: films from true plots"
 git push origin homework
 ```
+
+**First try, 1 January 2027:** the film is there with its voice and subtitles, but without the AI scene. The Job loaded 34 GB in
+about 14 minutes. Then its program ended without a message while it loaded the model. A second Job was ordered, although it could not
+help, and the limit of $0.50 stopped it. Estimated cost: $0.53. Now the Job has 64 GB of memory and tells how much is free, and a
+failed program is not ordered again.
 
 ## Troubleshooting
 
@@ -332,6 +335,7 @@ When it prints your account, start the same command again. If the browser cannot
 | `has other rules or texts. Choose a new run name.` | The policy or the texts changed after this run began. | Put `HW3_RUN=<new name>` before the command. Recordings that are still right are used again. |
 | `No good recording for: ...` in notebook 08 | The voice of this poster is missing. | Run [notebook 07](#our-own-project-notebook-07) with all 200 first. |
 | `The program ffmpeg is missing` in notebook 08 | The package for films is not in the command. | Use the whole command from [notebook 08](#the-films-notebook-08), with `imageio-ffmpeg`. |
+| `stopped, because a program failed` | The program in the Job ended by a mistake. No second Job is ordered, because it would fail too. | Read the end of its log in section 3 of the notebook, and send it to us. After the repair use a new `HW3_RUN`. |
 | the computer goes off | The cloud does not notice it. | Each Job ends by itself at its time limit. Look at `nebius ai job list`, then run the same command again. |
 
 Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](../README.md#troubleshooting).
@@ -373,7 +377,8 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
 - [x] Its free check and the small real run.
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
-- [ ] `08-films-project.ipynb`: one film, then ten.
+- [x] `08-films-project.ipynb`: the true part of the film, 25.6 seconds.
+- [ ] The AI opening of this film.
 - [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
 - [ ] Before the research run: the check learns `½` and words that sound the same.
 - [ ] A short text for a post.

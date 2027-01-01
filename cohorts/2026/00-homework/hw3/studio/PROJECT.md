@@ -264,7 +264,7 @@ The [Standard criteria](../../../review_criteria/mediagen-capstone.yaml) and the
 | System, 100 image **and** audio records | only audio comes from a GPU |
 | Agent with two tools | no, the steps are fixed on purpose |
 | Image | no, code draws the pictures |
-| Video | 10 films with an AI opening, after the run of [notebook 08](../08-films-project.ipynb) |
+| Video | one film, [section 12](#films). Its AI opening is still missing |
 | Audio | yes, 200 recordings, [section 7](#7-what-it-can-prove) |
 | Cost for each recording | yes: `targets`, and each step in `events.jsonl` |
 | Reliability | yes, section 7. The real proof comes with the run. |
@@ -287,7 +287,8 @@ records, the recordings and the films.
 <a id="films"></a>
 ## 12. The films
 
-[Notebook 08](../08-films-project.ipynb) makes 10 films, one for each field of life.
+[Notebook 08](../08-films-project.ipynb) makes one film of 20 to 30 seconds. [`films.toml`](policies/films.toml) has the rules for ten, one for
+each field of life.
 
 ```mermaid
 flowchart LR
@@ -305,7 +306,7 @@ flowchart LR
 | The scenes have no faces, letters or numbers | These are the things that the picture models of the homeworks got wrong. |
 | The camera finds the sentences by the pauses | The voice stops between two sentences. So no second paid Job is needed for the times. |
 | Code looks first, then a judge, three times | A black or frozen clip needs no judge. In homework 3 one look was sometimes luck. |
-| Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. Its spot price is [fixed](https://nebius.com/preemptible-vms): $0.7492 per hour for this machine ([price list](https://docs.nebius.com/compute/resources/pricing)). |
+| Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. Its spot price is [fixed](https://nebius.com/preemptible-vms): $0.8484 per hour for this machine ([price list](https://docs.nebius.com/compute/resources/pricing)). |
 | A clip that is not good never costs a film | Then the film has only its true part, and `films.csv` says `opening: no`. |
 
 | File | What it does |
@@ -320,7 +321,10 @@ flowchart LR
 `test_the_camera_finds_its_way_over_every_poster` goes over all 50 posters. `test_clips.py` tests the order, the repairs and the judge
 with an imitated cloud.
 
-**Not tested yet:** the real Wan on the L40S. The time to load it is a guess. The small run with one film measures it.
+**First try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. Then the program ended without a message while
+it loaded the model, on a machine with 32 GB of memory. Now the machine has 64 GB, and the log tells every 30 s how much is free.
+
+**Not tested yet:** the real Wan on the L40S. The time to load it is still a guess.
 
 **What we look at for the next version:** can a video model move a real plot without changing its numbers? That would be a second
 research question with the same data.

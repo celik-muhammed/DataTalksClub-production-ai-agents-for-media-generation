@@ -59,7 +59,7 @@
 | **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
 | 3, extra sample | [same notes](hw3/README.md#our-own-project) | [06 factory, our own cards](hw3/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
 | 3, our project | [same notes](hw3/README.md#our-own-project-notebook-07) | [07 spoken explanations](hw3/07-factory-project.ipynb): 200 true pictures, a voice for each one, every number checked ([all about it](hw3/studio/PROJECT.md)) | ✅ all 200 recordings, 197 good, $0.73 |
-| 3, our project | [same notes](hw3/README.md#the-films-notebook-08) | [08 films](hw3/08-films-project.ipynb): 10 films, an AI scene as opening, then the true plots with the voice | ⏳ one film as a test is next |
+| 3, our project | [same notes](hw3/README.md#the-films-notebook-08) | [08 film](hw3/08-films-project.ipynb): one film, an AI scene as opening, then the true plots with the voice | ⏳ only the AI scene is missing |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 

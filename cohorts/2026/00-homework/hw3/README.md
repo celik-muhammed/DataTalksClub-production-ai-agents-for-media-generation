@@ -62,7 +62,7 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**, step 1: 200 true pictures | free | ✅ all 200 |
 | [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
-| [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ⏳ tested here with 4 real recordings, your first run is next |
+| [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ first video made with the real bucket, $0 |
 | [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | ✅ film from true plots. AI scene: an experiment that is over |
 | [`studio/`](studio/PROJECT.md) | the code of 07, 07.1, 07.2 and 08: pictures, texts, voice, checks, data set, videos | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
@@ -281,41 +281,72 @@ Everything about it, with the proof of each claim, is in [`PROJECT.md`](studio/P
 
 ![All 50 posters](studio/sheets/all-posters.jpg)
 
-**07, the pictures.** No GPU and no account:
+#### Copy and run
+
+Each block is complete: it gets the newest files, runs the notebook, and saves the result on GitHub. Copy the whole block into a
+terminal, from any folder of this repository. You can run it again at any time, finished work is kept. `nothing to commit` at the end
+is fine: then nothing has changed.
+
+**07, the pictures.** Free, no account needed:
 
 ```bash
-git pull
+cd "$(git rev-parse --show-toplevel)"
+git pull --no-rebase --no-edit origin homework
 uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: our own project, pictures"
+git pull --no-rebase --no-edit origin homework
+git push origin homework
 ```
 
-**07.1, the audio.** Our 200 recordings are done. With the same run name the last command orders nothing and only shows them:
+**07.1, the audio, a free check.** It counts what is missing and shows an estimate:
 
 ```bash
-# free check: counts what is missing and shows an estimate
+cd "$(git rev-parse --show-toplevel)"
+git pull --no-rebase --no-edit origin homework
 uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.1-audio-generation.ipynb
-# a small real run: 5 recordings, about $0.28 (estimate) if they are not there yet
-HW3_POLICY=small HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.1-audio-generation.ipynb
-# all 200, about $0.75 to $1.02 (estimate) if they are not there yet
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: our own project, audio check"
+git pull --no-rebase --no-edit origin homework
+git push origin homework
+```
+
+**07.1, the audio, for real.** Our run with 200 recordings is over, so with the same name this orders nothing and only shows it. In an
+empty bucket it costs about $0.75 to $1.02 (estimate). `HW3_POLICY=small` before `HW3_REAL=yes` orders only 5, about $0.28:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+git pull --no-rebase --no-edit origin homework
 HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.1-audio-generation.ipynb
 nebius ai job list
-```
-
-**07.2, the video.** It cannot order anything, it only reads the good recordings from the bucket:
-
-```bash
-# one video, explain-a-model
-uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
-# some videos
-HW3_VIDEOS=k-means-1,hierarchical-clustering uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
-# one for every good recording, 197 videos
-HW3_VIDEOS=all uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
-```
-
-Then save the results:
-
-```bash
 git add cohorts/2026/00-homework/hw3
-git commit -m "HW3: our own project"
+git commit -m "HW3: our own project, audio"
+git pull --no-rebase --no-edit origin homework
+git push origin homework
+```
+
+**07.2, one video.** Free, it cannot order anything. It reads the recording from the bucket, so you must be logged in:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+git pull --no-rebase --no-edit origin homework
+uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: our own project, one video"
+git pull --no-rebase --no-edit origin homework
+git push origin homework
+```
+
+**07.2, all videos.** One for every good recording, 197. We guess 15 to 30 minutes. For a few write their names, for example
+`HW3_VIDEOS=k-means-1,hierarchical-clustering`:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+git pull --no-rebase --no-edit origin homework
+HW3_VIDEOS=all uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: our own project, all videos"
+git pull --no-rebase --no-edit origin homework
 git push origin homework
 ```
 
@@ -326,8 +357,13 @@ AI scene, no cost. Use it if a film must have a fixed length, or if you want to 
 once use 07.2.
 
 ```bash
-git pull
+cd "$(git rev-parse --show-toplevel)"
+git pull --no-rebase --no-edit origin homework
 uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: a film from true plots"
+git pull --no-rebase --no-edit origin homework
+git push origin homework
 ```
 
 #### Five lengths
@@ -438,7 +474,7 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
 - [x] `08-films-project.ipynb`: a film from true plots, 26 seconds. The AI scene is only an option.
 - [x] Notebook 07 in three steps: pictures, audio, video.
-- [ ] The first run of 07.2 on your computer.
+- [x] The first run of 07.2 with the real bucket.
 - [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
 - [ ] Before the research run: the check learns `½` and words that sound the same.
 - [ ] A short text for a post.

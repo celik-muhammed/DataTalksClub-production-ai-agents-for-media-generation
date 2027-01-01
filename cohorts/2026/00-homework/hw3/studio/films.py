@@ -20,6 +20,7 @@ import csv
 import hashlib
 import io
 import shutil
+import subprocess
 import tempfile
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -276,6 +277,32 @@ def build(
     return lines
 
 
+def _for_vscode(source: Path, target: Path) -> None:
+    """Copy a film with MP3 sound, because VS Code plays no AAC. The pictures stay as they are.
+
+    Notes
+    -----
+    https://code.visualstudio.com/api/extension-guides/webview, "Supported media formats". The films in
+    ``out`` keep AAC, the usual sound of an MP4 file.
+    """
+    half = target.with_suffix(".part.mp4")
+    command = [
+        film._program(),
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        str(source),
+        "-map",
+        "0",
+        "-c:v",
+        "copy",
+    ]
+    command += ["-c:a", "libmp3lame", "-b:a", "128k", "-movflags", "+faststart", str(half)]
+    subprocess.run(command, check=True, stdin=subprocess.DEVNULL)  # noqa: S603
+    half.replace(target)
+
+
 def keep(out: Path, folder: Path, clips: Clips | None = None) -> Path:
     """Copy the small files into the repository: the table, the smallest film, the scenes."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -283,7 +310,7 @@ def keep(out: Path, folder: Path, clips: Clips | None = None) -> Path:
     with (out / "films.csv").open(newline="", encoding="utf-8") as file:
         films = [out / line["file_name"] for line in csv.DictReader(file)]
     smallest = min(films, key=lambda path: path.stat().st_size)
-    shutil.copyfile(smallest, folder / "example.mp4")
+    _for_vscode(smallest, folder / "example.mp4")
     if clips:
         rules = clips.policy.model_dump_json(indent=2) + "\n"
         (folder / "policy.json").write_text(rules, "utf-8")

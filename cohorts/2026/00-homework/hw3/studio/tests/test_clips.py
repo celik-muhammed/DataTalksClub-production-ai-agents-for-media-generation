@@ -246,6 +246,14 @@ def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch)
     folder = films.keep(tmp_path / "out", tmp_path / "proof", made)
     assert json.loads((folder / "summary.json").read_text()) == result
     assert {"scenes.jpg", "films.csv", "policy.json"} <= {path.name for path in folder.iterdir()}
+    for path, sound in (
+        (tmp_path / "out" / "films" / "ridge.mp4", b"aac"),
+        (folder / "example.mp4", b"mp3"),
+    ):
+        told = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-i", str(path)], capture_output=True
+        ).stderr
+        assert b"Audio: " + sound in told  # VS Code plays no AAC
     first = next(film.scene(tmp_path / "out" / "films" / "ridge.mp4", film.SHAPES["tall"]))
     red, green, _ = np.frombuffer(first, "uint8").reshape(-1, 1080, 3)[400, 30]
     assert red > 200 and green < 60

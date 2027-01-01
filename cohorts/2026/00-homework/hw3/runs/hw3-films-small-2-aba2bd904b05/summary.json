@@ -1,0 +1,29 @@
+{
+  "actual_wall_min": 36.86,
+  "completed_before_interruption": [],
+  "completed_clips": 1,
+  "films": 1,
+  "generated_on_resume": 3,
+  "good_after_a_repair": 0,
+  "good_at_once": 0,
+  "job_ids": [
+    "aijob-e00kzd7h1rcm312kb0",
+    "aijob-e00s97fc5zmzaafb2b"
+  ],
+  "minutes_of_film": 0.3,
+  "needs_a_person": [
+    "explain-a-model"
+  ],
+  "outcome": "every film has an opening",
+  "peak_parallel_jobs": 1,
+  "policy": "films-small",
+  "regenerated_count": 0,
+  "reused_from_earlier_runs": 0,
+  "scenes": [
+    "cars"
+  ],
+  "total_cost_usd": 0.5013,
+  "verdicts": {
+    "RETRY": 1
+  }
+}

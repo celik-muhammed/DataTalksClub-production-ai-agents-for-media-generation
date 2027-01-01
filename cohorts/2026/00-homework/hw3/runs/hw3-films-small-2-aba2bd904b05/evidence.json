@@ -1,0 +1,201 @@
+{
+  "fingerprint": "91d210d751e6",
+  "jobs": {
+    "film-1": {
+      "created": "2027-01-01T13:03:45.691967Z",
+      "finished": "2027-01-01T13:19:47.095446+00:00",
+      "id": "aijob-e00kzd7h1rcm312kb0",
+      "reason": "",
+      "started": "2027-01-01T13:07:16.218967380Z",
+      "state": "COMPLETED"
+    },
+    "repair-1": {
+      "created": "2027-01-01T13:20:29.516671Z",
+      "finished": "2027-01-01T13:39:21.212354+00:00",
+      "id": "aijob-e00s97fc5zmzaafb2b",
+      "reason": "",
+      "started": "2027-01-01T13:23:54.951867723Z",
+      "state": "COMPLETED"
+    }
+  },
+  "logs": {},
+  "made": {
+    "4bbf3f8795e21a9e22618bd8": {
+      "job": "hw3-films-small-2-aba2bd904b05/repair-1",
+      "sha256": "a37ad4b3827b146b9a34531eb7b7adb06dfcf53410d45c08a018ed94cd9f3121",
+      "written": "2027-01-01T13:36:25.571000+00:00"
+    },
+    "6e74d78bbf2bdbfbfc03c5f1": {
+      "job": "hw3-films-small-2-aba2bd904b05/repair-1",
+      "sha256": "dcb63ae4bf1ea65b8b348ba1d9bef5994891be7e5c3d0b2fa27771bc66b9f4c6",
+      "written": "2027-01-01T13:39:20.084000+00:00"
+    },
+    "9610a8971b93346aae43f667": {
+      "job": "hw3-films-small-2-aba2bd904b05/film-1",
+      "sha256": "00f8572a75c6c7479976d6c9419a2aba22e9335e024c4452e51508fc59fff899",
+      "written": "2027-01-01T13:19:45.938000+00:00"
+    }
+  },
+  "made_again": [],
+  "policy": {
+    "films": [
+      "explain-a-model"
+    ],
+    "jobs": {
+      "extra_rounds": 1,
+      "interrupt_after": 0,
+      "minutes": 40,
+      "parallel": 4,
+      "platform": "gpu-l40s-a",
+      "preset": "1gpu-16vcpu-64gb",
+      "repair_from": 1,
+      "seconds_per_text": 160.0,
+      "worth_seconds": 3600.0
+    },
+    "length": "medium",
+    "limits": {
+      "budget_usd": 0.75,
+      "max_price": 3.0,
+      "min_pass": 0.0,
+      "minutes": 90.0,
+      "sample": 1
+    },
+    "min_light": 0.02,
+    "min_movement": 0.0005,
+    "name": "films-small",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "shape": "tall",
+    "video": {
+      "fps": 24,
+      "frames": 121,
+      "guidance": 5.0,
+      "height": 736,
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "steps": 50,
+      "width": 544
+    },
+    "voices": "course",
+    "why": "Try the whole way once, as cheap as possible."
+  },
+  "run_id": "hw3-films-small-2-aba2bd904b05",
+  "takes": [
+    {
+      "key": "9610a8971b93346aae43f667",
+      "take": {
+        "attempt": 1,
+        "piece": {
+          "avoid": "text, letters, numbers, subtitles, logo, watermark, signature, chart, diagram, faces, extra wheels, deformed objects, blurred details, still picture, overexposed, low quality, jpeg artifacts",
+          "fps": 24,
+          "frames": 121,
+          "guidance": 5.0,
+          "height": 736,
+          "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "prompt": "A blue American family car from the 1970s drives along an empty country road in warm evening light, seen from the side, the camera moves with the car.",
+          "seed": 1,
+          "steps": 50,
+          "version": "clip-1",
+          "width": 544
+        },
+        "record": "explain-a-model",
+        "slot": "explain-a-model",
+        "writing": "words"
+      },
+      "verdict": {
+        "problems": [
+          "Lettering/numbers visible: the left panel shows a license plate with readable (garbled) characters, which violates the 'no lettering/numbers' rule.",
+          "Camera angle wrong: the car is shown from a rear three-quarter view, not the required side profile ('seen from the side, camera moves with the car').",
+          "Inconsistent moments: the middle and right panels show only the empty road ahead with no car, so the required side-tracking shot of the car never clearly appears in any panel.",
+          "Possible small lettering/decal on the car's rear fender area is also visible in the left panel.",
+          "Only the left panel shows the car; the middle and right panels show only the empty road, so the required moment (the car driving along the road) is missing in two of the three shots.",
+          "The car is shown from behind/rear three-quarter view, not from the side as the brief requires, so the 'camera moves with the car' side-tracking shot is not visible.",
+          "The rear license plate displays garbled lettering/characters, which violates the 'must not show lettering or numbers' rule.",
+          "The car reads more like a mid-1960s model with aftermarket-style wheels/stickers on the trunk rather than a plain 1970s family car.",
+          "The car is only shown in the left frame from a rear three-quarter angle, not from the side as the brief requires ('seen from the side, camera moves with the car'); the middle and right frames show only the empty road with no car at all.",
+          "The car carries a readable license plate with numbers/characters, which violates the 'no lettering or numbers' rule.",
+          "There appears to be small lettering/badging on the trunk and rear fender of the car (trim name/script), also violating the no-text rule."
+        ],
+        "verdict": "RETRY",
+        "words": null
+      }
+    },
+    {
+      "key": "4bbf3f8795e21a9e22618bd8",
+      "take": {
+        "attempt": 2,
+        "piece": {
+          "avoid": "text, letters, numbers, subtitles, logo, watermark, signature, chart, diagram, faces, extra wheels, deformed objects, blurred details, still picture, overexposed, low quality, jpeg artifacts",
+          "fps": 24,
+          "frames": 121,
+          "guidance": 5.0,
+          "height": 736,
+          "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "prompt": "A blue American family car from the 1970s drives along an empty country road in warm evening light, seen from the side, the camera moves with the car.",
+          "seed": 2,
+          "steps": 50,
+          "version": "clip-1",
+          "width": 544
+        },
+        "record": "explain-a-model",
+        "slot": "explain-a-model",
+        "writing": "words"
+      },
+      "verdict": {
+        "problems": [
+          "Camera angle is wrong: the brief requires the car seen from the side (profile view with the camera moving alongside), but panel 1 shows a rear three-quarter view and panels 2 and 3 show front/front three-quarter views of the car driving toward the camera \u2014 no side view appears anywhere.",
+          "Visible license plates: the front views in panels 2 and 3 show yellow plates with lettering/numbers on the car, which falls under the 'must not show lettering, numbers' rule.",
+          "Panels 2 and 3 read as a car approaching the camera rather than the camera moving with the car, contradicting the tracking-with-the-car requirement.",
+          "The middle and right frames show a yellow license plate on the car with visible dark characters/numbers, violating the 'no lettering or numbers' rule.",
+          "Secondary: two of the three moments show the car head-on (rear view in the middle, front view in the right) rather than from the side as described, though the left frame does satisfy the side-view requirement and small camera differences are allowed.",
+          "Camera angle mismatch: the brief requires the car seen from the side with the camera tracking it, but all three panels show three-quarter angles instead \u2014 the left panel is a rear three-quarter shot and the middle/right panels are front three-quarter shots. No clean side profile appears anywhere.",
+          "Visible numbers: the yellow license plates clearly show characters \u2014 panel 2 shows a plate with digits and panel 3 shows a plate reading roughly '1497', violating the 'no lettering/numbers' rule.",
+          "Possible windshield sticker: the right panel has a small dark decal/sticker in the corner of the windshield, which reads as lettering/registration tag content.",
+          "Rear of the car in the middle panel appears to sag/droop oddly relative to the rest of the body, which reads as a distorted or possibly 'broken' vehicle shape rather than a healthy moving car."
+        ],
+        "verdict": "RETRY",
+        "words": null
+      }
+    },
+    {
+      "key": "6e74d78bbf2bdbfbfc03c5f1",
+      "take": {
+        "attempt": 3,
+        "piece": {
+          "avoid": "text, letters, numbers, subtitles, logo, watermark, signature, chart, diagram, faces, extra wheels, deformed objects, blurred details, still picture, overexposed, low quality, jpeg artifacts",
+          "fps": 24,
+          "frames": 121,
+          "guidance": 5.0,
+          "height": 736,
+          "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "prompt": "A blue American family car from the 1970s drives along an empty country road in warm evening light, seen from the side, the camera moves with the car.",
+          "seed": 3,
+          "steps": 50,
+          "version": "clip-1",
+          "width": 544
+        },
+        "record": "explain-a-model",
+        "slot": "explain-a-model",
+        "writing": "words"
+      },
+      "verdict": {
+        "problems": [
+          "Lettering appears: glowing blue text is visible on the car's rear window in the right panel, and faint text-like markings appear on the front fender in the middle panel \u2014 lettering is forbidden by the brief.",
+          "In the first (left) panel the required subject is missing entirely: it shows only an empty road and verge with no car visible, so the blue 1970s American family car is not clearly shown across all moments of the sequence.",
+          "The car in the right panel has an unnatural pale pink blob protruding from the roofline and heavily warped window/glass shapes \u2014 an undefined, impossible-looking deformation on the vehicle.",
+          "Lettering appears on the car: a white text-like string (reading something like 'DIDOM') runs along the top of the rear side window/roofline in the right-hand panel, which violates 'Must not show: lettering'.",
+          "Garbled text-like marks are also visible on the car's front fender/lower body in the middle panel (something like 'EL MAOM'), another instance of lettering.",
+          "Minor: the leftmost panel shows only the empty road and landscape with no car at all \u2014 the blue 1970s family car should ideally be present in every moment so the required subject is clearly visible throughout.",
+          "Lettering is visible, which is forbidden: white script/model lettering appears on the front fender in the middle panel, and white lettering/text shows on the rear side window area of the right panel.",
+          "The first (left) panel shows only an empty road and field with no car at all \u2014 the blue 1970s family car required by the brief is not visible in that moment, even though the camera is supposed to move with the car.",
+          "In the middle panel a strange bright white triangular object sits on the hood/fender edge, reading as a glitched or broken element rather than a real car part."
+        ],
+        "verdict": "RETRY",
+        "words": null
+      }
+    }
+  ],
+  "usd_per_gpu_hour": 0.8484
+}

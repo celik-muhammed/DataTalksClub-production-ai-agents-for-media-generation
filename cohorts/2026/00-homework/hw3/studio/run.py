@@ -316,12 +316,17 @@ class Studio(Ledger):
         if reason := self._interrupt() or self._make(self.STEP, self.takes):
             return reason
         failed = [take for take in self.final().values() if not self.good(take)]
-        if failed and len(failed) < self.policy.jobs.repair_from:
-            print(f"2. {len(failed)} {self.UNIT} are not good. That is too few for one more Job")
-        elif again := self._again(failed):
-            print(f"2. {len(failed)} {self.UNIT} are not good, try each one in every other way")
-            self.takes += again
-            self.refresh()  # another run may have tried this already
+        self.takes += (again := self._again(failed))
+        self.refresh()  # an earlier run may have tried this already
+        bad = {slot for slot, take in self.final().items() if not self.good(take)}
+        again = [take for take in again if take.slot in bad]
+        # After a restart an open repair goes on, also if some of it is good by now.
+        if bad and len(bad) < self.policy.jobs.repair_from and not self._ordered("repair"):
+            print(f"2. {len(bad)} {self.UNIT} are not good. That is too few for one more Job")
+            made = self.results
+            self.takes = [t for t in self.takes if t.attempt == 1 or t.piece.key in made]
+        elif again:
+            print(f"2. {len(bad)} {self.UNIT} are not good, try each one in every other way")
             if reason := self._make("repair", again):
                 return reason
         lost = [take for take in self.final().values() if self.verdict(take) is None]
@@ -342,6 +347,12 @@ class Studio(Ledger):
             proof = read_json(self.batch.folder / "evidence.json")
             self.jobs = {label: job["id"] for label, job in proof["jobs"].items()}
             self.takes = [self.ORDER.model_validate(t["take"]) for t in proof["takes"]]
+            # The decisions stay as they were, also if the check has learned something since then.
+            self._verdicts = {
+                t["key"]: Verdict.model_validate(t["verdict"])
+                for t in proof["takes"]
+                if t["verdict"]
+            }
             self.refresh()
             return finished
         if self.price_now > self.policy.limits.max_price:

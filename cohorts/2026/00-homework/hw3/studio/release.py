@@ -149,6 +149,11 @@ def _card(studio: Studio, lines: Sequence[Mapping[str, Any]], result: Mapping[st
     data = sorted({line["data"] for line in lines})
     models = sorted({line[c] for line in lines for c in ("voice_model", "listener") if line[c]})
 
+    earlier = result.get("reused_from_earlier_runs", 0)
+    reused = (
+        f" {earlier} recordings come from earlier runs, which paid for them." if earlier else ""
+    )
+
     def table(head: tuple[str, str], body: Mapping[str, Any]) -> str:
         return "\n".join([f"| {head[0]} | {head[1]} |", "|---|---|"]
                          + [f"| {k} | {v} |" for k, v in body.items()])  # fmt: skip
@@ -175,7 +180,7 @@ numbers are calculated by scikit-learn from real data. A second model wrote down
 
 - Run `{studio.batch.run_id}` with the rules `{policy.name}` (fingerprint `{policy.fingerprint()}`).
   {policy.why}
-- Estimated cost ${result["total_cost_usd"]:.2f} on {studio.policy.jobs.platform}, Spot.
+- Estimated cost ${result["total_cost_usd"]:.2f} on {studio.policy.jobs.platform}, Spot.{reused}
 - Models: {"; ".join(f"`{m}`" for m in models) or "none, there is no recording"}.
 
 ## What it cannot show

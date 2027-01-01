@@ -158,3 +158,12 @@ def test_a_person_corrects_the_listener(cloud, records):
         agreement(lines, labels[-1:])
     with pytest.raises(ValueError, match="yes or no"):
         agreement(lines, [{"file_name": wrong, "every_number_right": "maybe"}])
+
+
+def test_the_card_says_that_earlier_runs_paid(cloud, records, tmp_path):
+    first, result = finished(cloud, records)
+    card = (release(first, result, tmp_path / "one") / "README.md").read_text("utf-8")
+    assert "come from earlier runs" not in card
+    again, result = finished(cloud, records, name="hw3-again")
+    card = (release(again, result, tmp_path / "two") / "README.md").read_text("utf-8")
+    assert f"{result['reused_from_earlier_runs']} recordings come from earlier runs" in card

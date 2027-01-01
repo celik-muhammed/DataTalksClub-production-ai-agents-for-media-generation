@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 
 import pytest
@@ -9,10 +10,15 @@ import pytest
 import batch_jobs
 import spot_resume
 
+from ..draw import RECORDS
 from ..plan import plan
 from ..policy import read
+from ..records import load
 from ..run import Studio, estimate
+from ..speech import spoken
 from .conftest import record
+
+REAL = RECORDS.parents[1] / "runs/hw3-voice-course-b7f38ec2977e/metadata.csv"
 
 
 def make(cloud, records, name="hw3-test", price=2.5, **rules):
@@ -230,3 +236,47 @@ def test_the_estimate_is_near_the_imitated_run(cloud, records):
     result = make(cloud, records).run()
     assert guess["jobs"] == len(result["job_ids"])
     assert guess["usd"] == pytest.approx(result["total_cost_usd"], rel=0.25)
+
+
+def test_an_earlier_repair_counts_and_is_not_ordered_again(cloud, records):
+    cloud.hears = lambda row: (
+        "Nothing" if "Number five" in row["text"] and row["speed"] == 1 else row["text"]
+    )
+    make(cloud, records).run()
+    count = len(cloud.jobs)
+    made = make(cloud, records, name="hw3-later", jobs=jobs(repair_from=5))
+    result = made.run()
+    assert (result["good_after_a_repair"], result["needs_a_person"]) == (1, [])
+    assert len(cloud.jobs) == count
+
+
+def test_a_finished_run_keeps_its_decisions_if_the_check_changes(cloud, records, monkeypatch):
+    cloud.hears = lambda row: row["text"].replace("Number five", "Number six")
+    old = make(cloud, records)
+    first = old.run()
+    assert first["needs_a_person"] == ["topic-5.af_bella.words"]
+    monkeypatch.setattr(Studio, "_check", lambda *_: pytest.fail("it decided again"))
+    again = make(cloud, records)
+    assert again.run() == first
+    assert [again.verdict(t) for t in again.takes] == [old.verdict(t) for t in old.takes]
+
+
+def test_the_real_run_again_orders_only_the_four_new_texts(cloud):
+    """The saved run with all 200 is the store. The listener notes what it really noted then."""
+    with REAL.open(encoding="utf-8", newline="") as file:
+        lines = list(csv.DictReader(file))
+    noted = {(x["text"], x["voice"], float(x["speed"])): x["heard"] for x in lines}
+    cloud.hears = lambda row: noted.get((row["text"], row["voice"], row["speed"]), row["text"])
+    texts = {x["record"]: x["text"] for x in lines}
+    now = load(RECORDS)
+    before = [r.model_copy(update={"text": texts[r.id]}) for r in now]
+    make(cloud, before, jobs=jobs(repair_from=1)).run()  # all repairs of the real run
+    count = len(cloud.jobs)
+
+    result = make(cloud, now, name="hw3-again", jobs=read("course").jobs).run()
+    (job,) = list(cloud.jobs.values())[count:]
+    new = {r.id for r in now if spoken(r.text) != texts[r.id]}
+    assert new == {"k-means", "naive-bayes-2", "naive-bayes-3", "time-series"}
+    assert len(job["rows"]) == 4
+    assert result["verdicts"] == {"PASS": 200}
+    assert result["reused_from_earlier_runs"] >= 196

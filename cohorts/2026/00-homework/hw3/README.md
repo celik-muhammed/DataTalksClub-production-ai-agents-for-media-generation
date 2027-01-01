@@ -337,8 +337,9 @@ git pull --no-rebase --no-edit origin homework
 git push origin homework
 ```
 
-**07.1, the audio, for real.** Our run with 200 recordings is over, so with the same name this orders nothing and only shows it. In an
-empty bucket it costs about $0.75 to $1.02 (estimate). `HW3_POLICY=small` before `HW3_REAL=yes` orders only 5, about $0.28:
+**07.1, the audio, for real.** The first 200 recordings are in the bucket and are used again. So this orders only the
+[four new ones](studio/PROJECT.md#the-second-run), about $0.28 (estimate). After that it orders nothing and only shows the run. In an
+empty bucket all 200 cost about $0.75 to $1.02 (estimate). `HW3_POLICY=small` before `HW3_REAL=yes` orders only 5, about $0.28:
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -502,9 +503,9 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [ ] `08-films-project.ipynb` with the new settings: built and tested, but its outputs are not saved yet. Run `rerun.sh hw3/08`, it is free.
 - [x] Notebook 07 in three steps: pictures, audio, video.
 - [x] 07.2 with the real bucket: 197 videos, one for every good recording.
-- [ ] Two sentences of the voice are not exact, see [PROJECT.md](studio/PROJECT.md#two-sentences-that-are-not-exact).
-- [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
-- [ ] Before the research run: the check learns `½` and words that sound the same.
+- [x] Two sentences that were not exact are repaired in the pictures and texts, and the check knows `½` and words that sound the same.
+- [ ] Their recordings: one Job for four texts, `rerun.sh hw3/07.1 real` ([the second run](studio/PROJECT.md#the-second-run)). Then the videos again, free.
+- [ ] A person listens to the 20 recordings in `labels.csv`.
 - [ ] A short text for a post.
 
 ## Sources

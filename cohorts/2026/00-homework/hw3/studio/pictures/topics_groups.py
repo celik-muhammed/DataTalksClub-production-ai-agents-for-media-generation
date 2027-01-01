@@ -125,7 +125,7 @@ def photo_pair(ax: Any) -> Facts:
     ax.imshow(photo, extent=(0, wide, 0, high))
     ax.imshow(copy, extent=(wide * 1.05, wide * 2.05, 0, high))
     colors = len(np.unique((photo.reshape(-1, 3) * 255).round().astype(int), axis=0))
-    ax.text(wide / 2, high * 1.03, f"the photo: {colors:,} colors", ha="center", fontsize=11.5)
+    ax.text(wide / 2, high * 1.03, f"the photo at half size: {colors:,} colors", ha="center", fontsize=11.5)
     ax.text(wide * 1.55, high * 1.03, "the copy: 16 colors", ha="center", fontsize=11.5)
     ax.set(xlim=(0, wide * 2.05), ylim=(0, high * 1.13), aspect="equal")
     ax.axis("off")
@@ -606,7 +606,7 @@ GROUPS: dict[str, Topic] = {
          Plot("2 colors", photo_with(2), lambda f: f"keeps {f['score']:.0%} of the differences"),
          Plot("4 colors", photo_with(4), lambda f: f"keeps {f['score']:.0%} of the differences"),
          Plot("How many are enough?", photo_elbow, "after the bend, more colors help little")),
-        lambda f: ((f"{f[0]['colors']:,}", "colors in the photo"),
+        lambda f: ((f"{f[0]['colors']:,}", "colors in the photo at half size"),
                    ("16", "colors in the copy"),
                    (f"{f[0]['kept']:.1%}", "of the color differences kept")),
         ("Groups are round and have a similar size.", "You choose k."),

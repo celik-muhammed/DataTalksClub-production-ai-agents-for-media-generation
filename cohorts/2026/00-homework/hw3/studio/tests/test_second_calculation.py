@@ -156,18 +156,18 @@ def test_weather():
 
 
 def test_the_link_between_two_days_is_without_the_season():
-    """The sentence of the voice does not say it, only plot 4 does. With the season the link is 0.92."""
+    """With the season the link is 0.92, so the sentence has to say that it is left out."""
     days = vega.seattle_weather()
     left = days.temp_max - days.temp_max.groupby(days.date.dt.month).transform("mean")
-    says("time-series", f"Link between a day and the next: {left.autocorr(1):.2f}.")
+    says("time-series", f"Link to the next day, without season: {left.autocorr(1):.2f}.")
     assert days.temp_max.autocorr(1) == pytest.approx(0.92, abs=0.005)
 
 
 def test_the_colors_are_those_of_the_photo_in_half_size():
-    """The sentence of the voice does not say it. The photo in full size has 96,615 colors."""
+    """The photo in full size has 96,615 colors, so the sentence has to name the size."""
     photo = datasets.load_sample_image("china.jpg")
     half, full = (len(np.unique(p.reshape(-1, 3), axis=0)) for p in (photo[::2, ::2], photo))
-    says("k-means", f"Colors in the photo: {half:,}.")
+    says("k-means", f"Colors in the photo at half size: {half:,}.")
     assert full == 96_615
 
 

@@ -35,11 +35,11 @@ flowchart LR
 
 **Still open**
 
-- A person listens to 3 recordings (`logistic-regression`, `naive-bayes-3`, `overfitting`) and to the list in
+- A person listens to the list in
   [`labels.csv`](hw3/runs/hw3-voice-course-b7f38ec2977e/labels.csv). Until then nobody knows how often the listener itself is wrong.
-- Two posters say something that is not exact: `time-series` and `k-means` ([why](hw3/studio/PROJECT.md#two-sentences-that-are-not-exact)). A new sentence needs a new recording.
-- The research run with 1,600 recordings. Before it, the check must learn `½` and words that sound the same.
-  Why: [PROJECT.md, section 7](hw3/studio/PROJECT.md#7-what-it-can-prove).
+- One paid Job for four new recordings, about $0.28 (estimate): `rerun.sh hw3/07.1 real`. Pictures, texts and check are repaired already ([why](hw3/studio/PROJECT.md#the-second-run)).
+  Until then the videos of `time-series` and `k-means` still have the old sentences, and `logistic-regression`, `naive-bayes-3` and `overfitting` have no video.
+- The research run with 1,600 recordings, about $2.75 (estimate).
 - A short public post, which is optional for the homeworks.
 
 **Where the files are**

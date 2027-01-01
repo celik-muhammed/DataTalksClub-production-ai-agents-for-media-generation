@@ -165,16 +165,34 @@ well Whisper listens.
 
 ### Two sentences that are not exact
 
-Found on 1 January 2027, when the numbers were calculated a second time. Both numbers are right for what the code does, but the sentence leaves
-something out:
+Found on 1 January 2027, when the numbers were calculated a second time. Both numbers are right for what the code does, but the sentence left
+something out. Picture and text are repaired. **The new recordings need one small paid Job, and it has not run yet.**
 
-| Poster | The voice says | What is missing |
-|---|---|---|
-| `time-series` | "Link between a day and the next: 0.67" | The season is taken out first, as plot 4 says. With the season it is 0.92 |
-| `k-means` | "Colors in the photo: 34,503" | The photo is used in half size. In full size it has 96,615 colors |
+| Poster | Before | Now | What was missing |
+|---|---|---|---|
+| `time-series` | "Link between a day and the next: 0.67" | "Link to the next day, without season: 0.67" | With the season the link is 0.92 |
+| `k-means` | "Colors in the photo: 34,503" | "Colors in the photo at half size: 34,503" | In full size the photo has 96,615 colors |
 
-They are not repaired yet, because a new sentence needs a new recording, and a new recording needs a paid Job. Until then do not use these two posters
-and the first plot of `k-means` for a lesson.
+### The second run
+
+It is called `hw3-voice-course-2`. It uses 196 recordings that are there and orders **only four new ones**, in one Job:
+
+| Recording | Why it is new |
+|---|---|
+| `time-series`, `k-means` | The new sentences above |
+| `naive-bayes-3` | "Clue 2: color" was heard as "Clutu, color" three times. Now it is "Second clue: color", which is also easier for a person |
+| `naive-bayes-2` | "First clue: flavanoids", so that both titles fit together |
+
+`overfitting` and `logistic-regression` need **no** new recording. The check was wrong, not the sound, and it learned two rules. They were written down
+before the second run, in `by_sound` of [`checks.py`](checks.py):
+
+- **Words that sound the same are no mistake** at the same place of the text: two, too, to; one, won; four, for; eight, ate. "Too simple" and
+  "Two simple" are the same sound, so no listener can tell them apart.
+- **The sign `½` is "one half"**, and the same for a quarter and three quarters.
+
+With these rules 7 of the 214 old tries change from `RETRY` to `PASS`, and none changes the other way. The files of the first run stay as they were
+measured. An imitated second run with everything that the listener really wrote in the first one orders exactly four texts
+(`test_the_real_run_again_orders_only_the_four_new_texts`).
 
 **The first real run** (`small`, 1 January 2027, [all files](../runs/hw3-voice-small-a0456ee3834e)):
 
@@ -208,11 +226,9 @@ also drew all pictures on another computer, and every number in `records.jsonl` 
 | `confusion-matrix-2` | answer eight, seventy-five percent | answer? 875 percent | good at the 2nd try |
 | `naive-bayes-3` | Clue two | Clutu | needs a person |
 | `overfitting` | Too simple, Too flexible | Two simple, Two flexible | needs a person |
-| `logistic-regression` | a chance of one half | a chance of ½ | needs a person. Our check does not know the sign `½` |
+| `logistic-regression` | a chance of one half | a chance of ½ | needs a person. The check did not know the sign `½` |
 
-So the voice is probably right in the last three. This is the opinion of an AI that read the texts and heard nothing. **Their
-verdict stays as it was measured.** Before the research run the check has to learn `½` and words that sound the same, such as
-"too" and "two", and this rule has to be written down before the run begins.
+The table shows the first run as it was measured. The check has learned the last two since then, see [the second run](#the-second-run).
 
 ## 8. The research question
 

@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from .. import records as records_module
 from .. import speech
-from ..checks import Result, check
+from ..checks import Result, by_sound, check
 from ..draw import RECORDS
 from ..plan import missing, parts, plan, repair
 from ..policy import POLICIES, Checks, Jobs, read
@@ -250,3 +250,19 @@ def test_pictures_are_drawn_only_if_they_are_missing_or_old(tmp_path, monkeypatc
     monkeypatch.setattr(draw, "version", lambda _: "another library")
     draw.ready(tmp_path, 1, target)
     assert len(drawn) == 3
+
+
+@pytest.mark.parametrize(
+    ("ordered", "heard", "numbers_left"),
+    [
+        ("Too simple. Two cars.", "Two simple. To cars.", 0),
+        ("One is perfect.", "Won is perfect.", 0),
+        ("A chance of one half: fourteen.", "A chance of ½, 14.", 0),
+        ("Two cars.", "Three cars.", 2),  # lost, and another one added
+        ("One is perfect.", "When is perfect.", 1),
+        ("Three cars.", "Three cars, two.", 1),
+    ],
+)
+def test_words_that_sound_the_same_are_no_mistake(ordered, heard, numbers_left):
+    words = speech.compare(ordered, by_sound(ordered, heard))
+    assert len(words.missing) + len(words.extra) == numbers_left

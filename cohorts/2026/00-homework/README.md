@@ -148,7 +148,7 @@ bash cohorts/2026/00-homework/rerun.sh hw3/08
 | `bash cohorts/2026/00-homework/rerun.sh hw3/06` | extra sample, free check. It also shows the finished run again | no GPU, a few calls to the judge |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/07` | our 200 pictures | $0, about 1 minute |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/07.1` | our audio, free check. It also shows the finished run again | $0 |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real` | our audio. The run with 200 is over, so it only shows it | $0 now, about $1 in an empty bucket |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real` | our audio. It orders only what is missing: [four new recordings](hw3/studio/PROJECT.md#the-second-run). After that it only shows the run | about $0.28 once, then $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | one video | $0 |
 | `HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0. It took 60 minutes for 197 videos, 58 minutes of film. Finished videos are not made again |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/08` | one film with its own rules | $0 |

@@ -1068,7 +1068,7 @@ MODELS: dict[str, Topic] = {
          Plot("A warm day echoes", memory, "link after the season is taken out")),
         lambda f: ((f"{f[0]['error']:.1f} °C", "mean error for tomorrow"),
                    (f"{f[2]['same as today']:.1f} °C", "error of saying: same as today"),
-                   (f"{f[3]['one']:.2f}", "link between a day and the next")),
+                   (f"{f[3]['one']:.2f}", "link to the next day, without season")),
         ("Tomorrow follows the same rules as before.",),
         ("Always compare with: the same as today.", "Show the season as sine and cosine.",
          "Test with TimeSeriesSplit."),

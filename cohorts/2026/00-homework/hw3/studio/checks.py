@@ -17,14 +17,19 @@ worker.py : Measures the sound and listens.
 
 from __future__ import annotations
 
+from difflib import SequenceMatcher
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from .policy import Checks
-from .speech import Comparison, compare, spoken
+from .speech import Comparison, _plain, compare, spoken
 
-__all__ = ["Result", "Verdict", "check"]
+__all__ = ["Result", "Verdict", "by_sound", "check"]
+
+# Words that sound the same. The sound cannot tell which one was said, so this is no mistake.
+_SAME_SOUND = ({"two", "too", "to"}, {"one", "won"}, {"four", "for"}, {"eight", "ate"})
+_PARTS = {"½": " one half", "¼": " one quarter", "¾": " three quarters"}
 
 
 class Result(BaseModel):
@@ -81,6 +86,33 @@ class Verdict(BaseModel):
     words: Comparison | None = None
 
 
+def by_sound(text: str, heard: str) -> str:
+    """Write what was heard with the ordered words, where both sound the same.
+
+    Only a word at the same place of the text is changed, and only to a word with the same sound. A
+    half may also be noted as one sign.
+
+    Notes
+    -----
+    For developers: this is not in ``speech.py``, because each film carries a fingerprint of that
+    file. A change there would make all films again.
+
+    Examples
+    --------
+    >>> by_sound("Too simple, two", "Two simple, three")
+    'too simple | three'
+    """
+    for sign, said in _PARTS.items():
+        heard = heard.replace(sign, said)
+    want, got = _plain(text), _plain(heard)
+    for tag, i, j, a, b in SequenceMatcher(None, want, got, autojunk=False).get_opcodes():
+        if tag == "replace" and j - i == b - a:
+            for x, y in zip(range(i, j), range(a, b), strict=True):
+                if any({want[x], got[y]} <= same for same in _SAME_SOUND):
+                    got[y] = want[x]
+    return " ".join(got)
+
+
 def check(text: str, result: Result, rules: Checks) -> Verdict:
     """Compare a recording with its order.
 
@@ -106,7 +138,7 @@ def check(text: str, result: Result, rules: Checks) -> Verdict:
     if result.heard is None:
         return Verdict(verdict="RETRY" if problems else "UNCHECKED", problems=tuple(problems))
 
-    words = compare(text, result.heard)
+    words = compare(text, by_sound(text, result.heard))
     if rules.all_numbers:
         problems += [f"number not heard: {n}" for n in words.missing]
         problems += [f"number not ordered: {n}" for n in words.extra]

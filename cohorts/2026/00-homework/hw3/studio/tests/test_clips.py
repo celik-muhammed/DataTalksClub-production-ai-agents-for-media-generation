@@ -39,12 +39,13 @@ class Judge:
         return SimpleNamespace(output=SimpleNamespace(**(answer if wrong else good)))
 
 
-def studio(cloud, judge, run="films", **changes):
+def studio(cloud, judge, run="films", chosen_by_person=None, **changes):
     policy = read("films", FilmPolicy, **changes)
     chosen = films.pick(ALL, policy.films)
     return Clips(
-        cloud.batch(run), chosen, policy, judge, price=0.8, now=lambda: cloud.t, sleep=cloud.move
-    )
+        cloud.batch(run), chosen, policy, judge, chosen_by_person,
+        price=0.8, now=lambda: cloud.t, sleep=cloud.move,
+    )  # fmt: skip
 
 
 def test_every_policy_for_films_is_valid():
@@ -68,7 +69,7 @@ def test_ten_films_get_their_openings_in_one_job_and_one_for_repairs(cloud):
     judge = Judge("propeller")  # this scene is never good
     made = studio(cloud, judge)
     result = made.run()
-    assert result["outcome"] == "every film has an opening"
+    assert result["outcome"] == "1 of 10 films have no good opening: dbscan"
     assert result["completed_clips"] == 10 and result["good_at_once"] == 8
     assert result["good_after_a_repair"] == 1  # it stood still, and the judge never saw it
     assert result["needs_a_person"] == ["dbscan"]
@@ -76,6 +77,34 @@ def test_ten_films_get_their_openings_in_one_job_and_one_for_repairs(cloud):
     assert judge.asked == 3 * (9 + 1 + 1 + 2), "three looks for each clip that moves"
     assert made.opening("dbscan") is None and made.opening("k-means") == b"film"
     assert made.other_costs() == pytest.approx(judge.asked * (1000 * 0.15 + 100 * 0.50) / 1e6)
+
+
+def test_a_person_can_take_a_scene_that_the_judge_refused(cloud):
+    studio(cloud, Judge("propeller")).run()
+    jobs, judge = len(cloud.jobs), Judge("propeller")
+    made = studio(cloud, judge, chosen_by_person={"dbscan": 2})
+    made.run()
+    assert len(cloud.jobs) == jobs, "no new Job"
+    assert made.opening("dbscan") == b"film" and made.final()["dbscan"].attempt == 2
+    assert not made.good(made.final()["dbscan"]), "the verdict of the judge stays"
+    assert judge.asked == 0, "its old answers are used again"
+
+
+def test_a_person_cannot_take_what_is_not_there(cloud):
+    with pytest.raises(KeyError, match="no film of this run: cars"):
+        studio(cloud, Judge(), chosen_by_person={"cars": 1})
+    studio(cloud, Judge()).run()
+    made = studio(cloud, Judge(), chosen_by_person={"dbscan": 2})
+    made.run()
+    with pytest.raises(KeyError, match="never made: dbscan=2"):
+        made.opening("dbscan")
+
+
+@pytest.mark.parametrize("text", ["dbscan", "dbscan=", "=2", "dbscan=two"])
+def test_an_unclear_choice_is_refused(text):
+    assert films.choice("dbscan=2, k-means=1") == {"dbscan": 2, "k-means": 1}
+    with pytest.raises(ValueError, match="write it like"):
+        films.choice(text)
 
 
 def test_a_slow_step_tells_how_much_memory_is_free(tmp_path, capsys):
@@ -194,6 +223,7 @@ def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch)
     )
     lines = films.build(made, dict.fromkeys(names, sound), tmp_path, tmp_path / "out")
     assert [line["opening"] for line in lines] == ["no", "yes"]
+    assert [line["chosen_by"] for line in lines] == ["", "judge"]
     with (tmp_path / "out" / "films.csv").open() as file:
         assert [row["tries"] for row in csv.DictReader(file)] == ["3", "2"]
     folder = films.keep(made, tmp_path / "out", tmp_path / "proof")

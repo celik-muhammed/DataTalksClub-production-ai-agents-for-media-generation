@@ -43,7 +43,7 @@ from .run import WORKER, Studio
 
 __all__ = ["AVOID", "SCENES", "Clip", "Clips", "ClipResult", "brief"]
 
-FIRST_CLIP_S = 1200  # measured on 1 January 2027: start 212 s, download 850 s. A guess: load 138 s
+FIRST_CLIP_S = 790  # measured two times on 1 January 2027: start 208 s, download and load 580 s
 LOOKS = 3  # in homework 3 the same judge gave two answers to one picture, so the majority counts
 
 # One scene for each field of life. None of them shows numbers, letters or people's faces, because
@@ -166,6 +166,9 @@ class Clips(Studio):
     policy : FilmPolicy
     judge : Agent
         See `factory.make_judge`.
+    chosen : dict, optional
+        What a person decided after looking: the name of a poster and the number of the try, for example
+        ``{"explain-a-model": 2}``. It counts more than the judge, and ``films.csv`` names it.
     """
 
     FILES = (
@@ -179,9 +182,12 @@ class Clips(Studio):
     policy: FilmPolicy  # type: ignore[assignment]
 
     def __init__(
-        self, batch: Any, records: Sequence[Record], policy: FilmPolicy, judge: Any, **more: Any
-    ) -> None:
-        self._judge, self._wait_for = judge, _Waiter()
+        self, batch: Any, records: Sequence[Record], policy: FilmPolicy, judge: Any,
+        chosen: dict[str, int] | None = None, **more: Any,
+    ) -> None:  # fmt: skip
+        self._judge, self._wait_for, self.chosen = judge, _Waiter(), chosen or {}
+        if wrong := self.chosen.keys() - {record.id for record in records}:
+            raise KeyError(f"no film of this run: {', '.join(sorted(wrong))}")
         super().__init__(batch, records, policy, **more)  # type: ignore[arg-type]
 
     def _clip(self, record: Record, seed: int) -> Clip:
@@ -241,7 +247,31 @@ class Clips(Studio):
             sum(x["tokens_in"] for x in lines), sum(x["tokens_out"] for x in lines)
         )
 
+    def _steps(self) -> str:
+        outcome = super()._steps()
+        bad = [name for name, take in self.final().items() if not self.good(take)]
+        if outcome != self.DONE or not bad:
+            return outcome
+        return f"{len(bad)} of {len(self.records)} films have no good opening: {', '.join(bad)}"
+
+    def final(self) -> dict[str, Take]:
+        """Return the take that counts for each film. The choice of a person comes first.
+
+        Raises
+        ------
+        KeyError
+            If a person chose a try that was never made.
+        """
+        made = {(t.slot, t.attempt): t for t in self.takes if t.piece.key in self.results}
+        wrong = [f"{name}={n}" for name, n in self.chosen.items() if (name, n) not in made]
+        if wrong and made:
+            raise KeyError(f"this try was never made: {', '.join(wrong)}")
+        return super().final() | {
+            name: made[name, n] for name, n in self.chosen.items() if (name, n) in made
+        }
+
     def opening(self, name: str) -> bytes | None:
-        """Return the good opening for a poster, or None."""
+        """Return the opening for a poster, or None if neither the judge nor a person took one."""
         take = self.final().get(name)
-        return self.store.sound(take.piece.key) if take and self.good(take) else None
+        taken = take and (name in self.chosen or self.good(take))
+        return self.store.sound(take.piece.key) if taken else None  # type: ignore[union-attr]

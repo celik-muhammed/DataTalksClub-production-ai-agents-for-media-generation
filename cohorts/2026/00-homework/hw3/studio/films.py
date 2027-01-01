@@ -38,7 +38,7 @@ if TYPE_CHECKING:
 
     from .clips import Clips
 
-__all__ = ["build", "fits", "keep", "pick", "voices"]
+__all__ = ["build", "choice", "fits", "keep", "pick", "voices"]
 
 AT_ONCE = 3  # films at the same time; each one uses more than one processor
 
@@ -80,6 +80,25 @@ def voices(batch: SpotBatch, records: Sequence[Record], policy: Policy) -> dict[
         raise LookupError(
             f"No good recording for: {', '.join(gone)}. Run notebook 07 with HW3_REAL=yes first."
         )
+    return found
+
+
+def choice(text: str) -> dict[str, int]:
+    """Read which try a person wants for which film.
+
+    Examples
+    --------
+    >>> choice("explain-a-model=2")
+    {'explain-a-model': 2}
+    >>> choice("")
+    {}
+    """
+    found = {}
+    for part in filter(None, text.replace(" ", "").split(",")):
+        name, sign, number = part.partition("=")
+        if not (name and sign and number.isdecimal()):
+            raise ValueError(f"write it like explain-a-model=2, not {part!r}")
+        found[name] = int(number)
     return found
 
 
@@ -143,6 +162,7 @@ def build(
             "seconds": round(film.length(io.BytesIO(sounds[record.id])), 1),
             "shape": shape,
             "opening": "yes" if clip else "no",
+            "chosen_by": ("person" if record.id in clips.chosen else "judge") if clip else "",
             "tries": take.attempt,
             "problems": "; ".join(found.problems) if found else "nothing was made",
             "scene": take.piece.prompt,  # type: ignore[attr-defined]

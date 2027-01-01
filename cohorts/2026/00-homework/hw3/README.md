@@ -296,7 +296,7 @@ form are settings.
 
 ```bash
 git pull
-# one film, about $0.32, or $0.60 with a repair (estimates). It stops at $0.75
+# one film, about $0.25, or $0.50 with a repair. It stops at $0.75
 HW3_RUN=hw3-films-small-2 HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
 nebius ai job list
 git add cohorts/2026/00-homework/hw3
@@ -329,6 +329,18 @@ before a GPU is ordered. Without this line it is `medium`.
 about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk
 of the low price. The run ordered a second Job, which was right, but the limit of $0.50 was too small for two starts and stopped it.
 Estimated cost: $0.53. Now the limit is $0.75.
+
+#### Second try
+
+**1 January 2027:** the video model made three scenes, 172 seconds of GPU time for each one. The whole run took 36.9 minutes and about
+$0.50. The judge refused [all three](runs/hw3-films-small-2-aba2bd904b05/scenes.jpg), mostly because of letters on the number plates.
+So the film still has only its true part. What we measured is in [PROJECT.md](studio/PROJECT.md#films).
+
+A person may take a refused scene. This orders nothing:
+
+```bash
+HW3_CHOOSE=explain-a-model=2 HW3_RUN=hw3-films-small-2 HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
+```
 
 ## Troubleshooting
 

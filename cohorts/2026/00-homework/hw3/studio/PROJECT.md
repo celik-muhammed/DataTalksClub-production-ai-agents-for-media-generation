@@ -333,7 +333,22 @@ took the machine away (`state_details.code` is `Preempted`). So 16 minutes were 
 reads this [code](https://docs.nebius.com/serverless/lifecycle) now: `Preempted` is ordered once more, and a program that failed
 (`ContainerFailed`) is not.
 
-**Not tested yet:** the real Wan on the L40S. The time to load it is still a guess.
+**Second try, 1 January 2027** ([proof](../runs/hw3-films-small-2-aba2bd904b05/summary.json)): the real Wan made three clips.
+
+| | Measured |
+|---|---|
+| From the order to the start of the program | 211 s and 205 s |
+| Download and load of the model | about 580 s, two times |
+| One clip of 5 seconds, 544 x 736 | 172 s (the course: 157 s for 832 x 480, as many points) |
+| Whole run with the repair | 36.9 minutes, about $0.50, of this $0.008 for the judge |
+
+The judge refused [all three](../runs/hw3-films-small-2-aba2bd904b05/scenes.jpg): the cars have number plates with letters, and the
+camera does not look from the side. In two of them the car is missing in a part of the scene. So the sentence for this scene was a
+bad choice: a car from outside nearly always has a number plate. The saved outcome `every film has an opening` is wrong, and the
+program says it right now.
+
+**A person decides in the end:** `HW3_CHOOSE=explain-a-model=2` takes a refused scene without a new Job. The verdict of the judge
+stays in `films.csv`, next to `chosen_by: person`.
 
 **What we look at for the next version:** can a video model move a real plot without changing its numbers? That would be a second
 research question with the same data.

@@ -147,6 +147,36 @@ a real judge works today.
 | `bash cohorts/2026/00-homework/rerun.sh hw4/02` | module 4: time and cost of each picture | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw4/03` | module 4: go or no-go | $0 |
 
+**Module 4 and the labels, to copy one by one.** Everything here costs $0. Each line gets the newest files first and saves your result on GitHub.
+
+1. Time and cost of each picture, then go or no-go:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw4/02 && bash cohorts/2026/00-homework/rerun.sh hw4/03
+```
+
+2. Label the 20 judged pictures of homework 3, and compare yourself with the judge:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh label hw3
+```
+
+3. Listen to the 20 recordings of our own project:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media
+```
+
+**The page does not open, and you work in the container of [0.2](#02-start-the-container)?** Only port 8888 is open there. Stop Jupyter, then use one of these lines:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh label hw3 --host 0.0.0.0 --port 8888
+```
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media --host 0.0.0.0 --port 8888
+```
+
 **Optional: our own project, in `hw3-learn-media`**
 
 | Copy this line | Notebook | Cost |
@@ -380,6 +410,18 @@ source /work/.venv/bin/activate
 ```
 
 ✅ `which aws nebius uv python` prints four paths.
+
+**uv warns that `VIRTUAL_ENV` does not match?** This is harmless. `.venv` was made when the folder had another path, and in the container the same
+folder is called `/work`. uv uses the right `.venv` anyway. This makes it new, and repairs start files like `jupyter` too. It may load the large
+packages again, so do it only when nothing is running:
+
+```bash
+cd /work
+deactivate
+rm -rf .venv
+uv sync --extra gpu --extra notebooks
+source .venv/bin/activate
+```
 
 ### 0.4 Create `.env` with your project ID
 
@@ -732,7 +774,7 @@ When it prints your account, start the same command again.
 | `command tenant is deprecated` warning | old CLI command | use `nebius iam v2 tenant list` |
 | Browser can't open `localhost:8888` | port not published | add `-p 127.0.0.1:8888:8888` ([0.2](#02-start-the-container)) |
 | `aws`: `Unable to locate credentials` | `aws` looks in the default profile, but the key is in the profile `nebius` | `export AWS_PROFILE=nebius`. Do not use `aws login`: it is for Amazon accounts |
-| ``warning: `VIRTUAL_ENV=…/.venv` does not match the project environment path `.venv` `` | Harmless: uv uses the right `.venv`. The folder had another path when `.venv` was made, for example outside of the container, and inside it is called `/work` | Nothing, `rerun.sh` shows it no more. Or make `.venv` new, which loads the packages again: `deactivate; rm -rf .venv; uv sync --extra gpu --extra notebooks; source .venv/bin/activate` |
+| ``warning: `VIRTUAL_ENV=…/.venv` does not match the project environment path `.venv` `` | Harmless: uv uses the right `.venv`. The folder had another path when `.venv` was made, for example outside of the container, and inside it is called `/work` | Nothing, `rerun.sh` shows it no more. Or make `.venv` new: [0.3](#03-install-tools-and-python-packages) |
 | `Failed to spawn: jupyter` (os error 2) | the start file of Jupyter in `.venv` is missing or names a folder that is gone, for example after a move | `python -m nbconvert` in place of `jupyter nbconvert`; full repair: `uv sync --extra notebooks --reinstall` |
 | `AccessError: Authentication or permission failed` | the login has probably expired, or the profile has the wrong project | [log in again](#log-in-again), then start Jupyter again from the same shell. `nebius config get parent-id` must show your project |
 | Login / keys gone after restart | container started without the volumes | use both `--mount type=volume` lines ([0.2](#02-start-the-container)) |

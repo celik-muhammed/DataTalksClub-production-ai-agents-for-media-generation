@@ -191,6 +191,7 @@ def test_every_line_in_the_notes_is_right():
         HERE / "../../../.devcontainer/README.md",
     ]:
         for words in re.findall(r"00-homework/rerun\.sh ([^`&\n]+)", path.read_text("utf-8")):
+            words = words.removesuffix(" --host 0.0.0.0 --port 8888")  # a label page in the container
             name, *real = words.split()
             if words in {"check", "label", "label hw3", "label hw3-learn-media"}:
                 continue

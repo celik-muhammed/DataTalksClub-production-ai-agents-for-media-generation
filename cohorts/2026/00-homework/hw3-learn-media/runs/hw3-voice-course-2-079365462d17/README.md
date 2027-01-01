@@ -10,7 +10,8 @@ tags: [numbers, synthetic-speech, scikit-learn]
 206 recordings by an AI voice. Each text explains one picture about machine learning, and its
 numbers are calculated by scikit-learn from real data. A second model wrote down what it heard.
 
-**This is synthetic speech. No person speaks here.**
+**This is synthetic speech. No person speaks here.** Each sound file says so too, in a form that programs can
+read (XMP, [`trainedAlgorithmicMedia`](https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia)). The mark has no signature.
 
 | Verdict | Recordings |
 |---|---|
@@ -78,7 +79,8 @@ numbers are calculated by scikit-learn from real data. A second model wrote down
 | listener | the listening model and its exact version |
 | data | the real data behind the picture |
 | page | the official example of scikit-learn for this method |
-| sha256 | fingerprint of the sound file |
+| sha256 | fingerprint of the sound as the Job made it, without the mark (`studio.mark.plain`) |
+| ai_mark | what the finished file says about its origin, in the words of the IPTC |
 
 ## Where the data come from
 

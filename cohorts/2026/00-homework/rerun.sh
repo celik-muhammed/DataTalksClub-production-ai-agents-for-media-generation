@@ -21,6 +21,7 @@ set -euo pipefail
 
 BRANCH=homework
 PLOTS='scikit-learn>=1.5,<2|vega_datasets>=0.9,<1'
+unset VIRTUAL_ENV # uv takes the .venv of this folder anyway, and an old path here only gives a warning
 TRACES='mlflow>=3.18,<3.19' # as in uv.lock of the course
 LIST="
 hw1                  paid   -         hw1/hw1-gpu-media-worker.ipynb

@@ -17,6 +17,7 @@ NOTEBOOKS = {line.split()[0]: line.split()[1:4] for line in LINES}
 UV = """#!/bin/bash
 printf '%s\\n' "$@" > "$LOG"
 echo "HW2=${HW2_REAL:-} HW3=${HW3_REAL:-} HW4=${HW4_REAL:-} VIDEOS=${HW3_VIDEOS:-} AWS=$AWS_PROFILE" >> "$LOG"
+[ -z "${VIRTUAL_ENV:-}" ] || echo "warning: VIRTUAL_ENV does not match" >&2
 [ -z "${BREAK:-}" ] || exit 1
 echo "a result" >> "${!#}"
 """
@@ -75,6 +76,11 @@ def test_every_notebook_is_there():
         assert (HERE / file).is_file()
     listed = {HERE / file for _, _, file in NOTEBOOKS.values()}
     assert listed == set(HERE.glob("hw*/*.ipynb"))
+
+
+def test_an_old_path_of_the_environment_gives_no_warning(repo):
+    done, _ = repo("hw3/03", VIRTUAL_ENV="/another/place/.venv")
+    assert done.returncode == 0 and "VIRTUAL_ENV" not in done.stderr
 
 
 @pytest.mark.parametrize("name", ["hw3", "hw3-learn-media"])

@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Label the pictures</title>
+<title>Label the media</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --soft:#5b6675; --line:#d5dae1; --pass:#1a7f37; --retry:#b42318; --mark:#1f5fbf }
   @media (prefers-color-scheme: dark) {
@@ -33,6 +33,8 @@
   #reasons { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 } #reasons button { font-size:15px; padding:5px 10px }
   #ai { border-left:4px solid var(--mark) } #ai button { margin-top:6px; padding:5px 10px; font-size:15px }
   #frame { position:relative } #media.near #frame { width:220% } #place { position:absolute; border:3px solid #ff3b30; border-radius:6px; box-shadow:0 0 0 2px #fffa; pointer-events:none }
+  #must.text { display:block; font-weight:400; font-size:19px; margin-top:6px }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:10px 0; padding:8px 14px } fieldset label { margin-right:18px }
   .row { display:flex; gap:10px; justify-content:space-between; margin-top:14px }
   #state { min-height:1.5em }
 </style>
@@ -40,22 +42,22 @@
   <div id="media"></div>
   <section>
     <h1 id="title"></h1>
-    <div class="soft">First decide yourself, then compare with the AI. Click the picture to see it larger.</div>
-    <div id="dots" aria-label="All pictures"></div>
-    <div class="rule"><p><b>PASS</b>, if you clearly see: <b id="must"></b></p><p>and if there is none of this: <span id="mustnot"></span></p><p><b>RETRY</b>, if one of the two is not true.</p></div>
+    <div class="soft">First decide yourself, then compare with <span class="who"></span>. <span id="larger">Click the picture to see it larger.</span></div>
+    <div id="dots" aria-label="All of them"></div>
+    <div class="rule"><p><b>PASS</b>, if <span id="rule"></span> <b id="must"></b></p><p id="never">and if there is none of this: <span id="mustnot"></span></p><p><b>RETRY</b>, if that is not true.</p></div>
+    <fieldset id="second" hidden><legend></legend><label><input type="radio" name="second" value="yes"> yes</label><label><input type="radio" name="second" value="no"> no</label></fieldset>
     <label for="note">Reason, in a few words (write it first)</label>
     <textarea id="note" rows="2" maxlength="450"></textarea>
     <div id="reasons"></div>
     <div id="verdicts"><button id="pass">PASS</button><button id="retry">RETRY</button></div>
     <button id="ask">Show the answer and the reason of the AI</button>
-    <div id="ai" class="rule" hidden><p><b>Answer of the AI:</b> <b id="aiverdict"></b> <span id="same"></span></p><p><b>Its reason:</b> <span id="aireason"></span></p><p class="soft" id="aiplace">The red box in the picture shows the place.</p><button id="take">Use this answer and reason</button></div>
+    <div id="ai" class="rule" hidden><p><b>Answer of <span class="who"></span>:</b> <b id="aiverdict"></b> <span id="same"></span></p><p><b id="said"></b> <span id="aireason"></span></p><p class="soft" id="aiplace">The red box in the picture shows the place.</p><button id="take">Use this answer and reason</button></div>
     <div id="state" class="soft" role="status"></div>
     <div class="row"><button id="back">← Back</button><button id="next">Next →</button><button id="finish">Finish</button></div>
   </section>
 </main>
 <script>
 const key = new URLSearchParams(location.search).get("key"), $ = id => document.getElementById(id);
-const REASONS = ["the thing is missing", "letters or a brand name", "a signature", "a person or a face", "it is not clear what it is"];
 let data, at = 0;
 const post = (path, body) => fetch(path, {method: "POST", headers: {"X-Key": key, "Content-Type": "application/json"}, body: JSON.stringify(body || {})});
 const left = () => data.items.filter(x => !x.verdict).length;
@@ -72,9 +74,11 @@ function show() {
     const frame = document.createElement("div"); frame.id = "frame"; frame.append(tag);
     box.classList.remove("near"); box.replaceChildren(frame); box.dataset.id = item.id;
     $("note").value = item.note;
+    document.querySelectorAll("#second input").forEach(x => { x.checked = x.value === item.second; });
   }
   $("title").textContent = `${at + 1} of ${data.items.length}: ${item.id}`;
-  $("must").textContent = item.must; $("mustnot").textContent = data.must_not || "nothing is forbidden";
+  $("must").textContent = item.must; $("must").className = item.kind === "image" ? "" : "text";
+  $("rule").textContent = data.rule; $("mustnot").textContent = data.must_not; $("never").hidden = !data.must_not; $("larger").hidden = item.kind !== "image";
   $("pass").setAttribute("aria-pressed", item.verdict === "PASS"); $("retry").setAttribute("aria-pressed", item.verdict === "RETRY");
   $("ai").hidden = !item.ai;
   $("ask").hidden = !item.has_ai || !!item.ai;
@@ -98,13 +102,13 @@ function go(n) { at = Math.max(0, Math.min(data.items.length - 1, n)); $("state"
 async function answer(verdict) {
   const item = data.items[at], note = $("note").value;
   try {
-    const got = await post("/api", {id: item.id, verdict, note});
+    const got = await post("/api", {id: item.id, verdict, note, second: document.querySelector("#second input:checked")?.value || ""});
     if (!got.ok) throw new Error(await got.text());
     data = await got.json(); show();
     $("state").textContent = left() ? `Saved. ${left()} to go.` : "Saved. All are labeled. Press Finish.";
   } catch (error) { $("state").textContent = "NOT saved: " + error.message; }
 }
-$("reasons").append(...REASONS.map(text => { const b = document.createElement("button"); b.textContent = text; b.onclick = () => { $("note").value = [$("note").value, text].filter(Boolean).join(", "); }; return b; }));
+const start = () => $("reasons").append(...data.reasons.map(text => { const b = document.createElement("button"); b.textContent = text; b.onclick = () => { $("note").value = [$("note").value, text].filter(Boolean).join(", "); }; return b; }));
 $("ask").onclick = async () => {
   try {
     const got = await post("/show", {id: data.items[at].id});
@@ -120,13 +124,16 @@ $("finish").onclick = async () => {
   try { await post("/finish"); } catch (error) { /* the server is already gone */ }
   document.querySelector("main").innerHTML = "<section><h1></h1><p></p><p>You can close this page. The terminal goes on.</p></section>";
   document.querySelector("h1").textContent = open ? `Saved. ${open} are still open.` : "Thank you, all are labeled.";
-  document.querySelector("p").textContent = both ? `You and the AI said the same for ${same} of ${both}.` : "";
+  document.querySelector("p").textContent = both ? `You and ${data.who} said the same for ${same} of ${both}.` : "";
 };
 document.onkeydown = event => {
-  if (event.target.tagName === "TEXTAREA" || event.ctrlKey || event.metaKey || event.altKey || !data) return;
+  if (["TEXTAREA", "INPUT", "AUDIO"].includes(event.target.tagName) || event.ctrlKey || event.metaKey || event.altKey || !data) return;
   const act = {p: () => answer("PASS"), r: () => answer("RETRY"), ArrowLeft: () => go(at - 1), ArrowRight: () => go(at + 1)}[event.key];
   if (act) act();
 };
-fetch(`/api?key=${encodeURIComponent(key)}`).then(x => x.json()).then(x => { data = x; at = Math.max(0, x.items.findIndex(i => !i.verdict)); show(); });
+fetch(`/api?key=${encodeURIComponent(key)}`).then(x => x.json()).then(x => {
+  data = x; start(); $("said").textContent = data.said + ":"; $("second").hidden = !data.second; document.querySelector("legend").textContent = data.second;
+  document.querySelectorAll(".who").forEach(y => { y.textContent = data.who; });
+  at = Math.max(0, x.items.findIndex(i => !i.verdict)); show(); });
 </script>
 </html>

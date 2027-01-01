@@ -102,6 +102,26 @@ def test_who_asks_for_the_proposal_gets_it_and_the_file_remembers(sheet):
     assert again.labels["a"]["note"] == page.AFTER + "yes, I see it" and again.by_a_person("a")
 
 
+def test_the_second_question_must_be_answered_too(sheet):
+    sheet.second = "Is every word clear?"
+    with pytest.raises(ValueError, match="First answer"):
+        sheet.answer("a", "PASS")
+    assert not sheet.saved
+    with running(sheet) as (ask, _):
+        assert ask("/api", {"id": "a", "verdict": "PASS", "second": "no"})[0] == 200
+    assert sheet.labels["a"]["second"] == "no"
+
+
+def test_labels_that_measure_the_ai_never_show_it_before_the_answer(sheet):
+    sheet.early = False
+    with running(sheet) as (ask, _):
+        assert ask("/show", {"id": "a"})[0] == 400 and not sheet.saved
+        assert not json.loads(ask("/api")[1])["items"][0]["has_ai"]
+        assert b"secret" in ask("/api", {"id": "a", "verdict": "PASS"})[1]
+    with pytest.raises(SystemExit, match="measure the AI"):
+        page.main(["--take-proposal"], sheet)
+
+
 def test_when_saving_fails_nothing_looks_saved(sheet):
     def broken(_):
         raise OSError("disk is full")
@@ -133,7 +153,7 @@ def test_only_the_files_of_the_sheet_are_served(sheet):
     with running(sheet) as (ask, _):
         assert ask("/media?id=a") == (200, b"a")
         assert ask("/media?id=../label.py")[0] == ask("/label.py")[0] == 404
-        assert b"Label the pictures" in ask("/")[1]
+        assert b"Label the media" in ask("/")[1]
         assert [x["kind"] for x in json.loads(ask("/api")[1])["items"]] == ["image", "image", "audio"]
 
 

@@ -90,6 +90,15 @@ You can stop after some pictures and start the same command again later.
 - **No time at all?** Put `--take-proposal` behind the command. Then the AI's opinion is used for everything that is open. Each note says so, and the result is only the agreement of two AIs. It
   does not show that a person trusts the judge.
 
+**Do homework 2 and 3 need such labels too?**
+
+| Folder | Is a person's decision needed? |
+|---|---|
+| `hw2` | No. The course gives the right answers for its pictures |
+| `hw3` | Already here: these 10 pictures come from its run of 200 |
+| `hw2-learn-media` | Done for its 4 pictures, but not blind. An AI proposed the answers and the owner confirmed them |
+| `hw3-learn-media` | **Yes.** 20 recordings measure how often the listening model is wrong: [the same page with sound](../hw3-learn-media/README.md) |
+
 **Step 3, about $0.13 (estimate), no GPU.** Without your 10 labels it refuses to start:
 
 ```bash

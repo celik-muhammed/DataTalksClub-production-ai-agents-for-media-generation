@@ -154,7 +154,7 @@ It does **not** need the repository `learn-media`. All own code is in [`studio/`
 - [ ] **R1 · 🤖 AI** Calculate the numbers a second time with other code. *Done when:* both are equal ([test](studio/tests/test_second_calculation.py)). 16 of our 50 posters have this test.
 - [ ] **R2 · 👤 person** Read some posters like a beginner. *Done when:* you can say in one sentence what you learned.
 - [ ] **R3 · 🤖 AI** Check each recording: loudness, speed, every number, no extra number, wrong words. *Done when:* each one has `PASS`, `RETRY` or `UNCHECKED`. `UNCHECKED` is never a pass.
-- [ ] **R4 · 👤 person** Listen to the recordings in `labels.csv`, good and bad ones mixed. *Done when:* you know how often the **listener** is wrong. For our last run this is still open.
+- [ ] **R4 · 👤 person** Listen to the recordings in `labels.csv`, good and bad ones mixed: `bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media`. *Done when:* you know how often the **listener** is wrong. For our last run this is still open.
 - [ ] **R5 · 👥 both** A `RETRY` that sounds right? Find out if voice, listener or text is the cause. *Done when:* the text is better, or a person has written the answer down.
 - [ ] **R6 · 👤 person** Look at one short and one long video on a phone, once without sound. *Done when:* you can read everything and nothing lies below the buttons.
 - [ ] **R7 · 🤖 AI** Did picture, text or voice change? *Done when:* only the videos that depend on it are made again.

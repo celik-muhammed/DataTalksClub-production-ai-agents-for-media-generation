@@ -77,6 +77,14 @@ def test_every_notebook_is_there():
     assert listed == set(HERE.glob("hw*/*.ipynb"))
 
 
+def test_label_saves_the_folder_of_the_recordings(repo):
+    labels = repo.work / PLACE / "hw3-learn-media/labels.csv"
+    done, _ = repo("label", "hw3-learn-media", "--port", str(labels))
+    assert done.returncode == 0
+    last = repo.git("log", "-1", "--format=%s", "origin/homework").strip()
+    assert last == "Run again: labels of hw3-learn-media"
+
+
 def test_label_starts_the_page_and_saves_the_labels(repo):
     page = repo.work / PLACE / "hw4/label.py"
     done, log = repo("label", "--port", str(page.parent / "labels.csv"))  # the imitated uv writes there
@@ -178,7 +186,7 @@ def test_every_line_in_the_notes_is_right():
     ]:
         for words in re.findall(r"00-homework/rerun\.sh ([^`&\n]+)", path.read_text("utf-8")):
             name, *real = words.split()
-            if words in {"check", "label"}:
+            if words in {"check", "label", "label hw3-learn-media"}:
                 continue
             assert name in NOTEBOOKS and real in ([], ["real"]), (path.name, words)
             assert NOTEBOOKS[name][0] != "paid" or real, (path.name, words)

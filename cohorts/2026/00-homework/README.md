@@ -150,6 +150,7 @@ a real judge works today.
 
 | Copy this line | Notebook | Cost |
 |---|---|---|
+| `bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media` | a page in your browser to listen to 20 recordings and label them | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/06` | extra sample, free check. It also shows the finished run again | no GPU, a few calls to the judge |
 | `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07` | our 200 pictures | $0, about 1 minute |
 | `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1` | our audio, free check. It also shows the finished run again | $0 |

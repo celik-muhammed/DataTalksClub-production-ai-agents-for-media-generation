@@ -48,7 +48,7 @@ Only `hw2-learn-media` needs the private repository.
 - The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
   ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
 - A person listens to the other recordings in
-  [`labels.csv`](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/labels.csv). Until then nobody knows how often the listener itself is wrong.
+  [`labels.csv`](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/labels.csv), with the page `rerun.sh label hw3-learn-media`. Until then nobody knows how often the listener itself is wrong.
 - The research run with 1,600 recordings, about $2.75 (estimate).
 - A short public post, which is optional for the homeworks.
 

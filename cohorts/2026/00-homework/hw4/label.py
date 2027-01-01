@@ -1,4 +1,4 @@
-"""Look at each picture in the browser and write the labels of a person, without an account or a GPU.
+"""Look at pictures or listen to recordings in the browser and write the labels of a person, free.
 
 The big picture::
 
@@ -7,7 +7,8 @@ The big picture::
 Notes
 -----
 For users: ``bash cohorts/2026/00-homework/rerun.sh label`` starts it and saves your labels on GitHub
-at the end. Each answer is saved at once, so you can stop and go on later.
+at the end. Each answer is saved at once, so you can stop and go on later. With ``hw3-learn-media``
+behind it, the page plays the recordings of our own project.
 
 For developers: `Sheet` and `serve` know nothing about our run. They take pictures, recordings or
 videos, so another project can use them with its own `Item` list and its own way to save. Three rules
@@ -46,6 +47,13 @@ HERE = Path(__file__).resolve().parent
 PAGE = HERE / "label.html"
 PROPOSAL = HERE / "proposal.csv"
 VERDICTS = ("PASS", "RETRY")
+REASONS = (
+    "the thing is missing",
+    "letters or a brand name",
+    "a signature",
+    "a person or a face",
+    "it is not clear what it is",
+)
 AI = "AI proposal: "
 AFTER = "After the AI's proposal: "
 MOST_LETTERS = 500  # of one reason
@@ -92,6 +100,17 @@ class Sheet:
     proposals : mapping of str to dict, optional
         What an AI would say: ``original_brief``, ``note``, and ``where`` with four numbers in percent of
         the picture (left, top, right, bottom). It stays hidden until the person has answered or asks.
+    early : bool, optional
+        May the person ask for the proposal before the own answer? Use False if the labels measure
+        exactly this AI.
+    rule : str, optional
+        The sentence between "PASS, if" and `Item.must`.
+    second : str, optional
+        A second question with the answers yes and no. It is saved as ``second``.
+    reasons : sequence of str, optional
+        Short reasons to click on.
+    who, said : str, optional
+        What the page calls the AI and its reason.
 
     Raises
     ------
@@ -104,6 +123,12 @@ class Sheet:
     save: Callable[[dict[str, Label]], None]
     must_not: str = ""
     proposals: Mapping[str, Label] = field(default_factory=dict)
+    early: bool = True
+    rule: str = "you clearly see:"
+    second: str = ""
+    reasons: Sequence[str] = REASONS
+    who: str = "the AI"
+    said: str = "Its reason"
 
     def __post_init__(self) -> None:
         names = [item.id for item in self.items]
@@ -123,10 +148,11 @@ class Sheet:
             label, done = self.labels[item.id], self.by_a_person(item.id)
             kind = (mimetypes.guess_type(item.media.name)[0] or "image/png").split("/")[0]
             shown = {"id": item.id, "must": item.must, "kind": kind, "verdict": "", "note": ""}
+            shown["second"] = label.get("second", "")
             if done:
                 shown |= {"verdict": label["original_brief"], "note": label["note"]}
             if item.id in self.proposals:
-                shown["has_ai"] = True
+                shown["has_ai"] = self.early
                 if done or label["note"].startswith(AFTER):
                     proposal = self.proposals[item.id]
                     where = [float(number) for number in (proposal.get("where") or "").split()]
@@ -136,18 +162,22 @@ class Sheet:
                         "where": where if len(where) == 4 else None,
                     }
             items.append(shown)
-        return {"must_not": self.must_not, "items": items}
+        words = {name: getattr(self, name) for name in ("must_not", "rule", "second", "who", "said")}
+        return words | {"reasons": list(self.reasons), "items": items}
 
-    def answer(self, name: str, verdict: str, note: str = "") -> None:
+    def answer(self, name: str, verdict: str, note: str = "", second: str = "") -> None:
         """Write the answer of the person and save it.
 
         Raises
         ------
         ValueError
-            If the name or the verdict is unknown, or the reason is too long.
+            If the name or the verdict is unknown, the second question is open, or the reason is too
+            long.
         """
         if name not in self.labels or verdict not in VERDICTS:
             raise ValueError("Unknown name or verdict")
+        if self.second and second not in {"yes", "no"}:
+            raise ValueError(f"First answer: {self.second}")
         note = " ".join(str(note).split()).removeprefix(AFTER.strip()).strip()
         if len(note) > MOST_LETTERS or note.startswith(AI):
             raise ValueError(f"The reason may have {MOST_LETTERS} letters and not begin with {AI!r}")
@@ -156,7 +186,8 @@ class Sheet:
             changed = self.by_a_person(name) and old["original_brief"] != verdict
             if name in self.proposals and (changed or old["note"].startswith(AFTER)):
                 note = AFTER + note
-            self._write(name, {**old, "original_brief": verdict, "note": note})
+            new = {**old, "original_brief": verdict, "note": note}
+            self._write(name, new | ({"second": second} if self.second else {}))
 
     def show_proposal(self, name: str) -> None:
         """Let the page show the proposal before the answer, and remember that in the file.
@@ -166,8 +197,8 @@ class Sheet:
         ValueError
             If there is no proposal for this name.
         """
-        if name not in self.proposals or name not in self.labels:
-            raise ValueError("There is no proposal for this one")
+        if not self.early or name not in self.proposals or name not in self.labels:
+            raise ValueError("There is no proposal to show before the answer")
         with self._lock:
             if not self.by_a_person(name):
                 self._write(name, {**self.labels[name], "original_brief": "", "note": AFTER})
@@ -265,7 +296,8 @@ def serve(sheet: Sheet, host: str = "127.0.0.1", port: int = 8765) -> ThreadingH
                 if self.path == "/show":
                     sheet.show_proposal(str(sent["id"]))
                 else:
-                    sheet.answer(str(sent["id"]), str(sent["verdict"]), str(sent.get("note", "")))
+                    words = (str(sent.get(name, "")) for name in ("note", "second"))
+                    sheet.answer(str(sent["id"]), str(sent["verdict"]), *words)
             except (ValueError, KeyError, TypeError) as error:
                 self.reply(400, str(error).encode())
                 return
@@ -313,7 +345,14 @@ def our_sheet() -> Sheet:
 
 def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> None:
     """Show the page until the person presses "Finish", or take over the proposals of the AI."""
-    parser = argparse.ArgumentParser(description="Label the pictures of hw4 in the browser.")
+    parser = argparse.ArgumentParser(description="Label pictures or recordings in the browser.")
+    parser.add_argument(
+        "what",
+        nargs="?",
+        default="hw4",
+        choices=("hw4", "hw3-learn-media"),
+        help="the 10 pictures of hw4, or the recordings of our own project",
+    )
     parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 inside plain Docker")
     parser.add_argument("--port", type=int, default=8765, help="8888 inside plain Docker")
     parser.add_argument(
@@ -322,8 +361,16 @@ def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> 
         help="use the AI's proposal for all open pictures, marked as written by an AI",
     )
     options = parser.parse_args(arguments)
-    sheet = sheet or our_sheet()
+    if sheet is None and options.what == "hw3-learn-media":
+        sys.path.insert(0, str(HERE.with_name("hw3-learn-media")))
+        from studio.listen import recordings, report
+
+        sheet = recordings()
+    else:
+        sheet, report = sheet or our_sheet(), None
     if options.take_proposal:
+        if not sheet.early:
+            raise SystemExit("Here the labels measure the AI, so they cannot be taken from it")
         print(f"{sheet.take_proposals()} labels are taken from the AI. Their notes say so.")
         return
     try:
@@ -339,7 +386,9 @@ def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> 
     finally:
         server.server_close()
     done = sum(sheet.by_a_person(item.id) for item in sheet.items)
-    print(f"{done} of {len(sheet.items)} pictures are labeled by a person")
+    print(f"{done} of {len(sheet.items)} are labeled by a person")
+    if report:
+        print(report())
 
 
 if __name__ == "__main__":

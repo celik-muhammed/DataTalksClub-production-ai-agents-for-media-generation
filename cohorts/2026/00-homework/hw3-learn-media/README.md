@@ -223,7 +223,15 @@ flowchart TD
 - **The listener can fail completely.** For `naive-bayes-3` it wrote "2. 2. 2. 2. 3. 4. …". The page of Whisper warns that it can write words that nobody spoke. Length and loudness of the
   recording are normal. The owner listened to it: the voice is right, the listener was wrong.
 - **We do not know yet how often the listener is wrong.** For this a person listens to the recordings in
-  [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv).
+  [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv): 20 recordings, together about 6 minutes of sound, free. One is done.
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media
+```
+
+The page shows the text and plays the voice. You answer two questions: is every number right, and is every word clear? Only after your answer
+it shows what the listening model heard. The model is measured here, so there is no button to see it earlier. **Finish** saves your answers on
+GitHub. When all are labeled, the terminal shows how often the model was wrong.
 
 **Lesson:** write texts for the ear. Use full words, no lonely number after a short word, and "first" or "second" and not "one" or "two".
 
@@ -618,7 +626,7 @@ These messages belong to our own notebooks:
 
 - [x] A person listens to `naive-bayes-3`. Done on 1 January 2027: all is right.
 - [ ] The video of `naive-bayes-3`, the only plot without one. The program must first learn to accept the answer of a person.
-- [ ] A person listens to the other recordings in [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv).
+- [ ] A person listens to the other recordings in [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv): `bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media`.
 - [ ] The research run with 1,600 recordings, about $2.75 (estimate): [does it help to write numbers as words?](studio/PROJECT.md#8-the-research-question)
 
 ## 13. Sources

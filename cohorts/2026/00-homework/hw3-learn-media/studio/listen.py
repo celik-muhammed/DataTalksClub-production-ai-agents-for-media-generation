@@ -8,11 +8,11 @@ The big picture::
 Notes
 -----
 For users: ``bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media`` starts it. You see the text
-and hear the voice. What the listening model heard is shown after your answer, or earlier with a button.
-Then the note says so.
+and hear the voice. A button shows the suggestion of another AI, and then the note says so. What the
+listening model heard comes after your answer.
 
-For developers: the labels measure this model, so nobody can take its answer over with one click, and
-`report` counts the labels that were written without help. The page shows numbers and no file names,
+For developers: the labels test the listening model. The suggestions in ``proposal.csv`` come from an AI
+that compared two texts and heard nothing. So `report` counts the labels without help separately. The page shows numbers and no file names,
 because a name tells whether a recording is a repair.
 
 See Also
@@ -58,7 +58,7 @@ def recordings(proof: Path = PROOF, data: Path = DATA) -> Sheet:
     SystemExit
         If a sound file is missing or is not the one of this run.
     """
-    from label import Item, Sheet  # hw4/label.py starts this, so its folder is on the path
+    from label import Item, Sheet, read_proposals  # hw4/label.py starts this, so its folder is on the path
 
     rows = read_rows(proof / "labels.csv")
     lines = {line["file_name"]: line for line in read_rows(proof / "metadata.csv")}
@@ -75,6 +75,7 @@ def recordings(proof: Path = PROOF, data: Path = DATA) -> Sheet:
         )
     names = {f"recording {n:02d}": row["file_name"] for n, row in enumerate(rows, 1)}
     labels, heard = {}, {}
+    other = read_proposals(proof / "proposal.csv")
     for name, row in zip(names, rows, strict=True):
         line = lines[row["file_name"]]
         labels[name] = {
@@ -99,13 +100,13 @@ def recordings(proof: Path = PROOF, data: Path = DATA) -> Sheet:
         [Item(name, data / file, lines[file]["text"]) for name, file in names.items()],
         labels,
         save,
-        proposals=heard,
-        take=False,
+        proposals={name: other[file] for name, file in names.items() if file in other},
+        judge=heard,
+        judge_name="the listening model",
+        judge_says="It heard",
         rule="you hear every number exactly as in this text:",
         second="Is every word clear?",
         reasons=REASONS,
-        who="the listening model",
-        said="It heard",
     )
 
 

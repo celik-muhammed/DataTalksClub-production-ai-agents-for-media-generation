@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import shutil
 import sys
 
 import pytest
@@ -35,13 +36,15 @@ def places(tmp_path):
     listen._write_csv(
         proof / "labels.csv", listen._LABELS, [dict.fromkeys(listen._LABELS, "") | {"file_name": n} for n in sorted(names)]
     )
+    shutil.copy(listen.PROOF / "proposal.csv", proof)
     return proof, data
 
 
 def test_nothing_tells_the_model_or_the_repair_before_the_answer(places):
     view = listen.recordings(*places).view()
     assert len(view["items"]) == 20 and {x["kind"] for x in view["items"]} == {"audio"}
-    assert not any("ai" in x for x in view["items"]) and not view["take"]
+    assert not any("ai" in x or "judge" in x for x in view["items"])
+    assert all(x["has_ai"] for x in view["items"])
     assert ".wav" not in json.dumps(view)
 
 
@@ -53,12 +56,12 @@ def test_the_answers_go_into_the_file_and_are_compared(places):
     assert list(first.values())[1:] == ["no", "yes", "a number is missing"]
     assert second["every_number_right"] == ""
     assert "19 recordings are still open" in listen.report(proof)
-    assert sheet.view()["items"][0]["ai"]["note"]
+    assert sheet.view()["items"][0]["judge"]["note"]
     again = listen.recordings(proof, data)  # a new start goes on
     assert again.labels["recording 01"] == {"original_brief": "RETRY", "second": "yes", "note": "a number is missing"}
     again.show_proposal("recording 02")
     for item in again.items[1:]:
-        again.answer(item.id, again.proposals[item.id]["original_brief"], "", "yes")
+        again.answer(item.id, again.judge[item.id]["original_brief"], "", "yes")
     told = listen.report(proof)
     assert '"labels": 20' in told and '"labels": 19' in told and "you wrote 19 of 20 labels" in told
 

@@ -105,19 +105,14 @@ class Sheet:
     judge : mapping of str to dict, optional
         The verdicts that the labels test: ``original_brief`` and ``note``. The page never shows them
         before the answer.
-    early : bool, optional
-        May the person ask for the proposal before the own answer?
-    take : bool, optional
-        May the person take the proposal over with one click? Use False if the labels measure exactly
-        this AI.
+    judge_name, judge_says : str, optional
+        What the page calls this judge and its reason.
     rule : str, optional
         The sentence between "PASS, if" and `Item.must`.
     second : str, optional
         A second question with the answers yes and no. It is saved as ``second``.
     reasons : sequence of str, optional
         Short reasons to click on.
-    who, said : str, optional
-        What the page calls the AI and its reason.
 
     Raises
     ------
@@ -131,13 +126,11 @@ class Sheet:
     must_not: str = ""
     proposals: Mapping[str, Label] = field(default_factory=dict)
     judge: Mapping[str, Label] = field(default_factory=dict)
-    early: bool = True
-    take: bool = True
+    judge_name: str = "the judge"
+    judge_says: str = "Its reason"
     rule: str = "you clearly see:"
     second: str = ""
     reasons: Sequence[str] = REASONS
-    who: str = "the AI"
-    said: str = "Its reason"
 
     def __post_init__(self) -> None:
         names = [item.id for item in self.items]
@@ -164,17 +157,19 @@ class Sheet:
                     found = self.judge[item.id]
                     shown["judge"] = {"verdict": found["original_brief"], "note": found["note"]}
             if item.id in self.proposals:
-                shown["has_ai"] = self.early
+                shown["has_ai"] = True
                 if done or label["note"].startswith(AFTER):
                     proposal = self.proposals[item.id]
                     where = [float(number) for number in (proposal.get("where") or "").split()]
                     shown["ai"] = {
                         "verdict": proposal["original_brief"],
                         "note": proposal["note"],
+                        "second": proposal.get("second", ""),
                         "where": where if len(where) == 4 else None,
                     }
             items.append(shown)
-        words = {name: getattr(self, name) for name in ("must_not", "rule", "second", "who", "said", "take")}
+        names = ("must_not", "rule", "second", "judge_name", "judge_says")
+        words = {name: getattr(self, name) for name in names}
         return words | {"reasons": list(self.reasons), "items": items}
 
     def answer(self, name: str, verdict: str, note: str = "", second: str = "") -> None:
@@ -210,7 +205,7 @@ class Sheet:
         ValueError
             If there is no proposal for this name.
         """
-        if not self.early or name not in self.proposals or name not in self.labels:
+        if name not in self.proposals or name not in self.labels:
             raise ValueError("There is no proposal to show before the answer")
         with self._lock:
             if not self.by_a_person(name):
@@ -231,6 +226,7 @@ class Sheet:
                 "original_brief": self.proposals[name]["original_brief"],
                 "note": AI + self.proposals[name]["note"],
             }
+            | ({"second": self.proposals[name]["second"]} if self.second else {})
             for name, label in self.labels.items()
             if not label["original_brief"] and name in self.proposals
         }
@@ -429,8 +425,6 @@ def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> 
     else:
         sheet, report = sheet or our_sheet(), None
     if options.take_proposal:
-        if not (sheet.early and sheet.take):
-            raise SystemExit("Here the labels measure the AI, so they cannot be taken from it")
         print(f"{sheet.take_proposals()} labels are taken from the AI. Their notes say so.")
         return
     try:

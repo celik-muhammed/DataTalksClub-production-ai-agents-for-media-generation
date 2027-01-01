@@ -112,14 +112,11 @@ def test_the_second_question_must_be_answered_too(sheet):
     assert sheet.labels["a"]["second"] == "no"
 
 
-def test_labels_that_measure_the_ai_never_show_it_before_the_answer(sheet):
-    sheet.early = sheet.take = False
+def test_the_judge_is_shown_only_after_the_answer(sheet):
+    sheet.judge = {"a": {"original_brief": "RETRY", "note": "the verdict"}}
     with running(sheet) as (ask, _):
-        assert ask("/show", {"id": "a"})[0] == 400 and not sheet.saved
-        assert not json.loads(ask("/api")[1])["items"][0]["has_ai"]
-        assert b"secret" in ask("/api", {"id": "a", "verdict": "PASS"})[1]
-    with pytest.raises(SystemExit, match="measure the AI"):
-        page.main(["--take-proposal"], sheet)
+        assert b"the verdict" not in ask("/show", {"id": "a"})[1]
+        assert b"the verdict" in ask("/api", {"id": "a", "verdict": "PASS"})[1]
 
 
 def test_when_saving_fails_nothing_looks_saved(sheet):

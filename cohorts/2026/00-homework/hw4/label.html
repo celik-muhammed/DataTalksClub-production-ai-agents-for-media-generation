@@ -42,7 +42,7 @@
   <div id="media"></div>
   <section>
     <h1 id="title"></h1>
-    <div class="soft">First decide yourself, then compare with <span class="who"></span>. <span id="larger">Click the picture to see it larger.</span></div>
+    <div class="soft">First decide yourself, then compare with the AI. <span id="larger">Click the picture to see it larger.</span></div>
     <div id="dots" aria-label="All of them"></div>
     <div class="rule"><p><b>PASS</b>, if <span id="rule"></span> <b id="must"></b></p><p id="never">and if there is none of this: <span id="mustnot"></span></p><p><b>RETRY</b>, if that is not true.</p></div>
     <fieldset id="second" hidden><legend></legend><label><input type="radio" name="second" value="yes"> yes</label><label><input type="radio" name="second" value="no"> no</label></fieldset>
@@ -50,9 +50,9 @@
     <textarea id="note" rows="2" maxlength="450"></textarea>
     <div id="reasons"></div>
     <div id="verdicts"><button id="pass">PASS</button><button id="retry">RETRY</button></div>
-    <button id="ask">Show the answer and the reason of <span class="who"></span></button>
-    <div id="ai" class="rule" hidden><p><b>Answer of <span class="who"></span>:</b> <b id="aiverdict"></b> <span id="same"></span></p><p><b id="said"></b> <span id="aireason"></span></p><p class="soft" id="aiplace">The red box in the picture shows the place.</p><button id="take">Use this answer and reason</button></div>
-    <div id="judge" class="rule" hidden><p><b>Answer of the judge:</b> <b id="judgeverdict"></b></p><p><b>Its reason:</b> <span id="judgereason"></span></p></div>
+    <button id="ask">Show the answer and the reason of the AI</button>
+    <div id="ai" class="rule" hidden><p><b>Answer of the AI:</b> <b id="aiverdict"></b> <span id="same"></span></p><p><b>Its reason:</b> <span id="aireason"></span></p><p class="soft" id="aiplace">The red box in the picture shows the place.</p><button id="take">Use this answer and reason</button></div>
+    <div id="judge" class="rule" hidden><p><b>Answer of <span id="judgename"></span>:</b> <b id="judgeverdict"></b></p><p><b id="judgesays"></b> <span id="judgereason"></span></p></div>
     <div id="state" class="soft" role="status"></div>
     <div class="row"><button id="back">← Back</button><button id="next">Next →</button><button id="finish">Finish</button></div>
   </section>
@@ -89,7 +89,7 @@ function show() {
   if (item.ai) {
     $("aiverdict").textContent = item.ai.verdict; $("aireason").textContent = item.ai.note;
     $("same").textContent = !item.verdict ? "" : item.ai.verdict === item.verdict ? "(the same as you)" : "(not the same as you. Change yours only if you see something new)";
-    $("take").hidden = !!item.verdict || !data.take; $("aiplace").hidden = !item.ai.where;
+    $("take").hidden = !!item.verdict; $("aiplace").hidden = !item.ai.where;
     if (item.ai.where) {
       const [x0, y0, x1, y1] = item.ai.where, place = document.createElement("div"); place.id = "place";
       Object.assign(place.style, {left: x0 + "%", top: y0 + "%", width: x1 - x0 + "%", height: y1 - y0 + "%"}); $("frame").append(place);
@@ -119,7 +119,7 @@ $("ask").onclick = async () => {
     data = await got.json(); show();
   } catch (error) { $("state").textContent = "Not shown: " + error.message; }
 };
-$("take").onclick = () => { const ai = data.items[at].ai; $("note").value = ai.note; answer(ai.verdict); };
+$("take").onclick = () => { const ai = data.items[at].ai; $("note").value = ai.note; document.querySelectorAll("#second input").forEach(x => { x.checked = x.value === ai.second; }); answer(ai.verdict); };
 $("pass").onclick = () => answer("PASS"); $("retry").onclick = () => answer("RETRY");
 $("back").onclick = () => go(at - 1); $("next").onclick = () => go(at + 1);
 $("finish").onclick = async () => {
@@ -127,7 +127,7 @@ $("finish").onclick = async () => {
   try { await post("/finish"); } catch (error) { /* the server is already gone */ }
   document.querySelector("main").innerHTML = "<section><h1></h1><p></p><p>You can close this page. The terminal goes on.</p></section>";
   document.querySelector("h1").textContent = open ? `Saved. ${open} are still open.` : "Thank you, all are labeled.";
-  document.querySelector("p").textContent = both ? `You and ${data.who} said the same for ${same} of ${both}.` : "";
+  document.querySelector("p").textContent = both ? `You and the AI said the same for ${same} of ${both}.` : "";
 };
 document.onkeydown = event => {
   if (["TEXTAREA", "INPUT", "AUDIO"].includes(event.target.tagName) || event.ctrlKey || event.metaKey || event.altKey || !data) return;
@@ -135,8 +135,6 @@ document.onkeydown = event => {
   if (act) act();
 };
 fetch(`/api?key=${encodeURIComponent(key)}`).then(x => x.json()).then(x => {
-  data = x; start(); $("said").textContent = data.said + ":"; $("second").hidden = !data.second; document.querySelector("legend").textContent = data.second;
-  document.querySelectorAll(".who").forEach(y => { y.textContent = data.who; });
-  at = Math.max(0, x.items.findIndex(i => !i.verdict)); show(); });
+  data = x; start(); $("judgename").textContent = data.judge_name; $("judgesays").textContent = data.judge_says + ":"; $("second").hidden = !data.second; document.querySelector("legend").textContent = data.second; at = Math.max(0, x.items.findIndex(i => !i.verdict)); show(); });
 </script>
 </html>

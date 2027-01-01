@@ -4,7 +4,7 @@
 > listens if every number is right. Our own project next to [homework 3](../README.md).
 
 **Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73. 197 of them are good, 3 need the ear of
-a person ([section 7](#7-what-it-can-prove)). The research run and the films have not happened yet. Every place that waits for a
+a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet, and the film still needs its AI opening. Every place that waits for a
 run says so.
 
 | | |
@@ -312,19 +312,8 @@ flowchart LR
 | Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. Its spot price is [fixed](https://nebius.com/preemptible-vms): $0.8484 per hour for this machine ([price list](https://docs.nebius.com/compute/resources/pricing)). |
 | A clip that is not good never costs a film | Then the film has only its true part, and `films.csv` says `opening: no`. |
 
-**Five lengths.** `length` in the policy has one of these names. A film that does not fit is refused before a GPU is ordered. The
-names and the borders between them are our choice. The values come from the platforms, and most of them are written for ads
-(read on 1 January 2027).
-
-| Name | Seconds | Where the value comes from | What fits in |
-|---|---|---|---|
-| `very short` | 5-6 | YouTube [bumper ads](https://support.google.com/youtube/answer/2375464?hl=en): at most 6 s | one sentence |
-| `short` | 7-15 | LinkedIn: [7 to 15 s are most often watched to the end](https://business.linkedin.com/marketing-solutions/success/best-practices/video-ad-tips) | one plot |
-| **`medium`** | **16-34** | TikTok: [21 to 34 s work best](https://ads.tiktok.com/business/en/guides/video-advertising-guide). LinkedIn: about 30 s | one poster, **our film** |
-| `long` | 35-60 | YouTube Shorts ads: [below 60 s](https://support.google.com/google-ads/answer/16041697?hl=en-AU) | two posters |
-| `very long` | 61-180 | the most for [YouTube Shorts](https://support.google.com/youtube/answer/15424877?hl=en) and for the [recommendations of Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators) | a small lesson |
-
-All 50 recordings of the posters give films of `medium` length. The name only checks a film, it does not cut or stretch it.
+**Length.** `length` in the policy has one of [five names](../README.md#five-lengths). A film that does not fit is refused before a
+GPU is ordered. All 50 recordings of the posters give films of `medium` length. The name only checks a film, it does not cut or stretch it.
 
 | File | What it does |
 |---|---|

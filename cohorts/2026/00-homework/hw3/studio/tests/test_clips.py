@@ -150,9 +150,7 @@ def silence(seconds: float) -> dict[str, bytes]:
     return {"ridge": worker.wav(np.zeros(round(worker.RATE * (seconds - 1)), dtype="float32"))}
 
 
-@pytest.mark.parametrize(
-    ("seconds", "length"), [(16, "medium"), (34, "medium"), (5.6, "very short")]
-)
+@pytest.mark.parametrize(("seconds", "length"), [(16, "medium"), (34, "medium"), (5.6, "bumper")])
 def test_a_film_fits_to_its_length(seconds, length):
     policy = read("films", FilmPolicy, length=length)
     assert films.fits(silence(seconds), policy) == {"ridge": seconds}

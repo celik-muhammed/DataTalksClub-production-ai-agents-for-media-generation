@@ -291,8 +291,8 @@ git push origin homework
 ### The films, notebook 08
 
 One upright film for social media, about 26 seconds long. It starts with 5 seconds of an AI scene. Then the camera goes over the true poster, and the voice
-explains it. The recordings of notebook 07 have to be there first. Other lengths and a wide form are
-[settings](studio/PROJECT.md#films).
+explains it. The recordings of notebook 07 have to be there first. [Five lengths](#five-lengths) and a wide
+form are settings.
 
 ```bash
 git pull
@@ -304,7 +304,28 @@ git commit -m "HW3: films from true plots"
 git push origin homework
 ```
 
-**First try, 1 January 2027:** the film is there with its voice and subtitles, but without the AI scene. The Job loaded 34 GB in
+#### Five lengths
+
+A film has one of five lengths. `length` in [the policy](studio/policies/films-small.toml) names it, and a film that does not fit is refused
+before a GPU is ordered. Without this line it is `medium`.
+
+| Name | Seconds | Where the value comes from | What fits in |
+|---|---|---|---|
+| `bumper` | 5-6 | YouTube [bumper ads](https://support.google.com/youtube/answer/2375464?hl=en): at most 6 s | one sentence |
+| `short` | 7-15 | LinkedIn: [7 to 15 s are most often watched to the end](https://business.linkedin.com/marketing-solutions/success/best-practices/video-ad-tips) | one plot |
+| **`medium`** | **16-34** | TikTok: [21 to 34 s work best](https://ads.tiktok.com/business/en/guides/video-advertising-guide). LinkedIn: about 30 s | one poster, **our film** |
+| `long` | 35-60 | YouTube Shorts ads: [below 60 s](https://support.google.com/google-ads/answer/16041697?hl=en-AU) | two posters |
+| `extended` | 61-180 | the most for [YouTube Shorts](https://support.google.com/youtube/answer/15424877?hl=en) and for the [recommendations of Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators) | a small lesson |
+
+- **The seconds** come from the platforms (read on 1 January 2027). Most of them are written for ads. The borders between them are our
+  choice.
+- **The names:** we found no common standard with five names. `bumper` is the word of YouTube. `short`, `medium` and `long` are used by
+  [YouTube](https://developers.google.com/youtube/data/reference/rest/v3/search/list) and LinkedIn, but with other limits. `extended`
+  is our word.
+
+#### First try
+
+**1 January 2027:** the film is there with its voice and subtitles, but without the AI scene. The Job loaded 34 GB in
 about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk
 of the low price. The run ordered a second Job, which was right, but the limit of $0.50 was too small for two starts and stopped it.
 Estimated cost: $0.53. Now the limit is $0.75.

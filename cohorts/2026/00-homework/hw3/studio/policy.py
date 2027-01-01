@@ -29,13 +29,13 @@ __all__ = [
 POLICIES = Path(__file__).with_name("policies")
 type Writing = Literal["figures", "words"]
 
-# The lengths of a film in seconds, both ends count. The sources are in PROJECT.md, section 12.
+# The lengths of a film in seconds, both ends count. The sources are in ../README.md, "Five lengths".
 LENGTHS = {
-    "very short": (5, 6),  # a bumper on YouTube
+    "bumper": (5, 6),  # the name that YouTube uses
     "short": (7, 15),  # LinkedIn: most often watched to the end
     "medium": (16, 34),  # TikTok: 21 to 34 works best
     "long": (35, 60),  # YouTube Shorts: an ad should stay below 60
-    "very long": (61, 180),  # the most for YouTube Shorts and for the recommendations of Instagram
+    "extended": (61, 180),  # the most for YouTube Shorts and for the recommendations of Instagram
 }
 
 
@@ -288,7 +288,7 @@ class FilmPolicy(_Rules):
     voices: str = "course"
     seeds: tuple[int, ...] = Field((1, 2, 3), min_length=1)
     shape: Literal["tall", "wide"] = "tall"
-    length: Literal["very short", "short", "medium", "long", "very long"] = "medium"
+    length: Literal["bumper", "short", "medium", "long", "extended"] = "medium"
     min_light: float = Field(0.02, ge=0, lt=1)
     min_movement: float = Field(0.0005, ge=0, lt=1)
     video: Video = Video()

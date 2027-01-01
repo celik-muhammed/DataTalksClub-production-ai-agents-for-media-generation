@@ -178,3 +178,15 @@ def test_the_labels_of_homework_3():
     notes = (HERE / "hw3/README.md").read_text("utf-8")
     assert f"agree on {len(labels) - len(other)} of {len(labels)} pictures" in notes
     assert all(f"| `{name}`, " in notes for name in other)
+
+
+def test_the_labels_of_the_recordings():
+    lines = {x["file_name"]: x for x in table(f"{VOICES}/metadata.csv")}
+    labels = table(f"{VOICES}/labels.csv")
+    alarms = [x for x in labels if "0" in lines[x["file_name"]]["numbers_right"] or lines[x["file_name"]]["numbers_extra"]]
+    good = len(labels) - len(alarms)
+    assert all(x["every_number_right"] == "yes" for x in labels)
+    helped = sum(x["note"].startswith("After the AI's proposal: ") for x in labels)
+    notes = " ".join((HERE / "hw3-learn-media/README.md").read_text("utf-8").split())
+    assert f"agree {good} of {good} times" in notes and f"{len(alarms)} of {len(alarms)} times" in notes
+    assert f"{helped} of the {len(labels)} labels are the suggestions" in notes

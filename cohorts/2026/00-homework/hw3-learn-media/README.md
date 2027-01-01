@@ -222,8 +222,9 @@ flowchart TD
 - **Short titles are hard.** "Clue two" became "Clutu" three times. Now the text says "Second clue".
 - **The listener can fail completely.** For `naive-bayes-3` it wrote "2. 2. 2. 2. 3. 4. …". The page of Whisper warns that it can write words that nobody spoke. Length and loudness of the
   recording are normal. The owner listened to it: the voice is right, the listener was wrong.
-- **We do not know yet how often the listener is wrong.** For this a person listens to the recordings in
-  [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv): 20 recordings, together about 6 minutes of sound, free. One is done.
+- **How often is the listener wrong?** The 20 recordings in [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv) say on 1 January 2027: When it says "right", the labels agree 16 of 16 times. When it says "wrong", the labels say "right" 4 of 4 times.
+  So it is too strict, and its alarms cost only a repair. **But this is not an independent test:** 19 of the 20 labels are the suggestions of an AI that heard nothing, and the owner took them over. One
+  recording (`naive-bayes-3`) was judged by the owner's ears. To do it again with your own ears, about 6 minutes of sound, free:
 
 ```bash
 bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media
@@ -627,7 +628,7 @@ These messages belong to our own notebooks:
 
 - [x] A person listens to `naive-bayes-3`. Done on 1 January 2027: all is right.
 - [ ] The video of `naive-bayes-3`, the only plot without one. The program must first learn to accept the answer of a person.
-- [ ] A person listens to the other recordings in [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv): `bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media`.
+- [x] The 20 labels are written. Open: a person writes them without the suggestions. File: [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv): `bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media`.
 - [ ] The research run with 1,600 recordings, about $2.75 (estimate): [does it help to write numbers as words?](studio/PROJECT.md#8-the-research-question)
 
 ## 13. Sources

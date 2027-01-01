@@ -300,6 +300,31 @@ def test_an_unclear_price_is_an_error(items):
         fa.spot_price(*GPU, [lambda: items])
 
 
+L40S = ("eu-north1", "gpu-l40s-a")
+
+
+def test_the_l40s_has_a_fixed_price_because_no_list_names_it(capsys):
+    assert fa.spot_price(*L40S, [lambda: [price()]]) == 0.7492
+    assert "no live price" in capsys.readouterr().out
+
+
+def test_a_live_price_of_the_l40s_would_win():
+    live = price(platform=L40S[1], value="0.91")
+    assert fa.spot_price(*L40S, [lambda: [price(), live]]) == 0.91
+
+
+def unreachable():
+    raise HTTPError("url", 403, "Forbidden", None, None)
+
+
+@pytest.mark.parametrize(
+    "source", [unreachable, list, lambda: [price(), price(platform=L40S[1], unit="month")]]
+)
+def test_the_fixed_price_is_no_guess_when_no_list_was_read(source):
+    with pytest.raises(LookupError, match="HW3_PRICE"):
+        fa.spot_price(*L40S, [source])
+
+
 def test_the_page_learns_which_program_asks(monkeypatch):
     asked = []
 

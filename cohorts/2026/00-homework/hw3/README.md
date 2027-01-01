@@ -327,7 +327,7 @@ When it prints your account, start the same command again. If the browser cannot
 | `This run is over, nothing is ordered` | This run name is finished. | Nothing, if you only want to read it. For a new run use a new name, such as `HW3_RUN=hw3-course-3`. |
 | `stopped by the quality limit`, `quality: ...` or `stopped by the limit of ...` | A limit for quality, time or money has stopped the run. A real result and no error. | Save it and look at the first pictures or recordings. |
 | `Nothing started: a GPU hour costs ...` | The spot price is above our limit. Nothing was ordered. | Try again later. |
-| `No clear price ...` | The price page and the Nebius CLI gave no single price. | Look at the [live prices](https://nebius.com/spot-prices) and put `HW3_PRICE=<price>` before the command. |
+| `No clear price ...` | The price page and the Nebius CLI gave no single price. For the L40S of the films this was a mistake of ours until 1 January 2027: its price is fixed, so it is in no live list. Then `git pull` is enough. | Look at the [live prices](https://nebius.com/spot-prices) and put `HW3_PRICE=<price>` before the command. |
 | `Not started: too few of the saved pictures passed` | The free check says that the paid run would stop. Only in notebook 05. | Look at the pictures first. Nothing was paid. |
 | `has other rules or texts. Choose a new run name.` | The policy or the texts changed after this run began. | Put `HW3_RUN=<new name>` before the command. Recordings that are still right are used again. |
 | `No good recording for: ...` in notebook 08 | The voice of this poster is missing. | Run [notebook 07](#our-own-project-notebook-07) with all 200 first. |

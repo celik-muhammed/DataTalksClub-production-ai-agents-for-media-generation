@@ -305,7 +305,7 @@ flowchart LR
 | The scenes have no faces, letters or numbers | These are the things that the picture models of the homeworks got wrong. |
 | The camera finds the sentences by the pauses | The voice stops between two sentences. So no second paid Job is needed for the times. |
 | Code looks first, then a judge, three times | A black or frozen clip needs no judge. In homework 3 one look was sometimes luck. |
-| Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. |
+| Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. Its spot price is [fixed](https://nebius.com/preemptible-vms): $0.7492 per hour for this machine ([price list](https://docs.nebius.com/compute/resources/pricing)). |
 | A clip that is not good never costs a film | Then the film has only its true part, and `films.csv` says `opening: no`. |
 
 | File | What it does |

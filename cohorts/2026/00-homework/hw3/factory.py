@@ -72,6 +72,11 @@ __all__ = [
 ]
 
 PRICES = "https://api.nebius.cloud/billing/v1alpha1/spot-price"  # public, needs no login
+# The L40S is the one GPU without a live price: "billed at the current flat rate"
+# (https://nebius.com/preemptible-vms). Preemptible rates for one L40S with 8 vCPU and 32 GiB, from
+# https://docs.nebius.com/compute/resources/pricing. The lessons of module 1 have the same sum.
+FLAT_PRICES = {("eu-north1", "gpu-l40s-a"): round(0.65 + 8 * 0.006 + 32 * 0.0016, 4)}  # 0.7492
+FLAT_READ = "1 January 2027"
 BUSY = {429, 503, 529}
 WAITS_S = (5, 10, 20, 40, 60, 60, 60, 60, 60)  # about 6 minutes, as in homework 2
 
@@ -164,29 +169,40 @@ def spot_price(
     """Read today's spot price for one GPU hour in US dollars.
 
     The sources are asked in their order, until one of them names exactly one price.
-    Both ways are from https://docs.nebius.com/signup-billing/spot-prices.
+    Both ways are from https://docs.nebius.com/signup-billing/spot-prices. A GPU of `FLAT_PRICES` is
+    not in these lists. Its fixed price counts only if a list was read and does not name this GPU.
 
     Raises
     ------
     LookupError
         If no source names exactly one price for this GPU in this region.
     """
-    problems = []
+    problems, unlisted = [], False
     for source in sources:
         try:
-            fits = [
-                item["price"]
-                for item in _snake(source())
+            items = _snake(source())
+            here = [
+                item
+                for item in items
                 if item.get("region") == region
                 and (item.get("compute_instance") or {}).get("platform") == platform
-                and item["price"]["currency"].lower() == "usd"
+            ]
+            fits = [
+                item["price"]
+                for item in here
+                if item["price"]["currency"].lower() == "usd"
                 and item["price"]["unit_title"] == "GPU hour"
             ]
             if len(fits) == 1:
                 return float(fits[0]["value"])
+            unlisted = unlisted or bool(items and not here)
             problems.append(f"{source.__name__}: {len(fits)} prices")
         except (OSError, RuntimeError, ValueError, LookupError, TypeError, AttributeError) as error:
             problems.append(f"{source.__name__}: {type(error).__name__} {error}")
+    if unlisted and (region, platform) in FLAT_PRICES:
+        flat = FLAT_PRICES[region, platform]
+        print(f"{platform} has no live price. Its fixed price is ${flat:.4f}, read on {FLAT_READ}")
+        return flat
     raise LookupError(
         f"No clear price for {platform} in {region} ({'; '.join(problems)}). Look at "
         "https://nebius.com/spot-prices and put HW3_PRICE=<price> before the command."

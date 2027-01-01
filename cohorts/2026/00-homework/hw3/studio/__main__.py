@@ -82,7 +82,7 @@ def _answer(data: Path) -> None:
 
 
 def _run(policy: Policy, texts: Path, name: str, real: bool) -> None:
-    batch, price = cloud.connect(name, policy.jobs.platform)
+    batch, price = cloud.connect(name, policy.jobs.platform, policy.jobs.preset)
     _show_plan(policy, texts, price)
     if not real:
         print("Only a check, nothing was ordered. Add --real for the paid run.")

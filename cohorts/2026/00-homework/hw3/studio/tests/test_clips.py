@@ -6,6 +6,7 @@ import csv
 import json
 import shutil
 import subprocess
+import time
 from types import SimpleNamespace
 
 import numpy as np
@@ -74,6 +75,19 @@ def test_ten_films_get_their_openings_in_one_job_and_one_for_repairs(cloud):
     assert judge.asked == 3 * (9 + 1 + 1 + 2), "three looks for each clip that moves"
     assert made.opening("dbscan") is None and made.opening("k-means") == b"film"
     assert made.other_costs() == pytest.approx(judge.asked * (1000 * 0.15 + 100 * 0.50) / 1e6)
+
+
+def test_a_slow_step_tells_how_much_memory_is_free(tmp_path, capsys):
+    memory = tmp_path / "meminfo"
+    memory.write_text("MemTotal: 33554432 kB\nMemAvailable: 1048576 kB\n")
+    assert clip_worker.free_memory(memory) == "1.0 GiB of memory free"
+    assert clip_worker.free_memory(tmp_path / "no") == "free memory unknown"
+    with pytest.raises(ValueError), clip_worker.told("load", every=0.01):
+        time.sleep(0.05)
+        raise ValueError
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0].startswith("load: start") and lines[-1].startswith("load: end after")
+    assert any(line.startswith("load: since") for line in lines)
 
 
 def test_a_second_run_orders_and_asks_nothing(cloud):

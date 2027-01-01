@@ -43,7 +43,7 @@ from .run import WORKER, Studio
 
 __all__ = ["AVOID", "SCENES", "Clip", "Clips", "ClipResult", "brief"]
 
-FIRST_CLIP_S = 600  # a guess until the first real run: start 215 s, and 385 s to load about 35 GB
+FIRST_CLIP_S = 1200  # measured on 1 January 2027: start 212 s, download 850 s. A guess: load 138 s
 LOOKS = 3  # in homework 3 the same judge gave two answers to one picture, so the majority counts
 
 # One scene for each field of life. None of them shows numbers, letters or people's faces, because

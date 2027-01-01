@@ -48,7 +48,7 @@ def use_course(*modules: str) -> None:
             sys.path.insert(0, str(folder))
 
 
-def connect(name: str, platform: str) -> tuple[SpotBatch, float]:
+def connect(name: str, platform: str, preset: str = "") -> tuple[SpotBatch, float]:
     """Return the run folder in the bucket, and today's price for one GPU hour.
 
     Parameters
@@ -57,6 +57,8 @@ def connect(name: str, platform: str) -> tuple[SpotBatch, float]:
         The name of the run. The same name goes on with an unfinished run.
     platform : str
         The GPU, see `policy.Jobs`.
+    preset : str, optional
+        The size of the machine. Only a GPU with a fixed price needs it.
 
     Raises
     ------
@@ -89,5 +91,6 @@ def connect(name: str, platform: str) -> tuple[SpotBatch, float]:
         raise RuntimeError("Log in again in a terminal: nebius iam whoami --no-browser")
 
     batch = SpotBatch(bucket, run_id=live_id("hw3", name))
-    price = float(os.environ.get("HW3_PRICE") or factory.spot_price(batch.region, platform))
-    return batch, price
+    size = {"preset": preset} if preset else {}
+    price = os.environ.get("HW3_PRICE") or factory.spot_price(batch.region, platform, **size)
+    return batch, float(price)

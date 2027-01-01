@@ -305,6 +305,7 @@ L40S = ("eu-north1", "gpu-l40s-a")
 
 def test_the_l40s_has_a_fixed_price_because_no_list_names_it(capsys):
     assert fa.spot_price(*L40S, [lambda: [price()]]) == 0.7492
+    assert fa.spot_price(*L40S, [lambda: [price()]], "1gpu-16vcpu-64gb") == 0.8484
     assert "no live price" in capsys.readouterr().out
 
 
@@ -323,6 +324,11 @@ def unreachable():
 def test_the_fixed_price_is_no_guess_when_no_list_was_read(source):
     with pytest.raises(LookupError, match="HW3_PRICE"):
         fa.spot_price(*L40S, [source])
+
+
+def test_the_fixed_price_needs_a_size_that_it_understands():
+    with pytest.raises(LookupError, match="HW3_PRICE"):
+        fa.spot_price(*L40S, [lambda: [price()]], "big")
 
 
 def test_the_page_learns_which_program_asks(monkeypatch):

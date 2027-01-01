@@ -22,8 +22,13 @@ from __future__ import annotations
 
 import hashlib
 import io
+import subprocess
+import sys
 import tempfile
+import threading
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +40,7 @@ except ImportError:  # in a Job both files lie in one folder and are no package
     import worker  # type: ignore[no-redef]
 
 VERSION = "clip-1"  # a new way of making films needs a new number, then nothing old is reused
+TELL_S = 30  # while the model loads, say so often how much memory is free
 
 
 def measure(film: np.ndarray, fps: int) -> dict[str, float]:
@@ -69,10 +75,56 @@ def moments(film: np.ndarray) -> bytes:
     return out.getvalue()
 
 
+def free_memory(path: Path = Path("/proc/meminfo")) -> str:
+    """Return the free memory of the machine, as Linux estimates it."""
+    try:
+        (line,) = [x for x in path.read_text("utf-8").splitlines() if x.startswith("MemAvailable")]
+        return f"{int(line.split()[1]) / 1024**2:.1f} GiB of memory free"
+    except (OSError, ValueError, IndexError):
+        return "free memory unknown"
+
+
+@contextmanager
+def told(what: str, every: float = TELL_S) -> Iterator[None]:
+    """Print the start and the end of a step, and the free memory in between.
+
+    A program that Linux stops for missing memory cannot say why. These lines can.
+    """
+    start, over = time.perf_counter(), threading.Event()
+
+    def say(word: str) -> None:
+        print(f"{what}: {word} {time.perf_counter() - start:.0f} s, {free_memory()}", flush=True)
+
+    def tell() -> None:
+        while not over.wait(every):
+            say("since")
+
+    threading.Thread(target=tell, daemon=True).start()
+    say("start")
+    try:
+        yield
+    finally:
+        over.set()
+        say("end after")
+
+
+def fetch(model: str) -> None:
+    """Download the model in a process of its own, so that all its memory is free again after it."""
+    code = "import sys; from diffusers import WanPipeline; WanPipeline.download(sys.argv[1])"
+    subprocess.run([sys.executable, "-c", code, model], check=True)  # noqa: S603
+
+
 class Camera:
     """Wan 2.2 with 5 billion parameters, loaded once."""
 
-    def __init__(self, model: str) -> None:
+    def __init__(self, model: str, device: str = "cuda") -> None:
+        with told("download"):
+            fetch(model)
+        with told("load"):
+            self._load(model, device)
+        self.revision = worker.revision(model, "model_index.json")
+
+    def _load(self, model: str, device: str) -> None:
         import torch
         from diffusers import WanPipeline
 
@@ -81,10 +133,9 @@ class Camera:
         self._pipe = WanPipeline.from_pretrained(
             model,
             torch_dtype={"vae": torch.float32, "default": torch.bfloat16},
-            device_map="cuda",
+            device_map=device,
         )
-        self._torch = torch
-        self.revision = worker.revision(model, "model_index.json")
+        self._torch, self._device = torch, device
 
     def __call__(self, row: worker.Row) -> np.ndarray:
         """Return the pictures of one film."""
@@ -96,7 +147,7 @@ class Camera:
             num_frames=row["frames"],
             num_inference_steps=row["steps"],
             guidance_scale=row["guidance"],
-            generator=self._torch.Generator("cuda").manual_seed(row["seed"]),
+            generator=self._torch.Generator(self._device).manual_seed(row["seed"]),
             output_type="np",
         )
         return np.asarray(film.frames[0])

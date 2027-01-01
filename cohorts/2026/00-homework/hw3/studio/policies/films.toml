@@ -17,7 +17,7 @@ films = [
 [jobs]
 # The course measured 157 seconds for one clip on this GPU. It is the cheapest one that fits.
 platform = "gpu-l40s-a"
-preset = "1gpu-8vcpu-32gb"
+preset = "1gpu-16vcpu-64gb"  # with 32 GB the program was stopped while it loaded the model
 seconds_per_text = 160
 worth_seconds = 3600  # the start takes about 10 minutes, so one Job makes all ten
 minutes = 75

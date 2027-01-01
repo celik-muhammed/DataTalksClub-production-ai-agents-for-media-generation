@@ -102,6 +102,9 @@ class Sheet:
     proposals : mapping of str to dict, optional
         What an AI would say: ``original_brief``, ``note``, and ``where`` with four numbers in percent of
         the picture (left, top, right, bottom). It stays hidden until the person has answered or asks.
+    judge : mapping of str to dict, optional
+        The verdicts that the labels test: ``original_brief`` and ``note``. The page never shows them
+        before the answer.
     early : bool, optional
         May the person ask for the proposal before the own answer? Use False if the labels measure
         exactly this AI.
@@ -125,6 +128,7 @@ class Sheet:
     save: Callable[[dict[str, Label]], None]
     must_not: str = ""
     proposals: Mapping[str, Label] = field(default_factory=dict)
+    judge: Mapping[str, Label] = field(default_factory=dict)
     early: bool = True
     rule: str = "you clearly see:"
     second: str = ""
@@ -153,6 +157,9 @@ class Sheet:
             shown["second"] = label.get("second", "")
             if done:
                 shown |= {"verdict": label["original_brief"], "note": label["note"]}
+                if item.id in self.judge:
+                    found = self.judge[item.id]
+                    shown["judge"] = {"verdict": found["original_brief"], "note": found["note"]}
             if item.id in self.proposals:
                 shown["has_ai"] = self.early
                 if done or label["note"].startswith(AFTER):
@@ -186,7 +193,8 @@ class Sheet:
         with self._lock:
             old = self.labels[name]
             changed = self.by_a_person(name) and old["original_brief"] != verdict
-            if name in self.proposals and (changed or old["note"].startswith(AFTER)):
+            helped = name in self.proposals or name in self.judge
+            if helped and (changed or old["note"].startswith(AFTER)):
                 note = AFTER + note
             new = {**old, "original_brief": verdict, "note": note}
             self._write(name, new | ({"second": second} if self.second else {}))
@@ -349,7 +357,8 @@ def our_sheet() -> Sheet:
 def judged_sheet(path: Path = JUDGED) -> Sheet:
     """Return the 20 pictures that the judge of homework 3 has seen.
 
-    The labels measure this judge, so its verdict is shown only after the answer of the person.
+    The labels test this judge, so its verdict is shown only after the answer of the person. The
+    suggestions of another AI are in ``hw3/proposal.csv``, and a person may look at them earlier.
     """
     sys.path.insert(0, str(HERE))
     import own_run
@@ -361,23 +370,28 @@ def judged_sheet(path: Path = JUDGED) -> Sheet:
         }
         for name, review in own_run.proof()[0]["reviews"].items()
     }
-    return _pictures(path, judged=True, proposals=verdicts, early=False, who="the judge")
+    proposals = read_proposals(JUDGED.with_name(PROPOSAL.name))
+    return _pictures(path, judged=True, proposals=proposals, judge=verdicts)
 
 
 def compare(sheet: Sheet) -> str:
-    """Return how often the person and the AI agree, or what is still open."""
+    """Return how often the person and the judge agree, or what is still open."""
     if still := sum(not sheet.by_a_person(item.id) for item in sheet.items):
         return f"{still} are still open. The comparison comes when all are labeled."
     pairs = [
-        (sheet.labels[item.id]["original_brief"], sheet.proposals[item.id]["original_brief"])
+        (sheet.labels[item.id]["original_brief"], sheet.judge[item.id]["original_brief"])
         for item in sheet.items
     ]
-    changed = sum(label["note"].startswith(AFTER) for label in sheet.labels.values())
+    alone = [
+        pair
+        for item, pair in zip(sheet.items, pairs, strict=True)
+        if not sheet.labels[item.id]["note"].startswith(AFTER)
+    ]
     return (
-        f"You and {sheet.who} said the same for {sum(a == b for a, b in pairs)} of {len(pairs)}.\n"
+        f"You and the judge said the same for {sum(a == b for a, b in pairs)} of {len(pairs)}.\n"
         f"Only you said PASS: {pairs.count(('PASS', 'RETRY'))}. "
-        f"Only {sheet.who} said PASS: {pairs.count(('RETRY', 'PASS'))}.\n"
-        f"Changed after you saw the other answer: {changed}"
+        f"Only the judge said PASS: {pairs.count(('RETRY', 'PASS'))}.\n"
+        f"Without any help you wrote {len(alone)} labels. There you agree in {sum(a == b for a, b in alone)}."
     )
 
 

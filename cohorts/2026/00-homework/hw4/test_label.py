@@ -184,9 +184,10 @@ def test_our_proposal_fits_to_our_labels():
     import own_run
     import media_quality  # noqa: F401  (own_run has added its folder)
 
-    found = page.read_proposals(page.PROPOSAL)
-    names = [line.split(",")[0] for line in own_run.LABELS.read_text("utf-8").splitlines()[1:]]
-    assert list(found) == names
+    for labels in (own_run.LABELS, page.JUDGED):
+        found = page.read_proposals(labels.with_name("proposal.csv"))
+        names = [line.split(",")[0] for line in labels.read_text("utf-8").splitlines()[1:]]
+        assert list(found) == names
 
 
 def test_the_judged_pictures_are_shown_without_the_judge(monkeypatch, tmp_path):
@@ -201,13 +202,18 @@ def test_the_judged_pictures_are_shown_without_the_judge(monkeypatch, tmp_path):
     sheet = page.judged_sheet(tmp_path / "labels.csv")
     shown = sheet.view()["items"]
     assert {x["id"] for x in shown} == set(evidence["reviews"]) and len(shown) == 20
-    assert not any("ai" in x or x["has_ai"] for x in shown)
+    assert not any("ai" in x or "judge" in x for x in shown) and all(x["has_ai"] for x in shown)
+    first = sheet.items[0].id
+    sheet.show_proposal(first)  # the suggestion may come first, the judge never
+    assert "ai" in sheet.view()["items"][0] and "judge" not in sheet.view()["items"][0]
     for item in sheet.items[1:]:
         sheet.answer(item.id, "PASS")
     assert page.compare(sheet).startswith("1 are still open")
     sheet.answer(sheet.items[0].id, "PASS")
     passed = sum(x["verdict"] == "PASS" for x in evidence["reviews"].values())
     assert f"said the same for {passed} of 20" in page.compare(sheet)
+    assert "Without any help you wrote 19 labels" in page.compare(sheet)
+    assert sheet.view()["items"][0]["judge"]["verdict"] == evidence["reviews"][first]["verdict"]
     again = page.judged_sheet(tmp_path / "labels.csv")
     assert all(again.by_a_person(item.id) for item in again.items)
 

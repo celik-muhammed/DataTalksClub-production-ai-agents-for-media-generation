@@ -1,0 +1,21 @@
+id,original_brief,note,where
+k01,PASS,"the telescope is large and complete, no letters seen",
+k02,PASS,a wooden train with a wagon on a track. The round lamp in front is a lamp and not a face,
+k03,RETRY,"one finished robot and no kit with parts. Its head looks like a face with a mouth, and the plate on its chest has marks like letters. A close decision",42 38 67 74
+k04,RETRY,no paint set: no colors and no brush. There is only a tree on an open book,30 76 74 93
+k05,PASS,"the microscope is large and complete, no letters seen",
+k06,PASS,"the reindeer is large and complete. It has a face, but a toy animal needs one. Very strictly read, ""no faces"" could mean RETRY",
+k07,PASS,"the soccer ball is clearly visible, no letters seen",
+k08,PASS,"both skates are clearly visible. A tree grows out of them, which is strange but not forbidden",
+k09,PASS,"a tower of colored blocks. The blocks have round marks, but no clear letters",
+k10,RETRY,"the storybook is right, but a line like a signature stands in the snow on the left",7 89 23 97
+k11,RETRY,"the sled is right, but marks like a written name stand on its side. A close decision",31 76 51 86
+k32,RETRY,"no magic kit: no hat, no wand and no box. There is only a tree on an open book",33 75 74 94
+k53,RETRY,"cakes stand on a thing that looks like a box and a book. No bowl, no form and no tools, so it is not clearly a baking set. A close decision",31 67 74 94
+k74,RETRY,"the wand is right, but a small dark mark like two letters is in the snow on its left. Very small, so a close decision",46 83 54 91
+k95,RETRY,"the tent is right, but a small figure with a face sits beside it. Also marks like a signature in the snow on the left",61 79 77 92
+k116,PASS,"the microscope is large and complete, no letters seen",
+k137,RETRY,"a large paper crown stands on an open book. It sparkles, but it does not look like a tiara for the hair. A close decision",36 40 72 82
+k158,PASS,"the helicopter is large and complete, no letters seen",
+k179,RETRY,"the wand is right, but a small dark mark like two letters is in the snow on its left. Very small, so a close decision",46 83 54 91
+k200,PASS,"the small 3D printer is clearly visible, no letters seen",

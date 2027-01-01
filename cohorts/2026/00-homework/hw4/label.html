@@ -52,6 +52,7 @@
     <div id="verdicts"><button id="pass">PASS</button><button id="retry">RETRY</button></div>
     <button id="ask">Show the answer and the reason of the AI</button>
     <div id="ai" class="rule" hidden><p><b>Answer of <span class="who"></span>:</b> <b id="aiverdict"></b> <span id="same"></span></p><p><b id="said"></b> <span id="aireason"></span></p><p class="soft" id="aiplace">The red box in the picture shows the place.</p><button id="take">Use this answer and reason</button></div>
+    <div id="judge" class="rule" hidden><p><b>Answer of the judge:</b> <b id="judgeverdict"></b></p><p><b>Its reason:</b> <span id="judgereason"></span></p></div>
     <div id="state" class="soft" role="status"></div>
     <div class="row"><button id="back">← Back</button><button id="next">Next →</button><button id="finish">Finish</button></div>
   </section>
@@ -81,6 +82,8 @@ function show() {
   $("rule").textContent = data.rule; $("mustnot").textContent = data.must_not; $("never").hidden = !data.must_not; $("larger").hidden = item.kind !== "image";
   $("pass").setAttribute("aria-pressed", item.verdict === "PASS"); $("retry").setAttribute("aria-pressed", item.verdict === "RETRY");
   $("ai").hidden = !item.ai;
+  $("judge").hidden = !item.judge;
+  if (item.judge) { $("judgeverdict").textContent = item.judge.verdict; $("judgereason").textContent = item.judge.note; }
   $("ask").hidden = !item.has_ai || !!item.ai;
   $("place")?.remove();
   if (item.ai) {

@@ -174,6 +174,10 @@ bash cohorts/2026/00-homework/rerun.sh hw4/01
 bash cohorts/2026/00-homework/rerun.sh label hw3
 ```
 
+**Not sure?** A button shows the suggestion of another AI: its answer, its reason and the place in the picture. Then the note says "After the AI's proposal", and the
+comparison at the end counts your own answers separately. These suggestions are in `proposal.csv`. They are an opinion, and the AI that wrote them had read the judge's verdicts
+before. So only your own answers can test the judge.
+
 Your answers are saved in [`labels.csv`](labels.csv). An empty `original_brief` means that nobody has looked yet.
 
 - **200 orders are only 89 different pictures.** The course's list has 89 different gifts. Orders with the same gift have the

@@ -1,0 +1,32 @@
+{
+  "run_id": "hw3-course-2-7469c71d0c3a",
+  "fixture": false,
+  "source": "mlflow traces",
+  "computed_at": "2027-01-01T19:12:36+00:00",
+  "records": {
+    "valid": 200,
+    "reviewed": 200,
+    "accepted": 102,
+    "untimed": 10
+  },
+  "success_rate": 0.51,
+  "p95_time_per_asset_s": 0.951,
+  "cost_per_accepted_asset_usd": 0.016383,
+  "fixed_cost_share": 0.8429,
+  "rejected_gpu_share": 0.4696,
+  "totals": {
+    "step_cost_usd": 0.26247,
+    "fixed_cost_usd": 1.40863,
+    "total_cost_usd": 1.6711,
+    "gpu_s": 184.262
+  },
+  "most_expensive_record": {
+    "record_id": "k101",
+    "cost_usd": 0.005379,
+    "cost_by_step": {
+      "image": 0.004287,
+      "judge": 0.001055,
+      "text": 3.7e-05
+    }
+  }
+}

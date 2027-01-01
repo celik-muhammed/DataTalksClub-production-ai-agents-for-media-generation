@@ -1,0 +1,23 @@
+# The course: 200 pictures, each with its spoken explanation, and one planned interruption.
+name = "course"
+why = "One recording for each of the 200 pictures. A stopped run goes on without doing work twice."
+records = 0  # all
+
+[voice]
+names = ["af_bella"]  # the voice of the course
+writings = ["words"]
+
+# A repair never orders the same again: the same order would give the same mistake.
+[[repairs]]
+speed = 0.85
+
+[[repairs]]
+voice = "af_heart"
+speed = 0.9
+
+[jobs]
+interrupt_after = 20
+
+[limits]
+budget_usd = 1.50
+minutes = 45

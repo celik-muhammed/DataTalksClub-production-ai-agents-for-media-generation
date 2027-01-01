@@ -234,7 +234,7 @@ def test_a_high_price_starts_nothing(cloud, verdicts):
 
 def test_an_error_cancels_all_jobs_and_the_next_start_goes_on(cloud, verdicts, monkeypatch):
     broken = make(cloud)
-    monkeypatch.setattr(broken, "_watch", lambda labels: (_ for _ in ()).throw(KeyboardInterrupt))
+    monkeypatch.setattr(broken, "watch", lambda labels: (_ for _ in ()).throw(KeyboardInterrupt))
     with pytest.raises(KeyboardInterrupt):
         run(broken)
     assert {j["state"] for j in cloud.jobs.values()} == {"CANCELLED"}
@@ -252,14 +252,14 @@ def test_a_finished_run_orders_and_pays_nothing_again(cloud, verdicts):
 
 def test_a_picture_that_changed_after_the_interruption_is_an_error(cloud, verdicts, monkeypatch):
     made = make(cloud)
-    watch = made._watch
+    watch = made.watch
 
     def spoil(labels):
         reason = watch(labels)
         cloud.put_object("run/group-1/cards/k01/illustration.png", png("other"))
         return reason
 
-    monkeypatch.setattr(made, "_watch", spoil)
+    monkeypatch.setattr(made, "watch", spoil)
     with pytest.raises(RuntimeError, match="have changed.*k01"):
         run(made)
 

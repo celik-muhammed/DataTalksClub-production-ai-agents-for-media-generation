@@ -1,0 +1,239 @@
+"""The rules of a run: how much, which voices, which checks, which limits. All in one file.
+
+Notes
+-----
+For users: three ready files are in ``policies/``. Copy one, change a number, and give the new file to
+``python -m studio run --policy my.toml``. A wrong word or a value out of range stops before any cost.
+
+For developers: a policy is frozen and has a fingerprint. The run saves both, so a result always names
+the rules that made it. A new setting needs a default, then old files stay valid.
+
+See Also
+--------
+plan.py : Turns records and a policy into pieces of work.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import tomllib
+from pathlib import Path
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+__all__ = ["POLICIES", "Change", "Checks", "Jobs", "Limits", "Policy", "Voice", "read"]
+
+POLICIES = Path(__file__).with_name("policies")
+type Writing = Literal["figures", "words"]
+
+
+class _Rules(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class Voice(_Rules):
+    """Who speaks, and how.
+
+    Attributes
+    ----------
+    names : tuple of str
+        Voices of Kokoro, for example ``af_bella``. The first letter is the accent: ``a`` is
+        American and ``b`` is British. Each voice speaks every text.
+    writings : tuple of {"figures", "words"}
+        ``figures`` gives the voice "91%", and ``words`` gives it "ninety-one percent".
+    speed : float
+        1 is normal.
+    """
+
+    names: tuple[str, ...] = ("af_bella",)
+    writings: tuple[Writing, ...] = ("words",)
+    speed: float = Field(1.0, ge=0.5, le=2.0)
+
+    @field_validator("names", "writings")
+    @classmethod
+    def _some_and_no_twins(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        if not value or len(set(value)) != len(value):
+            raise ValueError("needs at least one entry, and none twice")
+        return value
+
+    @field_validator("names")
+    @classmethod
+    def _known_form(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        import re
+
+        if wrong := [v for v in value if not re.fullmatch(r"[ab][fm]_[a-z]+", v)]:
+            raise ValueError(
+                f"no English voices: {', '.join(wrong)} (example: af_bella, bm_george)"
+            )
+        return value
+
+
+class Checks(_Rules):
+    """When a recording is good enough.
+
+    Attributes
+    ----------
+    listen : bool
+        A second model writes down what it hears. Without it the verdict is never PASS, only
+        UNCHECKED, because nobody listened.
+    listener : str
+        The name of this model.
+    max_word_errors : float
+        The largest word error rate. 0.25 is the value of the course.
+    all_numbers : bool
+        Every number has to be heard right.
+    min_level, max_clipped : float
+        The loudness below which a file is silent, and the share of samples at the limit.
+    words_per_second : tuple of float
+        The slowest and the fastest speech that is possible.
+    """
+
+    listen: bool = True
+    listener: str = "openai/whisper-small.en"
+    max_word_errors: float = Field(0.25, ge=0, le=1)
+    all_numbers: bool = True
+    min_level: float = Field(0.01, gt=0, lt=1)
+    max_clipped: float = Field(0.001, ge=0, lt=1)
+    words_per_second: tuple[float, float] = (1.0, 6.0)
+
+    @field_validator("words_per_second")
+    @classmethod
+    def _slow_then_fast(cls, value: tuple[float, float]) -> tuple[float, float]:
+        if not 0 < value[0] < value[1]:
+            raise ValueError("give the slowest speech first, then the fastest")
+        return value
+
+
+class Change(_Rules):
+    """What a repair does in another way. The same order again would give the same mistake."""
+
+    voice: str | None = None
+    writing: Writing | None = None
+    speed: float | None = Field(None, ge=0.5, le=2.0)
+
+    @model_validator(mode="after")
+    def _something(self) -> Change:
+        if self.voice is self.writing is self.speed is None:
+            raise ValueError("a repair has to change the voice, the writing or the speed")
+        return self
+
+
+class Jobs(_Rules):
+    """How the work is given to the cloud.
+
+    Attributes
+    ----------
+    platform, preset : str
+        The GPU. The H100 is the one of the course's homework.
+    parallel : int
+        At most so many Jobs at the same time.
+    worth_seconds : float
+        A further Job is only worth it if it gets this much work. The start of a Job took 213 s in
+        our real run, and it is paid each time.
+    seconds_per_text : float
+        The first guess for one recording with its check. It only decides how many Jobs start.
+    interrupt_after : int
+        Cancel the first Job after so many recordings, to prove that the run can go on. 0: never.
+    minutes : int
+        Each Job ends by itself after this time, also if this computer is off.
+    extra_rounds : int
+        How often lost work is ordered again after a real interruption.
+    """
+
+    platform: str = "gpu-h100-sxm"
+    preset: str = "1gpu-16vcpu-200gb"
+    parallel: int = Field(4, ge=1, le=8)
+    worth_seconds: float = Field(600, gt=0)
+    seconds_per_text: float = Field(1.5, gt=0)
+    interrupt_after: int = Field(0, ge=0)
+    minutes: int = Field(20, ge=5, le=240)
+    extra_rounds: int = Field(1, ge=0, le=5)
+
+
+class Limits(_Rules):
+    """What stops the run.
+
+    Attributes
+    ----------
+    budget_usd, minutes : float
+        Estimated cost and time of the whole run.
+    max_price : float
+        No Job starts if one GPU hour costs more.
+    min_pass : float
+        The smallest share of the first recordings that must pass. It is tested as soon as there are
+        `sample` of them.
+    sample : int
+    """
+
+    budget_usd: float = Field(1.0, gt=0)
+    minutes: float = Field(45, gt=0)
+    max_price: float = Field(3.0, gt=0)
+    min_pass: float = Field(0.5, ge=0, le=1)
+    sample: int = Field(10, ge=1)
+
+
+class Policy(_Rules):
+    """All rules of one run.
+
+    Attributes
+    ----------
+    name : str
+        Also the start of the run's name.
+    why : str
+        One sentence for the reader of the result.
+    records : int
+        How many records, chosen to be as different as possible. 0 takes all.
+    people : int
+        How many recordings a person should hear, drawn by chance with `seed`.
+    """
+
+    name: str = Field(pattern=r"^[a-z][a-z0-9-]{1,20}$")
+    why: str = Field(min_length=10)
+    records: int = Field(0, ge=0)
+    people: int = Field(20, ge=0)
+    seed: int = Field(0, ge=0)
+    voice: Voice = Voice()
+    checks: Checks = Checks()
+    repairs: tuple[Change, ...] = Field((), max_length=5)
+    jobs: Jobs = Jobs()
+    limits: Limits = Limits()
+
+    @model_validator(mode="after")
+    def _repairs_need_ears(self) -> Policy:
+        if self.repairs and not self.checks.listen:
+            raise ValueError("repairs need checks.listen, because nobody else finds a mistake")
+        return self
+
+    def fingerprint(self) -> str:
+        """Return a short name that changes with every rule."""
+        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()[:12]
+
+
+def read(name: str | Path, **changes: Any) -> Policy:
+    """Read a ready policy by its name, or a file by its path.
+
+    Parameters
+    ----------
+    name : str or Path
+        ``"small"``, ``"course"``, ``"research"``, or a path that ends with ``.toml``.
+    **changes
+        Values that replace the ones of the file, for example ``records=5``.
+
+    Raises
+    ------
+    FileNotFoundError
+        If there is no such policy. The message names the ready ones.
+    pydantic.ValidationError
+        If a rule is unknown or out of range.
+    """
+    path = Path(name)
+    if path.suffix != ".toml":
+        path = POLICIES / f"{name}.toml"
+    if not path.is_file():
+        ready = ", ".join(sorted(p.stem for p in POLICIES.glob("*.toml")))
+        raise FileNotFoundError(
+            f"no policy {str(name)!r}. Ready ones: {ready}. Or give a .toml file."
+        )
+    with path.open("rb") as file:
+        return Policy.model_validate(tomllib.load(file) | changes)

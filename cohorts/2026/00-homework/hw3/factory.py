@@ -36,21 +36,19 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from ledger import Ledger, peak, read_json
 from pydantic import BaseModel, ConfigDict, Field
 
 import batch_costs
 import batch_jobs
 import module2
-from batch_costs import review_picture, write_json
+from batch_costs import review_picture
 from batch_jobs import TERMINAL, SpotBatch
 from module2 import LLMPrice
 from spot_resume import (
-    cancel_and_wait,
     drawn_order_ids,
     fingerprints,
-    finished_time,
     first_snapshot,
-    job_info,
     save_json,
     submit_pausing_worker,
     wait_for_pictures,
@@ -328,17 +326,6 @@ def split(orders: Sequence[Order], groups: int) -> list[list[Order]]:
     return [list(orders[n : n + size]) for n in range(0, len(orders), size)]
 
 
-def peak(windows: Sequence[tuple[datetime, datetime]]) -> int:
-    """Count how many windows were open at the same time at most."""
-    # An end sorts before a start at the same moment, so a direct successor does not count.
-    events = sorted([(a, 1) for a, _ in windows] + [(b, -1) for _, b in windows])
-    most = now = 0
-    for _, step in events:
-        now += step
-        most = max(most, now)
-    return most
-
-
 def sheet(pictures: Sequence[Any], columns: int, size: int) -> Any:
     """Put pictures into one table, from left to right. ``None`` stays an empty grey field."""
     from PIL import Image
@@ -352,7 +339,7 @@ def sheet(pictures: Sequence[Any], columns: int, size: int) -> Any:
     return table
 
 
-class Factory:
+class Factory(Ledger):
     """One run over all orders.
 
     Parameters
@@ -393,110 +380,32 @@ class Factory:
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
-        self.batch, self.orders, self.judge, self.brief = batch, list(orders), judge, brief
+        super().__init__(batch, limits or Limits(), price, now=now, sleep=sleep)
+        self.orders, self.judge, self.brief = list(orders), judge, brief
         self.keep, self.seen = keep, trimmed(batch, keep) if keep != 1 else batch
-        self.price_now, self.tokens, self.limits = price, tokens, limits or Limits()
-        # The cost of a run keeps its first price, also if the notebook runs again tomorrow.
-        self.price = _read(batch.folder / "price.json").get("usd_per_gpu_hour", price)
+        self.tokens = tokens
         self.groups = split(self.orders, groups)
-        self.now, self.sleep = now, sleep
-        self.jobs: dict[str, str] = {}  # label -> Job
         self.members: dict[str, list[Order]] = {}  # label -> its orders
         self.reviews: dict[str, dict[str, Any]] = {}  # order -> verdict
         self.before: dict[str, dict[str, str]] = {}  # pictures from before the interruption
-        self._last: dict[str, dict[str, Any]] = {}
         self._saved: dict[str, dict[str, dict[str, str]]] = {}
-        self._times = _read(batch.folder / "times.json")
         if len({o["id"] for o in self.orders}) != len(self.orders):
             raise ValueError("An order ID comes twice")
         if self.limits.sample >= len(self.groups[0]):
             raise ValueError("The first sample must be smaller than a group")
 
-    # --- time and money ---------------------------------------------------------------------
-
-    def _look(self, label: str) -> dict[str, Any]:
-        """Return state, start and end of a Job. An end that was seen once stays."""
-        if (known := self._times.get(label)) and known["id"] == self.jobs[label]:
-            return known
-        job = job_info(self.jobs[label])
-        state = job["status"]["state"]
-        found = {"id": self.jobs[label], "state": state, "created": job["metadata"]["created_at"]}
-        found["started"] = job["status"].get("started_at") or found["created"]
-        if state in TERMINAL:
-            try:
-                end = finished_time(self.batch, label, job)
-            except ValueError:  # some interrupted Jobs have no end: take the first look after it
-                end = self.now()
-            found["finished"] = end.isoformat()
-            self._times[label] = found
-            write_json(self.batch.folder / "times.json", self._times)
-        self._last[label] = found
-        return found
-
-    def _known(self, label: str) -> dict[str, Any]:
-        """Return the last look at a Job, so that counting money and time asks Nebius nothing."""
-        return self._last.get(label) or self._look(label)
-
-    def cost(self) -> float:
-        """Estimate the cost until now: every attempt from its order to its end, plus reviews."""
-        seconds = 0.0
-        for label in self.jobs:
-            job = self._known(label)
-            end = datetime.fromisoformat(job["finished"]) if "finished" in job else self.now()
-            seconds += (end - datetime.fromisoformat(job["created"])).total_seconds()
+    def other_costs(self) -> float:
+        """Return the cost of the judge until now."""
         reviews = self.reviews.values()
-        judge = self.tokens.cost(
+        return self.tokens.cost(
             sum(r["tokens_in"] for r in reviews), sum(r["tokens_out"] for r in reviews)
         )
-        return seconds / 3600 * self.price + judge
-
-    def minutes(self) -> float:
-        """Return the minutes since the first Job was ordered."""
-        first = min(datetime.fromisoformat(self._known(label)["created"]) for label in self.jobs)
-        return (self.now() - first).total_seconds() / 60
-
-    def broken_limit(self) -> str | None:
-        """Name the limit that is reached, if any."""
-        if (cost := self.cost()) >= self.limits.budget_usd:
-            return f"budget: ${cost:.2f} of ${self.limits.budget_usd:.2f}"
-        if (minutes := self.minutes()) >= self.limits.minutes:
-            return f"time: {minutes:.0f} of {self.limits.minutes:.0f} minutes"
-        return None
 
     # --- the steps --------------------------------------------------------------------------
 
     def _order(self, label: str, members: list[Order]) -> None:
         self.members[label] = members
         self.jobs[label] = self.batch.submit(label, members)
-
-    def _watch(self, labels: Sequence[str]) -> str | None:
-        """Wait for Jobs. Cancel them and return the reason if a limit is reached."""
-        shown: dict[str, str] = {}
-        while True:
-            states = {label: self._look(label)["state"] for label in labels}
-            for label, state in states.items():
-                if shown.get(label) != state:
-                    print(
-                        f"{self.minutes():5.1f} min  ${self.cost():.2f}  {label}  {state}",
-                        flush=True,
-                    )
-            shown = states
-            if all(state in TERMINAL for state in states.values()):
-                return None
-            if reason := self.broken_limit():
-                self.cancel_open()
-                return reason
-            self.sleep(15)
-
-    def cancel_open(self) -> None:
-        """Cancel every Job of this run that has not ended. One error does not stop the others."""
-        for label, job in self.jobs.items():
-            try:
-                if self._look(label)["state"] not in TERMINAL:
-                    cancel_and_wait(job, label)
-                    self._look(label)
-            except Exception as error:  # noqa: BLE001 - the next Job must be cancelled too
-                print(f"COULD NOT CANCEL {label}. Run: nebius ai job cancel {job}   ({error})")
 
     async def _review(self, order: Order) -> None:
         """Judge one saved picture."""
@@ -521,7 +430,7 @@ class Factory:
         A Job that has ended cannot change its pictures, so it is read once.
         """
         for label in self.jobs:
-            if label not in self._saved and self._look(label)["state"] in TERMINAL:
+            if label not in self._saved and self.look(label)["state"] in TERMINAL:
                 self._saved[label] = fingerprints(self.batch, label)
         return self._saved
 
@@ -543,9 +452,9 @@ class Factory:
 
         A run that has a summary is over, also if a limit stopped it. Then this only reads it.
         """
-        if finished := _read(self.batch.folder / "summary.json"):
+        if finished := read_json(self.batch.folder / "summary.json"):
             print("This run is over, nothing is ordered. For a new run choose a new name.")
-            proof = _read(self.batch.folder / "evidence.json")
+            proof = read_json(self.batch.folder / "evidence.json")
             self.jobs = {label: job["id"] for label, job in proof["jobs"].items()}
             self.reviews = proof["reviews"]
             return finished
@@ -554,7 +463,7 @@ class Factory:
                 f"Nothing started: a GPU hour costs ${self.price_now:.2f}, more than "
                 f"${self.limits.max_price:.2f}."
             )
-        write_json(self.batch.folder / "price.json", {"usd_per_gpu_hour": self.price})
+        self.keep_price()
         batch_jobs.JOB_TIMEOUT = f"{self.limits.job_minutes}m"
         try:
             outcome = await self._steps()
@@ -570,8 +479,7 @@ class Factory:
         self.members[FIRST] = first
         self.jobs[FIRST] = submit_pausing_worker(self.batch, FIRST, first, limits.sample)
         wait_for_pictures(self.batch, self.jobs[FIRST], FIRST, limits.sample)
-        cancel_and_wait(self.jobs[FIRST], FIRST)  # first cancel, then judge: a waiting GPU costs
-        self._look(FIRST)
+        self.cancel(FIRST)  # first cancel, then judge: a waiting GPU costs
         self.before = first_snapshot(self.batch, FIRST)
         print(f"   saved before the interruption: {len(self.before)}")
 
@@ -590,14 +498,14 @@ class Factory:
         wave = {REST: rest} | {f"group-{n}": g for n, g in enumerate(self.groups[1:], 2)}
         for label, members in wave.items():
             self._order(label, members)
-        reason = self._watch(list(wave))
+        reason = self.watch(list(wave))
 
         for n in range(1, limits.extra_rounds + 1):
             if reason or not (gap := self.missing()):
                 break
             print(f"4. {len(gap)} pictures are missing, one more Job for them")
             self._order(f"extra-{n}", gap)
-            reason = self._watch([f"extra-{n}"])
+            reason = self.watch([f"extra-{n}"])
         if reason:
             return f"stopped by the limit of {reason}"
 
@@ -632,18 +540,13 @@ class Factory:
         of_first = {o["id"] for o in self.groups[0]}
         again = sorted(drawn & set(self.before))
 
-        times = {label: self._look(label) for label in self.jobs}
-        windows = [
-            (datetime.fromisoformat(t["started"]), datetime.fromisoformat(t["finished"]))
-            for t in times.values()
-        ]
         done = {i for pictures in saved.values() for i in pictures}
         summary = {
             "records": len(self.orders),
             "completed_records": len(done),
             "outcome": outcome,
             "job_ids": list(self.jobs.values()),
-            "peak_parallel_jobs": peak(windows),
+            "peak_parallel_jobs": peak(self.windows()),
             "actual_wall_min": round(self.minutes(), 2),
             "total_cost_usd": round(self.cost(), 4),
             "accepted_illustrations": sum(r["verdict"] == "PASS" for r in self.reviews.values()),
@@ -659,7 +562,7 @@ class Factory:
             "judge": module2.VISION_MODEL,
             "judged_share_of_each_side": self.keep,
             "usd_per_million_judge_tokens": self.tokens.model_dump(),
-            "jobs": times,
+            "jobs": {label: self.look(label) for label in self.jobs},
             "orders_of_each_job": {k: [o["id"] for o in v] for k, v in self.members.items()},
             "drawn_again": again,
             "pictures": {k: {i: p["sha256"] for i, p in v.items()} for k, v in saved.items()},
@@ -668,7 +571,3 @@ class Factory:
         save_json(self.batch, "evidence.json", evidence)
         save_json(self.batch, "summary.json", summary)  # last: its file says that the run is over
         return summary
-
-
-def _read(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text("utf-8")) if path.exists() else {}

@@ -1,0 +1,23 @@
+# An experiment: every text in two ways of writing and by four voices, 1600 recordings.
+# Question: which numbers does an AI voice read wrong, and does writing them as words help?
+# No repairs here. A repaired mistake would be missing in the result.
+name = "research"
+why = "Compare two ways of writing numbers and four voices on the same 200 texts."
+records = 0  # all
+people = 60
+
+[voice]
+names = ["af_bella", "am_michael", "bf_emma", "bm_george"]
+writings = ["figures", "words"]
+
+[checks]
+listener = "openai/whisper-large-v3-turbo"  # a better listener makes fewer mistakes of its own
+
+[jobs]
+interrupt_after = 0
+minutes = 60
+
+[limits]
+budget_usd = 4.00
+minutes = 90
+min_pass = 0.0  # a bad result is a result

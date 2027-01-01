@@ -6,7 +6,7 @@ this breast tumor malignant?
 
 Notes
 -----
-For users: you do not call this file. ``python posters.py`` uses it.
+For users: you do not call this file. ``python -m studio draw`` uses it.
 
 For developers: each function draws on the given axes and returns its numbers, like the functions in
 `true_plots.py`. The posters print only these numbers, so a text can never differ from its plot.
@@ -15,7 +15,7 @@ Every score is a cross-validation score, unless its name says something else.
 See Also
 --------
 true_plots.py : The main plot of most topics.
-topics.py : The words of the posters.
+topics*.py : The words of the posters.
 posters.py : The layout.
 """
 
@@ -25,7 +25,8 @@ from collections.abc import Callable
 from typing import Any
 
 import numpy as np
-from true_plots import (
+
+from .true_plots import (
     BLUE,
     DIABETES_NAMES,
     GREEN,
@@ -99,22 +100,37 @@ def _scaled(model: Any) -> Any:
 
 
 def tumor_map(make: Callable[[], Any], axes: bool = False) -> Draw:
-    """Color the plane by the answer of a classifier. `make` returns a new model."""
+    """Map the tumors with a classifier. `make` returns a new model."""
+    return answer_map(
+        make, _two_values, TUMORS, ("worst radius", "worst concave points") if axes else ()
+    )
+
+
+def answer_map(
+    make: Callable[[], Any],
+    data: Callable[[], Pair],
+    groups: tuple[str, ...],
+    labels: tuple[str, ...] = (),
+) -> Draw:
+    """Color the plane by the answer of a classifier, for data with two values.
+
+    `labels` names both axes. Without it the map is a small one without axes.
+    """
 
     def draw(ax: Any) -> Facts:
         from matplotlib.colors import ListedColormap
 
-        x, y = _two_values()
+        x, y = data()
         model = _scaled(make())
         score = _score(model, x, y)
         a, b, cells = _cells(x)
         answer = model.fit(x, y).predict(cells).reshape(a.shape)
-        ax.pcolormesh(a, b, answer, cmap=ListedColormap(LIGHT[:2]), rasterized=True)
-        _points(ax, x, y, TUMORS)
+        ax.pcolormesh(a, b, answer, cmap=ListedColormap(LIGHT[: len(groups)]), rasterized=True)
+        _points(ax, x, y, groups)
         for dots in ax.collections[1:]:
-            dots.set(sizes=[20 if axes else 7], linewidth=0)
-        if axes:
-            ax.set(xlabel="worst radius", ylabel="worst concave points")
+            dots.set(sizes=[20 if labels else 7], linewidth=0)
+        if labels:
+            ax.set(xlabel=labels[0], ylabel=labels[1])
             ax.legend(loc="lower right")
         else:
             ax.set(xticks=[], yticks=[])
@@ -131,7 +147,13 @@ def _bars(ax: Any, names: list[str], values: np.ndarray, form: str = "{:.2f}") -
     ax.barh(places, sizes, 0.36, color=colors)
     for place, name, size, value in zip(places, names, sizes, values, strict=True):
         ax.text(0, place + 0.25, name, fontsize=10, va="bottom")
-        ax.text(size + sizes.max() * 0.03, place, form.format(value), fontsize=10, va="center")
+        ax.text(
+            size + sizes.max() * 0.03,
+            place,
+            form.format(value).replace("-", "−"),
+            fontsize=10,
+            va="center",
+        )
     ax.set(xlim=(0, sizes.max() * 1.25), ylim=(places[-1] - 0.35, 0.75))
     ax.axis("off")
 

@@ -1,0 +1,10 @@
+# A first look: 5 very different records, one Job, no interruption.
+name = "small"
+why = "Try the whole way once, as cheap as possible."
+records = 5
+people = 5
+
+[limits]
+budget_usd = 0.50
+minutes = 25
+sample = 5

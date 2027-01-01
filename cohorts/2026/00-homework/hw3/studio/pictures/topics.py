@@ -2,7 +2,7 @@
 
 Notes
 -----
-For users: change a sentence here and run ``python posters.py`` again.
+For users: change a sentence here and run ``python -m studio draw`` again.
 
 For developers: a number in a text always comes from the facts of a plot, never from the keyboard.
 Facts arrive in the order of the plots: the main plot first, then the small ones.
@@ -14,70 +14,16 @@ posters.py : Turns these words into pictures.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable
 from typing import Any
 
-import topic_plots as more
-import true_plots as tp
-from true_plots import Facts
-
-type Number = tuple[str, str]
-CV = "right in cross-validation"
-
-
-@dataclass(frozen=True)
-class Plot:
-    """One true plot, its title, and one line that may use its numbers."""
-
-    title: str
-    draw: Callable[[Any], Facts]
-    says: str | Callable[[Facts], str] = ""
-
-    def caption(self, facts: Facts) -> str:
-        """Return the line below the plot."""
-        return self.says if isinstance(self.says, str) else self.says(facts)
-
-
-@dataclass(frozen=True)
-class Topic:
-    """One idea and one real case: a formula, a main plot, three numbers, small plots and three boxes of advice."""
-
-    title: str
-    tagline: str
-    case: str
-    formula: tuple[str, str]
-    plots: tuple[Plot, ...]
-    numbers: Callable[[Sequence[Facts]], Sequence[Number]]
-    assumes: tuple[str, ...]
-    tips: tuple[str, ...]
-    careful: tuple[str, ...]
-    data: str
-    page: str
-
-
-@dataclass(frozen=True)
-class Comparison:
-    """Nine models on the same data."""
-
-    title: str
-    tagline: str
-    case: str
-    plots: tuple[Plot, ...]
-    score: str
-    lesson: Callable[[Sequence[Facts]], str]
-    data: str
-    page: str
-    groups: tuple[str, ...] = ()
-
-
-def _percent(key: str = "score", words: str = CV) -> Callable[[Facts], str]:
-    return lambda facts: f"{facts[key]:.0%} {words}"
-
+from . import topic_plots as more
+from . import true_plots as tp
+from .poster_types import Comparison, Plot, Topic, percent
 
 TUMORS = "569 breast tumors, University of Wisconsin"
 WINES = "178 wines from one region of Italy"
-DIGITS = "1797 digits, written by 43 people"
+DIGITS = "1797 digits, written by 13 people"
 PATIENTS = "442 patients with diabetes"
 
 
@@ -151,9 +97,9 @@ TOPICS: dict[str, Topic] = {
         ("Goal", r"$\min_{w,b,\xi}\ \frac{1}{2}\|w\|^2+C\sum_i\xi_i\quad\mathrm{with}\quad"
                  r"y_i(w^\top x_i+b)\geq 1-\xi_i,\ \ \xi_i\geq 0$"),
         (Plot("The street between the tumors", more.street),
-         Plot("Linear kernel", more.kernel("linear"), _percent()),
-         Plot("Polynomial kernel", more.kernel("poly"), _percent()),
-         Plot("RBF kernel", more.kernel("rbf"), _percent())),
+         Plot("Linear kernel", more.kernel("linear"), percent()),
+         Plot("Polynomial kernel", more.kernel("poly"), percent()),
+         Plot("RBF kernel", more.kernel("rbf"), percent())),
         lambda f: ((f"{f[0]['hold']} of {f[0]['tumors']}", "tumors hold the street"),
                    (f"{f[0]['missed']} of {f[0]['malignant']}", "malignant tumors missed"),
                    (f"{f[0]['score']:.0%}", "right for new tumors")),
@@ -172,8 +118,8 @@ TOPICS: dict[str, Topic] = {
         ("LDA score", r"$\delta_k(x)=x^\top\Sigma^{-1}\mu_k-\frac{1}{2}\,\mu_k^\top\Sigma^{-1}\mu_k"
                       r"+\log\pi_k$"),
         (Plot("LDA presses 13 chemical values into 2", more.wine_map),
-         Plot("LDA: one shared shape", more.shapes(shared=True), _percent()),
-         Plot("QDA: one shape each", more.shapes(shared=False), _percent()),
+         Plot("LDA: one shared shape", more.shapes(shared=True), percent()),
+         Plot("QDA: one shape each", more.shapes(shared=False), percent()),
          Plot("QDA with all 13 values", more.wine_mistakes("qda"),
               lambda f: f"{f['wrong']} of {f['all']} wines wrong")),
         lambda f: ((f"{f[0]['before']} to {f[0]['after']}", f"values for each of {f[0]['wines']} wines"),
@@ -232,8 +178,8 @@ TOPICS: dict[str, Topic] = {
         "Real case: which of three growers made this wine?",
         ("Rule", r"$P(y\mid x_1,\dots,x_n)\ \propto\ P(y)\,\prod_{i=1}^{n}P(x_i\mid y)$"),
         (Plot("The model believes in clouds that are never tilted", more.wine_clouds),
-         Plot("Clue 1: flavanoids", more.bells("flavanoids"), _percent()),
-         Plot("Clue 2: color", more.bells("color_intensity"), _percent()),
+         Plot("Clue 1: flavanoids", more.bells("flavanoids"), percent()),
+         Plot("Clue 2: color", more.bells("color_intensity"), percent()),
          Plot("All 13 clues", more.wine_mistakes("bayes"),
               lambda f: f"{f['wrong']} of {f['all']} wines wrong")),
         lambda f: ((f"{max(f[1]['score'], f[2]['score']):.0%}", "right with the best of two clues"),
@@ -335,5 +281,6 @@ COMPARISONS: dict[str, Comparison] = {
         ),
         PATIENTS,
         "auto_examples/linear_model/plot_ols_ridge.html",
+        number=lambda f: f"{f['score']:.2f}".replace("-", "−"),
     ),
 }

@@ -2,7 +2,7 @@
 
 Notes
 -----
-For users: ``python posters.py --out runs/posters`` draws every poster, and each plot as a file of
+For users: ``python -m studio draw --out runs/posters`` draws every poster, and each plot as a file of
 its own. ``--only lasso`` draws one. The same version of the libraries gives the same picture, so you
 can run it again at any time.
 
@@ -11,28 +11,31 @@ does not fit raises an error, so a poster with a cut text is never saved.
 
 See Also
 --------
-topics.py : The words.
+topics*.py : The words.
 topic_plots.py, true_plots.py : The plots.
 test_posters.py : The tests.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
 from collections.abc import Sequence
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 
-from topics import COMPARISONS, TOPICS, Comparison, Plot, Topic
-from true_plots import BLUE, GREEN, ORANGE, SITE, Facts
+from .poster_types import Comparison, Topic
+from .topics import COMPARISONS, TOPICS
+from .topics_groups import GROUPS
+from .topics_lines import LINES
+from .topics_models import MODELS
+from .topics_nine import NINE
+from .true_plots import BLUE, GREEN, ORANGE, Facts
 
 __all__ = ["POSTERS", "draw", "plot_file", "save_all"]
 
 HERE = Path(__file__).resolve().parent
-FONTS = HERE.parents[3] / "01-consistent-media-generation-on-serverless-gpus/assets/fonts"
-POSTERS: dict[str, Topic | Comparison] = TOPICS | COMPARISONS
+FONTS = HERE.parents[5] / "01-consistent-media-generation-on-serverless-gpus/assets/fonts"
+POSTERS: dict[str, Topic | Comparison] = TOPICS | LINES | GROUPS | MODELS | COMPARISONS | NINE
 
 WIDE, HIGH, DPI = 10.8, 13.5, 200  # 2160 x 2700 pixels, the tall format 4:5
 INK, SOFT, EDGE, PAPER, TINT = "#14213d", "#5b6475", "#dfe3ea", "#fbfaf7", "#eaf3fb"
@@ -61,11 +64,12 @@ def _style() -> dict[str, Any]:
 class Canvas:
     """A page that measures every text. All places are shares of the page, from the lower left."""
 
-    def __init__(self) -> None:
+    def __init__(self, wide: float = WIDE, high: float = HIGH) -> None:
         from matplotlib.backends.backend_agg import FigureCanvasAgg
         from matplotlib.figure import Figure
 
-        self.figure = Figure((WIDE, HIGH), dpi=100, facecolor=PAPER)
+        self.wide, self.high = wide, high  # inches
+        self.figure = Figure((wide, high), dpi=100, facecolor=PAPER)
         self._renderer = FigureCanvasAgg(self.figure).get_renderer()
         self._texts: list[tuple[Any, tuple[float, float, float, float]]] = []
 
@@ -75,7 +79,7 @@ class Canvas:
 
         self.figure.add_artist(
             FancyBboxPatch(
-                (x * WIDE, y * HIGH), w * WIDE, h * HIGH,
+                (x * self.wide, y * self.high), w * self.wide, h * self.high,
                 boxstyle="round,pad=0,rounding_size=.12", fc=TINT if tint else "white",
                 ec="#c5dff2" if tint else EDGE, lw=1.2, zorder=-5,
                 transform=self.figure.dpi_scale_trans,
@@ -85,7 +89,12 @@ class Canvas:
     def size(self, text: Any) -> tuple[float, float, float, float]:
         """Return left, bottom, right and top of a text."""
         b = text.get_window_extent(self._renderer)
-        return b.x0 / 100 / WIDE, b.y0 / 100 / HIGH, b.x1 / 100 / WIDE, b.y1 / 100 / HIGH
+        return (
+            b.x0 / 100 / self.wide,
+            b.y0 / 100 / self.high,
+            b.x1 / 100 / self.wide,
+            b.y1 / 100 / self.high,
+        )
 
     def text(
         self, x: float, y: float, words: str, size: float, room: tuple[float, float, float, float],
@@ -118,7 +127,7 @@ class Canvas:
         sizes = []
         for text, room in self._texts:
             x0, y0, x1, y1 = self.size(text)
-            air = 0.25 * text.get_fontsize() / 72 / HIGH  # the line spacing adds empty space
+            air = 0.25 * text.get_fontsize() / 72 / self.high  # the line spacing adds empty space
             sizes.append((text.get_text(), (x0, y0 + air, x1, y1 - air), room))
         out = [
             f"does not fit: {words!r}"
@@ -140,7 +149,7 @@ def _finish(ax: Any, size: float) -> None:
     ax.yaxis.label.set_size(size)
     legend = ax.get_legend()
     if legend:
-        legend.set_frame_on(False)
+        legend.get_frame().set(facecolor="white", edgecolor="none", alpha=0.85)
         legend.get_title().set_fontsize(size - 1)
         for text in legend.get_texts():
             text.set_fontsize(size)
@@ -172,6 +181,7 @@ def _topic(page: Canvas, topic: Topic) -> list[Facts]:
     ax = figure.add_axes((0.115, 0.567, 0.80, 0.222))
     facts = [main.draw(ax)]
     _finish(ax, 11.5)
+    _shrink(page, ax, (LEFT + 0.012, 0.524, 0.94, 0.795))
 
     width = (FULL - GAP * (len(small) - 1)) / len(small)
     for n, plot in enumerate(small):
@@ -217,8 +227,8 @@ def _shrink(page: Canvas, ax: Any, room: tuple[float, float, float, float]) -> N
     """Make the axes smaller until their labels fit into the room."""
     x0, y0, x1, y1 = ax.get_position().extents
     b = ax.get_tightbbox(page._renderer)
-    left, low = b.x0 / 100 / WIDE, b.y0 / 100 / HIGH
-    right, high = b.x1 / 100 / WIDE, b.y1 / 100 / HIGH
+    left, low = b.x0 / 100 / page.wide, b.y0 / 100 / page.high
+    right, high = b.x1 / 100 / page.wide, b.y1 / 100 / page.high
     x0, y0 = x0 + max(0, room[0] - left), y0 + max(0, room[1] - low)
     x1, y1 = x1 - max(0, right - room[2]), y1 - max(0, high - room[3])
     ax.set_position((x0, y0, x1 - x0, y1 - y0))
@@ -236,11 +246,7 @@ def _comparison(page: Canvas, poster: Comparison) -> list[Facts]:
         _finish(ax, 10)
         page.text(x + 0.02, y + 0.212, plot.title, 13.5, room, bold=True)
         page.text(x + 0.02, y + 0.190, plot.caption(facts[-1]), 11, room, color=SOFT)
-        score = (
-            f"{facts[-1]['score']:.1%}"
-            if poster.groups
-            else f"{facts[-1]['score']:.2f}".replace("-", "−")
-        )
+        score = poster.number(facts[-1])
         page.text(
             x + THIRD - 0.02, y + 0.212, score, 13.5, room, color=GREEN, bold=True, ha="right"
         )
@@ -299,19 +305,37 @@ def draw(name: str, path: Path) -> list[Facts]:
     return facts
 
 
-def plot_file(plot: Plot, path: Path) -> Facts:
-    """Draw one plot as a picture of its own, 1600 x 1200 pixels."""
-    import matplotlib
-    from matplotlib.figure import Figure
+def plot_file(topic: Topic, place: int, path: Path) -> Facts:
+    """Draw one plot of a topic as a picture of its own, 1600 x 1200 pixels.
 
+    It says its topic, its question and its data, because it is often seen without the poster.
+
+    Raises
+    ------
+    ValueError
+        If a text does not fit. Then no file is written.
+    """
+    import matplotlib
+
+    plot = topic.plots[place]
     with matplotlib.rc_context(_style()):
-        figure = Figure((8, 6), dpi=DPI, layout="constrained")
+        page = Canvas(8, 6)
+        figure = page.figure
+        top = (0.04, 0.80, 0.96, 1.0)
+        page.text(0.04, 0.925, plot.title, 17, top, bold=True)
+        page.text(0.04, 0.872, f"{topic.title}. {topic.case}", 11, top, color=BLUE)
+        figure.set_layout_engine("constrained", rect=(0.03, 0.11, 0.94, 0.735))
         ax = figure.subplots()
         facts = plot.draw(ax)
-        _finish(ax, 13)
-        ax.set_title(plot.title, fontsize=16, weight="bold", loc="left", pad=12)
+        _finish(ax, 12)
+        foot = (0.04, 0.01, 0.96, 0.11)
+        page.text(0.5, 0.071, plot.caption(facts), 11.5, foot, ha="center")
+        page.text(0.04, 0.022, f"Real data: {topic.data}", 9, foot, color=SOFT)
+        page.text(0.96, 0.022, "scikit-learn + Matplotlib", 9, foot, color=SOFT, ha="right")
+        if faults := page.faults():
+            raise ValueError(f"{topic.title}, plot {place + 1}: " + "; ".join(faults))
         path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(path, metadata={"Software": None})
+        figure.savefig(path, dpi=DPI, metadata={"Software": None})
     return facts
 
 
@@ -322,24 +346,6 @@ def save_all(out: Path, names: Sequence[str] = ()) -> dict[str, list[Facts]]:
         facts[name] = draw(name, out / "posters" / f"{name}.png")
         poster = POSTERS[name]
         if isinstance(poster, Topic):
-            for n, plot in enumerate(poster.plots, 1):
-                plot_file(plot, out / "plots" / f"{name}-{n}.png")
+            for n in range(len(poster.plots)):
+                plot_file(poster, n, out / "plots" / f"{name}-{n + 1}.png")
     return facts
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    """Draw the posters."""
-    parser = argparse.ArgumentParser(description="Draw the posters and their plots.")
-    parser.add_argument("--out", type=Path, default=Path("runs/posters"))
-    parser.add_argument("--only", nargs="*", default=(), choices=[*POSTERS], metavar="NAME")
-    parser.add_argument("--json", action="store_true", help="print the numbers of the plots")
-    args = parser.parse_args(argv)
-    facts = save_all(args.out, args.only)
-    plots = sum(len(POSTERS[n].plots) for n in facts if isinstance(POSTERS[n], Topic))
-    print(json.dumps(facts) if args.json else f"{args.out}: {len(facts)} posters, {plots} plots")
-    print(f"examples: {SITE}auto_examples/") if not args.json else None
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

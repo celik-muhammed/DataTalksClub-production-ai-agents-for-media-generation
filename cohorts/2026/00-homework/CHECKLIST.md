@@ -174,7 +174,7 @@ The same for a picture, a recording and a video. What to look for stands in the 
 - [ ] **R7 · 🤖 AI** Check the sentence next to each number too. *Done when:* it is compared with the source. Two of our right numbers had a wrong sentence ([details](hw3-learn-media/studio/PROJECT.md#two-sentences-that-were-not-exact)).
 - [ ] **R8 · 🤖 AI** Calculate time and cost for each *accepted* piece, with the start and the failures. *Done when:* the sum is the cost of the whole run.
 - [ ] **R9 · 👤 person** Decide: publish, repair, or stop. *Done when:* the reason is written down. A "no" is a good result when the check has worked.
-- [ ] **R10 · 👥 both** Mark what an AI made, for the reader and in the file. *Done when:* a stranger can see it. Our homework pictures do not have this mark yet.
+- [ ] **R10 · 👥 both** Mark what an AI made, for the reader and in the file. *Done when:* a stranger can see it. Our homework pictures do not have this mark yet. For sound and video there is [`mark.py`](hw3-learn-media/studio/mark.py).
 
 | Look for | In a picture | In audio | In a video |
 |---|---|---|---|

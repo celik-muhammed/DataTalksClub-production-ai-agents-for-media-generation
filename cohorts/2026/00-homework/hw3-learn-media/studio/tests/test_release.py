@@ -8,6 +8,7 @@ import subprocess
 
 import pytest
 
+from ..mark import VOICE, origin, plain
 from ..policy import read
 from ..release import COLUMNS, keep_answers, people, release, rows
 from ..run import Studio
@@ -35,7 +36,8 @@ def test_the_data_set_is_complete_and_keeps_the_failures(cloud, records, tmp_pat
     assert sum(line["verdict"] == "RETRY" for line in lines) == 3
     for line in lines:
         data = (folder / line["file_name"]).read_bytes()
-        assert hashlib.sha256(data).hexdigest() == line["sha256"]
+        assert origin(data) == line["ai_mark"] == VOICE
+        assert hashlib.sha256(plain(data)).hexdigest() == line["sha256"]  # the Job made this
     subprocess.run(["sha256sum", "-c", "--quiet", "checksums.txt"], cwd=folder, check=True)
     card = (folder / "README.md").read_text()
     assert "32 recordings" in card and "| RETRY | 3 |" in card and "No person speaks here" in card

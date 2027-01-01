@@ -44,7 +44,7 @@ The goals stand in [`observe.py`](../hw3-learn-media/studio/observe.py) since be
 - **The listening model is careful.** Labels and model agree on 16 of 20 recordings. It passed no recording that the labels refuse, and the 4 others were false alarms. A false alarm costs a repair, and a
   missed mistake would reach a learner. So this is the better side to be wrong on.
 - **The newest run alone would flatter us.** It made only 4 recordings and used 196 again, so its own cost is $0.0009 for each accepted one. The honest number has all runs in it.
-- **Four of the five questions are green.** Red is the AI mark: 0 of 4 example files have one.
+- **Four of the five questions are green.** Red is the AI mark: no file has one yet.
 
 Everything is in [`capstone_brief.md`](runs/hw3-voice-course-2-079365462d17/capstone_brief.md), one page in the form of the course.
 
@@ -107,11 +107,21 @@ Together $1.0982. Checking a recording costs more than speaking it, and both are
 
 | Open | Who | Until |
 |---|---|---|
-| A mark in each recording and video that a program can read. Free, and nothing has to be spoken again. The row becomes green by itself when the files have it | owner of this repository | 18 January 2027 (a proposal, before the second attempt closes) |
+| A mark in each recording and video that a program can read. [The program for it](../hw3-learn-media/README.md#the-ai-mark-in-each-file) is ready, it is free, and nothing has to be spoken again. The row becomes green by itself when all files have it | owner of this repository | 18 January 2027 (a proposal, before the second attempt closes) |
 | Some labels by a person alone. No rule asks for it, but the sentence about trust stays weak without them | owner of this repository | before real people get the recordings |
 
-Why a mark: since 2 August 2026 [the EU asks for one](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force). The notebook looks for
-`trainedAlgorithmicMedia`, the [word of the IPTC](https://cv.iptc.org/newscodes/digitalsourcetype/) for media made by a trained model.
+Why a mark: since 2 August 2026 [the EU asks for one](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force). The notebook counts the
+files with a [code of the IPTC](https://cv.iptc.org/newscodes/digitalsourcetype/). **Green does not mean that the law is met:** our mark is one layer without a signature.
+
+**Mark all files and decide again.** It costs $0, and it needs your [login](../README.md#05-log-in-to-nebius), because the recordings come from your bucket:
+
+```bash
+git pull --ff-only origin homework &&
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1 &&
+HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2 &&
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08 &&
+bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
+```
 
 ## What is different from hw4
 
@@ -146,7 +156,7 @@ Why a mark: since 2 August 2026 [the EU asks for one](https://www.goodwinlaw.com
 
 - **If a person trusts the listening model.** 19 of 20 labels are suggestions of an AI that the owner took over.
 - **If the recordings are pleasant.** The model checks numbers and words, not the tone.
-- **If all files have no mark.** It looks at the 4 example files in Git. The others were made by the same code.
+- **If the files on your computer still have their mark.** It reads the tables that the last run wrote, and the 5 example files in Git.
 - **If our mark is enough for the law.** That is a question for a lawyer.
 
 ## Sources

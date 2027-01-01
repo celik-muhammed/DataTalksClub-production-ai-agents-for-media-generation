@@ -36,6 +36,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from .mark import VOICE, mark, origin
+from .plan import VOICE_MODEL
+
 if TYPE_CHECKING:
     from .run import Studio
 
@@ -70,8 +73,10 @@ COLUMNS = {
     "listener": "the listening model and its exact version",
     "data": "the real data behind the picture",
     "page": "the official example of scikit-learn for this method",
-    "sha256": "fingerprint of the sound file",
+    "sha256": "fingerprint of the sound as the Job made it, without the mark (`studio.mark.plain`)",
+    "ai_mark": "what the finished file says about its origin, in the words of the IPTC",
 }
+SAYS = f"This voice is made by AI ({VOICE_MODEL}). No person speaks here."
 _LABELS = ("file_name", "every_number_right", "words_clear", "note")
 
 
@@ -170,7 +175,8 @@ tags: [numbers, synthetic-speech, scikit-learn]
 {len(lines)} recordings by an AI voice. Each text explains one picture about machine learning, and its
 numbers are calculated by scikit-learn from real data. A second model wrote down what it heard.
 
-**This is synthetic speech. No person speaks here.**
+**This is synthetic speech. No person speaks here.** Each sound file says so too, in a form that programs can
+read (XMP, [`trainedAlgorithmicMedia`](https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia)). The mark has no signature.
 
 {table(("Verdict", "Recordings"), dict(verdicts.most_common()))}
 
@@ -244,24 +250,25 @@ def release(
     half = folder.with_name(folder.name + ".part")
     shutil.rmtree(half, ignore_errors=True)
     (half / "audio").mkdir(parents=True)
-    sums = {line["file_name"]: line["sha256"] for line in lines if line["file_name"]}
+    sums: dict[str, str] = {}
     if sound:
-        names = {t.piece.key: [] for t in studio.takes}
+        names: dict[str, list[dict[str, Any]]] = {t.piece.key: [] for t in studio.takes}
         for take, line in zip(studio.takes, lines, strict=True):
             if line["file_name"]:
-                names[take.piece.key].append(line["file_name"])
+                names[take.piece.key].append(line)
 
         def load(key: str) -> None:
             if names[key]:
-                data = studio.store.sound(key)  # checks the fingerprint
-                for name in names[key]:
-                    (half / name).write_bytes(data)
+                data = mark(studio.store.sound(key), VOICE, SAYS)  # `sound` checks the fingerprint
+                for line in names[key]:
+                    (half / line["file_name"]).write_bytes(data)
+                    line["ai_mark"] = origin(data)
+                    sums[line["file_name"]] = hashlib.sha256(data).hexdigest()
 
         with ThreadPoolExecutor(readers) as pool:
             list(pool.map(load, names))
     else:
         (half / "audio").rmdir()
-        sums = {}
     _write_csv(half / "metadata.csv", list(COLUMNS), lines)
     chosen = people(lines, studio.policy.people, studio.policy.seed)
     _write_csv(half / "labels.csv", _LABELS, chosen)

@@ -57,11 +57,25 @@ def test_without_an_accepted_recording_there_is_no_number(runs):
         voice_run.whole(runs)
 
 
-def test_a_mark_is_found_only_if_it_is_there(tmp_path):
-    plain, with_mark = tmp_path / "plain.wav", tmp_path / "mark.wav"
-    plain.write_bytes(b"RIFF sound")
-    with_mark.write_bytes(b"RIFF http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia")
-    assert voice_run.marked([plain, with_mark]) == {"plain.wav": False, "mark.wav": True}
+def test_every_file_counts_and_an_old_table_has_no_marks(tmp_path):
+    from studio.mark import FILM, mark
+
+    def write(name, lines):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines) + "\n")
+
+    places = (tmp_path / "voices", tmp_path / "films", tmp_path)
+    film = b"\0\0\0\x0cftypisom"
+    (tmp_path / "films").mkdir()
+    (tmp_path / "films" / "example.mp4").write_bytes(film)
+    write("voices/metadata.csv", ["file_name", "a.wav", "b.wav"])
+    write("films/films.csv", ["file_name", "a.mp4"])
+    assert voice_run.marked(*places) == {"recordings": (0, 2), "videos": (0, 1), "example files": (0, 1)}
+    (tmp_path / "films" / "example.mp4").write_bytes(mark(film, FILM, "The voice is made by AI."))
+    write("voices/metadata.csv", ["file_name,ai_mark", "a.wav,yes", "b.wav,", ",", "c.wav,yes"])
+    write("films/films.csv", ["file_name,ai_mark", "a.mp4,yes"])
+    assert voice_run.marked(*places) == {"recordings": (2, 3), "videos": (1, 1), "example files": (1, 1)}
 
 
 def test_the_sentence_about_trust_speaks_about_recordings():
@@ -72,12 +86,16 @@ def test_the_sentence_about_trust_speaks_about_recordings():
     assert "picture" not in text
 
 
-def test_the_notebook_runs_and_its_pages_hold_the_measured_numbers(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("videos", "decision", "row"), [((2, 3), "GO WITH CONDITIONS", "**red**"), ((3, 3), "GO", "green")]
+)
+def test_the_notebook_runs_and_its_pages_hold_the_measured_numbers(tmp_path, monkeypatch, videos, decision, row):
     pytest.importorskip("mlflow", reason="MLflow is not installed: add --with 'mlflow>=3.18,<3.19'")
     monkeypatch.chdir(tmp_path)
     (tmp_path / "voice_run.py").write_text("")
     monkeypatch.delenv("MLFLOW_TRACKING_URI", raising=False)
     monkeypatch.setattr(voice_run.load_traces, "__defaults__", (voice_run.RUNS, tmp_path / "out"))
+    monkeypatch.setattr(voice_run, "marked", lambda: {"recordings": (2, 2), "videos": videos})
     out, space = io.StringIO(), {}
     with contextlib.redirect_stdout(out):
         for cell in json.loads((HERE / "01-go-or-no-go.ipynb").read_text("utf-8"))["cells"]:
@@ -85,10 +103,10 @@ def test_the_notebook_runs_and_its_pages_hold_the_measured_numbers(tmp_path, mon
                 exec("".join(cell["source"]), space)  # noqa: S102  (our own notebook)
     numbers = voice_run.whole()
     brief = (tmp_path / "runs" / voice_run.RUNS[-1].name / "capstone_brief.md").read_text("utf-8")
-    assert "Decision: GO WITH CONDITIONS" in out.getvalue()
+    assert f"Decision: {decision} |" in out.getvalue()
     for name in ("success_rate", "p95_time_per_asset_s", "cost_per_accepted_asset_usd"):
         assert f"| {numbers[name]} | yes |" in brief
-    assert "Christmas" not in brief and "AI-content marking | **red**" in brief
+    assert "Christmas" not in brief and f"AI-content marking | {row} | With a mark: 2 of 2 recordings" in brief
     notes = " ".join((HERE / "README.md").read_text("utf-8").split())
     for text in (
         f"{numbers['success_rate']}, {numbers['accepted']} of {numbers['recordings']}",

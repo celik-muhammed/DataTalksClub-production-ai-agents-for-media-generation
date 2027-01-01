@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from . import cloud
+from .mark import plain
 from .release import _LABELS, _write_csv
 from .study import agreement, read_rows
 
@@ -66,7 +67,7 @@ def recordings(proof: Path = PROOF, data: Path = DATA) -> Sheet:
         row["file_name"]
         for row in rows
         if not (sound := data / row["file_name"]).is_file()
-        or hashlib.sha256(sound.read_bytes()).hexdigest() != lines[row["file_name"]]["sha256"]
+        or hashlib.sha256(plain(sound.read_bytes())).hexdigest() != lines[row["file_name"]]["sha256"]
     ]
     if wrong:
         raise SystemExit(

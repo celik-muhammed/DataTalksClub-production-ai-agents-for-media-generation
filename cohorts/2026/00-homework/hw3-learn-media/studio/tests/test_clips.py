@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import shutil
 import subprocess
@@ -13,7 +14,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from .. import clip_worker, film, films, worker
+from .. import clip_worker, film, films, mark, worker
 from ..clips import SCENES, Clips, brief
 from ..draw import RECORDS
 from ..pictures.posters import POSTERS
@@ -253,9 +254,15 @@ def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch,
             [ffmpeg, "-hide_banner", "-i", str(path)], capture_output=True
         ).stderr
         assert b"Audio: " + sound in told  # VS Code plays no AAC
+        assert mark.origin(path.read_bytes()) == mark.FILM
+    assert b"first scene are made by AI" in (tmp_path / "out" / "films" / "ridge.mp4").read_bytes()
+    assert b"first scene" not in (tmp_path / "out" / "films" / "dbscan.mp4").read_bytes()
     first = next(film.scene(tmp_path / "out" / "films" / "ridge.mp4", film.SHAPES["tall"]))
     red, green, _ = np.frombuffer(first, "uint8").reshape(-1, 1080, 3)[400, 30]
     assert red > 200 and green < 60
+
+
+FILM_FILE = b"\0\0\0\x0cftypisom" + b"\0\0\0\x0cmdatfilm"
 
 
 def test_a_video_is_made_only_once(tmp_path, monkeypatch):
@@ -265,7 +272,7 @@ def test_a_video_is_made_only_once(tmp_path, monkeypatch):
         if record.id in bad:
             raise ValueError("2 sentences, but only 0 pauses")
         made.append(record.id)
-        out.write_bytes(b"film")
+        out.write_bytes(FILM_FILE)
         out.with_suffix(".vtt").write_text("WEBVTT")
 
     monkeypatch.setattr(film, "save", save)
@@ -283,6 +290,14 @@ def test_a_video_is_made_only_once(tmp_path, monkeypatch):
 
     assert build() == ["ridge", "ridge-2"]
     assert build() == []
+    film_file = tmp_path / "out" / "films" / "ridge.mp4"
+    assert mark.plain(film_file.read_bytes()) == FILM_FILE
+    film_file.write_bytes(FILM_FILE)  # a film from before the mark gets it, and is not made again
+    assert build() == [] and mark.origin(film_file.read_bytes()) == mark.FILM
+    with (tmp_path / "out" / "films.csv").open() as file:
+        line = next(csv.DictReader(file))
+    assert line["ai_mark"] == mark.FILM
+    assert line["sha256"] == hashlib.sha256(film_file.read_bytes()).hexdigest()
     (tmp_path / "plots" / "ridge-2.png").write_bytes(b"another picture")
     assert build() == ["ridge-2"]
     (tmp_path / "out" / "films" / "ridge.mp4").unlink()

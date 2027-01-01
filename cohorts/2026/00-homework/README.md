@@ -225,6 +225,16 @@ bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08
 git pull --ff-only origin homework && bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
 ```
 
+**Put the AI mark into all recordings and videos,** then decide again. $0, nothing is ordered or made again ([what it does](hw3-learn-media/README.md#the-ai-mark-in-each-file)):
+
+```bash
+git pull --ff-only origin homework &&
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1 &&
+HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2 &&
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08 &&
+bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
+```
+
 **Optional: with the private repository `learn-media`.** No homework needs it. The project `learn-media` is built and reviewed in
 [its own repository](https://github.com/celik-muhammed/learn-media). These two notebooks only show how homework 2 and its engine work together:
 

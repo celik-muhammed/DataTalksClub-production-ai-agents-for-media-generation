@@ -46,7 +46,7 @@ Only `hw2-learn-media` needs the private repository.
 
 - Labels by a person alone. The 10 labels of [module 4](hw4/README.md#what-the-run-showed) and the 20 of [homework 3](hw3/README.md) are an AI's answers that the owner looked at and took
   over. So nobody knows yet how often the judge agrees with an independent person. **Each project needs about 10 labels that a person writes before any AI gives an answer.**
-- A mark in the recordings and videos that says "made by AI" and that a program can read. It costs $0, and nothing has to be made again ([why](hw4-learn-media/README.md#what-makes-it-a-full-go)).
+- A mark in the recordings and videos that says "made by AI" and that a program can read. The program is ready. The owner has to run [these lines](hw3-learn-media/README.md#the-ai-mark-in-each-file) once, for $0.
 - The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
   ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
 - The listening model against a person. The 20 labels are written, 19 of them with the suggestions of an AI. Real own answers are still missing:
@@ -133,6 +133,7 @@ Everything here has tests that need no GPU and no account. Run them all with one
 | Cut off painted signatures, find the live price | [`factory.py`](hw3/factory.py) | yes |
 | Let a person label pictures, recordings or videos in the browser, without seeing the opinion of an AI first | [`label.py`](hw4/label.py), [`label.html`](hw4/label.html) | yes |
 | Write labels, traces, goals and a go or no-go for a finished run | [`own_run.py`](hw4/own_run.py) with the files of module 4 | pictures and sound, one judge |
+| Write "made by AI" into a WAV or MP4 file, without changing sound or picture | [`mark.py`](hw3-learn-media/studio/mark.py) | yes |
 | Count several runs that made one product together | [`voice_run.py`](hw4-learn-media/voice_run.py) | our voice runs, as an example |
 | Run any notebook again | [`rerun.sh`](rerun.sh), [list](README.md#quick-rerun) | |
 

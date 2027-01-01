@@ -24,7 +24,7 @@ All three voice runs together, 2027-01-01, whole cost $1.0982. Source: `events.j
 | Safety | green | A second model listens to each recording and never sees the text. Only `PASS` gets a video. Not accepted: naive-bayes-3 |  |
 | Permissions | green | At most $1.50 and 45 minutes for a run, no start above $3 per GPU hour. 14 text files looked at, keys found: none |  |
 | Model licences | green | Kokoro-82M and Whisper small.en: Apache 2.0. The pictures are drawn by code. Read on 2027-01-01 |  |
-| AI-content marking | **red** | 0 of 4 example files have a mark (EU AI Act, Article 50) | owner of this repository 2027-01-18 |
+| AI-content marking | **red** | With a mark: 0 of 206 recordings, 0 of 199 videos, 0 of 5 example files. Metadata of the IPTC, without a signature (EU AI Act, Article 50) | owner of this repository 2027-01-18 |
 
 The listening model agreed with 16 of 20 labels (80%). It passed 0 that the labels refuse, and refused 4 that the labels pass. But a person wrote only 1 of these labels without seeing the answer of an AI first. So this mostly shows how two AIs agree, and not yet that a person can trust the listening model. 20 recordings are few, so this is only a first look.
 
@@ -37,4 +37,5 @@ The listening model agreed with 16 of 20 labels (80%). It passed 0 that the labe
 1. **The labels are not independent.** Only 1 of 20 was written without the suggestion of an AI. Before real people get the recordings, one person should listen to some of them alone.
 2. **The listening model gives false alarms.** It refused 4 recordings that the labels pass. This costs only repairs, and no wrong recording was found among the accepted ones.
 3. **The start is the price.** 72% of the cost is start, loading, waiting and the interrupted Job. Put many texts into one Job.
-4. **One voice and one language.** Nothing here says how another voice or another language would do.
+4. **The mark is only one layer.** Who saves a file again can lose it. The EU's code of practice asks the makers of AI systems for a signature and mostly for a second, hidden mark.
+5. **One voice and one language.** Nothing here says how another voice or another language would do.

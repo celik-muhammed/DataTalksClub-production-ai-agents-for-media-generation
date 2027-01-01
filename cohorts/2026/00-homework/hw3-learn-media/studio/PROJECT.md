@@ -160,6 +160,7 @@ uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "veg
 | "January 18" and "January eighteenth" count as the same, in all 200 texts | `test_what_a_listener_writes_is_the_same_number`, `test_all_200_texts_survive_the_way_a_listener_writes` |
 | Nobody listened, so nothing passes | `test_without_a_listener_nothing_passes` |
 | The data set is complete and unchanged | `test_the_data_set_is_complete_and_keeps_the_failures`, and `sha256sum -c checksums.txt` in the folder |
+| Each recording and each video says that an AI made its voice, and its sound and picture stay the same | `test_mark.py`, and the column `ai_mark` of `metadata.csv` and `films.csv` |
 | The study finds an effect that is there, and none where none is | `test_the_study_finds_an_effect_that_is_there`, `test_the_study_finds_nothing_where_nothing_is` |
 | The numbers in the data descriptions are true | `test_the_typed_numbers_are_the_numbers_of_the_data` |
 | Numbers of 16 posters are right | `test_second_calculation.py` loads the data and calculates them again, without the code that draws |

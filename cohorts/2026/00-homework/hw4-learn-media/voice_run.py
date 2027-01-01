@@ -4,7 +4,7 @@ The big picture::
 
     saved files of hw3-learn-media -> whole() -> goals of studio/observe.py --\\
     labels.csv ---------------------> compared() -> who agrees with whom? -----> own_run.readiness()
-    sound and video files ----------> marked() -> is there an AI mark? --------/
+    saved files, what they say -----> marked() -> is there an AI mark? --------/
 
 Notes
 -----
@@ -25,7 +25,7 @@ from __future__ import annotations
 import json
 import sys
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,7 @@ for _place in (VOICES, HERE.with_name("hw4")):
         sys.path.insert(0, str(_place))
 
 import own_run
+from studio.mark import origin
 from studio.observe import TARGETS
 from studio.study import agreement, read_rows
 
@@ -44,8 +45,8 @@ RUNS = (
     VOICES / "runs" / "hw3-voice-course-2-079365462d17",  # four better texts, 196 used again
 )
 FIRST_LOOK_USD = 0.1841  # five recordings. Its files are in the history of Git, at aa4a4d3
+VIDEOS = VOICES / "runs" / "hw3-videos-tall"
 OUT = own_run.ROOT / "out" / "hw4-learn-media"  # not in Git
-MARK = b"trainedalgorithmicmedia"  # the word of the IPTC for "made by a trained model"
 
 __all__ = ["TARGETS", "compared", "load_traces", "marked", "money", "trust", "whole"]
 
@@ -143,13 +144,26 @@ def trust(evals: Mapping[str, Any]) -> str:
     return own_run.trust(evals, judge="listening model", things="recordings")
 
 
-def marked(files: Iterable[Path]) -> dict[str, bool]:
-    """Say for each file whether a program can read in it that an AI made it.
+def marked(recordings: Path = RUNS[-1], videos: Path = VIDEOS, runs: Path = VOICES / "runs") -> dict[str, tuple[int, int]]:
+    """Count the files in which a program can read that an AI made them.
 
-    Looks for the word of the `IPTC <https://cv.iptc.org/newscodes/digitalsourcetype/>`_ that also
-    content credentials (C2PA) use. Other marks, for example inside of the sound, are not found.
+    The runs wrote down what they read in each finished file, because most files are not in Git. The
+    example files are in Git, so they are read here again. See `studio.mark` for the form of the mark.
+
+    Returns
+    -------
+    dict
+        For ``recordings``, ``videos`` and ``example files``: how many have the mark, and how many there are.
     """
-    return {path.name: MARK in path.read_bytes().lower() for path in files}
+    says = {
+        "recordings": [x.get("ai_mark") for x in read_rows(recordings / "metadata.csv") if x["file_name"]],
+        "videos": [x.get("ai_mark") for x in read_rows(videos / "films.csv")],
+        "example files": [
+            origin(path.read_bytes())
+            for path in sorted([*recordings.glob("samples/*.wav"), *runs.glob("*/example.mp4")])
+        ],
+    }
+    return {name: (sum(map(bool, found)), len(found)) for name, found in says.items()}
 
 
 def load_traces(folders: Sequence[Path] = RUNS, out: Path = OUT) -> str:

@@ -148,6 +148,7 @@ It does **not** need the repository `learn-media`. All own code is in [`studio/`
 
 - [ ] **M8 · 🤖 AI** Make videos only from good recordings: `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2`. *Done when:* each one has subtitles and the words "AI voice".
 - [ ] **M9 · 🤖 AI** Cut the picture, never paint it new. *Done when:* the last picture of the video is the untouched image.
+- [ ] **M10 · 🤖 AI** Write into each recording and video what an AI made ([how](README.md#the-ai-mark-in-each-file)). *Done when:* the column `ai_mark` is full in `metadata.csv` and `films.csv`.
 
 ## Review it
 
@@ -167,6 +168,7 @@ It does **not** need the repository `learn-media`. All own code is in [`studio/`
 | The same order is repaired with the same order | It gives the same mistake. Speak slower, or take another voice |
 | A new Job for two bad recordings | The start costs more than a person who listens |
 | A change in `speech.py`, `film.py` or `posters.py` | It makes **all** videos again, about 60 minutes. Ask first |
+| A program saves a marked file again, and the mark is gone | Mark the **last** file, and read the mark back |
 | The video has no sound in VS Code | VS Code plays no AAC. The file is fine |
 | The plot is there, but the learner understands nothing | No test shows that. Ask a real learner. Nobody has done it for our pictures yet |
 

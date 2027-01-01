@@ -331,7 +331,43 @@ flowchart TD
 | **One bad piece never stops the others** | It is named, and the rest goes on |
 | **Money has limits** | The audio run stops at $1.50 or 45 minutes. Nothing starts above $3 for one GPU hour. If fewer than half of the first 10 are good, it stops |
 | **Failures stay in the results** | Each run saves all tries, also the bad ones. Without them nobody could say how often a voice is wrong |
-| **It says what is AI** | "AI voice" stands in every video, and the data set says that no person speaks |
+| **It says what is AI** | "AI voice" stands in every video, the data set says that no person speaks, and [each file has a mark](#the-ai-mark-in-each-file) that programs can read |
+
+### The AI mark in each file
+
+A file travels alone. Who gets only the recording never sees our notes. So each finished file says by itself what an AI made:
+
+```mermaid
+flowchart LR
+    F["Finished file"] --> Q{"Has it our mark?"}
+    Q -- yes --> K["Nothing to do"]
+    Q -- no --> W["Write a small text<br/>at the end of the file"]
+    W --> S["Same sound, same picture,<br/>about 700 bytes more"]
+```
+
+| | The code for programs | The sentence for people |
+|---|---|---|
+| Recording | [`trainedAlgorithmicMedia`](https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia): the whole file is from an AI | This voice is made by AI (hexgrad/Kokoro-82M). No person speaks here. |
+| Video | [`compositeSynthetic`](https://cv.iptc.org/newscodes/digitalsourcetype/compositeSynthetic): a mix, and at least one part is from an AI | The voice is made by AI (hexgrad/Kokoro-82M). The pictures are drawn by code from real data. |
+
+- **Nothing is made again.** Files from before only get the mark. Without it they are the old files, byte by byte, and a test proves it.
+- **Look at it yourself:** `exiftool -DigitalSourceType -Description <file>`. The tables `metadata.csv` and `films.csv` have it in the column `ai_mark`, read back from each file.
+- **The pictures of notebook 07 have no mark,** because no AI drew them.
+- **It is a first step and no proof.** The mark has no signature, and it can get lost when a program saves the file again. The EU's
+  [code of practice](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) asks the **makers of AI systems** for
+  [a signature and mostly for a second mark](https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-33-the-final-code-of-practice-on-transparency-of-ai-generate-102n4yx), for example a hidden one. What you owe as somebody who publishes such files is a question for a lawyer.
+
+Mark everything that is already there, and then decide again. All of it costs $0 and orders nothing, but it needs your [login](../README.md#05-log-in-to-nebius):
+
+```bash
+git pull --ff-only origin homework &&
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1 &&
+HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2 &&
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08 &&
+bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
+```
+
+Code: [`mark.py`](studio/mark.py). Tests: [`test_mark.py`](studio/tests/test_mark.py).
 
 ## 6. What another project can take
 
@@ -342,6 +378,7 @@ For example `learn-media`. Copy the idea and the file, and not our 200 records a
 | numbers that a voice reads right | [`speech.py`](studio/speech.py) | the list of signs and units |
 | a check that can fail | [`checks.py`](studio/checks.py) | the limits in the policy |
 | audio on Spot Jobs | [`worker.py`](studio/worker.py), [`run.py`](studio/run.py), [`plan.py`](studio/plan.py), [`store.py`](studio/store.py) | your texts: `--records my.jsonl` |
+| a mark "made by AI" in WAV and MP4 files | [`mark.py`](studio/mark.py), it needs only Python | the sentence and the code |
 | a video from a finished picture | [`film.py`](studio/film.py), [`films.py`](studio/films.py) | the places of your boxes, as `BOXES` in [`posters.py`](studio/pictures/posters.py) |
 | a new poster or plot | a `Topic` in [`pictures/`](studio/pictures) | your data, your question and your plots |
 | all rules in one file | [`policies/`](studio/policies) | copy one and change a number |
@@ -629,6 +666,9 @@ These messages belong to our own notebooks:
 - [x] A person listens to `naive-bayes-3`. Done on 1 January 2027: all is right.
 - [ ] The video of `naive-bayes-3`, the only plot without one. The program must first learn to accept the answer of a person.
 - [x] The 20 labels are written. Open: a person writes them without the suggestions. File: [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv): `bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media`.
+- [ ] Later, if wanted (idea of the owner): a small, half-transparent sign for people in the corner of each video. Our own sign or an
+  [icon of the EU](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content), not the star of Gemini, because that would say that Gemini made it. It costs $0, but all videos must be
+  made again, about 60 minutes. Today the words "Real data, AI voice" stand in each video.
 - [ ] The research run with 1,600 recordings, about $2.75 (estimate): [does it help to write numbers as words?](studio/PROJECT.md#8-the-research-question)
 
 ## 13. Sources
@@ -645,5 +685,7 @@ Read on 1 January 2027. The sources of the data, with their licences, are in [PR
 | | [Spot and interruption](../../../../03-batch-media-generation-at-scale/02-spot-and-interruption.md), [limits](../../../../03-batch-media-generation-at-scale/04-run-limits.md) | stop, go on, and pay once |
 | | [Jobs of Nebius](https://docs.nebius.com/serverless/jobs/manage), [why a Job ended](https://docs.nebius.com/serverless/lifecycle) | 64 KiB for one file, and the code `Preempted` |
 | Video | [Meta](https://www.facebook.com/business/ads-guide/update/image/instagram-reels), [TikTok](https://ads.tiktok.com/business/en/guides/video-advertising-guide), [Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators), [YouTube](https://support.google.com/google-ads/answer/16041697?hl=en-AU) | form, free places, first seconds, lengths. Most of it is written for ads |
-| | [VS Code](https://code.visualstudio.com/api/extension-guides/webview) | which sound it can play |
+| AI mark | [XMP specification, part 3](https://developer.adobe.com/xmp/docs/xmp-specifications/) | the place in a WAV and in an MP4 file |
+| | [IPTC: digital source type](https://cv.iptc.org/newscodes/digitalsourcetype/) | the codes |
+| Video | [VS Code](https://code.visualstudio.com/api/extension-guides/webview) | which sound it can play |
 | | [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers), Apache 2.0 | the model of the AI scene |

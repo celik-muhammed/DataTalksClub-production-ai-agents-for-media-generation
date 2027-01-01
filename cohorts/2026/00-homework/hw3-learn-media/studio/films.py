@@ -29,7 +29,8 @@ from typing import TYPE_CHECKING, Any
 
 from . import film, speech
 from .checks import check
-from .plan import plan, repair
+from .mark import FILM, mark_file, origin
+from .plan import VOICE_MODEL, plan, repair
 from .policy import LENGTHS, FilmPolicy, Policy, length_of
 from .records import Record
 from .store import READERS, Store
@@ -42,6 +43,10 @@ if TYPE_CHECKING:
 __all__ = ["build", "choice", "fits", "keep", "pick", "select", "voices"]
 
 FIRST = "explain-a-model"  # the video that is made if nobody says more
+SAYS = {  # with an AI scene at the start, and without one
+    True: f"The voice ({VOICE_MODEL}) and the first scene are made by AI. The rest is drawn by code from real data.",
+    False: f"The voice is made by AI ({VOICE_MODEL}). The pictures are drawn by code from real data.",
+}
 AT_ONCE = 3  # films at the same time; each one uses more than one processor
 
 
@@ -207,7 +212,8 @@ def build(
     Notes
     -----
     A film that is there is not made again. Next to it lies a fingerprint of all that it is made
-    from: the picture, the recording, the texts, the scene, and the code.
+    from: the picture, the recording, the texts, the scene, and the code. The mark that an AI made the
+    voice is not in this list, so a film from before the mark only gets it, and is not made again.
     """
     (out / "films").mkdir(parents=True, exist_ok=True)
     here = Path(__file__).parent
@@ -229,6 +235,7 @@ def build(
             stamp.unlink(missing_ok=True)
             save(record, picture, clip, path)
             stamp.write_text(made_from, "utf-8")
+        data = mark_file(path, FILM, SAYS[bool(clip)])  # also a film from before the mark
         return {
             "file_name": f"films/{record.id}.mp4",
             "topic": record.topic,
@@ -244,7 +251,8 @@ def build(
             ),
             "data": record.data,
             "page": record.page,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "ai_mark": origin(data),
         }
 
     def attempt(record: Record) -> dict[str, Any] | None:
@@ -311,6 +319,7 @@ def keep(out: Path, folder: Path, clips: Clips | None = None) -> Path:
         films = [out / line["file_name"] for line in csv.DictReader(file)]
     smallest = min(films, key=lambda path: path.stat().st_size)
     _for_vscode(smallest, folder / "example.mp4")
+    mark_file(folder / "example.mp4", FILM, SAYS[bool(clips and clips.opening(smallest.stem))])
     if clips:
         rules = clips.policy.model_dump_json(indent=2) + "\n"
         (folder / "policy.json").write_text(rules, "utf-8")

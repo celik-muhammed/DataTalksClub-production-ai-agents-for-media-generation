@@ -1,19 +1,19 @@
 file_name,every_number_right,words_clear,note
-audio/confusion-matrix-2.af_bella.words.1.wav,,,
-audio/gaussian-mixture-2.af_bella.words.1.wav,,,
-audio/elastic-net-2.af_bella.words.1.wav,,,
-audio/isotonic-regression-2.af_bella.words.1.wav,,,
-audio/explain-a-model.af_bella.words.1.wav,,,
-audio/stochastic-gradient-descent-2.af_bella.words.1.wav,,,
-audio/nine-signs-of-rain.af_bella.words.1.wav,,,
-audio/feature-scaling-1.af_bella.words.1.wav,,,
-audio/gaussian-mixture.af_bella.words.1.wav,,,
-audio/generalized-linear-models-2.af_bella.words.1.wav,,,
-audio/confusion-matrix-2.af_bella.words.2.wav,,,
-audio/feature-selection.af_bella.words.1.wav,,,
-audio/k-means-3.af_bella.words.1.wav,,,
-audio/random-forest-1.af_bella.words.1.wav,,,
-audio/gaussian-processes-1.af_bella.words.1.wav,,,
+audio/confusion-matrix-2.af_bella.words.1.wav,yes,yes,"After the AI's proposal: the model wrote ""875 percent"" for ""eight, seventy-five percent"". Both sound nearly the same, so probably its mistake. Listen for ""eight"" and then ""seventy-five"""
+audio/gaussian-mixture-2.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/elastic-net-2.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/isotonic-regression-2.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/explain-a-model.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/stochastic-gradient-descent-2.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/nine-signs-of-rain.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/feature-scaling-1.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/gaussian-mixture.af_bella.words.1.wav,yes,yes,"After the AI's proposal: the model wrote ""when is perfect"" for ""one is perfect"". Both sound nearly the same, so probably its mistake. Listen for ""one is perfect"""
+audio/generalized-linear-models-2.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/confusion-matrix-2.af_bella.words.2.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/feature-selection.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/k-means-3.af_bella.words.1.wav,yes,yes,"After the AI's proposal: the listening model heard every number as in the text. It wrote the name of the photographer differently, which is no number. Is the name clear?"
+audio/random-forest-1.af_bella.words.1.wav,yes,yes,After the AI's proposal: the listening model heard every number as in the text
+audio/gaussian-processes-1.af_bella.words.1.wav,,,After the AI's proposal: 
 audio/naive-bayes-3.af_bella.words.1.wav,yes,yes,"1 January 2027, the owner listened. Not blind: text and problem were known"
 audio/feature-selection-2.af_bella.words.1.wav,,,
 audio/kernel-density-3.af_bella.words.1.wav,,,

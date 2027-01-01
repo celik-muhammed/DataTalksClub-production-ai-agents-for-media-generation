@@ -34,7 +34,7 @@ services:
     command:
       - bash
       - -c
-      - bash .devcontainer/mediactl init && exec jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
+      - bash .devcontainer/mediactl init && exec python -m jupyterlab --ip=0.0.0.0 --port=8888 --no-browser
 volumes:
   nebius-config: {}
   aws-config: {}

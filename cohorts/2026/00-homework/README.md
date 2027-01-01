@@ -10,7 +10,7 @@
 
 ## TL;DR
 
-1. **Set up once** (~20 min): container → CLIs → `.env` → Nebius login → bucket → storage key → `mediactl doctor` all PASS → [Part 0](#part-0--one-time-setup).
+1. **Set up once** (~20 min): container → `.env` → Nebius login → bucket → storage key → [`mediactl setup`](../../../.devcontainer/README.md#quick-start) says `Ready` → [Part 0](#part-0--one-time-setup).
 2. **HW1**: generate 10 assets in one GPU run, time them, compute cost per asset at N = 1000 → [Part 1](#part-1--homework-1-gpu-media-worker).
 3. **HW2**: run the 2.3 and 2.4 notebooks with *Leo's bicycle* idea, answer 6 multiple-choice questions → [Part 2](#part-2--homework-2-media-agent).
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
@@ -262,7 +262,7 @@ flowchart LR
     D --> E["rerun.sh check<br/>compares pages and files"]
 ```
 
-| Result | Kept here | Deleted, [still in the history](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/) |
+| Result | Kept here | Deleted, [still in the history](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework) |
 |---|---|---|
 | Homework 1 | `20270101T000815Z` | three runs of 22 December, one of 31 December |
 | Homework 2 | `answers.json` and `pictures.jpg` of 1 January | two picture sheets of 31 December |
@@ -426,13 +426,14 @@ docker run -it --gpus all \
 ### 0.3 Install tools and Python packages
 
 ```bash
-bash .devcontainer/scripts/bootstrap-plain-docker.sh       # aws + nebius into /usr/local/bin
-curl -LsSf https://astral.sh/uv/install.sh | sh && source "$HOME/.local/bin/env"
-uv sync --extra gpu --extra notebooks                       # course packages into /work/.venv
+bash .devcontainer/scripts/bootstrap-plain-docker.sh       # aws, nebius and uv into /usr/local/bin
+uv sync --inexact --extra notebooks                         # course packages into /work/.venv
 source /work/.venv/bin/activate
 ```
 
 ✅ `which aws nebius uv python` prints four paths.
+
+Only the lessons that run a model on **your own** GPU need torch too: add `--extra gpu` (several GB). Our homeworks use the GPUs of Nebius.
 
 **uv warns that `VIRTUAL_ENV` does not match?** This is harmless. `.venv` was made when the folder had another path, and in the container the same
 folder is called `/work`. uv uses the right `.venv` anyway. This makes it new, and repairs start files like `jupyter` too. It may load the large
@@ -442,24 +443,28 @@ packages again, so do it only when nothing is running:
 cd /work
 deactivate
 rm -rf .venv
-uv sync --extra gpu --extra notebooks
+uv sync --extra notebooks
 source .venv/bin/activate
 ```
 
 ### 0.4 Create `.env` with your project ID
 
 ```bash
-cp .devcontainer/env.example .env          # git-ignored: never commit it
+cp -n .devcontainer/env.example .env       # git-ignored: never commit it
+cp -n 02-multi-agent-media-workflows/code/.env.example 02-multi-agent-media-workflows/code/.env
 ```
 
-Open `.env` and set `NEBIUS_PROJECT_ID`. To find it: [console.nebius.com](https://console.nebius.com)
+`-n` keeps a file that is already there. Open `.env` and set `NEBIUS_PROJECT_ID`. To find it: [console.nebius.com](https://console.nebius.com)
 → expand the project list → **⋮** next to your project → **Copy project ID**
 ([Nebius docs](https://docs.nebius.com/iam/manage-projects#how-to-get-a-project-id)).
 
+Then open `02-multi-agent-media-workflows/code/.env` and set `NEBIUS_API_KEY`, the key of the agent and the judge. You make it at
+[Token Factory](https://tokenfactory.nebius.com/).
+
 > [!TIP]
-> **Which `.env`?** Each module also has its own `code/.env` (see each `code/.env.example`).
-> `mediactl` reads `/work/.env` first, then `*/.env`, then `*/code/.env`; the **first** file that
-> sets a key wins. Keep shared values (`NEBIUS_PROJECT_ID`, `BUCKET`) **identical** everywhere.
+> **Which `.env`?** The notebooks of homework 2, 3 and 4 read only `02-multi-agent-media-workflows/code/.env`.
+> `mediactl` reads `/work/.env` first, then `*/.env`, then `*/code/.env`. The **first** file with a value wins, and an empty line counts
+> as not set. So `BUCKET` has to be **the same** in both files. `mediactl doctor` compares them.
 > Module 1 scripts do **not** load `.env` by themselves (see
 > [`01-.../code/.env.example`](../../../01-consistent-media-generation-on-serverless-gpus/code/.env.example));
 > load it into your shell with `set -a; source <file>; set +a`.
@@ -484,7 +489,9 @@ Course reference: [lesson 1.4](../../../01-consistent-media-generation-on-server
 ```bash
 nebius storage bucket list                         # already have one? reuse it
 nebius storage bucket create --name <your-unique-bucket>
-sed -i '/^BUCKET=/d' .env && echo 'BUCKET=<your-unique-bucket>' >> .env   # name only, no s3://
+for f in .env 02-multi-agent-media-workflows/code/.env; do   # name only, no s3://
+  sed -i '/^BUCKET=/d' "$f" && printf '\nBUCKET=%s\n' '<your-unique-bucket>' >> "$f"
+done
 ```
 
 `BucketAlreadyExists` → the name belongs to another account; add a suffix and try again.
@@ -539,14 +546,14 @@ aws configure list --profile nebius            # keys show as ****XXXX
 
 ```bash
 bash .devcontainer/mediactl init               # writes Nebius S3 endpoint + region into ~/.aws
-bash .devcontainer/mediactl doctor             # PASS tools / PASS nebius / PASS s3
+bash .devcontainer/mediactl doctor             # PASS tools, nebius, s3, notebooks, api-key
 export AWS_PROFILE=nebius                      # notebooks run `aws s3 ...`
 uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
 
 Open the `http://127.0.0.1:8888/lab?token=...` link that Jupyter prints.
 
-✅ **Part 0 is done when** `doctor` prints PASS for `tools`, `nebius` and `s3`.
+✅ **Part 0 is done when** `doctor` prints only PASS. A `WARN` beside `notebooks` or `api-key` means: homework 1 works, but 2 to 4 do not yet.
 
 <details>
 <summary><b>Every-session checklist</b> (after the first time)</summary>
@@ -555,9 +562,7 @@ Open the `http://127.0.0.1:8888/lab?token=...` link that Jupyter prints.
 # host
 docker run ...                                   # 0.2
 # container
-bash .devcontainer/scripts/bootstrap-plain-docker.sh
-source "$HOME/.local/bin/env"; uv sync --extra gpu --extra notebooks; source .venv/bin/activate
-bash .devcontainer/mediactl init && bash .devcontainer/mediactl doctor
+bash .devcontainer/mediactl setup                # programs, packages, login, settings, check
 export AWS_PROFILE=nebius
 uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
@@ -807,7 +812,7 @@ When it prints your account, start the same command again.
 | Symptom | Fix | Source |
 |---|---|---|
 | `No project: there is no Nebius CLI profile` / `Project or region configuration is missing` | `bash .devcontainer/mediactl auth`, then restart the kernel | [2.3 failures](../../../02-multi-agent-media-workflows/03-gpu-tools.md#common-failures-and-recovery) |
-| `FileNotFoundError: 'nebius'` or `'aws'` | run `bootstrap-plain-docker.sh`; start Jupyter from that shell | [.devcontainer README](../../../.devcontainer/README.md) |
+| `FileNotFoundError: 'nebius'` or `'aws'` | run `bash .devcontainer/mediactl setup`; start Jupyter from that shell | [.devcontainer README](../../../.devcontainer/README.md) |
 | `CalledProcessError` from `aws s3 cp` | `export AWS_PROFILE=nebius`; check `BUCKET`; `mediactl doctor` | 2.3 failures |
 | `BUCKET` / volume / "bucket not found" errors | bucket **name only**, no `s3://`; `aws s3 ls s3://<bucket>` | 2.3 failures |
 | Endpoint `STOPPED` / connection error | spot GPU was taken back: run again, or `pricing="on-demand"` | 2.3 failures |
@@ -861,6 +866,7 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 ## What comes next
 
 - **The three projects:** what each one can take from here is in [START-HERE.md](START-HERE.md#6-what-each-project-can-take).
+- **After 1 February 2027** Nebius no longer supports one command that the course's code uses as a rescue. What it means: [START-HERE.md](START-HERE.md#5-traps-that-we-already-paid-for).
 - **Module 4:** [evaluation, observability, production](../../../04-evaluation-observability-production/README.md). Our copy is in [hw4](hw4/README.md) and is
   done. The course's files still name the removed judge `google/gemma-3-27b-it`, ours use its replacement.
 - **Capstone**: [projects/README.md](../../../projects/README.md) · [ideas](../../../projects/ideas.md) ·

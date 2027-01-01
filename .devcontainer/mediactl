@@ -9,16 +9,18 @@ case "$cmd" in
     auth)    exec bash "${S}/auth-nebius-user.sh" "$@" ;;
     runtime) exec bash "${S}/check-runtime.sh" "$@" ;;
     cloud)   exec bash "${S}/check-cloud.sh" "$@" ;;
+    setup)   exec bash "${S}/setup-plain-docker.sh" "$@" ;;
     doctor)  bash "${S}/check-runtime.sh"; echo; exec bash "${S}/check-cloud.sh" "$@" ;;
     gen)     exec python3 "${S}/gen_devcontainer.py" "$@" ;;
     git)     exec bash "${S}/setup-git.sh" "$@" ;;
     test)    exec bash "${ROOT}/.devcontainer/tests/test_scripts.sh" "$@" ;;
     *) cat <<'USAGE'
 mediactl commands:
+  setup [extra...] plain container: programs, packages, login, settings and check in one go
   init [--force]   apply AWS settings, activate/create the Nebius profile (runs on every start)
   auth             one-time interactive Nebius login (local)
   runtime [--json] [--torch]   CPU/memory/GPU/tool report
-  cloud [--deep]   verify Nebius CLI + Object Storage
+  cloud [--deep]   verify Nebius CLI, Object Storage and the .env of the notebooks
   doctor           runtime + cloud
   gen [--check]    regenerate devcontainer.json files from .devcontainer/policy.json
   git              idempotently merge LF rules and secret ignores into .gitattributes/.gitignore

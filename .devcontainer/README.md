@@ -1,13 +1,48 @@
-# Dev container: Nebius CLI + AWS CLI, local or Codespaces, CPU or GPU
+# The container for the course
 
-Fixes the three Docker errors in Modules 1/2 (`No project`, `'nebius'` not found, `'aws'` not found).
-This is the notebook environment. The Job worker image (`01-.../code/docker/Dockerfile`) is separate and unchanged.
-Everything lives under `.devcontainer/`; the only files outside it are an optional CI workflow and the merged `.gitignore`/`.gitattributes` lines.
+> A place where `python`, `uv`, `nebius` and `aws` all work, in a terminal and in Jupyter. It repairs three errors of modules 1 and 2:
+> `No project`, `'nebius'` not found, `'aws'` not found. Written with the help of an AI, checked on 2027-01-01.
+
+## Contents
+
+- [TL;DR](#tldr)
+- [Quick start](#quick-start)
+- [Which way fits you?](#which-way-fits-you)
+- [Docker Compose](#docker-compose)
+- [Commands](#commands)
+- [Settings](#settings)
+- [Troubleshooting](#troubleshooting)
+- [What was tried, and what not](#what-was-tried-and-what-not)
+- [Other systems](#other-systems)
+- [Security](#security)
+- [The files](#the-files)
+- [Sources](#sources)
+
+## TL;DR
+
+1. **Start a container** with two volumes, so that your login and your storage key survive.
+2. **Run one command in it:** `bash .devcontainer/mediactl setup`. You can run it again at any time.
+3. **Run a notebook:** `bash cohorts/2026/00-homework/rerun.sh`, without a name, shows the list.
+4. **Stop what costs money.** Closing the container does not stop an Endpoint or a Job at Nebius.
+
+```mermaid
+flowchart LR
+    A["docker run<br/>with two volumes"] --> B["mediactl setup"]
+    B --> C["programs<br/>nebius, aws, uv"]
+    C --> D["Python packages<br/>from uv.lock"]
+    D --> E["login<br/>only if it is gone"]
+    E --> F{"check:<br/>login, bucket, .env"}
+    F -- PASS --> G["run a notebook"]
+    F -- FAIL --> H["repair the line,<br/>run setup again"]
+    H --> B
+```
 
 ## Quick start
 
-One block to copy, for every new plain container and after every pause. This is the way of our homeworks, with the image
-`pytorch/pytorch` as root. You can run it again at any time.
+For every new plain container and after every pause. This is the way of our homeworks, with the image `pytorch/pytorch` as root.
+
+> [!NOTE]
+> **The very first time** you also need your `.env`, a bucket and a storage key: [Part 0](../cohorts/2026/00-homework/README.md#part-0--one-time-setup).
 
 **1. On your computer,** in the main folder of the repository. PowerShell:
 
@@ -21,21 +56,39 @@ docker run -it --gpus all `
   pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
 ```
 
-Linux or macOS: the same with `\` at the end of each line and `$PWD`, see [below](#plain-docker-run-no-dev-containers). No NVIDIA GPU:
-leave out `--gpus all`.
+<details>
+<summary>The same for Linux and macOS</summary>
 
-**2. In the container.** It installs the programs, asks for the login only if it is gone, and checks everything:
+```bash
+docker run -it --gpus all \
+  -p 127.0.0.1:8888:8888 \
+  --mount "type=bind,source=$PWD,target=/work" \
+  --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" \
+  --mount "type=volume,source=media-agents-aws,target=/root/.aws" \
+  --workdir /work --entrypoint /bin/bash \
+  pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
+```
+</details>
+
+No NVIDIA GPU: leave out `--gpus all`. The homeworks do not need one, because their GPUs are at Nebius.
+
+**2. In the container.** One command installs what is missing, asks for the login only if it is gone, and checks everything:
 
 ```bash
 cd /work
-bash .devcontainer/scripts/bootstrap-plain-docker.sh
-command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH" AWS_PROFILE=nebius
-uv sync --extra gpu --extra notebooks
-nebius iam whoami --no-browser
-bash .devcontainer/mediactl init
-bash .devcontainer/mediactl doctor
+bash .devcontainer/mediactl setup
+export AWS_PROFILE=nebius
 ```
+
+At the end it must say `Ready`. What the lines of the check mean:
+
+| Line | `PASS` means | If not |
+|---|---|---|
+| `tools` | `nebius` and `aws` are installed | run `setup` again |
+| `nebius` | the login works | [log in again](#log-in-again) |
+| `s3` | your bucket can be read | [other messages](#other-messages) |
+| `notebooks` | the notebooks use the same bucket | `WARN`: repair `BUCKET` in `02-multi-agent-media-workflows/code/.env` |
+| `api-key` | there is a `NEBIUS_API_KEY` for agent and judge. It is not tested and never shown | `WARN`: write it into the same file |
 
 **3. Run a notebook.** One line for each one is in [Quick rerun](../cohorts/2026/00-homework/README.md#quick-rerun), for example:
 
@@ -46,7 +99,7 @@ bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2
 **Or open Jupyter** in the browser, with the address that it prints:
 
 ```bash
-uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+uv run --extra notebooks python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
 
 **4. At the end,** nothing may be `RUNNING`, because it costs money:
@@ -55,28 +108,23 @@ uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 nebius ai endpoint list && nebius ai job list
 ```
 
-The very first time you also need `.env`, a bucket and a storage key: [Part 0](../cohorts/2026/00-homework/README.md#part-0--one-time-setup).
+## Which way fits you?
 
-## Install into the repo
-```bash
-unzip -o media-agents-devcontainer-kit.zip      # at the repo root
-bash .devcontainer/mediactl git                 # merges LF rules + secret ignores; never overwrites
-bash .devcontainer/mediactl test                # offline tests
-```
-
-## Pick how you run it
 | You have | Use | Why |
 |---|---|---|
-| GitHub account, no local Docker | Codespaces (CPU) | nothing to install; secrets rebuild the profiles |
-| VS Code + Docker/Podman | Dev Containers: "Reopen in Container" (CPU) or pick `.devcontainer/gpu/devcontainer.json` (NVIDIA) | volumes and startup hook come from `devcontainer.json` |
-| Local Docker, no VS Code (PowerShell, bash, any editor) | Docker Compose (below) | same image, same volumes, Jupyter on `127.0.0.1:8888` |
+| Docker, and you want it simple | [Quick start](#quick-start), a plain container | no image to build. This is the way that we use |
+| Docker, and you want everything built into one image | [Docker Compose](#docker-compose) | not root, fewer rights, Jupyter starts by itself |
+| VS Code with Docker or Podman | Dev Containers: "Reopen in Container", or pick `.devcontainer/gpu/devcontainer.json` for an NVIDIA GPU | volumes and start command come from `devcontainer.json` |
+| a GitHub account and no Docker | Codespaces, without a GPU | nothing to install. Secrets make the profiles new |
 
-Plain `docker run` skips the startup hook and the credential volumes, so use Compose instead.
+A plain container has no start command, so `mediactl setup` does that work. In the other ways the programs are in the image, and `mediactl init` runs at
+each start.
 
-## Local with Docker Compose (CPU or NVIDIA GPU)
+## Docker Compose
+
 Needs Docker Compose 2.24+ (the optional `.env` uses `required: false`). Same commands in PowerShell and bash:
 ```bash
-# 1. Course values: copy .devcontainer/env.example to .env (repo root) and fill it in.
+# 1. Course values: copy .devcontainer/env.example to .env (main folder of the repository) and fill it in.
 # 2. Start (CPU)
 docker compose -f .devcontainer/compose.yaml up --build
 # 2b. Start (NVIDIA GPU)
@@ -94,19 +142,36 @@ The interactive `mediactl auth` login redirects to a random `127.0.0.1` port ins
 Check anything with `docker compose -f .devcontainer/compose.yaml run --rm dev bash .devcontainer/mediactl doctor`.
 
 - `docker compose ... down` keeps your credentials; `down -v` deletes them.
-- Cost safety: stopping the container does not stop Nebius Endpoints or Jobs; check the console.
-- No NVIDIA GPU, or on macOS: use the CPU file only. Containers cannot use Apple Metal; run Ollama/MLX on the host.
-- Windows: use Docker Desktop with the WSL2 backend and clone the repo inside the WSL filesystem (bind mounts from `C:\` are slow).
+- No NVIDIA GPU, or on macOS: use only the first file.
 - Linux hosts with a uid other than 1000: `HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose ... up --build`.
 - Compose ignores the `docker` policy option; to build images, use the host's Docker.
 
-## Commands (`bash .devcontainer/mediactl <cmd>`)
-`init [--force]` · `auth` · `runtime [--json] [--torch]` · `cloud [--deep]` · `doctor` · `gen [--check]` · `git` · `test`
+## Commands
 
-## Configure
-Edit `.devcontainer/policy.json`, then `bash .devcontainer/mediactl gen`. Precedence: environment > env files > policy > default.
-- `docker`: `none` (default) | `docker-outside-of-docker` | `docker-in-docker`. Enable only if you build or push images from inside the container. These features need privileges, so the generator drops `--cap-drop=ALL` and `no-new-privileges` when one is on.
-- `RUNTIME_STRICT=true` makes missing credentials a failing start (CI).
+`bash .devcontainer/mediactl <command>`
+
+| Command | What it does |
+|---|---|
+| `setup [extra ...]` | plain container: programs, packages, login, settings, check. `setup notebooks gpu` also loads torch, for models on your own GPU |
+| `doctor` | shows the machine, then checks login, bucket and the `.env` of the notebooks. It changes nothing |
+| `cloud [--deep]` | only the second half of `doctor`. `--deep` also writes, reads and deletes one tiny file in the bucket |
+| `runtime [--json] [--torch]` | only the first half: processor, memory, GPU, programs |
+| `auth` | login at Nebius, once for each volume |
+| `init [--force]` | writes the settings of `aws` and turns the Nebius profile on |
+| `gen [--check]` | makes the files of Dev Containers and Compose again from `policy.json` |
+| `git` | adds the rules for line endings and secrets to `.gitattributes` and `.gitignore`. It never overwrites |
+| `test` | all tests, without network and without an account |
+
+## Settings
+
+Change `.devcontainer/policy.json`, then run `bash .devcontainer/mediactl gen`. The first place with a value wins: environment, `.env` files, policy, default.
+An empty line in a `.env` file counts as not set.
+
+- **Two `.env` files.** `mediactl` reads `.env` in the main folder, and then the one beside the code of each module. The notebooks of modules 2 to 4 read only
+  `02-multi-agent-media-workflows/code/.env`. So `BUCKET` and `NEBIUS_API_KEY` have to be there.
+- `docker`: `none` (default), `docker-outside-of-docker` or `docker-in-docker`. Only if you build images inside the container. These need more rights, so the
+  generator then leaves out `--cap-drop=ALL` and `no-new-privileges`.
+- `RUNTIME_STRICT=true` makes a missing login or key an error at the start, for automatic runs.
 
 ## Troubleshooting
 
@@ -125,7 +190,7 @@ runs, so in a container the last page may not open. The port is another one each
 ([Nebius guide](https://docs.nebius.com/cli/no-browser)). Two ways out:
 
 - **VS Code:** forward this port in the "Ports" view, then load the page again.
-- **Any container:** use a service account key, which needs no browser. See [above](#local-with-docker-compose-cpu-or-nvidia-gpu).
+- **Any container:** use a service account key, which needs no browser. See [Docker Compose](#docker-compose).
 
 ### Other messages
 
@@ -136,53 +201,52 @@ runs, so in a container the last page may not open. The port is another one each
 | `was created for a different project` | Only with a service account key: the profile and `.env` name two projects. | Put another name into `NEBIUS_PROFILE`, then `bash .devcontainer/mediactl init`. |
 | `No S3 credentials`, or `aws`: `Unable to locate credentials` | The storage key is missing, or `aws` looks in the wrong profile. | `aws configure --profile nebius` once, then `export AWS_PROFILE=nebius`. |
 | `BUCKET must be a bare bucket name` | There is `s3://` or a `/` in it. | Write only the name. |
-| `FAIL` beside `tools`, or `'nebius'` / `'aws'` not found | A new plain container has no programs yet. | `bash .devcontainer/scripts/bootstrap-plain-docker.sh` |
+| `FAIL` beside `tools`, or `'nebius'` / `'aws'` / `uv` not found | A new plain container has no programs yet. | `bash .devcontainer/mediactl setup` |
+| `WARN` beside `notebooks` or `api-key` | The notebooks of modules 2 to 4 read only `02-multi-agent-media-workflows/code/.env`. A value there is missing or different. | Write `BUCKET` and `NEBIUS_API_KEY` into that file. |
 | `Run as root` from the bootstrap script | It is made for plain containers such as `pytorch/pytorch`. | In this dev container the programs are already there. |
-| Login and keys are gone after a restart | The container started without its volumes, or with `down -v`. | Start it with both volumes, see [Plain docker run](#plain-docker-run-no-dev-containers). |
+| Login and keys are gone after a restart | The container started without its volumes, or with `down -v`. | Start it with both volumes, see [Quick start](#quick-start). |
 | `Failed to spawn: jupyter` | The start file in `.venv` names a folder that is gone. | `python -m jupyterlab` or `python -m nbconvert` instead. |
 
-`doctor` does not check the key for the language models, `NEBIUS_API_KEY`. The notebooks check it themselves.
 More about the notebooks: [troubleshooting of the homeworks](../cohorts/2026/00-homework/README.md#troubleshooting).
 
-## Assumptions to confirm against the repo
-1. `pyproject.toml` defines extras `notebooks` and `gpu`, and the project builds with `uv sync --no-install-project`.
-2. `uv.lock` at the repo root is current (the build uses `--frozen`).
-3. The notebooks read `BUCKET`/endpoints from a `.env` at one of the `env_files` locations.
-4. Setup steps that run `apt-get` or use `/root/.nebius/bin` assume root. This container runs as `vscode` on purpose; the CLIs are in `/usr/local/bin`.
+## What was tried, and what not
 
-## Windows / Podman / macOS
-- Rootless Podman may need `"extra_run_args": ["--userns=keep-id"]`; Podman GPU usually uses CDI (`--device=nvidia.com/gpu=all`) instead of `--gpus=all` (unverified here).
-- macOS containers cannot use Metal; run Ollama/MLX on the host.
+| Part | State on 1 January 2027 |
+|---|---|
+| Plain container with `pytorch/pytorch` | used by the owner for all homeworks |
+| `mediactl setup` | tested with imitated programs. Each of its steps was used for real before, the one command is new |
+| The `uv` extras `notebooks` and `gpu`, and `uv.lock` | they exist, and the lock file is current |
+| All scripts | 77 tests, and ShellCheck finds nothing. GitHub repeats both for each change, together with all tests of the homeworks |
+| Compose, Dev Containers, Codespaces, Podman | only the generated files are tested. We did not build the image again |
+
+## Other systems
+
+- **Windows:** use Docker Desktop with WSL2. A repository inside the WSL file system is faster than one on `C:\`.
+- **macOS:** a container cannot use the GPU of a Mac. Run Ollama or MLX outside of it.
+- **Podman without root** may need `"extra_run_args": ["--userns=keep-id"]`. Its GPU option is usually `--device=nvidia.com/gpu=all`. Not tried here.
 
 ## Security
-Secrets are never written to the repo or image; env AWS credentials are never copied to disk; the credentials file is mode 600 in a mode-700 volume.
-Rotate service-account keys and set expiry. Installers are fetched with curl; pin `UV_VERSION` for production use.
 
-## Plain `docker run` (no Dev Containers)
+- No secret is written into the repository or an image. A storage key from the environment is never copied to a file.
+- The file of a service account has the mode 600, in a volume with the mode 700. Give such a key an end date, and change it from time to time.
+- Jupyter listens only on `127.0.0.1` of your computer, and it asks for its token.
+- The installers of `nebius`, `aws` and `uv` come from the makers' own sites, without a fixed version. The image uses `uv` 0.14, see `UV_VERSION` in the `Containerfile`.
 
-Keep your usual image (e.g. `pytorch/pytorch`, root user) and add two named volumes so the
-Nebius login and AWS keys survive new containers:
+## The files
 
-```bash
-docker run -it --gpus all \
-  --mount "type=bind,source=$PWD,target=/work" \
-  --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" \
-  --mount "type=volume,source=media-agents-aws,target=/root/.aws" \
-  --workdir /work --entrypoint /bin/bash \
-  pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
-```
+| File | What it is |
+|---|---|
+| [`mediactl`](mediactl) | the one command for everything |
+| [`policy.json`](policy.json) | all settings in one place |
+| [`env.example`](env.example) | the form for your `.env` |
+| [`scripts/`](scripts) | one script for each command |
+| [`Containerfile`](Containerfile) | the image of Compose and Dev Containers. The image of the GPU Jobs is another one: [`Dockerfile`](../01-consistent-media-generation-on-serverless-gpus/code/docker/Dockerfile) |
+| `compose*.yaml`, `devcontainer.json`, `gpu/devcontainer.json` | generated from `policy.json`, do not change them by hand |
+| [`tests/test_scripts.sh`](tests/test_scripts.sh) | the tests |
+| [`devcontainer-ci.yml`](../.github/workflows/devcontainer-ci.yml) | the same checks on GitHub |
 
-PowerShell: same command with `` ` `` line breaks and `$((Get-Location).Path)` instead of `$PWD`.
+## Sources
 
-Inside the container:
-
-```bash
-bash .devcontainer/scripts/bootstrap-plain-docker.sh   # every new container (installs aws + nebius)
-bash .devcontainer/mediactl auth                        # once per volume: Nebius login
-aws configure --profile nebius                          # once per volume: S3 key + secret
-bash .devcontainer/mediactl init                        # every start: AWS endpoint/region + profile
-bash .devcontainer/mediactl doctor                      # all PASS?
-```
-
-Start Jupyter from this same shell. The notebooks' `aws s3` calls use `AWS_PROFILE`, so
-`export AWS_PROFILE=nebius` first (or put it in `.env`).
+- Nebius: [login without a browser](https://docs.nebius.com/cli/no-browser), [release notes of the CLI](https://docs.nebius.com/cli/release-notes)
+- uv: [installer options](https://docs.astral.sh/uv/reference/installer/), [Docker images](https://docs.astral.sh/uv/guides/integration/docker/)
+- [Dev Containers](https://containers.dev/), [Docker Compose files](https://docs.docker.com/reference/compose-file/)

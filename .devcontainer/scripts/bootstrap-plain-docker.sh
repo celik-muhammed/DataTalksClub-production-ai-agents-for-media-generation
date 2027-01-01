@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Add the Nebius CLI and AWS CLI v2 to a plain `docker run` container (e.g. pytorch/pytorch, root user).
+# Add the Nebius CLI, AWS CLI v2 and uv to a plain `docker run` container (e.g. pytorch/pytorch, root user).
 # Idempotent: safe to re-run on every new container. Skips anything already installed.
 #
 # Usage (inside the container, from the repo root):
 #   bash .devcontainer/scripts/bootstrap-plain-docker.sh
 #
-# Both CLIs go to /usr/local/bin, so every shell AND every Jupyter kernel finds them
+# All three go to /usr/local/bin, so every shell AND every Jupyter kernel finds them
 # (fixes FileNotFoundError 'nebius' / 'aws'). Config lives in ~/.nebius and ~/.aws:
 # mount those as named volumes to keep your login across containers (see README).
 set -Eeuo pipefail
@@ -43,10 +43,18 @@ if ! command -v nebius >/dev/null 2>&1; then
     ln -sf /opt/nebius-cli/.nebius/bin/nebius /usr/local/bin/nebius
 fi
 
+# uv, system-wide too, so no shell has to change its PATH.
+if ! command -v uv >/dev/null 2>&1; then
+    log "Installing uv"
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
+fi
+
 mkdir -p "${HOME}/.nebius" "${HOME}/.aws"
 chmod 700 "${HOME}/.nebius" "${HOME}/.aws"
 
 log "aws:    $(aws --version 2>&1)"
 log "nebius: $(nebius version 2>&1 | head -n 1)"
-log "Done. Next (once per config volume): bash .devcontainer/mediactl auth && aws configure --profile nebius"
+log "uv:     $(uv --version 2>&1)"
+log "Done. Everything else in one go:     bash .devcontainer/mediactl setup"
+log "Or by hand. Next (once per config volume): bash .devcontainer/mediactl auth && aws configure --profile nebius"
 log "Then on every start:                 bash .devcontainer/mediactl init && bash .devcontainer/mediactl doctor"

@@ -22,7 +22,8 @@ case "$1" in
       create) echo "$3" >> "$st/profiles" ;;
       list) cat "$st/profiles" ;;
     esac ;;
-  iam) [[ "${STUB_NEBIUS_FAIL:-0}" == 1 ]] && { echo "permission denied" >&2; exit 1; }; echo "[]" ;;
+  iam) [[ "${STUB_NEBIUS_HANG:-0}" == 1 ]] && { echo "open this link"; exec sleep 20; }
+       [[ "${STUB_NEBIUS_FAIL:-0}" == 1 ]] && { echo "permission denied" >&2; exit 1; }; echo "[]" ;;
 esac
 S
 cat > "$STUBS/aws" <<'S'
@@ -31,6 +32,10 @@ st="${STUB_STATE:?}"; echo "aws $*" >> "$st/calls"
 if [[ "$1 $2" == "configure get" ]]; then [[ "${STUB_AWS_HAS_CREDS:-0}" == 1 ]]; exit; fi
 if [[ "$1 $2" == "s3 ls" && "${STUB_S3_FAIL:-0}" == 1 ]]; then echo "NoSuchBucket" >&2; exit 1; fi
 exit 0
+S
+cat > "$STUBS/uv" <<'S'
+#!/usr/bin/env bash
+echo "uv $* in $PWD VIRTUAL_ENV=${VIRTUAL_ENV:-}" >> "${STUB_STATE:?}/calls"
 S
 chmod +x "$STUBS"/*
 
@@ -120,6 +125,42 @@ has "cloud: still reports nebius check after s3 failure" "PASS  nebius" "$(cat "
 BUCKET=my-bucket STUB_NEBIUS_FAIL=1 run "$CLOUD" >"$T/o" 2>&1; has "cloud: nebius failure reported" "FAIL  nebius" "$(cat "$T/o")"
 BUCKET=s3://x run "$CLOUD" >/dev/null 2>&1; nz "cloud: s3:// bucket rejected" $?
 run "$CLOUD" >/dev/null 2>&1; nz "cloud: missing BUCKET fails" $?
+
+CMD_TIMEOUT=1 BUCKET=my-bucket STUB_NEBIUS_HANG=1 run "$CLOUD" >"$T/o" 2>&1; nz "cloud: an expired login that waits for a browser fails" $?
+has "cloud: and it says how to log in again" "FAIL  nebius .*whoami --no-browser" "$(cat "$T/o")"
+
+# --- 6b. the .env of the notebooks ------------------------------------------------
+if grep -q notebooks <<< "$(BUCKET=b run "$CLOUD")"; then bad "notebooks: no check without the course folder"; else ok "notebooks: no check without the course folder"; fi
+M="02-multi-agent-media-workflows/code"; mkdir -p "$T/ws/$M"
+out="$(BUCKET=b run "$CLOUD")"; eq "notebooks: a missing file is no failure" 0 $?
+has "notebooks: but it is named" "WARN  notebooks .*env.example" "$out"
+printf 'BUCKET=\nNEBIUS_API_KEY=\n' > "$T/ws/.env"
+printf 'BUCKET=good\nNEBIUS_API_KEY=sk-secret\n' > "$T/ws/$M/.env"
+out="$(run "$CLOUD")"; eq "notebooks: an empty line in .env does not hide the value of the module" 0 $?
+has "notebooks: the same bucket passes" "PASS  notebooks" "$out"
+has "notebooks: the key is found" "PASS  api-key" "$out"
+if grep -q sk-secret <<< "$out"; then bad "notebooks: the key was printed"; else ok "notebooks: the key is never printed"; fi
+has "notebooks: another bucket is named" "WARN  notebooks .*'good'.*'other'" "$(BUCKET=other run "$CLOUD")"
+printf 'BUCKET=...\nNEBIUS_API_KEY=...\n' > "$T/ws/$M/.env"
+out="$(BUCKET=good NEBIUS_API_KEY=x run "$CLOUD")"
+has "notebooks: a placeholder is no bucket" "WARN  notebooks" "$out"
+has "notebooks: a placeholder is no key" "WARN  api-key" "$out"
+
+# --- 6c. setup: everything in one go ----------------------------------------------
+SETUP="$REPO/.devcontainer/scripts/setup-plain-docker.sh"
+new_env; out="$(run "$SETUP" 2>&1)"; nz "setup: stops without a project ID" $?
+has "setup: says what is missing" "env.example" "$out"
+if [[ -e "$T/state/calls" ]]; then bad "setup: and has started nothing" "$(cat "$T/state/calls")"; else ok "setup: and has started nothing"; fi
+printf 'NEBIUS_PROJECT_ID=project-x\nBUCKET=b\n' > "$T/ws/.env"
+out="$(VIRTUAL_ENV=/old STUB_AWS_HAS_CREDS=1 run "$SETUP" 2>&1)"; eq "setup: a new container" 0 $?
+has "setup: ends with the next step" "export AWS_PROFILE=nebius" "$out"
+eq "setup: packages in the main folder, nothing removed, no old path" 1 "$(calls "^uv sync --inexact --extra notebooks in $T/ws VIRTUAL_ENV=\$")"
+eq "setup: the login was made" 1 "$(calls 'profile create')"
+run "$SETUP" notebooks gpu >/dev/null 2>&1; eq "setup: a second time" 0 $?
+eq "setup: no second login" 1 "$(calls 'profile create')"
+eq "setup: more extras" 1 "$(calls '--extra notebooks --extra gpu')"
+run "$SETUP" '--all' >/dev/null 2>&1; nz "setup: a wrong word is refused" $?
+STUB_S3_FAIL=1 run "$SETUP" >/dev/null 2>&1; nz "setup: a failed check is a failure" $?
 
 # --- 7. runtime report and generator -------------------------------------------
 bash "$REPO/.devcontainer/scripts/check-runtime.sh" --json | python3 -m json.tool >/dev/null; eq "runtime: --json is valid JSON" 0 $?

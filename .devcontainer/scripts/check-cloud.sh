@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Verify Nebius CLI access and Object Storage. Runs ALL checks, then exits 1 if any failed.
+# Verify Nebius CLI access, Object Storage and the .env of the notebooks.
+# Runs ALL checks, then exits 1 if any failed. WARN never fails: not every notebook needs these values.
 # Usage: check-cloud.sh [--deep]   (--deep: write/read/delete one tiny test object)
 set -uo pipefail
 
@@ -30,8 +31,12 @@ if ! command -v nebius >/dev/null 2>&1 || ! command -v aws >/dev/null 2>&1; then
 fi
 record PASS tools "nebius, aws on PATH"
 
-if out="$(tmo nebius iam service-account list 2>&1)"; then
+# After an expired login this call waits for a browser. So it gets no input and stops after the timeout.
+out="$(tmo nebius iam service-account list --no-browser 2>&1 </dev/null)"; rc=$?
+if ((rc == 0)); then
     record PASS nebius "CLI call succeeded (profile ${NEBIUS_PROFILE})"
+elif ((rc == 124)); then
+    record FAIL nebius "no answer, the login has probably ended: nebius iam whoami --no-browser"
 else
     record FAIL nebius "$(first_line "$out")"
 fi
@@ -55,6 +60,26 @@ else
         fi
     else
         record FAIL s3 "$(first_line "$out")"
+    fi
+fi
+
+# The notebooks of modules 2 to 4 read this one file, and its values win over the environment.
+NOTEBOOK_ENV="02-multi-agent-media-workflows/code/.env"
+if [[ -d "${REPO_DIR}/${NOTEBOOK_ENV%/*}" ]]; then
+    from_notebooks() (unset "$1"; load_dotenv "${REPO_DIR}/${NOTEBOOK_ENV}"; printf '%s' "${!1:-}")
+    bucket="$(from_notebooks BUCKET)"
+    if [[ ! -f "${REPO_DIR}/${NOTEBOOK_ENV}" ]]; then
+        record WARN notebooks "no ${NOTEBOOK_ENV}: copy .env.example beside it and fill it in"
+    elif [[ -n "$bucket" && "$bucket" == "${BUCKET:-}" ]]; then
+        record PASS notebooks "the same BUCKET is in ${NOTEBOOK_ENV}"
+    else
+        record WARN notebooks "BUCKET in ${NOTEBOOK_ENV} is '${bucket}', but checked was '${BUCKET:-}'"
+    fi
+    # Only if there is one. The key itself is never printed and never sent anywhere.
+    if [[ -n "$(from_notebooks NEBIUS_API_KEY)" ]]; then
+        record PASS api-key "NEBIUS_API_KEY is there (not tested)"
+    else
+        record WARN api-key "no NEBIUS_API_KEY in ${NOTEBOOK_ENV}: agent and judge need it"
     fi
 fi
 

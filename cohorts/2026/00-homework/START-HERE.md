@@ -1,4 +1,4 @@
-# Start here: what the three homeworks found
+# Start here: what the homeworks and module 4 found
 
 > **For a new chat or a new reader.** After this page you do not have to search: it says what is done, what was decided and why, which numbers
 > are measured, and what the next projects can take. Written by an AI, checked on 1 January 2027. Every number has a link to its
@@ -154,7 +154,8 @@ The design and its reasons are in [PROJECT.md](hw3-learn-media/studio/PROJECT.md
 | A clock that a person starts is wrong | Code takes all times. Our old startup time was seven times too low |
 | The price list on the web has no L40S and may refuse programs | [`factory.spot_price`](hw3/factory.py) has the way around it |
 | Nebius takes at most 64 KiB in one file with an order | Put long lists into the bucket |
-| `nebius ai job get-by-name` is [supported only until 1 February 2027](https://docs.nebius.com/cli/release-notes) | Use `nebius ai job list --filter 'metadata.name = "<name>"'`. The course's [`batch_jobs.py`](../../../03-batch-media-generation-at-scale/code/batch_jobs.py) still has the old command, so paid runs of hw3 can fail after that day. Not repaired yet |
+| `nebius ai job get-by-name` is [supported only until 1 February 2027](https://docs.nebius.com/cli/release-notes) | Use `nebius ai job list --filter 'metadata.name = "<name>"'`. The course's [`batch_jobs.py`](../../../03-batch-media-generation-at-scale/code/batch_jobs.py) still has the old command, but only for one rare case: a run stopped after the order and before its ID was saved. After that day such a run stops with an error, and nothing is ordered twice. Then look for the Job in the console. Normal runs do not use it. It is the course's file, so we did not change it |
+| The notebooks read `02-multi-agent-media-workflows/code/.env`, not the `.env` of the main folder | Write `BUCKET` into both. [`mediactl doctor`](../../../.devcontainer/README.md#quick-start) compares them |
 | The same notebook changes in two places | Pull before a run. [`rerun.sh`](rerun.sh) does it |
 | Same prompt, other GPU or version | We saw identical files only on the same kind of machine |
 

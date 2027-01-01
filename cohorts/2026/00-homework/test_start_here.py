@@ -15,6 +15,7 @@ PAGE = (HERE / "START-HERE.md").read_text("utf-8")
 FIRST = "hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e"
 VOICES = "hw3-learn-media/runs/hw3-voice-course-2-079365462d17"
 NOTES = [
+    (HERE / "../../../.devcontainer/README.md").resolve(),
     HERE / "START-HERE.md",
     HERE / "README.md",
     HERE / "CHECKLIST.md",
@@ -103,7 +104,7 @@ def anchors(path: Path) -> set[str]:
     return made | set(re.findall(r'<a id="([^"]+)"', text))
 
 
-@pytest.mark.parametrize("path", NOTES, ids=lambda path: str(path.relative_to(HERE)))
+@pytest.mark.parametrize("path", NOTES, ids=lambda path: "/".join(path.parts[-2:]))
 def test_every_link_to_a_file_works(path):
     text = re.sub(r"```.*?```", "", path.read_text("utf-8"), flags=re.S)
     for link in re.findall(r"\]\(([^)\s]+)\)", text):
@@ -116,7 +117,7 @@ def test_every_link_to_a_file_works(path):
             assert jump in anchors(target), link
 
 
-@pytest.mark.parametrize("path", NOTES, ids=lambda path: str(path.relative_to(HERE)))
+@pytest.mark.parametrize("path", NOTES, ids=lambda path: "/".join(path.parts[-2:]))
 def test_the_contents_name_every_section(path):
     """The list of contents forgets no section. Only the TL;DR may stand before it without a link."""
     text = re.sub(r"```.*?```", "", path.read_text("utf-8"), flags=re.S)

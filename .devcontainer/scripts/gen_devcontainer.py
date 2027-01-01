@@ -191,7 +191,7 @@ def render_compose(policy: dict, variant: str) -> str:
         "    command:",
         "      - bash",
         "      - -c",
-        f"      - bash .devcontainer/mediactl init && exec jupyter lab --ip=0.0.0.0 --port={port} --no-browser",
+        f"      - bash .devcontainer/mediactl init && exec python -m jupyterlab --ip=0.0.0.0 --port={port} --no-browser",
         "volumes:",
         "  nebius-config: {}",
         "  aws-config: {}",

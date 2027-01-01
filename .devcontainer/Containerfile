@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1.7
 # Notebook/agent environment. CPU by default; GPU extras come from the UV_EXTRAS build arg.
 # NOT the GPU Job worker image (01-.../code/docker/Dockerfile), which runs on Nebius and needs neither CLI.
-ARG UV_VERSION=latest
+# One minor version, so a rebuild stays the same. Newer: change it here or pass --build-arg UV_VERSION=...
+ARG UV_VERSION=0.14
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv-image
 FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 

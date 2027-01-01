@@ -3,7 +3,7 @@
 > Notes on [Homework 2](../../homework/02-multi-agent-media-workflows/homework.md)
 > and [Module 2](../../../../02-multi-agent-media-workflows/README.md).
 > Every number comes from a saved notebook output or a linked page. Where something is an estimate
-> or an opinion, the text says so. Written with the help of an AI, checked on 2026-12-31.
+> or an opinion, the text says so. Written with the help of an AI, checked on 2027-01-01.
 
 > **New here, or a new chat?** [START-HERE.md](../START-HERE.md) has the results, the decisions with their reasons, and what the next projects can take.
 

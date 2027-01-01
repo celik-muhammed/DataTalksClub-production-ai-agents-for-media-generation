@@ -30,7 +30,7 @@ flowchart LR
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
 | Project 07.1: 200 spoken explanations | ✅ 197 good, 3 need a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/README.md) |
 | Project 07.2: 197 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
-| Notebook 08: one film with its own rules | 🟡 built and tested, its first run with the new settings is not saved yet | [08](hw3-learn-media/08-films-project.ipynb) |
+| Notebook 08: one film with its own rules | ✅ done, 26.2 seconds, $0 | [08](hw3-learn-media/08-films-project.ipynb), [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4) |
 | Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2-learn-media/result-svm.json) |
 
 **Folders:** `hw1`, `hw2` and `hw3` hold only what the course asks for. `hw2-learn-media` and `hw3-learn-media` hold our own tests, and no homework needs them.

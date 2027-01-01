@@ -81,7 +81,7 @@ and 197 videos → [Where everything is](#where-everything-is).
 | What | Notes | Notebooks | State |
 |---|---|---|---|
 | Our own project | [notes](hw3-learn-media/README.md#our-own-project-notebook-07) | [07 pictures](hw3-learn-media/07-factory-project.ipynb), [07.1 audio](hw3-learn-media/07.1-audio-generation.ipynb), [07.2 video](hw3-learn-media/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3-learn-media/studio/PROJECT.md)) | ✅ all 200 recordings, 197 good, $0.73 |
-| One film | [notes](hw3-learn-media/README.md#the-films-notebook-08) | [08 film](hw3-learn-media/08-films-project.ipynb): one film with its own rules, an AI scene is an option | 🟡 its first run with the new settings is not saved yet |
+| One film | [notes](hw3-learn-media/README.md#the-films-notebook-08) | [08 film](hw3-learn-media/08-films-project.ipynb): one film with its own rules, an AI scene is an option | ✅ done, [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4), $0 |
 | Extra sample of homework 3 | [notes](hw3-learn-media/README.md#what-the-sample-showed-notebook-06) | [06 factory, our own cards](hw3-learn-media/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
 | A test with `learn-media`, a private repository | [notes](hw2-learn-media/README.md) | [03 pictures](hw2-learn-media/03-gpu-tools-project.ipynb), [04 decision](hw2-learn-media/04-judge-loop-project.ipynb) | ✅ done |
 
@@ -109,7 +109,7 @@ runs the notebook, and saves the result on GitHub. If the notebook stops with an
 
 ### Check the logic without an account
 
-For you, for another chat and for every reader: one line runs all tests in about one minute. It needs no GPU, no login and no private repository,
+For you, for another chat and for every reader: one line runs all tests in one to five minutes. It needs no GPU, no login and no private repository,
 and it changes nothing:
 
 ```bash

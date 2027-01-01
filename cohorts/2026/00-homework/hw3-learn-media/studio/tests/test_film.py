@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import doctest
-import shutil
 import wave
 from itertools import pairwise
 from pathlib import Path
@@ -133,7 +132,7 @@ def test_the_last_picture_is_the_untouched_poster(shape):
     assert np.array_equal(last[top : top + high, left : left + wide], np.asarray(wanted))
 
 
-@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+@pytest.mark.usefixtures("ffmpeg")
 @pytest.mark.parametrize("name", ["ridge", "ridge-2"])
 def test_a_film_has_picture_voice_and_subtitles(tmp_path: Path, name):
     from PIL import Image

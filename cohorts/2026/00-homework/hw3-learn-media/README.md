@@ -35,7 +35,7 @@
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**, step 1: 200 true pictures | free | ✅ all 200 |
 | [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
 | [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ [197 videos](runs/hw3-videos-tall/films.csv), 60 minutes on our computer, $0 |
-| [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | 🟡 the new settings wait for their first saved run. AI scene: an experiment that is over |
+| [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | ✅ [one film](runs/hw3-film-9d2f19987979/example.mp4), 26.2 seconds, $0. AI scene: an experiment that is over |
 | [`studio/`](studio/PROJECT.md) | the code of 07, 07.1, 07.2 and 08: pictures, texts, voice, checks, data set, videos | | tests in [`studio/tests`](studio/tests) |
 | [`runs/`](runs) | the proof of each run | | |
 
@@ -243,7 +243,7 @@ These messages belong to our own notebooks:
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
 - [x] Its free check and the small real run.
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
-- [ ] `08-films-project.ipynb` with the new settings: built and tested, but its outputs are not saved yet. Run `rerun.sh hw3-learn-media/08`, it is free.
+- [x] `08-films-project.ipynb` with the recommended settings: [one film of 26.2 seconds](runs/hw3-film-9d2f19987979/example.mp4), $0.
 - [x] Notebook 07 in three steps: pictures, audio, video.
 - [x] 07.2 with the real bucket: 197 videos, one for every good recording.
 - [x] Two sentences that were not exact are repaired in the pictures and texts, and the check knows `½` and words that sound the same.

@@ -215,13 +215,12 @@ def test_no_film_without_a_recording(cloud):
     assert not cloud.jobs
 
 
-@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
-def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch):
+def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch, ffmpeg):
     from PIL import Image
 
     clip = tmp_path / "clip.mp4"
     subprocess.run(
-        ["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=red:size=832x480:rate=24:duration=1",
+        [ffmpeg, "-loglevel", "error", "-f", "lavfi", "-i", "color=red:size=832x480:rate=24:duration=1",
          "-pix_fmt", "yuv420p", str(clip)], check=True,
     )  # fmt: skip
     cloud.clip = clip.read_bytes()
@@ -251,7 +250,7 @@ def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch)
         (folder / "example.mp4", b"mp3"),
     ):
         told = subprocess.run(
-            ["ffmpeg", "-hide_banner", "-i", str(path)], capture_output=True
+            [ffmpeg, "-hide_banner", "-i", str(path)], capture_output=True
         ).stderr
         assert b"Audio: " + sound in told  # VS Code plays no AAC
     first = next(film.scene(tmp_path / "out" / "films" / "ridge.mp4", film.SHAPES["tall"]))

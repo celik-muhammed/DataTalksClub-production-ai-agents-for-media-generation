@@ -20,10 +20,19 @@ sys.path[:0] = [str(HERE), str(HERE.with_name("hw3")), str(COURSE)]
 
 import batch_jobs  # noqa: E402
 import spot_resume  # noqa: E402
-from studio import clip_worker, worker  # noqa: E402
+from studio import clip_worker, film, worker  # noqa: E402
 from studio.records import Record  # noqa: E402
 
 START_S, TEXT_S = 390, 2
+
+
+@pytest.fixture
+def ffmpeg():
+    """Return the same ``ffmpeg`` that the films use: of the system, or of the package imageio-ffmpeg."""
+    try:
+        return film._program()
+    except RuntimeError as error:
+        pytest.skip(str(error))
 
 
 def speak(row):

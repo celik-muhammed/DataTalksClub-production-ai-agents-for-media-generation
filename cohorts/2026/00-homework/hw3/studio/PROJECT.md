@@ -3,7 +3,7 @@
 > A small factory: code draws 200 true pictures about machine learning, an AI voice explains each one, and a second model
 > listens if every number is right. Then code makes videos from both. Our own project next to [homework 3](../README.md).
 
-**Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73. 197 of them are good, 3 need the ear of
+**Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73. 197 of them are good and have a video, 3 need the ear of
 a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet. Every place that waits for a
 run says so.
 
@@ -77,6 +77,7 @@ alias studio='uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "veg
 | **5 recordings**, to try it | `studio run --policy small --name first-look --real` | $0.28 |
 | **200 recordings**, with a planned interruption | `studio run --policy course --name hw3-voice-course --real` | $0.75, or $1.02 with repairs |
 | **1,600 recordings**, the experiment | `studio run --policy research --name hw3-voice-research --real` | $2.75 |
+| videos from the good recordings | [notebook 07.2](../07.2-video-generation.ipynb) | free, 60 minutes for 197 |
 | the answer of a data set | `studio answer ../../../../out/studio/<run>` | free |
 
 The estimates use $2.50 for one GPU hour, our price of 1 January 2027. Each policy has its own limit for cost and time, and the

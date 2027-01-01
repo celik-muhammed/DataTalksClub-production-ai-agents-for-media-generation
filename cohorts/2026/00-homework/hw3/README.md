@@ -5,6 +5,8 @@
 > Every number comes from a saved notebook output or a linked page. Where something is an estimate
 > or an opinion, the text says so. Written with the help of an AI, checked on 2027-01-01.
 
+> **New here, or a new chat?** [START-HERE.md](../START-HERE.md) has the results, the decisions with their reasons, and what the next projects can take.
+
 ## Contents
 
 - [TL;DR](#tldr)
@@ -32,7 +34,9 @@
   worked at the same time, and nothing was drawn twice. 11 of 20 judged pictures passed.
 - **Verified:** a [second run](#verified-by-a-second-run) gave the same 200 pictures, byte for byte.
 - **Before that,** our own study cards were stopped by our quality limit after 10 pictures.
-- **Main lesson so far:** the start is the price. One picture took about 400 s, 25 pictures in two Jobs about 7 minutes.
+- **Main lesson:** the start is the price. One picture took about 400 s, 25 pictures in two Jobs about 7 minutes.
+- **Our own project** ([07, 07.1, 07.2](#our-own-project-notebook-07)) is done too: 200 pictures from real data, 197 good recordings, 197 videos.
+  The run with all 200 cost $0.73, the small one before it $0.18, and pictures and videos $0.
 - **The judge changed:** Nebius removed the course's judge on 21 December, see [below](#what-was-repaired).
 
 ## My answers

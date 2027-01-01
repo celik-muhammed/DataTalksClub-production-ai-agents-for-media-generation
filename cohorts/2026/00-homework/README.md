@@ -6,6 +6,8 @@
 > [HW2](../homework/02-multi-agent-media-workflows/homework.md) ·
 > [HW3](../homework/03-batch-media-generation-at-scale/homework.md)
 
+> **New here, or a new chat?** [START-HERE.md](START-HERE.md) has the results, the decisions with their reasons, and what the next projects can take.
+
 ## TL;DR
 
 1. **Set up once** (~20 min): container → CLIs → `.env` → Nebius login → bucket → storage key → `mediactl doctor` all PASS → [Part 0](#part-0--one-time-setup).
@@ -14,7 +16,8 @@
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
 5. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
 
-**State on 1 January 2027:** all three homeworks are done, HW3 with a full run of 200 pictures → [Where everything is](#where-everything-is).
+**State on 1 January 2027:** all three homeworks are done and run a second time to verify. Our own project has 200 pictures, 197 good recordings
+and 197 videos → [Where everything is](#where-everything-is).
 
 > [!WARNING]
 > **Deadlines** (from [`cohort.yaml`](../cohort.yaml), all UTC):
@@ -25,6 +28,7 @@
 
 | | Section | What's inside |
 |---|---|---|
+| 🧭 | [START-HERE.md](START-HERE.md) | one page for a new chat: results, decisions, numbers, traps |
 | 🗂️ | [Where everything is](#where-everything-is) | notes and notebooks of each homework |
 | ⚡ | [Quick rerun](#quick-rerun) | one line to copy for each notebook |
 | 📋 | [Status tracker](#status-tracker) | all 17 answers in one table |
@@ -705,6 +709,7 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 
 ## What comes next
 
+- **The three projects:** what each one can take from here is in [START-HERE.md](START-HERE.md#6-what-each-project-can-take).
 - **Module 4** (21–27 Dec): [evaluation, observability, production](../../../04-evaluation-observability-production/README.md). Its files
   still name the removed judge `google/gemma-3-27b-it`, so they need the replacement first.
 - **Capstone**: [projects/README.md](../../../projects/README.md) · [ideas](../../../projects/ideas.md) ·

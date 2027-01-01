@@ -5,6 +5,8 @@
 > Every number comes from a file in this repository or a linked page. Where something is an estimate
 > or an opinion, the text says so. Written with the help of an AI, checked on 2026-12-31.
 
+> **New here, or a new chat?** [START-HERE.md](../START-HERE.md) has the results, the decisions with their reasons, and what the next projects can take.
+
 ## Contents
 
 - [TL;DR](#tldr)
@@ -234,7 +236,8 @@ start is paid once per run.**
 ## Still open
 
 - [x] Measure one real start: 188.55 s.
-- [ ] Check that the **old** Endpoint of 22 December is deleted. The new one is: the notebook looked after it deleted it.
+- [x] The **old** Endpoint of December was still running on 1 January 2027. The owner stopped it and keeps it, so do not delete it. The Endpoints of
+      our notebook are deleted by the notebook.
 - [ ] Optional: compare with a paid API. The [module page](../../../../01-consistent-media-generation-on-serverless-gpus/README.md#homework-1-gpu-media-worker)
       asks for this, but the form does not. Sources and formula: lesson 05, `N = ceil(F / (p - c))`, where `p` is the API price per picture.
 - [ ] `metrics.json` has no exact model version and no driver version, so another machine may give other pictures.

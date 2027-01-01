@@ -3,9 +3,15 @@
 > A small factory: code draws 200 true pictures about machine learning, an AI voice explains each one, and a second model
 > listens if every number is right. Then code makes videos from both. Our own project next to [homework 3](../../hw3/README.md).
 
+> **Read the [README](../README.md) first.** It explains images, audio and video in short. This page goes deeper: tests, results, research question, data.
+
+## TL;DR
+
 **Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73, and four of them again with better texts for $0.18. 199 are good
 and have a video, 1 needs the ear of a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet. Every place that waits for a
 run says so.
+
+## Contents
 
 | | |
 |---|---|
@@ -139,7 +145,7 @@ Jobs is one more trace, so the costs add up.
 Each claim has a test or a file. Run all tests, they are free and need no account:
 
 ```bash
-uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m pytest -q studio test_factory.py
+uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m pytest -q studio ../hw3/test_factory.py
 ```
 
 | Claim | Proof |
@@ -163,10 +169,11 @@ uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "veg
 **What the tests do not prove:** the cloud and both models are imitated in them. Only a real run shows how well Kokoro speaks and how
 well Whisper listens.
 
-### Two sentences that are not exact
+<a id="two-sentences-that-are-not-exact"></a>
+### Two sentences that were not exact
 
 Found on 1 January 2027, when the numbers were calculated a second time. Both numbers are right for what the code does, but the sentence left
-something out. Picture and text are repaired. **The new recordings need one small paid Job, and it has not run yet.**
+something out. Picture, text, recording and video are repaired.
 
 | Poster | Before | Now | What was missing |
 |---|---|---|---|
@@ -313,7 +320,7 @@ The [Standard criteria](../../../review_criteria/mediagen-capstone.yaml) and the
 | Video | made by code from picture and voice, [section 12](#films). An AI scene was tried and is only an option |
 | Audio | yes, 200 recordings, [section 7](#7-what-it-can-prove) |
 | Cost for each recording | yes: `targets`, and each step in `events.jsonl` |
-| Reliability | yes, section 7. The real proof comes with the run. |
+| Reliability | yes, section 7. In the real run a Job was cancelled after 20 recordings, and nothing was made twice. |
 | Observability | yes, section 6 |
 | Reproducibility | yes: inputs, rules, and the exact versions of both models are saved. The Python packages have ranges, not fixed versions. |
 | Sharing | your post |

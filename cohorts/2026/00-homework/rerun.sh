@@ -127,7 +127,7 @@ main() {
     local packages=()
     if [ "$more" = LEARN_MEDIA ]; then
         if [ ! -d out/learn-media ]; then
-            echo "out/learn-media is missing. How to get it: hw2-learn-media/README.md, \"Run it\"" >&2
+            echo "out/learn-media is missing. How to get it: hw2-learn-media/README.md, \"Install learn-media\"" >&2
             return 2
         fi
         packages=(--with-editable "out/learn-media[data-science,nebius]")

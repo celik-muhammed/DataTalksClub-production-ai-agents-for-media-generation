@@ -14,6 +14,7 @@ The homework is the exercise. Here the same steps make real pictures about machi
 
 - [The files](#the-files)
 - [The process](#the-process)
+- [Install learn-media](#install-learn-media)
 - [Run it](#run-it)
 - [Troubleshooting](#troubleshooting)
 - [Why the judge is built like this](#why-the-judge-is-built-like-this)
@@ -55,13 +56,42 @@ flowchart LR
 A second engine would repeat all of that. This way we also compare "words alone" with "words and exact plot", which is the
 question of the research project, and the pilot of learn-media can take these pictures over.
 
-## Run it
+## Install learn-media
 
-learn-media is a private repository, so clone it once, on your computer, in the main folder of this repository. `out/` is ignored by git:
+Only this folder needs it. `hw1`, `hw2`, `hw3` and [`hw3-learn-media`](../hw3-learn-media/README.md#install) work without it.
+
+`learn-media` is a **private** repository, so GitHub must know you. Clone it once, in the terminal where your GitHub login works (usually your own
+computer and not the container, because the container sees the same folder):
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 git clone --branch claude/nebius-pilot https://github.com/celik-muhammed/learn-media out/learn-media
 ```
+
+There is nothing more to install: each command below gives the folder to `uv` with `--with-editable`, and `uv` adds the packages. Git ignores `out/`, so the
+private code never gets into this public repository.
+
+Is it right? This runs the 63 tests of this folder, without an account and without cost:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+uv run --extra notebooks --with pytest --with-editable "out/learn-media[data-science,nebius]" \
+  python -m pytest -q -p no:cacheprovider cohorts/2026/00-homework/hw2-learn-media
+```
+
+| What you see | Why | What to do |
+|---|---|---|
+| `Repository not found` or a question for a password | GitHub does not know you here. It [takes no password](https://docs.github.com/en/get-started/git-basics/about-remote-repositories#cloning-with-https-urls) for this. | Log in with [`gh auth login`](https://cli.github.com/manual/gh_auth_login) and then `gh auth setup-git`, or clone with VS Code. |
+| `Remote branch claude/nebius-pilot not found` | The work was merged, and the branch is gone. | Leave out `--branch claude/nebius-pilot`. |
+| `destination path 'out/learn-media' already exists` | You have it already. | Get the newest files: `git -C out/learn-media pull` |
+| `learn-media is not in: ...` | The folder is somewhere else. | Put `LEARN_MEDIA=<your folder>` before the command, and name the same folder after `--with-editable`. |
+
+The language models also need `NEBIUS_API_KEY` in `02-multi-agent-media-workflows/code/.env`, as in homework 2. A real run needs the
+[login and the bucket](../README.md#part-0--one-time-setup) too.
+
+## Run it
+
+First [install learn-media](#install-learn-media).
 
 Then the [helper](../README.md#quick-rerun) has one line for each step: the dry run, the real run, and the judge.
 

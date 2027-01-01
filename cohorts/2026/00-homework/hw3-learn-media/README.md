@@ -361,6 +361,45 @@ flowchart TD
     A -- "one film with a fixed length" --> G["08, free"]
 ```
 
+### Install
+
+> [!IMPORTANT]
+> **These notebooks do not need `learn-media`,** although the folder has its name. No program here loads it, and everything needed is in this public
+> repository. The private repository is only for [`hw2-learn-media`](../hw2-learn-media/README.md#install-learn-media).
+
+Once on each computer. Git must be there, and [uv](https://docs.astral.sh/uv/getting-started/installation/), which brings Python and all packages by itself:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh && source "$HOME/.local/bin/env"
+git clone --branch homework https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation.git
+cd DataTalksClub-production-ai-agents-for-media-generation
+```
+
+Is it right? This runs all tests in about a minute, without an account and without cost:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh check
+```
+
+What each notebook needs more:
+
+| Notebook | Nebius login and bucket | Key for a judge | ffmpeg |
+|---|---|---|---|
+| 07, pictures | no | no | no |
+| 07.1, audio | yes, also for the free check | no | no |
+| 07.2, videos | yes, it reads the recordings from the bucket | no | comes with the command |
+| 08, one film | yes | only with an AI scene | comes with the command |
+| 06, the extra sample | yes | yes | no |
+
+- **Login, bucket and storage key:** steps [0.4 to 0.7 of the main page](../README.md#part-0--one-time-setup), once.
+- **The notebooks read `BUCKET` from one file only:** `02-multi-agent-media-workflows/code/.env`. Write the name without `s3://`. `NEBIUS_API_KEY` for a judge stands in the same file.
+  Git ignores this file, so your key stays on your computer. Is it missing? Make it from the example, then open it and fill it in:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+cp -n 02-multi-agent-media-workflows/code/.env.example 02-multi-agent-media-workflows/code/.env
+```
+
 ### The short way
 
 One line for each step, with the [helper](../README.md#quick-rerun):
@@ -562,6 +601,7 @@ These messages belong to our own notebooks:
 | `The program ffmpeg is missing` in notebook 07.2 or 08 | The package for videos is not in the command. | Use the whole command from [above](#7-how-to-run-it), with `imageio-ffmpeg`. |
 | a video has no sound in VS Code | VS Code [plays no AAC sound](https://code.visualstudio.com/api/extension-guides/webview), and this is the usual sound of MP4 files. The video is fine. | Open it in your browser or your video player. The examples in `runs/` have MP3 sound, so they also play in VS Code. |
 | `No film for ...: 9 sentences, but only 7 pauses` | The voice made no clear stop between two sentences, so the subtitles cannot follow. | Nothing. The other videos are made. |
+| `Set BUCKET in 02-multi-agent-media-workflows/code/.env, only the name` | This file is missing, or the name of the bucket is not in it. | See [Install](#install). |
 | `Nebius took the machine away` | A Spot machine is cheap, because Nebius may take it back at any time. | Nothing. One new Job is ordered by itself, within the limits. If it happens again, run the command later with a new `HW3_RUN`. |
 | `stopped, because a program failed` | The program in the Job ended by a mistake. No second Job is ordered, because it would fail too. | Read the end of its log in section 3 of the notebook, and send it to us. After the repair use a new `HW3_RUN`. |
 

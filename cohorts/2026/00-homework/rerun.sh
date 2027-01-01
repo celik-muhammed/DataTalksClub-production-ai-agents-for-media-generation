@@ -4,6 +4,7 @@
 #   bash cohorts/2026/00-homework/rerun.sh                 show the list
 #   bash cohorts/2026/00-homework/rerun.sh hw3/07.2        run it. Nothing is paid without the word "real"
 #   bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real   run it for real, this may cost money
+#   bash cohorts/2026/00-homework/rerun.sh check           run all tests: no GPU, no login, nothing is changed
 #   NO_PUSH=1 bash cohorts/2026/00-homework/rerun.sh ...   run it, but save nothing on GitHub
 #
 # Settings of a notebook go before the command, for example HW3_VIDEOS=all.
@@ -36,7 +37,7 @@ hw3/08       check  HW3_REAL  hw3/08-films-project.ipynb            $PLOTS|image
 "
 
 show() {
-    sed -n '4,9s/^# \{0,1\}//p' "$1"
+    sed -n '4,10s/^# \{0,1\}//p' "$1"
     echo
     printf '%-10s %-28s %s\n' "Name" "Cost" "Notebook"
     local name cost _ file _more
@@ -71,11 +72,22 @@ save() {
     fi
 }
 
+check() {
+    local part packages=(--with pytest --with pytest-xdist)
+    while read -r part; do packages+=(--with "$part"); done < <(tr '|' '\n' <<<"$PLOTS|imageio-ffmpeg>=0.5,<1")
+    uv run --extra notebooks "${packages[@]}" python -m pytest "$1" -q -n auto -p no:cacheprovider
+}
+
 main() {
     local wanted=${1:-} real=${2:-} self folder line name cost variable file more part
     self=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/rerun.sh
     if [ -z "$wanted" ]; then
         show "$self"
+        return
+    fi
+    if [ "$*" = check ]; then
+        cd "$(dirname "$self")/../../.."
+        check cohorts/2026/00-homework
         return
     fi
     if [ $# -gt 2 ] || { [ -n "$real" ] && [ "$real" != real ]; }; then
@@ -111,7 +123,7 @@ main() {
     local packages=()
     if [ "$more" = LEARN_MEDIA ]; then
         if [ ! -d out/learn-media ]; then
-            echo "out/learn-media is missing. How to get it: hw2/README.md, \"Our own project\"" >&2
+            echo "out/learn-media is missing. How to get it: hw2/README.md, \"Optional: a test with learn-media\"" >&2
             return 2
         fi
         packages=(--with-editable "out/learn-media[data-science,nebius]")

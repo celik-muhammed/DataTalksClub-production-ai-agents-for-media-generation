@@ -30,8 +30,8 @@ and 197 videos → [Where everything is](#where-everything-is).
 |---|---|---|
 | 🧭 | [START-HERE.md](START-HERE.md) | one page for a new chat: results, decisions, numbers, traps |
 | 🗂️ | [Where everything is](#where-everything-is) | notes and notebooks of each homework |
-| ⚡ | [Quick rerun](#quick-rerun) | one line to copy for each notebook |
-| 📋 | [Status tracker](#status-tracker) | all 17 answers in one table |
+| ⚡ | [Quick rerun](#quick-rerun) | one line to copy for each notebook, and [one to check the logic](#check-the-logic-without-an-account) |
+| 📋 | [ANSWERS.md](ANSWERS.md), [Status tracker](#status-tracker) | all 17 answers, with their proof |
 | 📖 | [Glossary for beginners](#glossary-for-beginners) | Endpoint, Job, Spot, F/N + c |
 | 🛠️ | [Part 0 — One-time setup](#part-0--one-time-setup) | container, CLIs, login, bucket, keys |
 | 1️⃣ | [Part 1 — Homework 1](#part-1--homework-1-gpu-media-worker) | 10 assets, cost at N = 1000 |
@@ -59,12 +59,19 @@ and 197 videos → [Where everything is](#where-everything-is).
 |---|---|---|---|
 | 1 | [hw1/README.md](hw1/README.md) | [our run](hw1/hw1-gpu-media-worker.ipynb) | ✅ done |
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
-| 2, our project | [same notes](hw2/README.md#our-own-project) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
 | 3, lessons | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
 | **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
-| 3, extra sample | [same notes](hw3/README.md#our-own-project) | [06 factory, our own cards](hw3/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
-| 3, our project | [same notes](hw3/README.md#our-own-project-notebook-07) | [07 pictures](hw3/07-factory-project.ipynb), [07.1 audio](hw3/07.1-audio-generation.ipynb), [07.2 video](hw3/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3/studio/PROJECT.md)) | ✅ all 200 recordings, 197 good, $0.73 |
-| 3, our project | [same notes](hw3/README.md#the-films-notebook-08) | [08 film](hw3/08-films-project.ipynb): one film with its own rules, an AI scene is an option | ✅ done |
+
+**All answers on one page:** [ANSWERS.md](ANSWERS.md).
+
+**Optional.** No homework needs this part:
+
+| What | Notes | Notebooks | State |
+|---|---|---|---|
+| Our own project | [same notes](hw3/README.md#our-own-project-notebook-07) | [07 pictures](hw3/07-factory-project.ipynb), [07.1 audio](hw3/07.1-audio-generation.ipynb), [07.2 video](hw3/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3/studio/PROJECT.md)) | ✅ all 200 recordings, 197 good, $0.73 |
+| One film | [same notes](hw3/README.md#the-films-notebook-08) | [08 film](hw3/08-films-project.ipynb): one film with its own rules, an AI scene is an option | 🟡 its first run with the new settings is not saved yet |
+| Extra sample of homework 3 | [same notes](hw3/README.md#what-the-sample-showed-notebook-06) | [06 factory, our own cards](hw3/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
+| A test with `learn-media`, a private repository | [same notes](hw2/README.md#optional-a-test-with-learn-media) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 
@@ -87,6 +94,21 @@ runs the notebook, and saves the result on GitHub. If the notebook stops with an
 > [!TIP]
 > **Nothing orders a GPU without the word `real`.** New container or login gone? First the
 > [start block](../../../.devcontainer/README.md#quick-start).
+
+### Check the logic without an account
+
+For you, for another chat and for every reader: one line runs all tests in about one minute. It needs no GPU, no login and no private repository,
+and it changes nothing:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh check
+```
+
+It calculates [all answers](ANSWERS.md) again from the raw times, files and verdicts of the real runs. It calculates numbers of our posters a second
+time with separate code. It also plays interruptions, limits, busy judges and lost machines with an imitated cloud. What it cannot show: if a real GPU or
+a real judge works today.
+
+### One line for each notebook
 
 **Our own project: pictures, audio, video**
 
@@ -117,21 +139,27 @@ bash cohorts/2026/00-homework/rerun.sh hw3/08
 | `bash cohorts/2026/00-homework/rerun.sh hw1 real` | homework 1, ten pictures | about $0.07, 5 minutes |
 | `bash cohorts/2026/00-homework/rerun.sh hw2/03 real` | homework 2, GPU tools | about $0.35 |
 | `bash cohorts/2026/00-homework/rerun.sh hw2/04` | homework 2, judge | no GPU, a few calls to a language model |
-| `bash cohorts/2026/00-homework/rerun.sh hw2/03p` | homework 2, our pictures ([needs one more folder](hw2/README.md#our-own-project)) | dry run. With `real` about $0.18 |
-| `bash cohorts/2026/00-homework/rerun.sh hw2/04p` | homework 2, our decision (the same folder) | no GPU, about 30 calls to language models |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/01 real` | lesson: one Job, then two | paid |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/02 real` | lesson: cancel and go on | paid |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/03` | lesson: orders per Job | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/04` | lesson: limits | $0 |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/05` | **homework 3**, free check | no GPU, a few calls to the judge |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/05` | **homework 3**, free check. It also shows the finished run again | no GPU, a few calls to the judge |
 | `HW3_RUN=hw3-course-3 bash cohorts/2026/00-homework/rerun.sh hw3/05 real` | **homework 3**, a new full run | about $1.55, 20 minutes |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/06` | extra sample, free check | no GPU, a few calls to the judge |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/06` | extra sample, free check. It also shows the finished run again | no GPU, a few calls to the judge |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/07` | our 200 pictures | $0, about 1 minute |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1` | our audio, free check | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1` | our audio, free check. It also shows the finished run again | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real` | our audio. The run with 200 is over, so it only shows it | $0 now, about $1 in an empty bucket |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | one video | $0 |
 | `HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0. It took 60 minutes for 197 videos, 58 minutes of film. Finished videos are not made again |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/08` | one film with its own rules | $0 |
+
+**Optional: with the private repository `learn-media`.** No homework needs it. The project `learn-media` is built and reviewed in
+[its own repository](https://github.com/celik-muhammed/learn-media). These two notebooks only show how homework 2 and its engine work together:
+
+| Copy this line | Notebook | Cost |
+|---|---|---|
+| `bash cohorts/2026/00-homework/rerun.sh hw2/03p` | homework 2, our pictures ([needs one more folder](hw2/README.md#optional-a-test-with-learn-media)) | dry run. With `real` about $0.18 |
+| `bash cohorts/2026/00-homework/rerun.sh hw2/04p` | homework 2, our decision (the same folder) | no GPU, about 30 calls to language models |
 
 - **Show this list in the terminal:** `bash cohorts/2026/00-homework/rerun.sh`
 - **Only run, save nothing on GitHub:** put `NO_PUSH=1` before the line.
@@ -145,7 +173,7 @@ bash cohorts/2026/00-homework/rerun.sh hw3/08
 
 ## Status tracker
 
-Fill this in as you go. Write down **your own measured values**: the homeworks say
+The questions in full, how each number was measured, and the text for the form: [ANSWERS.md](ANSWERS.md). The homeworks say
 "any honest answer counts" (HW1, HW3), and HW2 says "select the closest option".
 
 | HW | Question | My answer | Evidence (cell / file) |
@@ -159,7 +187,7 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | 1 | Q7 Projected cost per asset at N = 1000 (USD) | 0.000428 | same file |
 | 2 | Q1 Tool calls with an Endpoint | 3 | [answers.json](hw2/answers.json), notes in [hw2](hw2/README.md) |
 | 2 | Q2 Images from a Job | 4 | same file |
-| 2 | Q3 Cost per image with a Job | $0.03 (0.0306) | same file |
+| 2 | Q3 Cost per image with a Job | $0.03 (0.0303) | same file |
 | 2 | Q4 PASS count, shorter brief | 2 | same file |
 | 2 | Q5 Matching verdicts out of 15 | 15 | same file |
 | 2 | Q6 Reviews with one batch | 2, no video | same file |
@@ -537,7 +565,7 @@ lessons [3.1](../../../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 **You need:** credits, a bucket, a [Token Factory](https://tokenfactory.nebius.com/) key, and **Spot quota checked before submitting**.
 Look at the [live spot price](https://nebius.com/spot-prices) before the run, and watch the run on the [Jobs page](https://console.nebius.com/serverless/job).
 
-1. **Prepare orders.** Start from [`kids.csv`](../../../examples/mediafactory/data/kids.csv) (200 rows). Keep each `id`; fill `wish`, `greeting`, `prompt`. Validate with `load_kids`. Steps: `--step text --step illustration`.
+1. **Prepare orders.** Start from [`kids.csv`](../../../examples/mediafactory/data/kids.csv) (200 rows, without texts). We took the [list of module 1](../../../01-consistent-media-generation-on-serverless-gpus/assets/kids.csv), which has the texts already. Keep each `id`; fill `wish`, `greeting`, `prompt`. Validate with `load_kids`. Steps: `--step text --step illustration`.
 2. **Set limits before launch:** budget, deadline, minimum judge pass rate. Justify the pass rate (3.3's judge passed 12 of 25; a 70% floor stopped the recorded 3.4 run after five).
 3. **Split** into groups (e.g. 8 × 25). One Spot GPU → one group at a time. Each Job: a timeout and `--preemptible --follows-spot-price`.
 4. **Interrupt one group**: after a few PNGs reach the bucket, cancel that Job and wait for it to stop. Save the IDs with a complete PNG.

@@ -26,17 +26,18 @@ flowchart LR
 
 | Part | State | Details |
 |---|---|---|
-| Homework 1, 2, 3 | ✅ done, and run a second time to verify | [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
+| Homework 1, 2, 3 | ✅ done, and run a second time to verify | [all 17 answers](ANSWERS.md), [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3/07-factory-project.ipynb) |
 | Project 07.1: 200 spoken explanations | ✅ 197 good, 3 need a person | [07.1](hw3/07.1-audio-generation.ipynb), [result](hw3/runs/hw3-voice-course-b7f38ec2977e/README.md) |
 | Project 07.2: 197 videos | ✅ done, $0 | [07.2](hw3/07.2-video-generation.ipynb), [table](hw3/runs/hw3-videos-tall/films.csv) |
-| Notebook 08: one film with its own rules | ✅ done | [08](hw3/08-films-project.ipynb) |
-| HW2 project: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2/result-svm.json) |
+| Notebook 08: one film with its own rules | 🟡 built and tested, its first run with the new settings is not saved yet | [08](hw3/08-films-project.ipynb) |
+| Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2/result-svm.json) |
 
 **Still open**
 
 - A person listens to 3 recordings (`logistic-regression`, `naive-bayes-3`, `overfitting`) and to the list in
   [`labels.csv`](hw3/runs/hw3-voice-course-b7f38ec2977e/labels.csv). Until then nobody knows how often the listener itself is wrong.
+- Two posters say something that is not exact: `time-series` and `k-means` ([why](hw3/studio/PROJECT.md#two-sentences-that-are-not-exact)). A new sentence needs a new recording.
 - The research run with 1,600 recordings. Before it, the check must learn `½` and words that sound the same.
   Why: [PROJECT.md, section 7](hw3/studio/PROJECT.md#7-what-it-can-prove).
 - A short public post, which is optional for the homeworks.
@@ -100,7 +101,7 @@ All are measured in our own runs. Costs are time multiplied by the price of that
 
 ## 4. Code that works
 
-Everything here has tests that need no GPU and no account. "Any topic" means that the file knows nothing about machine learning.
+Everything here has tests that need no GPU and no account. Run them all with one line: `bash cohorts/2026/00-homework/rerun.sh check`. "Any topic" means that the file knows nothing about machine learning.
 
 | You need | Take | Any topic? |
 |---|---|---|

@@ -156,11 +156,25 @@ uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "veg
 | The data set is complete and unchanged | `test_the_data_set_is_complete_and_keeps_the_failures`, and `sha256sum -c checksums.txt` in the folder |
 | The study finds an effect that is there, and none where none is | `test_the_study_finds_an_effect_that_is_there`, `test_the_study_finds_nothing_where_nothing_is` |
 | The numbers in the data descriptions are true | `test_the_typed_numbers_are_the_numbers_of_the_data` |
+| Numbers of 16 posters are right | `test_second_calculation.py` loads the data and calculates them again, without the code that draws |
 | Every named page of scikit-learn exists in version 1.10 | `test_every_page_is_an_example_of_scikit_learn` |
-| The homework's factory still does the same | `test_factory.py`, 35 tests, after its time and cost part moved to `ledger.py` |
+| The homework's factory still does the same | `test_factory.py`, after its time and cost part moved to `ledger.py` |
 
 **What the tests do not prove:** the cloud and both models are imitated in them. Only a real run shows how well Kokoro speaks and how
 well Whisper listens.
+
+### Two sentences that are not exact
+
+Found on 1 January 2027, when the numbers were calculated a second time. Both numbers are right for what the code does, but the sentence leaves
+something out:
+
+| Poster | The voice says | What is missing |
+|---|---|---|
+| `time-series` | "Link between a day and the next: 0.67" | The season is taken out first, as plot 4 says. With the season it is 0.92 |
+| `k-means` | "Colors in the photo: 34,503" | The photo is used in half size. In full size it has 96,615 colors |
+
+They are not repaired yet, because a new sentence needs a new recording, and a new recording needs a paid Job. Until then do not use these two posters
+and the first plot of `k-means` for a lesson.
 
 **The first real run** (`small`, 1 January 2027, [all files](../runs/hw3-voice-small-a0456ee3834e)):
 

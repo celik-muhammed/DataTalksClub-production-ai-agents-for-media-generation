@@ -14,7 +14,8 @@
 - [The files](#the-files)
 - [Verified by a second run](#verified-by-a-second-run)
 - [What the course notebooks showed](#what-the-course-notebooks-showed)
-- [Our own project](#our-own-project)
+- [The sample and the homework run](#the-sample-and-the-homework-run)
+- [Our own project, notebook 07](#our-own-project-notebook-07)
 - [Run it](#run-it)
 - [Troubleshooting](#troubleshooting)
 - [What was repaired](#what-was-repaired)
@@ -41,7 +42,7 @@
 
 ## My answers
 
-The form closed on 22 December, so these answers are practice.
+The form closed on 22 December, so these answers are practice. All three homeworks on one page: [ANSWERS.md](../ANSWERS.md).
 
 | # | Question | Field in [`summary.json`](runs/hw3-course-1-f491fec28dde/summary.json) | **Answer: notebook 05** | Sample, notebook 06, stopped |
 |---|---|---|---|---|
@@ -67,11 +68,11 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**, step 1: 200 true pictures | free | ✅ all 200 |
 | [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
 | [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ [197 videos](runs/hw3-videos-tall/films.csv), 60 minutes on our computer, $0 |
-| [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | ✅ film from true plots. AI scene: an experiment that is over |
+| [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | 🟡 the new settings wait for their first saved run. AI scene: an experiment that is over |
 | [`studio/`](studio/PROJECT.md) | the code of 07, 07.1, 07.2 and 08: pictures, texts, voice, checks, data set, videos | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
-| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 35 tests in [`test_factory.py`](test_factory.py) |
-| [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
+| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | tests in [`test_factory.py`](test_factory.py) |
+| [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | tests in [`test_orders.py`](test_orders.py) |
 
 ## Verified by a second run
 
@@ -107,13 +108,13 @@ Notebook 05 ran again on 1 January 2027 with a new name, so everything was order
 | worker: load the model and draw | 186 | 47% |
 | together | 400 | 100% |
 
-## Our own project
+## The sample and the homework run
+
+### What the sample showed (notebook 06)
 
 20 topics times 10 animals. Each picture shows a scene that helps to remember the topic, for example *a fox walking in
 the middle of a wide street between two rows of houses* for support vector machines. Scenes and no diagrams, because in
 [homework 1](../hw1/README.md) none of ten diagrams was right (an AI's opinion).
-
-### What the sample showed (notebook 06)
 
 ![The ten pictures that the judge saw](runs/hw3-covers-1-dc024968f588/judged.jpg)
 
@@ -186,8 +187,15 @@ All 200 pictures: [`all.jpg`](runs/hw3-course-1-f491fec28dde/all.jpg)
 | cost of every Job, also the interrupted one, plus the judge | `total_cost_usd` |
 | one `summary.json` for the whole run | written at the end, also after a stop |
 
-**One thing differs from the course, and it has to:** the judge is `zai-org/GLM-5.3-Flash`, because Nebius removed the
-course's model. Its instructions, its checklist and the form of its answer are the course's.
+**Three things differ from the course:**
+
+1. **The judge** is `zai-org/GLM-5.3-Flash`, because Nebius removed the course's model. Its instructions, its checklist and the
+   form of its answer are the course's.
+2. **The cut of 7%** on the right and at the bottom, where Sana paints a signature. Only the judge and the reader see the
+   trimmed copy, the drawn picture stays as it is in the bucket.
+3. **The list.** The homework page starts from [`examples/mediafactory/data/kids.csv`](../../../../examples/mediafactory/data/kids.csv) and wants you to
+   write the three texts. We took the [list of module 1](../../../../01-consistent-media-generation-on-serverless-gpus/assets/kids.csv), where the
+   course has already written them. It has the same 200 IDs and names, but from `k25` on most ages and gifts are different.
 
 ### The plan
 
@@ -207,7 +215,7 @@ flowchart TD
 
 | Question | Decision | Why |
 |---|---|---|
-| **What** do we draw? | covers with scenes | The model seems to draw scenes better than diagrams. |
+| **What** do we draw? | the course's 200 orders, one gift in each picture | Nothing to count. Our own scenes had failed in the [sample](#what-the-sample-showed-notebook-06). |
 | **How many** Jobs? | 4 groups of 50 | Each Job pays its own start, so never one Job per picture. |
 | **When** does the judge look? | after the cancel | A waiting GPU costs money. |
 | **Which** judge? | GLM-5.3-Flash | Nebius names it as the replacement, and it passed our test in [homework 2](../hw2/README.md). |
@@ -258,7 +266,7 @@ git push origin homework
 
 ### The sample, notebook 06
 
-It works the same way. Without a new name both commands only show the finished run of 10 pictures:
+It works the same way. The first command shows the finished run of 10 pictures again. The second one orders a new run:
 
 ```bash
 # free check
@@ -317,7 +325,7 @@ git pull --no-rebase --no-edit origin homework
 git push origin homework
 ```
 
-**07.1, the audio, a free check.** It counts what is missing and shows an estimate:
+**07.1, the audio, a free check.** It counts what is missing, shows an estimate, and shows the finished run again:
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -491,9 +499,10 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
 - [x] Its free check and the small real run.
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
-- [x] `08-films-project.ipynb`: a film from true plots, 26 seconds. The AI scene is only an option.
+- [ ] `08-films-project.ipynb` with the new settings: built and tested, but its outputs are not saved yet. Run `rerun.sh hw3/08`, it is free.
 - [x] Notebook 07 in three steps: pictures, audio, video.
 - [x] 07.2 with the real bucket: 197 videos, one for every good recording.
+- [ ] Two sentences of the voice are not exact, see [PROJECT.md](studio/PROJECT.md#two-sentences-that-are-not-exact).
 - [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
 - [ ] Before the research run: the check learns `½` and words that sound the same.
 - [ ] A short text for a post.

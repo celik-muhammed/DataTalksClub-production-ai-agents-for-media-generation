@@ -82,6 +82,10 @@ class Ledger:
         self._last: dict[str, dict[str, Any]] = {}
         self._times = read_json(batch.folder / "times.json")
 
+    def over(self) -> bool:
+        """Return if this run has its summary. Then ``run`` only reads it and orders nothing."""
+        return bool(read_json(self.batch.folder / "summary.json"))
+
     def keep_price(self) -> None:
         """Save the price of this run."""
         write_json(self.batch.folder / "price.json", {"usd_per_gpu_hour": self.price})

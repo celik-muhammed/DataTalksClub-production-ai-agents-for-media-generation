@@ -15,11 +15,11 @@
 - [Time and cost of the runs](#time-and-cost-of-the-runs)
 - [How it works](#how-it-works)
 - [What I learned](#what-i-learned)
-- [Our own project](#our-own-project)
 - [What was repaired](#what-was-repaired)
 - [What came of it](#what-came-of-it)
 - [Run it](#run-it)
 - [Troubleshooting](#troubleshooting)
+- [Optional: a test with learn-media](#optional-a-test-with-learn-media)
 - [Sources](#sources)
 
 ## TL;DR
@@ -179,7 +179,104 @@ flowchart TD
 6. **"No result" can be the right result.** In question 6 the agent stopped, made no video and said why.
 7. **Starting costs more than drawing.** Four pictures in one Job were cheaper than one picture from an Endpoint.
 
-## Our own project
+## What was repaired
+
+| Problem | Repair | Checked how |
+|---|---|---|
+| A judge that never answered won the ranking. Section 4 then stopped with error 404. | It is left out now, in [`04-judge-loop.ipynb`](04-judge-loop.ipynb) | Failed before and ran to the end after, with imitated models |
+| Error 529 "System is overloaded" stopped question 4 in the run of 31 December | The judge waits and asks the **same** model again, up to about 6 minutes per call | Real client against a local server that answered 529 |
+| Question 5 used the short brief | The notebook puts the full brief back and checks it | Same test |
+| `aws`: "Unable to locate credentials" | [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb) uses the profile `nebius` if none is set | With an imitated cloud |
+| `%%time` in the cell of the media agent stops it with `'await' outside function` | Line removed | Failed before, runs after |
+| `AccessError: Authentication or permission failed` in the middle of the run | The notebook tests the login first. `mediactl auth` tests it too and no longer says "Nothing to do" | Imitated cloud, and new tests of the scripts |
+
+> [!IMPORTANT]
+> These tests used **imitated** models and an imitated cloud. The real run of 31 December then went through to the end as well.
+> The model was busy again (error 529), and the waiting worked.
+
+## What came of it
+
+| Finding here | What homework 3 does |
+|---|---|
+| GLM-5.3-Flash passed our test with 44 of 44 answers | It is the judge of [homework 3](../hw3/README.md) too. Nebius [removed the course's judge](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) and names the same model as its replacement |
+| A judge must be tested before it decides | Two known answers are checked before a GPU is paid |
+| A busy model answers with error 529 | The same model is asked again, for up to about 6 minutes |
+| One look can miss a mistake | Homework 3 has only one look for each picture, so its pass rate is an estimate |
+
+## Run it
+
+Both notebooks are done and [verified by a second run](#verified-by-a-second-run). Run them again only if you want new results.
+The [helper](../README.md#quick-rerun) gets the newest files, runs the notebook, shows what is still running, and saves the result on GitHub:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw2/03 real && bash cohorts/2026/00-homework/rerun.sh hw2/04
+```
+
+The same without the helper:
+
+```bash
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
+nebius ai endpoint list    # nothing may be RUNNING
+nebius ai job list
+git add cohorts/2026/00-homework/hw2
+git commit -m "HW2: run again to verify"
+git push origin homework
+```
+
+The steps are in the [guide](../README.md#part-2--homework-2-media-agent).
+
+| Notebook | GPU | Costs |
+|---|---|---|
+| [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb) | yes | about $0.35 for the Endpoint and the Job (estimate) |
+| [`04-judge-loop.ipynb`](04-judge-loop.ipynb) | no | only calls to the language models |
+
+> [!CAUTION]
+> After 2.3, check `nebius ai endpoint list` and `nebius ai job list`, or the pages
+> [Endpoints](https://console.nebius.com/serverless/endpoint) and [Jobs](https://console.nebius.com/serverless/job) in the console. Nothing may be `RUNNING`.
+> Never commit `.env`. This repository is public.
+
+## Troubleshooting
+
+### Log in again
+
+The login at Nebius ends after some time. Then you see one of these:
+
+- `Nebius refused to show project ...` at the start. Nothing was ordered and nothing was paid.
+- `AccessError: Authentication or permission failed` in the middle of a run. After the login, look with `nebius ai endpoint list` and
+  `nebius ai job list` that nothing is left `RUNNING`.
+
+In a terminal of the same container:
+
+```bash
+nebius iam whoami --no-browser   # open the link that it prints, and log in
+```
+
+When it prints your account, restart the kernel or start the command again. If the browser cannot open the last page, look at
+[the login in a container](../../../../.devcontainer/README.md#log-in-again).
+
+### Other messages
+
+| What you see | Why | What to do |
+|---|---|---|
+| `Unable to locate credentials` from `aws` | The key is in the profile `nebius`, but `aws` looks in the default one. | `export AWS_PROFILE=nebius`, then start Jupyter from the same terminal. Never `aws login`, it is for Amazon accounts. |
+| `The judge is busy`, error 529 | The model has too much work. | Wait. The notebook asks the same model again, for up to about 6 minutes per answer. |
+| `google/gemma-3-27b-it is unavailable on this account` | Nebius [removed the model](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026). | Use `zai-org/GLM-5.3-Flash`. |
+| `no model answered all test images` | No judge passed the test, so none may decide. | Read the errors in the table above the message, then run section 2 again. |
+| `NotEnoughResources` | No machine was free. It costs nothing. | Try later. In the optional part: [`HW2_GPU=h100-spot`](#run-the-test-with-learn-media). |
+| `The ... endpoint is STOPPED` | Nebius took the spot machine back. | Run it again, or use `pricing="on-demand"`, which costs more. |
+| `Job ... ended FAILED` | The program in the Job stopped. | `nebius ai job logs <job-id>` shows why. |
+| `There is no open job ...` or `The cloud still knows ...` | Messages of `media_tools.py close`. | See "Job deleted by hand?" in [Run the test with learn-media](#run-the-test-with-learn-media). |
+
+Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](../README.md#troubleshooting).
+
+## Optional: a test with learn-media
+
+> [!NOTE]
+> **The homework does not need this part.** It uses the engine of `learn-media`, a private project that is built and reviewed in
+> [its own repository](https://github.com/celik-muhammed/learn-media). So only its owner can run these two notebooks. Everybody can read their
+> saved outputs, and `bash cohorts/2026/00-homework/rerun.sh check` runs the tests of the judge without it.
 
 The homework is the exercise. The same steps, used for real pictures about machine learning, stand in their own files:
 
@@ -217,7 +314,7 @@ flowchart LR
 A second engine would repeat all of that. This way we also compare "words alone" with "words and exact plot", which is the
 question of the research project, and the pilot of learn-media can take these pictures over.
 
-### Run our own project
+### Run the test with learn-media
 
 learn-media is a private repository, so clone it once, on your computer, in the main folder of this repository. `out/` is ignored by git:
 
@@ -334,98 +431,6 @@ a full run adds 30:
 > [!IMPORTANT]
 > Keep the folder `out/learn-media`. Its `store/` and `runs/` hold the pictures, the receipts and the money that is spent.
 > Without `runs/` the limit begins again at zero.
-
-## What was repaired
-
-| Problem | Repair | Checked how |
-|---|---|---|
-| A judge that never answered won the ranking. Section 4 then stopped with error 404. | It is left out now, in [`04-judge-loop.ipynb`](04-judge-loop.ipynb) | Failed before and ran to the end after, with imitated models |
-| Error 529 "System is overloaded" stopped question 4 in the run of 31 December | The judge waits and asks the **same** model again, up to about 6 minutes per call | Real client against a local server that answered 529 |
-| Question 5 used the short brief | The notebook puts the full brief back and checks it | Same test |
-| `aws`: "Unable to locate credentials" | [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb) uses the profile `nebius` if none is set | With an imitated cloud |
-| `%%time` in the cell of the media agent stops it with `'await' outside function` | Line removed | Failed before, runs after |
-| `AccessError: Authentication or permission failed` in the middle of the run | The notebook tests the login first. `mediactl auth` tests it too and no longer says "Nothing to do" | Imitated cloud, and new tests of the scripts |
-
-> [!IMPORTANT]
-> These tests used **imitated** models and an imitated cloud. The real run of 31 December then went through to the end as well.
-> The model was busy again (error 529), and the waiting worked.
-
-## What came of it
-
-| Finding here | What homework 3 does |
-|---|---|
-| GLM-5.3-Flash passed our test with 44 of 44 answers | It is the judge of [homework 3](../hw3/README.md) too. Nebius [removed the course's judge](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) and names the same model as its replacement |
-| A judge must be tested before it decides | Two known answers are checked before a GPU is paid |
-| A busy model answers with error 529 | The same model is asked again, for up to about 6 minutes |
-| One look can miss a mistake | Homework 3 has only one look for each picture, so its pass rate is an estimate |
-
-## Run it
-
-Both notebooks are done and [verified by a second run](#verified-by-a-second-run). Run them again only if you want new results.
-The [helper](../README.md#quick-rerun) gets the newest files, runs the notebook, shows what is still running, and saves the result on GitHub:
-
-```bash
-bash cohorts/2026/00-homework/rerun.sh hw2/03 real && bash cohorts/2026/00-homework/rerun.sh hw2/04
-```
-
-The same without the helper:
-
-```bash
-git pull
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
-nebius ai endpoint list    # nothing may be RUNNING
-nebius ai job list
-git add cohorts/2026/00-homework/hw2
-git commit -m "HW2: run again to verify"
-git push origin homework
-```
-
-The steps are in the [guide](../README.md#part-2--homework-2-media-agent).
-
-| Notebook | GPU | Costs |
-|---|---|---|
-| [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb) | yes | about $0.35 for the Endpoint and the Job (estimate) |
-| [`04-judge-loop.ipynb`](04-judge-loop.ipynb) | no | only calls to the language models |
-
-> [!CAUTION]
-> After 2.3, check `nebius ai endpoint list` and `nebius ai job list`, or the pages
-> [Endpoints](https://console.nebius.com/serverless/endpoint) and [Jobs](https://console.nebius.com/serverless/job) in the console. Nothing may be `RUNNING`.
-> Never commit `.env`. This repository is public.
-
-## Troubleshooting
-
-### Log in again
-
-The login at Nebius ends after some time. Then you see one of these:
-
-- `Nebius refused to show project ...` at the start. Nothing was ordered and nothing was paid.
-- `AccessError: Authentication or permission failed` in the middle of a run. After the login, look with `nebius ai endpoint list` and
-  `nebius ai job list` that nothing is left `RUNNING`.
-
-In a terminal of the same container:
-
-```bash
-nebius iam whoami --no-browser   # open the link that it prints, and log in
-```
-
-When it prints your account, restart the kernel or start the command again. If the browser cannot open the last page, look at
-[the login in a container](../../../../.devcontainer/README.md#log-in-again).
-
-### Other messages
-
-| What you see | Why | What to do |
-|---|---|---|
-| `Unable to locate credentials` from `aws` | The key is in the profile `nebius`, but `aws` looks in the default one. | `export AWS_PROFILE=nebius`, then start Jupyter from the same terminal. Never `aws login`, it is for Amazon accounts. |
-| `The judge is busy`, error 529 | The model has too much work. | Wait. The notebook asks the same model again, for up to about 6 minutes per answer. |
-| `google/gemma-3-27b-it is unavailable on this account` | Nebius [removed the model](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026). | Use `zai-org/GLM-5.3-Flash`. |
-| `no model answered all test images` | No judge passed the test, so none may decide. | Read the errors in the table above the message, then run section 2 again. |
-| `NotEnoughResources` | No machine was free. It costs nothing. | Try later. In our own project: [`HW2_GPU=h100-spot`](#run-our-own-project). |
-| `The ... endpoint is STOPPED` | Nebius took the spot machine back. | Run it again, or use `pricing="on-demand"`, which costs more. |
-| `Job ... ended FAILED` | The program in the Job stopped. | `nebius ai job logs <job-id>` shows why. |
-| `There is no open job ...` or `The cloud still knows ...` | Messages of `media_tools.py close`. | See "Job deleted by hand?" in [Run our own project](#run-our-own-project). |
-
-Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](../README.md#troubleshooting).
 
 ## Sources
 

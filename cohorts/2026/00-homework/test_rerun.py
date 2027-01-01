@@ -165,6 +165,8 @@ def test_every_line_in_the_notes_is_right():
     ]:
         for words in re.findall(r"00-homework/rerun\.sh ([^`&\n]+)", path.read_text("utf-8")):
             name, *real = words.split()
+            if words == "check":
+                continue
             assert name in NOTEBOOKS and real in ([], ["real"]), (path.name, words)
             assert NOTEBOOKS[name][0] != "paid" or real, (path.name, words)
 
@@ -180,6 +182,16 @@ def test_it_can_leave_github_alone(repo):
 def test_a_wrong_word_is_refused(repo, args):
     done, log = repo(*args)
     assert done.returncode == 2 and not log
+
+
+def test_the_check_needs_no_branch_and_saves_nothing(repo):
+    repo.git("switch", "-qc", "other")
+    before = repo.git("rev-parse", "HEAD")
+    done, log = repo("check", at=repo.work / PLACE)
+    assert done.returncode == 0, done.stderr
+    assert "pytest" in log and PLACE in log and "HW2= HW3=" in log[-1]
+    assert repo.git("rev-parse", "HEAD") == before
+    assert repo("check", "real")[0].returncode == 2
 
 
 def test_another_branch_is_refused(repo):

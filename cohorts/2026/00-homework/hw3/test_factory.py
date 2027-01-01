@@ -243,10 +243,13 @@ def test_an_error_cancels_all_jobs_and_the_next_start_goes_on(cloud, verdicts, m
 
 
 def test_a_finished_run_orders_and_pays_nothing_again(cloud, verdicts):
-    summary = run(make(cloud))
+    first = make(cloud)
+    assert not first.over()
+    summary = run(first)
     jobs, asked = len(cloud.jobs), len(verdicts["asked"])
     cloud.t += timedelta(days=2)
-    assert run(make(cloud, price=9)) == summary
+    later = make(cloud, price=9)
+    assert later.over() and run(later) == summary
     assert (len(cloud.jobs), len(verdicts["asked"])) == (jobs, asked)
 
 

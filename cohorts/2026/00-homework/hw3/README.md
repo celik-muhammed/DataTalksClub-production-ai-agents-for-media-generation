@@ -10,6 +10,7 @@
 - [TL;DR](#tldr)
 - [My answers](#my-answers)
 - [The files](#the-files)
+- [Verified by a second run](#verified-by-a-second-run)
 - [What the course notebooks showed](#what-the-course-notebooks-showed)
 - [Our own project](#our-own-project)
 - [Run it](#run-it)
@@ -20,10 +21,15 @@
 
 ## TL;DR
 
+> [!IMPORTANT]
+> **The notebook for the homework is [`05-factory-course.ipynb`](05-factory-course.ipynb).** `01` to `04` are the lessons, and
+> [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) is only an extra sample with our own orders.
+
 - **What:** 200 pictures, drawn by several Spot Jobs at the same time. One Job is interrupted on purpose, and nothing may
   be drawn twice.
 - **State: done on 1 January 2027.** All 200 orders have a picture, after 20.62 minutes and for about $1.55. 4 Jobs
   worked at the same time, and nothing was drawn twice. 11 of 20 judged pictures passed.
+- **Verified:** a [second run](#verified-by-a-second-run) gave the same 200 pictures, byte for byte.
 - **Before that,** our own study cards were stopped by our quality limit after 10 pictures.
 - **Main lesson so far:** the start is the price. One picture took about 400 s, 25 pictures in two Jobs about 7 minutes.
 - **The judge changed:** Nebius removed the course's judge on 21 December, see [below](#what-was-repaired).
@@ -32,7 +38,7 @@
 
 The form closed on 22 December, so these answers are practice.
 
-| # | Question | Field in [`summary.json`](runs/hw3-course-1-f491fec28dde/summary.json) | **Answer: full run** | First run, stopped |
+| # | Question | Field in [`summary.json`](runs/hw3-course-1-f491fec28dde/summary.json) | **Answer: notebook 05** | Sample, notebook 06, stopped |
 |---|---|---|---|---|
 | 1 | Minutes from the first order to the end | `actual_wall_min` | **20.62** | 10.01 |
 | 2 | Most Spot Jobs at the same time | `peak_parallel_jobs` | **4** | 1 |
@@ -40,7 +46,7 @@ The form closed on 22 December, so these answers are practice.
 | 4 | Pictures drawn again | `regenerated_count` | **0** | 0 |
 
 The cost is an estimate: the time of each Job from its order to its end, at $2.50 per hour, plus $0.0127 for the judge. The
-proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The first run has its own
+proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The sample has its own
 [`summary.json`](runs/hw3-covers-1-dc024968f588/summary.json) and [`evidence.json`](runs/hw3-covers-1-dc024968f588/evidence.json).
 
 ## The files
@@ -51,10 +57,27 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`02-spot-resume.ipynb`](02-spot-resume.ipynb) | the course: cancel a Job and go on | paid | ✅ real run |
 | [`03-batch-costs.ipynb`](03-batch-costs.ipynb) | the course: how many orders per Job? | free | ✅ recorded example |
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
-| [`05-factory-project.ipynb`](05-factory-project.ipynb) | **our run** with 200 orders | paid with `HW3_REAL=yes` | ✅ first run, stopped by the quality limit |
-| [`06-factory-course.ipynb`](06-factory-course.ipynb) | **our second run**, with the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ full run, all 200 pictures |
+| [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
+| [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
+
+## Verified by a second run
+
+Notebook 05 ran again on 1 January 2027 with a new name, so everything was ordered and drawn again
+([`summary.json`](runs/hw3-course-2-7469c71d0c3a/summary.json), [`evidence.json`](runs/hw3-course-2-7469c71d0c3a/evidence.json)):
+
+| Evidence | First run | Second run | Result |
+|---|---|---|---|
+| 1. Minutes | 20.62 | 19.70 | ✅ 4% less |
+| 2. Jobs at the same time | 4 | 4 | ✅ equal |
+| 3. Cost | $1.5486 | $1.5512 | ✅ nearly the same |
+| 4. Drawn again | 0 | 0 | ✅ equal |
+| 200 pictures | | | ✅ all byte-identical |
+| Judge, 20 pictures | 11 passed | 11 passed | ⚠️ the same number, but 4 verdicts changed |
+
+**The pictures are repeatable, the judge is not.** `k02` and `k74` changed from `PASS` to `RETRY`, and `k158` and `k179` from
+`RETRY` to `PASS`, although the files are the same. So a pass rate from one look can be different next time.
 
 ## What the course notebooks showed
 
@@ -79,7 +102,7 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 the middle of a wide street between two rows of houses* for support vector machines. Scenes and no diagrams, because in
 [homework 1](../hw1/README.md) none of ten diagrams was right (an AI's opinion).
 
-### What the first run showed
+### What the sample showed (notebook 06)
 
 ![The ten pictures that the judge saw](runs/hw3-covers-1-dc024968f588/judged.jpg)
 
@@ -95,9 +118,9 @@ Order: `k01` to `k05` above, `k06` to `k10` below. The judge gave `PASS` to `k02
 - **It is not perfect:** it saw a small round mark in `k03` and refused it, but did not name a similar one in `k04`.
 - **The orders are too hard for this model.** It draws one animal in one place well. It does not count well.
 
-### The second run: the orders of the course
+### The homework run: the orders of the course (notebook 05)
 
-Decided by the owner on 1 January 2027. [Notebook 06](06-factory-course.ipynb) uses the course's
+Decided by the owner on 1 January 2027. [Notebook 05](05-factory-course.ipynb) uses the course's
 [`kids.csv`](../../../../01-consistent-media-generation-on-serverless-gpus/assets/kids.csv) with its 200 prompts, and the checklist of lesson 3.3 for the judge. Each
 picture has one gift and nothing to count.
 
@@ -111,13 +134,8 @@ right corner of every picture, and the checklist forbids signatures. The course'
 
 **What we change** (the owner's decision): a strip of 7% is cut off the right and the bottom, and the
 rest is enlarged to the old size, before the judge looks. The
-checklist stays as strict as it was, and the drawn picture stays unchanged in the bucket. The next free check shows if it
+checklist stays as strict as it was, and the drawn picture stays unchanged in the bucket. The next free check showed that it
 is enough.
-
-```bash
-git pull
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/06-factory-course.ipynb
-```
 
 **The second look, with trimmed pictures: 12 of 25 passed, and 7 of the first 10.** So the paid run could start.
 
@@ -185,21 +203,24 @@ flowchart TD
 | **Where** is the proof? | in the bucket and in `evidence.json` | Fingerprints show that no saved picture has changed. |
 | **How** is the money limited? | $3, 60 minutes, no start above $3 per hour, 15 minutes per Job | The limits stand in code. The last one also holds when the computer is off. |
 
-The reason for each limit stands in [notebook 05, part C](05-factory-project.ipynb).
+The reason for each limit stands in [notebook 05, part C](05-factory-course.ipynb#limits).
 
 ## Run it
+
+### The homework, notebook 05
 
 **1. The free check.** It orders nothing. It tests the login, the bucket, the price and the judge:
 
 ```bash
 git pull
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
 ```
 
-**2. The real run,** about 20 minutes. The command shows nothing until its end:
+**2. The real run,** about 20 minutes and $1.55. It needs a new name each time. With an old name it only shows the finished run.
+The command shows nothing until its end:
 
 ```bash
-HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
+HW3_RUN=hw3-course-3 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
 ```
 
 **3. Watch it** on the [Jobs page](https://console.nebius.com/serverless/job), or in a second terminal:
@@ -231,6 +252,17 @@ git push origin homework
 > [!IMPORTANT]
 > After an error run the same command again. It goes on with the same run, and nothing is ordered, drawn or judged twice.
 
+### The sample, notebook 06
+
+It works the same way. Without a new name both commands only show the finished run of 10 pictures:
+
+```bash
+# free check
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/06-factory-sample-project.ipynb
+# real run, a new one
+HW3_RUN=hw3-covers-2 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/06-factory-sample-project.ipynb
+```
+
 > [!CAUTION]
 > At the end no Job may be open: `nebius ai job list`. Never commit `.env`. This repository is public.
 
@@ -258,16 +290,17 @@ git push origin homework
 7. **Do not order numbers from this model.** "Three houses" gave four.
 8. **Do not weaken the check, repair the picture.** A cut of 7% took the pass rate of 25 pictures from 0 to 48%.
 9. **Look for equal orders first.** 89 pictures would have been enough for these 200 orders.
-10. **One look of a judge can be luck.** The same file got `PASS` and `RETRY`.
+10. **One look of a judge can be luck.** In the second run 4 of 20 verdicts changed for the same files.
 
 ## Still open
 
 - [x] The new judge answers right.
 - [x] The free check reads the price: $2.50 per hour on 1 January 2027.
 - [x] The first real run and its four answers.
-- [x] The first free check of notebook 06: 0 of 25 passed, because of the painted signature.
+- [x] The first free check of notebook 05: 0 of 25 passed, because of the painted signature.
 - [x] The same free check with trimmed pictures: 12 of 25 passed.
-- [x] The second run with all 200.
+- [x] The full run with all 200, and a second one to verify it.
+- [ ] `07-factory-project.ipynb`: our own project for machine learning, planned.
 - [ ] A short text for a post.
 
 ## Sources

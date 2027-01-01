@@ -57,7 +57,7 @@ Both notebooks ran again on 1 January 2027, with a new Endpoint and a new Job:
 | 5 | 15 of 15 | 15 of 15 | ✅ equal |
 | 6 | 2 reviews, both `RETRY`, no video | 2 reviews, both `RETRY`, no video | ✅ equal |
 
-The prompts are new each time, because an AI writes them. The third model, MiniMax-M3.1-Flash, gave only errors. So our repair was
+The prompts are new each time, because an AI writes them. One of the three models, MiniMax-M3.1-Flash, gave only errors. So our repair was
 needed again: a model that does not answer cannot become the judge. The Endpoint was deleted and the Job ended by itself.
 
 > [!NOTE]

@@ -55,8 +55,10 @@
 | 1 | [hw1/README.md](hw1/README.md) | [our run](hw1/hw1-gpu-media-worker.ipynb) | ✅ done |
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
 | 2, our project | [same notes](hw2/README.md#our-own-project) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
-| 3, course | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
-| 3, our project | [same notes](hw3/README.md#our-own-project) | [05 first run](hw3/05-factory-project.ipynb) with our own cards: ✅ stopped by our quality limit. [06 full run](hw3/06-factory-course.ipynb) with the course's orders: ✅ 200 pictures | ✅ done |
+| 3, lessons | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
+| **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
+| 3, extra sample | [same notes](hw3/README.md#our-own-project) | [06 factory, our own cards](hw3/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
+| 3, our project | | `07-factory-project.ipynb`, for machine learning | ⏳ planned |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 
@@ -104,7 +106,7 @@ One homework at a time. Start the next one only when the last one is pushed and 
 |---|---|---|---|
 | 1 | the 10 pictures | times and cost a little | ✅ [1 January 2027](hw1/README.md#verified-by-a-second-run) |
 | 2 | Q1, Q2 and Q5 | the pictures, and some verdicts, because an AI writes the prompts and judges | ✅ [1 January 2027](hw2/README.md#verified-by-a-second-run), all six answers equal |
-| 3 | Q2, Q4 and the 200 pictures | minutes and cost a little, and some verdicts | ⏳ next |
+| 3 | Q2, Q4 and the 200 pictures | minutes and cost a little, and some verdicts | ✅ [1 January 2027](hw3/README.md#verified-by-a-second-run), all 200 pictures identical |
 
 **Homework 1,** about 5 minutes, at most $0.07:
 
@@ -134,15 +136,25 @@ git push origin homework
 
 ```bash
 git pull
-HW3_RUN=hw3-course-2 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/06-factory-course.ipynb
+HW3_RUN=hw3-course-3 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
 nebius ai job list
 git add cohorts/2026/00-homework/hw3
 git commit -m "HW3: run again to verify"
 git push origin homework
 ```
 
-After each run the lists must show nothing that is `RUNNING`. Look also for **old** Endpoints that you made by hand. On
-1 January 2027 one from December was still running, and a running GPU costs money all the time.
+After each run the lists must show nothing that is `RUNNING`.
+
+**An old Endpoint is still running?** On 1 January 2027 one from December was, and a running GPU costs money all the time. **Stop** it.
+It keeps its settings, and the GPU is not billed while it is stopped. Mounted volumes still are
+([Nebius docs](https://docs.nebius.com/serverless/maintenance/stop-start)):
+
+```bash
+nebius ai endpoint list
+nebius ai endpoint stop --id <endpoint-id>
+# start it again later: nebius ai endpoint start --id <endpoint-id>
+# only if you never need it again: nebius ai endpoint delete --id <endpoint-id>
+```
 
 ---
 
@@ -466,7 +478,7 @@ lessons [3.1](../../../03-batch-media-generation-at-scale/01-batch-jobs.md) ·
 
 > [!IMPORTANT]
 > The course's judge, `google/gemma-3-27b-it`, does not exist in Token Factory any more. Nebius
-> [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) on 21 December 2026. Our notebook 05 uses
+> [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) on 21 December 2026. Our notebooks 05 and 06 use
 > the replacement `zai-org/GLM-5.3-Flash`. More: [hw3/README.md](hw3/README.md#what-was-repaired).
 
 **You need:** credits, a bucket, a [Token Factory](https://tokenfactory.nebius.com/) key, and **Spot quota checked before submitting**.
@@ -504,13 +516,15 @@ uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace c
 uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/04-run-limits.ipynb
 ```
 
-**2. Our own notebook, 05.** The first command only checks login, bucket, judge and today's price. The second one is the
-real run and costs money:
+**2. The homework notebook, 05.** The first command only checks login, bucket, judge and today's price. The second one is the
+real run and costs about $1.55. Use a new name each time:
 
 ```bash
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
-HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-project.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
+HW3_RUN=hw3-course-3 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
 ```
+
+The extra sample, 06, has the same two commands in its [notes](hw3/README.md#the-sample-notebook-06).
 
 **Watch the Jobs** in a second terminal, or on the [Jobs page](https://console.nebius.com/serverless/job):
 
@@ -661,7 +675,7 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 | [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | speech | lesson 1.4, step `greeting` |
 | [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | music | in the model list of module 1 |
 | [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | changes a picture | in the model list of module 1 |
-| [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) | text, looks at pictures | the old judge of module 3. Nebius [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) from Token Factory on 21 December 2026. Our notebook 05 uses GLM-5.3-Flash |
+| [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) | text, looks at pictures | the old judge of module 3. Nebius [removed it](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) from Token Factory on 21 December 2026. Our notebooks 05 and 06 use GLM-5.3-Flash |
 
 The names come from [`models.py`](../../../01-consistent-media-generation-on-serverless-gpus/code/models.py) and
 [`module2.py`](../../../03-batch-media-generation-at-scale/code/module2.py). More links, not found in the course files:

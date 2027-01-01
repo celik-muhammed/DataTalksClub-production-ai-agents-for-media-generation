@@ -55,6 +55,18 @@ and 197 videos → [Where everything is](#where-everything-is).
 > If `00-homework` is a small text file on your computer, Git did not make the link. Repair:
 > `git config core.symlinks true && rm 00-homework && git checkout -- 00-homework`
 
+**Two kinds of folders.** What the course asks for is separate from our own tests:
+
+| Folder | What is in it | Needed for the homework? |
+|---|---|---|
+| `hw1`, `hw2`, `hw3` | only the course: its lessons, the homeworks and our answers | **yes** |
+| [`hw2-learn-media`](hw2-learn-media/README.md) | homework 2 tried with the engine of `learn-media`. It needs that private repository | no |
+| [`hw3-learn-media`](hw3-learn-media/README.md) | our own project: pictures, voices and videos about machine learning. It needs no private repository | no |
+
+`hw3-learn-media` uses `factory.py`, `ledger.py` and `orders.py` of `hw3`, so there is only one copy of them.
+
+**The course:**
+
 | Homework | Notes | Notebooks | State |
 |---|---|---|---|
 | 1 | [hw1/README.md](hw1/README.md) | [our run](hw1/hw1-gpu-media-worker.ipynb) | ✅ done |
@@ -68,10 +80,10 @@ and 197 videos → [Where everything is](#where-everything-is).
 
 | What | Notes | Notebooks | State |
 |---|---|---|---|
-| Our own project | [same notes](hw3/README.md#our-own-project-notebook-07) | [07 pictures](hw3/07-factory-project.ipynb), [07.1 audio](hw3/07.1-audio-generation.ipynb), [07.2 video](hw3/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3/studio/PROJECT.md)) | ✅ all 200 recordings, 197 good, $0.73 |
-| One film | [same notes](hw3/README.md#the-films-notebook-08) | [08 film](hw3/08-films-project.ipynb): one film with its own rules, an AI scene is an option | 🟡 its first run with the new settings is not saved yet |
-| Extra sample of homework 3 | [same notes](hw3/README.md#what-the-sample-showed-notebook-06) | [06 factory, our own cards](hw3/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
-| A test with `learn-media`, a private repository | [same notes](hw2/README.md#optional-a-test-with-learn-media) | [03 pictures](hw2/03-gpu-tools-project.ipynb), [04 decision](hw2/04-judge-loop-project.ipynb) | ✅ done |
+| Our own project | [notes](hw3-learn-media/README.md#our-own-project-notebook-07) | [07 pictures](hw3-learn-media/07-factory-project.ipynb), [07.1 audio](hw3-learn-media/07.1-audio-generation.ipynb), [07.2 video](hw3-learn-media/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3-learn-media/studio/PROJECT.md)) | ✅ all 200 recordings, 197 good, $0.73 |
+| One film | [notes](hw3-learn-media/README.md#the-films-notebook-08) | [08 film](hw3-learn-media/08-films-project.ipynb): one film with its own rules, an AI scene is an option | 🟡 its first run with the new settings is not saved yet |
+| Extra sample of homework 3 | [notes](hw3-learn-media/README.md#what-the-sample-showed-notebook-06) | [06 factory, our own cards](hw3-learn-media/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
+| A test with `learn-media`, a private repository | [notes](hw2-learn-media/README.md) | [03 pictures](hw2-learn-media/03-gpu-tools-project.ipynb), [04 decision](hw2-learn-media/04-judge-loop-project.ipynb) | ✅ done |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 
@@ -110,29 +122,7 @@ a real judge works today.
 
 ### One line for each notebook
 
-**Our own project: pictures, audio, video**
-
-```bash
-bash cohorts/2026/00-homework/rerun.sh hw3/07
-```
-
-```bash
-bash cohorts/2026/00-homework/rerun.sh hw3/07.1
-```
-
-```bash
-bash cohorts/2026/00-homework/rerun.sh hw3/07.2
-```
-
-```bash
-HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3/07.2
-```
-
-```bash
-bash cohorts/2026/00-homework/rerun.sh hw3/08
-```
-
-**All notebooks**
+**The course**
 
 | Copy this line | Notebook | Cost |
 |---|---|---|
@@ -145,25 +135,52 @@ bash cohorts/2026/00-homework/rerun.sh hw3/08
 | `bash cohorts/2026/00-homework/rerun.sh hw3/04` | lesson: limits | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/05` | **homework 3**, free check. It also shows the finished run again | no GPU, a few calls to the judge |
 | `HW3_RUN=hw3-course-3 bash cohorts/2026/00-homework/rerun.sh hw3/05 real` | **homework 3**, a new full run | about $1.55, 20 minutes |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/06` | extra sample, free check. It also shows the finished run again | no GPU, a few calls to the judge |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/07` | our 200 pictures | $0, about 1 minute |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1` | our audio, free check. It also shows the finished run again | $0 |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real` | our audio. It orders only what is missing: [four new recordings](hw3/studio/PROJECT.md#the-second-run). After that it only shows the run | about $0.28 once, then $0 |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | one video | $0 |
-| `HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0. It took 60 minutes for 197 videos, 58 minutes of film. Finished videos are not made again |
-| `bash cohorts/2026/00-homework/rerun.sh hw3/08` | one film with its own rules | $0 |
+
+**Optional: our own project, in `hw3-learn-media`**
+
+| Copy this line | Notebook | Cost |
+|---|---|---|
+| `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/06` | extra sample, free check. It also shows the finished run again | no GPU, a few calls to the judge |
+| `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07` | our 200 pictures | $0, about 1 minute |
+| `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1` | our audio, free check. It also shows the finished run again | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1 real` | our audio. It orders only what is missing: [four new recordings](hw3-learn-media/studio/PROJECT.md#the-second-run). After that it only shows the run | about $0.28 once, then $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2` | one video | $0 |
+| `HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2` | a video for every good recording | $0. It took 60 minutes for 197 videos, 58 minutes of film. Finished videos are not made again |
+| `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08` | one film with its own rules | $0 |
+
+**To copy one by one:**
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07
+```
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1
+```
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2
+```
+
+```bash
+HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2
+```
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08
+```
 
 **Optional: with the private repository `learn-media`.** No homework needs it. The project `learn-media` is built and reviewed in
 [its own repository](https://github.com/celik-muhammed/learn-media). These two notebooks only show how homework 2 and its engine work together:
 
 | Copy this line | Notebook | Cost |
 |---|---|---|
-| `bash cohorts/2026/00-homework/rerun.sh hw2/03p` | homework 2, our pictures ([needs one more folder](hw2/README.md#optional-a-test-with-learn-media)) | dry run. With `real` about $0.18 |
-| `bash cohorts/2026/00-homework/rerun.sh hw2/04p` | homework 2, our decision (the same folder) | no GPU, about 30 calls to language models |
+| `bash cohorts/2026/00-homework/rerun.sh hw2-learn-media/03` | homework 2, our pictures ([needs one more folder](hw2-learn-media/README.md#run-it)) | dry run. With `real` about $0.18 |
+| `bash cohorts/2026/00-homework/rerun.sh hw2-learn-media/04` | homework 2, our decision (the same folder) | no GPU, about 30 calls to language models |
 
 - **Show this list in the terminal:** `bash cohorts/2026/00-homework/rerun.sh`
 - **Only run, save nothing on GitHub:** put `NO_PUSH=1` before the line.
-- **Delete an old run that you do not need any more.** Look at its name in `hw1/runs` or `hw3/runs`, then:
+- **Delete an old run that you do not need any more.** Look at its name in `hw1/runs`, `hw3/runs` or `hw3-learn-media/runs`, then:
   `git rm -r cohorts/2026/00-homework/hw3/runs/<name> && git commit -m "Delete an old run" && git push origin homework`. Git still has it in its
   history. Is the run named in a README? Then it is the proof of a number there, so keep it.
 - **Another setting of a notebook** also goes before the line, for example `HW3_SHAPE=wide`.
@@ -605,8 +622,8 @@ uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace c
 HW3_RUN=hw3-course-3 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
 ```
 
-The extra sample, 06, has the same two commands in its [notes](hw3/README.md#the-sample-notebook-06). The commands of our own
-project, 07, are [there too](hw3/README.md#our-own-project-notebook-07).
+The extra sample, 06, has the same two commands in its [notes](hw3-learn-media/README.md#run-the-sample). The commands of our own
+project, 07, are [there too](hw3-learn-media/README.md#our-own-project-notebook-07).
 
 **Watch the Jobs** in a second terminal, or on the [Jobs page](https://console.nebius.com/serverless/job):
 

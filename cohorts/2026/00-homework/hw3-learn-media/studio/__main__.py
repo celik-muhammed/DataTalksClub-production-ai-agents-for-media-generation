@@ -98,7 +98,7 @@ def _run(policy: Policy, texts: Path, name: str, real: bool) -> None:
         )
     )
     data = release(studio, result, OUT / batch.run_id)
-    save_proof(batch.folder, policy, cloud.HW3 / "runs" / batch.run_id, data)
+    save_proof(batch.folder, policy, cloud.HERE / "runs" / batch.run_id, data)
     print("Data set:", data)
 
 

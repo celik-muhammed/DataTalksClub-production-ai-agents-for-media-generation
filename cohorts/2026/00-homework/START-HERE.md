@@ -27,17 +27,20 @@ flowchart LR
 | Part | State | Details |
 |---|---|---|
 | Homework 1, 2, 3 | ✅ done, and run a second time to verify | [all 17 answers](ANSWERS.md), [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
-| Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3/07-factory-project.ipynb) |
-| Project 07.1: 200 spoken explanations | ✅ 197 good, 3 need a person | [07.1](hw3/07.1-audio-generation.ipynb), [result](hw3/runs/hw3-voice-course-b7f38ec2977e/README.md) |
-| Project 07.2: 197 videos | ✅ done, $0 | [07.2](hw3/07.2-video-generation.ipynb), [table](hw3/runs/hw3-videos-tall/films.csv) |
-| Notebook 08: one film with its own rules | 🟡 built and tested, its first run with the new settings is not saved yet | [08](hw3/08-films-project.ipynb) |
-| Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2/result-svm.json) |
+| Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
+| Project 07.1: 200 spoken explanations | ✅ 197 good, 3 need a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/README.md) |
+| Project 07.2: 197 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
+| Notebook 08: one film with its own rules | 🟡 built and tested, its first run with the new settings is not saved yet | [08](hw3-learn-media/08-films-project.ipynb) |
+| Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2-learn-media/result-svm.json) |
+
+**Folders:** `hw1`, `hw2` and `hw3` hold only what the course asks for. `hw2-learn-media` and `hw3-learn-media` hold our own tests, and no homework needs them.
+Only `hw2-learn-media` needs the private repository.
 
 **Still open**
 
 - A person listens to the list in
-  [`labels.csv`](hw3/runs/hw3-voice-course-b7f38ec2977e/labels.csv). Until then nobody knows how often the listener itself is wrong.
-- One paid Job for four new recordings, about $0.28 (estimate): `rerun.sh hw3/07.1 real`. Pictures, texts and check are repaired already ([why](hw3/studio/PROJECT.md#the-second-run)).
+  [`labels.csv`](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/labels.csv). Until then nobody knows how often the listener itself is wrong.
+- One paid Job for four new recordings, about $0.28 (estimate): `rerun.sh hw3-learn-media/07.1 real`. Pictures, texts and check are repaired already ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)).
   Until then the videos of `time-series` and `k-means` still have the old sentences, and `logistic-regression`, `naive-bayes-3` and `overfitting` have no video.
 - The research run with 1,600 recordings, about $2.75 (estimate).
 - A short public post, which is optional for the homeworks.
@@ -46,11 +49,11 @@ flowchart LR
 
 | What | Where | In Git? |
 |---|---|---|
-| Texts and facts of the 200 records | [`hw3/studio/records.jsonl`](hw3/studio/records.jsonl) | yes |
-| The 200 pictures | `out/studio/posters`, `out/studio/plots` | no, [07](hw3/07-factory-project.ipynb) draws them again in 1 minute |
+| Texts and facts of the 200 records | [`hw3-learn-media/studio/records.jsonl`](hw3-learn-media/studio/records.jsonl) | yes |
+| The 200 pictures | `out/studio/posters`, `out/studio/plots` | no, [07](hw3-learn-media/07-factory-project.ipynb) draws them again in 1 minute |
 | The recordings | the owner's bucket, and `out/studio/<run>/audio` | only some samples |
 | The 197 videos with subtitle files | `out/studio/hw3-videos-tall/films` on the owner's computer | one example, and the table |
-| Proof of each run | `hw1/runs`, `hw3/runs` | yes |
+| Proof of each run | `hw1/runs`, `hw3/runs`, `hw3-learn-media/runs` | yes |
 
 ## 2. What was decided, and why
 
@@ -62,12 +65,12 @@ Do not open these again without a new reason. "Owner" means that the owner of th
 | Real data only, nothing invented, nothing only for decoration | It has to help real learners. An earlier set of painted covers was thrown away | owner |
 | Each picture gets a spoken explanation | It uses a GPU for something that helps, and its numbers can be checked | owner |
 | Video is the third step after picture and voice, made by code | The same picture and the same voice, so it cannot show another number | owner |
-| **No AI scene in the films** | A car on a road explains no machine learning. The judge had also refused [all three tries](hw3/runs/hw3-films-small-2-aba2bd904b05/scenes.jpg) | owner |
-| A film shows its question and its plot from the first second | The apps say that the first 3 seconds count ([sources](hw3/studio/PROJECT.md#films)) | owner |
-| Upright 9:16, five named lengths, `medium` is 16 to 34 seconds | Values from the platforms ([table](hw3/README.md#five-lengths)) | owner |
+| **No AI scene in the films** | A car on a road explains no machine learning. The judge had also refused [all three tries](hw3-learn-media/runs/hw3-films-small-2-aba2bd904b05/scenes.jpg) | owner |
+| A film shows its question and its plot from the first second | The apps say that the first 3 seconds count ([sources](hw3-learn-media/studio/PROJECT.md#films)) | owner |
+| Upright 9:16, five named lengths, `medium` is 16 to 34 seconds | Values from the platforms ([table](hw3-learn-media/README.md#five-lengths)) | owner |
 | Three steps in three notebooks | Each can run alone, so only 07.1 can cost money | owner |
 | The homework itself stays loyal to the course | Notebook 05 has the course's orders, prompts and checklist. Own ideas are in 06, 07 and 08 | owner |
-| The judge is `zai-org/GLM-5.3-Flash` | Nebius [removed](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) the course's `google/gemma-3-27b-it` and names this one as its replacement. It passed [our test](hw2/README.md#what-the-real-runs-showed) | test |
+| The judge is `zai-org/GLM-5.3-Flash` | Nebius [removed](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026) the course's `google/gemma-3-27b-it` and names this one as its replacement. It passed [our test](hw2-learn-media/README.md#what-the-real-runs-showed) | test |
 | Three looks of the judge for a hard decision | One look changed [4 of 20 verdicts](hw3/README.md#verified-by-a-second-run) for the same files | test |
 | The check is never made weaker, the picture is repaired | Cutting off 7% took the pass rate of 25 pictures from 0 to 12 | owner |
 
@@ -82,14 +85,14 @@ All are measured in our own runs. Costs are time multiplied by the price of that
 | One picture, if one run makes 1000 | $0.000428 | same file |
 | Job on a spot H100, from order to start | 208 to 219 s | [hw3](hw3/README.md#what-the-full-run-showed) |
 | 200 Sana pictures, 4 Jobs at once, one interrupted, with judge | 20.62 min, $1.5486, 0 drawn twice | [summary.json](hw3/runs/hw3-course-1-f491fec28dde/summary.json) |
-| 200 recordings with Kokoro, each one heard by Whisper | 18.24 min, $0.7341, 0 made twice. 4 of them were there from the small run before ($0.18) | [summary.json](hw3/runs/hw3-voice-course-b7f38ec2977e/summary.json) |
+| 200 recordings with Kokoro, each one heard by Whisper | 18.24 min, $0.7341, 0 made twice. 4 of them were there from the small run before ($0.18) | [summary.json](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/summary.json) |
 | Good recordings | 193 at once, 4 after a repair, 3 open | same file |
-| One text, after the models are loaded, median | 0.12 s to speak, 0.44 s to listen | [metadata.csv](hw3/runs/hw3-voice-course-b7f38ec2977e/metadata.csv) |
-| 197 videos by code, without a GPU | 60 min on the owner's computer, $0 | [notebook 07.2](hw3/07.2-video-generation.ipynb) |
-| Length of a video | 9.9 to 30.7 s | [films.csv](hw3/runs/hw3-videos-tall/films.csv) |
-| 3 clips of 5 s with Wan2.2-TI2V-5B, spot L40S | 36.86 min, $0.5013 | [summary.json](hw3/runs/hw3-films-small-2-aba2bd904b05/summary.json) |
-| of this: download and load the model, and then one clip | about 580 s, and 172 s | [PROJECT.md](hw3/studio/PROJECT.md#films) |
-| Judge on 9 pictures with known answers, newest questions | 44 of 44 | [result-svm.json](hw2/result-svm.json) |
+| One text, after the models are loaded, median | 0.12 s to speak, 0.44 s to listen | [metadata.csv](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/metadata.csv) |
+| 197 videos by code, without a GPU | 60 min on the owner's computer, $0 | [notebook 07.2](hw3-learn-media/07.2-video-generation.ipynb) |
+| Length of a video | 9.9 to 30.7 s | [films.csv](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
+| 3 clips of 5 s with Wan2.2-TI2V-5B, spot L40S | 36.86 min, $0.5013 | [summary.json](hw3-learn-media/runs/hw3-films-small-2-aba2bd904b05/summary.json) |
+| of this: download and load the model, and then one clip | about 580 s, and 172 s | [PROJECT.md](hw3-learn-media/studio/PROJECT.md#films) |
+| Judge on 9 pictures with known answers, newest questions | 44 of 44 | [result-svm.json](hw2-learn-media/result-svm.json) |
 
 **What follows from them**
 
@@ -105,22 +108,22 @@ Everything here has tests that need no GPU and no account. Run them all with one
 
 | You need | Take | Any topic? |
 |---|---|---|
-| Order Jobs, go on after a stop, hold limits, repair only what is bad | [`run.py`](hw3/studio/run.py), [`plan.py`](hw3/studio/plan.py) | yes |
-| Names made from the content, so nothing is paid twice | [`plan.py`](hw3/studio/plan.py), [`store.py`](hw3/studio/store.py) | yes |
+| Order Jobs, go on after a stop, hold limits, repair only what is bad | [`run.py`](hw3-learn-media/studio/run.py), [`plan.py`](hw3-learn-media/studio/plan.py) | yes |
+| Names made from the content, so nothing is paid twice | [`plan.py`](hw3-learn-media/studio/plan.py), [`store.py`](hw3-learn-media/studio/store.py) | yes |
 | Time, cost, events, and "why did the Job end?" | [`ledger.py`](hw3/ledger.py) | yes |
-| All rules of a run in one file | [`policy.py`](hw3/studio/policy.py), [`policies/`](hw3/studio/policies) | yes |
-| Write numbers as words, and compare heard numbers with ordered ones | [`speech.py`](hw3/studio/speech.py), [`checks.py`](hw3/studio/checks.py) | yes, English only |
-| Speak and listen in one GPU Job | [`worker.py`](hw3/studio/worker.py) | yes |
-| Turn picture, recording and text into a film with subtitles | [`film.py`](hw3/studio/film.py), [`films.py`](hw3/studio/films.py) | the cut follows the layout of our posters |
-| Publish a data set with failures, labels and checksums | [`release.py`](hw3/studio/release.py) | yes |
-| Compare two ways, with an interval over topics | [`study.py`](hw3/studio/study.py) | yes |
-| Draw posters and plots from real data | [`pictures/`](hw3/studio/pictures) | machine learning |
-| Test a judge on pictures with known answers, then ask yes or no questions | [`judge_tools.py`](hw2/judge_tools.py) | the questions belong to one idea |
+| All rules of a run in one file | [`policy.py`](hw3-learn-media/studio/policy.py), [`policies/`](hw3-learn-media/studio/policies) | yes |
+| Write numbers as words, and compare heard numbers with ordered ones | [`speech.py`](hw3-learn-media/studio/speech.py), [`checks.py`](hw3-learn-media/studio/checks.py) | yes, English only |
+| Speak and listen in one GPU Job | [`worker.py`](hw3-learn-media/studio/worker.py) | yes |
+| Turn picture, recording and text into a film with subtitles | [`film.py`](hw3-learn-media/studio/film.py), [`films.py`](hw3-learn-media/studio/films.py) | the cut follows the layout of our posters |
+| Publish a data set with failures, labels and checksums | [`release.py`](hw3-learn-media/studio/release.py) | yes |
+| Compare two ways, with an interval over topics | [`study.py`](hw3-learn-media/studio/study.py) | yes |
+| Draw posters and plots from real data | [`pictures/`](hw3-learn-media/studio/pictures) | machine learning |
+| Test a judge on pictures with known answers, then ask yes or no questions | [`judge_tools.py`](hw2-learn-media/judge_tools.py) | the questions belong to one idea |
 | Measure an Endpoint and always delete it | [`gpu_run.py`](hw1/gpu_run.py) | yes |
 | Cut off painted signatures, find the live price | [`factory.py`](hw3/factory.py) | yes |
 | Run any notebook again | [`rerun.sh`](rerun.sh), [list](README.md#quick-rerun) | |
 
-The design and its reasons are in [PROJECT.md](hw3/studio/PROJECT.md), section 3.
+The design and its reasons are in [PROJECT.md](hw3-learn-media/studio/PROJECT.md), section 3.
 
 ## 5. Traps that we already paid for
 
@@ -130,7 +133,7 @@ The design and its reasons are in [PROJECT.md](hw3/studio/PROJECT.md), section 3
 | An agent praises what it ordered and not what it got | It never grades its own work. A judge sees the file |
 | The judge knows only its questions | Ask about every fact, also about things that must **not** be there. In HW2 an extra group of dots passed until a fifth question asked |
 | A judge that only returns errors can win a ranking | No answer is never a pass and never a win |
-| A speech check that compares the text with itself always passes | A second model listens, and it never sees the text ([why](hw3/studio/PROJECT.md#2-why)) |
+| A speech check that compares the text with itself always passes | A second model listens, and it never sees the text ([why](hw3-learn-media/studio/PROJECT.md#2-why)) |
 | Picture models count badly and paint signatures | Ask for one thing, never "three houses". Look into the corners |
 | A car in a generated scene has letters on its number plate | No things with writing in a scene |
 | A Spot machine can go away at any time | Read `state_details.code` ([list](https://docs.nebius.com/serverless/lifecycle)). `Preempted`: order the rest once more. `ContainerFailed`: our own mistake, do not order again |
@@ -156,7 +159,7 @@ what the homeworks already answered, so that nobody builds it twice.
 | **Still unknown** | does a reader understand the lesson better? | the answer of the study | does the same figure stay the same over 100 pictures? |
 
 **Against the course's criteria:** project 07 alone is no complete Standard project, because it has no agent and no pictures from a
-GPU. The check is in [PROJECT.md, section 11](hw3/studio/PROJECT.md#11-does-it-fit-the-courses-criteria).
+GPU. The check is in [PROJECT.md, section 11](hw3-learn-media/studio/PROJECT.md#11-does-it-fit-the-courses-criteria).
 
 **Dates:** the attempts close on 11 January, 18 January and 1 February 2027, each at 23:00 UTC ([cohort.yaml](../cohort.yaml), the
 same as on the course platform on 30 December). The course's [capstone page](../projects/capstone.md) still names earlier days: 7, 15 and 29 January. Look at the

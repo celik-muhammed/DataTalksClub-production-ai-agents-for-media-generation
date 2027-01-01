@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Run one homework notebook again and save the result on GitHub.
 #
-#   bash cohorts/2026/00-homework/rerun.sh                 show the list
-#   bash cohorts/2026/00-homework/rerun.sh hw3/07.2        run it. Nothing is paid without the word "real"
-#   bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real   run it for real, this may cost money
-#   bash cohorts/2026/00-homework/rerun.sh check           run all tests: no GPU, no login, nothing is changed
-#   NO_PUSH=1 bash cohorts/2026/00-homework/rerun.sh ...   run it, but save nothing on GitHub
+#   bash cohorts/2026/00-homework/rerun.sh                             show the list
+#   bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2        run it. Nothing is paid without the word "real"
+#   bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1 real   run it for real, this may cost money
+#   bash cohorts/2026/00-homework/rerun.sh check                       run all tests: no GPU, no login, nothing is changed
+#   NO_PUSH=1 bash cohorts/2026/00-homework/rerun.sh ...               run it, but save nothing on GitHub
 #
 # Settings of a notebook go before the command, for example HW3_VIDEOS=all.
 #
@@ -19,27 +19,27 @@ set -euo pipefail
 BRANCH=homework
 PLOTS='scikit-learn>=1.5,<2|vega_datasets>=0.9,<1'
 LIST="
-hw1          paid   -         hw1/hw1-gpu-media-worker.ipynb
-hw2/03       paid   -         hw2/03-gpu-tools.ipynb
-hw2/04       free   -         hw2/04-judge-loop.ipynb
-hw2/03p      check  HW2_REAL  hw2/03-gpu-tools-project.ipynb        LEARN_MEDIA
-hw2/04p      free   -         hw2/04-judge-loop-project.ipynb       LEARN_MEDIA
-hw3/01       paid   -         hw3/01-batch-jobs.ipynb
-hw3/02       paid   -         hw3/02-spot-resume.ipynb
-hw3/03       free   -         hw3/03-batch-costs.ipynb
-hw3/04       free   -         hw3/04-run-limits.ipynb
-hw3/05       check  HW3_REAL  hw3/05-factory-course.ipynb
-hw3/06       check  HW3_REAL  hw3/06-factory-sample-project.ipynb
-hw3/07       free   -         hw3/07-factory-project.ipynb          $PLOTS
-hw3/07.1     check  HW3_REAL  hw3/07.1-audio-generation.ipynb       $PLOTS
-hw3/07.2     free   -         hw3/07.2-video-generation.ipynb       $PLOTS|imageio-ffmpeg>=0.5,<1
-hw3/08       check  HW3_REAL  hw3/08-films-project.ipynb            $PLOTS|imageio-ffmpeg>=0.5,<1
+hw1                  paid   -         hw1/hw1-gpu-media-worker.ipynb
+hw2/03               paid   -         hw2/03-gpu-tools.ipynb
+hw2/04               free   -         hw2/04-judge-loop.ipynb
+hw3/01               paid   -         hw3/01-batch-jobs.ipynb
+hw3/02               paid   -         hw3/02-spot-resume.ipynb
+hw3/03               free   -         hw3/03-batch-costs.ipynb
+hw3/04               free   -         hw3/04-run-limits.ipynb
+hw3/05               check  HW3_REAL  hw3/05-factory-course.ipynb
+hw2-learn-media/03   check  HW2_REAL  hw2-learn-media/03-gpu-tools-project.ipynb      LEARN_MEDIA
+hw2-learn-media/04   free   -         hw2-learn-media/04-judge-loop-project.ipynb     LEARN_MEDIA
+hw3-learn-media/06   check  HW3_REAL  hw3-learn-media/06-factory-sample-project.ipynb
+hw3-learn-media/07   free   -         hw3-learn-media/07-factory-project.ipynb        $PLOTS
+hw3-learn-media/07.1 check  HW3_REAL  hw3-learn-media/07.1-audio-generation.ipynb     $PLOTS
+hw3-learn-media/07.2 free   -         hw3-learn-media/07.2-video-generation.ipynb     $PLOTS|imageio-ffmpeg>=0.5,<1
+hw3-learn-media/08   check  HW3_REAL  hw3-learn-media/08-films-project.ipynb          $PLOTS|imageio-ffmpeg>=0.5,<1
 "
 
 show() {
     sed -n '4,10s/^# \{0,1\}//p' "$1"
     echo
-    printf '%-10s %-28s %s\n' "Name" "Cost" "Notebook"
+    printf '%-21s %-28s %s\n' "Name" "Cost" "Notebook"
     local name cost _ file _more
     while read -r name cost _ file _more; do
         case "$cost" in
@@ -47,7 +47,7 @@ show() {
             paid) cost='paid, only with "real"' ;;
             check) cost='free check, paid with "real"' ;;
         esac
-        [ -z "$name" ] || printf '%-10s %-28s %s\n' "$name" "$cost" "$file"
+        [ -z "$name" ] || printf '%-21s %-28s %s\n' "$name" "$cost" "$file"
     done <<<"$LIST"
 }
 
@@ -94,6 +94,10 @@ main() {
         echo "After the name only the word \"real\" is allowed" >&2
         return 2
     fi
+    case "$wanted" in # old names, from before our own notebooks got their own folders
+        hw3/06 | hw3/07 | hw3/07.1 | hw3/07.2 | hw3/08) wanted=hw3-learn-media/${wanted#hw3/} ;;
+        hw2/03p | hw2/04p) wanted=hw2-learn-media/${wanted:4:2} ;;
+    esac
     line=$(awk -v wanted="$wanted" '$1 == wanted' <<<"$LIST")
     if [ -z "$line" ]; then
         echo "There is no notebook with the name $wanted. The list:" >&2
@@ -123,7 +127,7 @@ main() {
     local packages=()
     if [ "$more" = LEARN_MEDIA ]; then
         if [ ! -d out/learn-media ]; then
-            echo "out/learn-media is missing. How to get it: hw2/README.md, \"Optional: a test with learn-media\"" >&2
+            echo "out/learn-media is missing. How to get it: hw2-learn-media/README.md, \"Run it\"" >&2
             return 2
         fi
         packages=(--with-editable "out/learn-media[data-science,nebius]")

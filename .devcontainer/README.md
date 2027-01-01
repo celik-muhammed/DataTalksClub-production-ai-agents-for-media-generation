@@ -40,7 +40,7 @@ bash .devcontainer/mediactl doctor
 **3. Run a notebook.** One line for each one is in [Quick rerun](../cohorts/2026/00-homework/README.md#quick-rerun), for example:
 
 ```bash
-bash cohorts/2026/00-homework/rerun.sh hw3/07.2
+bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2
 ```
 
 **Or open Jupyter** in the browser, with the address that it prints:

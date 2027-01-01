@@ -26,10 +26,10 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from batch_jobs import SpotBatch
 
-__all__ = ["HW3", "ROOT", "connect", "use_course"]
+__all__ = ["HERE", "ROOT", "connect", "use_course"]
 
-HW3 = Path(__file__).resolve().parents[1]
-ROOT = HW3.parents[3]
+HERE = Path(__file__).resolve().parents[1]
+ROOT = HERE.parents[3]
 
 
 def use_course(*modules: str) -> None:
@@ -41,7 +41,8 @@ def use_course(*modules: str) -> None:
         Folders of the course. Module 3 is always there.
     """
     for folder in (
-        HW3,
+        HERE,
+        HERE.with_name("hw3"),  # ledger.py and factory.py are shared with the homework
         *(ROOT / m / "code" for m in ("03-batch-media-generation-at-scale", *modules)),
     ):
         if not folder.is_dir():

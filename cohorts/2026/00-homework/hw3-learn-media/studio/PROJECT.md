@@ -1,7 +1,7 @@
 # Spoken numbers from real data plots
 
 > A small factory: code draws 200 true pictures about machine learning, an AI voice explains each one, and a second model
-> listens if every number is right. Then code makes videos from both. Our own project next to [homework 3](../README.md).
+> listens if every number is right. Then code makes videos from both. Our own project next to [homework 3](../../hw3/README.md).
 
 **Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73. 197 of them are good and have a video, 3 need the ear of
 a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet. Every place that waits for a
@@ -55,15 +55,15 @@ flowchart TD
 | Tell | [`records.py`](records.py), [`speech.py`](speech.py) | No number is typed by hand, so picture and voice cannot disagree. |
 | Rules | [`policy.py`](policy.py), [`policies/`](policies) | All decisions are in one file. A wrong rule stops before any cost. |
 | Order | [`plan.py`](plan.py), [`run.py`](run.py) | The name of a recording is made from its content. Same content, same name, paid once. |
-| Speak, listen | [`worker.py`](worker.py) | In [homework 3](../05-factory-course.ipynb) it took about 392 s from the order of a Job to its first picture. We guess 1.5 s for one text. So both models share one start. |
+| Speak, listen | [`worker.py`](worker.py) | In [homework 3](../../hw3/05-factory-course.ipynb) it took about 392 s from the order of a Job to its first picture. We guess 1.5 s for one text. So both models share one start. |
 | Check | [`checks.py`](checks.py) | First simple rules, then the numbers. "Nobody listened" is never a pass. |
 | Repair | [`plan.py`](plan.py) | All other ways go into one Job. For fewer than 5 failures a person is cheaper than one more start. |
 | Hand over | [`release.py`](release.py), [`study.py`](study.py) | The failures stay in, or nobody could say how often a voice is wrong. |
-| Time and money | [`../ledger.py`](../ledger.py) | The same code as in the homework. |
+| Time and money | [`hw3/ledger.py`](../../hw3/ledger.py) | The same code as in the homework. |
 
 ## 4. Guide: from one text to thousands
 
-All commands start in the folder `cohorts/2026/00-homework/hw3`. Set this first, it makes the lines shorter:
+All commands start in the folder `cohorts/2026/00-homework/hw3-learn-media`. Set this first, it makes the lines shorter:
 
 ```bash
 alias studio='uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m studio'

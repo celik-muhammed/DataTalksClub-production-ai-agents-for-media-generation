@@ -12,12 +12,12 @@ import pytest
 
 HERE = Path(__file__).parent
 PAGE = (HERE / "START-HERE.md").read_text("utf-8")
-VOICES = "hw3/runs/hw3-voice-course-b7f38ec2977e"
+VOICES = "hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e"
 NOTES = [
     HERE / "START-HERE.md",
     HERE / "README.md",
     *HERE.glob("hw*/README.md"),
-    HERE / "hw3/studio/PROJECT.md",
+    HERE / "hw3-learn-media/studio/PROJECT.md",
 ]
 
 
@@ -50,7 +50,7 @@ def test_homework_1():
 
 
 def test_homework_2():
-    test = saved("hw2/result-svm.json")["test_of_the_judges"]["zai-org/GLM-5.3-Flash"]
+    test = saved("hw2-learn-media/result-svm.json")["test_of_the_judges"]["zai-org/GLM-5.3-Flash"]
     assert f"{test['right_answers']} of {test['all_answers']}" in line("Judge on 9 pictures")
 
 
@@ -59,7 +59,7 @@ def test_homework_2():
     [
         ("200 Sana pictures", "hw3/runs/hw3-course-1-f491fec28dde"),
         ("200 recordings with Kokoro", VOICES),
-        ("3 clips of 5 s", "hw3/runs/hw3-films-small-2-aba2bd904b05"),
+        ("3 clips of 5 s", "hw3-learn-media/runs/hw3-films-small-2-aba2bd904b05"),
     ],
 )
 def test_time_and_cost_of_the_runs(start, run):
@@ -85,7 +85,7 @@ def test_the_recordings():
 
 
 def test_the_videos():
-    rows = table("hw3/runs/hw3-videos-tall/films.csv")
+    rows = table("hw3-learn-media/runs/hw3-videos-tall/films.csv")
     seconds = [float(row["seconds"]) for row in rows]
     assert f"{len(rows)} videos by code" in PAGE
     assert f"{min(seconds)} to {max(seconds)} s" in line("Length of a video")

@@ -14,8 +14,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-HW3 = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(HW3), str(HW3.parents[3] / "03-batch-media-generation-at-scale" / "code")]
+HERE = Path(__file__).resolve().parents[2]
+COURSE = HERE.parents[3] / "03-batch-media-generation-at-scale" / "code"
+sys.path[:0] = [str(HERE), str(HERE.with_name("hw3")), str(COURSE)]
 
 import batch_jobs  # noqa: E402
 import spot_resume  # noqa: E402

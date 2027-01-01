@@ -94,22 +94,22 @@ def test_a_paid_notebook_needs_the_word_real(repo, name):
 
 
 def test_only_the_word_real_may_order(repo):
-    _, log = repo("hw3/07.1", HW3_REAL="yes")  # left over from an earlier command
+    _, log = repo("hw3-learn-media/07.1", HW3_REAL="yes")  # left over from an earlier command
     assert "HW3= " in log[-1]
-    _, log = repo("hw3/07.1", "real")
+    _, log = repo("hw3-learn-media/07.1", "real")
     assert "HW3=yes" in log[-1]
 
 
 def test_it_runs_saves_and_pushes(repo):
-    done, log = repo("hw3/07.2", at=repo.work / PLACE / "hw3", HW3_VIDEOS="all")
+    done, log = repo("hw3-learn-media/07.2", at=repo.work / PLACE / "hw3-learn-media", HW3_VIDEOS="all")
     assert done.returncode == 0, done.stderr
     assert log[:9] == [
         "run", "--extra", "notebooks", "--with", "scikit-learn>=1.5,<2", "--with", "vega_datasets>=0.9,<1",
         "--with", "imageio-ffmpeg>=0.5,<1",
     ]  # fmt: skip
-    assert log[-2].endswith(f"{PLACE}/hw3/07.2-video-generation.ipynb")
+    assert log[-2].endswith(f"{PLACE}/hw3-learn-media/07.2-video-generation.ipynb")
     assert "VIDEOS=all AWS=nebius" in log[-1]
-    assert repo.git("log", "-1", "--format=%s", "origin/homework").strip() == "Run again: hw3/07.2"
+    assert repo.git("log", "-1", "--format=%s", "origin/homework").strip() == "Run again: hw3-learn-media/07.2"
     assert repo.git("status", "--porcelain") == ""
 
 
@@ -178,7 +178,7 @@ def test_it_can_leave_github_alone(repo):
     assert repo.git("rev-parse", "HEAD") == before
 
 
-@pytest.mark.parametrize("args", [("hw3/7",), ("hw3/07", "yes"), ("hw3/07", "real", "more")])
+@pytest.mark.parametrize("args", [("hw3/7",), ("hw3-learn-media/07", "yes"), ("hw3-learn-media/07", "real", "more")])
 def test_a_wrong_word_is_refused(repo, args):
     done, log = repo(*args)
     assert done.returncode == 2 and not log
@@ -201,10 +201,27 @@ def test_another_branch_is_refused(repo):
 
 
 def test_our_homework_2_project_needs_the_engine(repo):
-    done, log = repo("hw2/03p")
-    assert done.returncode == 2 and not log and "hw2/README.md" in done.stderr
+    done, log = repo("hw2-learn-media/03")
+    assert done.returncode == 2 and not log and "hw2-learn-media/README.md" in done.stderr
     (repo.work / "out/learn-media").mkdir(parents=True)
-    done, log = repo("hw2/03p", "real", NO_PUSH="1")
+    done, log = repo("hw2-learn-media/03", "real", NO_PUSH="1")
     assert done.returncode == 0, done.stderr
     assert log[3:5] == ["--with-editable", "out/learn-media[data-science,nebius]"]
     assert "HW2=yes" in log[-1]
+
+
+@pytest.mark.parametrize(
+    ("old", "new"), [("hw3/07.2", "hw3-learn-media/07.2"), ("hw3/08", "hw3-learn-media/08")]
+)
+def test_an_old_name_finds_the_new_folder(repo, old, new):
+    done, log = repo(old)
+    assert done.returncode == 0, done.stderr
+    assert log[-2].endswith(NOTEBOOKS[new][2])
+    assert repo.git("log", "-1", "--format=%s").strip() == f"Run again: {new}"
+
+
+def test_the_course_folders_hold_only_course_notebooks():
+    own = {name for name in NOTEBOOKS if "-learn-media/" in name}
+    assert {n for n in NOTEBOOKS if n not in own} == {
+        "hw1", "hw2/03", "hw2/04", "hw3/01", "hw3/02", "hw3/03", "hw3/04", "hw3/05",
+    }  # fmt: skip

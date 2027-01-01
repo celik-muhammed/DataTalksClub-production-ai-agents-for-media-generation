@@ -3,7 +3,7 @@
 Run them from the main folder of the repository::
 
     uv run --with pytest --with-editable "$LEARN_MEDIA[data-science,nebius]" \
-        pytest cohorts/2026/00-homework/hw2/test_media_tools.py
+        pytest cohorts/2026/00-homework/hw2-learn-media/test_media_tools.py
 """
 
 from __future__ import annotations

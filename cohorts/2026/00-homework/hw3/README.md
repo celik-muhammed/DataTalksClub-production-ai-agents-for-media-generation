@@ -305,9 +305,9 @@ git push origin homework
 ```
 
 **First try, 1 January 2027:** the film is there with its voice and subtitles, but without the AI scene. The Job loaded 34 GB in
-about 14 minutes. Then its program ended without a message while it loaded the model. A second Job was ordered, although it could not
-help, and the limit of $0.50 stopped it. Estimated cost: $0.53. Now the Job has 64 GB of memory and tells how much is free, and a
-failed program is not ordered again.
+about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk
+of the low price. The run ordered a second Job, which was right, but the limit of $0.50 was too small for two starts and stopped it.
+Estimated cost: $0.53. Now the limit is $0.75.
 
 ## Troubleshooting
 
@@ -336,6 +336,7 @@ When it prints your account, start the same command again. If the browser cannot
 | `has other rules or texts. Choose a new run name.` | The policy or the texts changed after this run began. | Put `HW3_RUN=<new name>` before the command. Recordings that are still right are used again. |
 | `No good recording for: ...` in notebook 08 | The voice of this poster is missing. | Run [notebook 07](#our-own-project-notebook-07) with all 200 first. |
 | `The program ffmpeg is missing` in notebook 08 | The package for films is not in the command. | Use the whole command from [notebook 08](#the-films-notebook-08), with `imageio-ffmpeg`. |
+| `Nebius took the machine away` | A Spot machine is cheap, because Nebius may take it back at any time. | Nothing. One new Job is ordered by itself, within the limits. If it happens again, run the command later with a new `HW3_RUN`. |
 | `stopped, because a program failed` | The program in the Job ended by a mistake. No second Job is ordered, because it would fail too. | Read the end of its log in section 3 of the notebook, and send it to us. After the repair use a new `HW3_RUN`. |
 | the computer goes off | The cloud does not notice it. | Each Job ends by itself at its time limit. Look at `nebius ai job list`, then run the same command again. |
 

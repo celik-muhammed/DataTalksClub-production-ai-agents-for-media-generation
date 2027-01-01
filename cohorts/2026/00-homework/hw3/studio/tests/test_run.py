@@ -115,6 +115,17 @@ def test_a_program_that_fails_is_not_ordered_again_and_shows_its_log(cloud, reco
     assert proof["logs"] == {"first-1": ["start", "torch.OutOfMemoryError: no memory"]}
 
 
+def test_a_machine_that_was_taken_away_is_ordered_again(cloud, records, capsys):
+    """It looks like a failed program: it ran, it is FAILED, and it saved nothing. Only the reason differs."""
+    cloud.reclaim = {"speak-1"}
+    result = make(cloud, records).run()
+    assert result["outcome"] == "every text has a recording"
+    assert [job["label"] for job in cloud.jobs.values()] == ["first-1", "speak-1", "speak-1-1"]
+    assert "speak-1: Nebius took the machine away" in capsys.readouterr().out
+    proof = json.loads((cloud.folder / "hw3-test" / "evidence.json").read_text())
+    assert proof["jobs"]["speak-1"]["reason"] == "Preempted" and proof["logs"] == {}
+
+
 def test_a_wrong_number_is_repaired_in_another_way(cloud, records):
     def hears(row):
         wrong = "Number five" in row["text"] and row["speed"] == 1.0

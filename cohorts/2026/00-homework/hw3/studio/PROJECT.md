@@ -339,8 +339,10 @@ All 50 recordings of the posters give films of `medium` length. The name only ch
 `test_nothing_that_counts_is_below_the_buttons_of_the_apps` go over all 50 posters. `test_clips.py` tests the order, the repairs and the judge
 with an imitated cloud.
 
-**First try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. Then the program ended without a message while
-it loaded the model, on a machine with 32 GB of memory. Now the machine has 64 GB, and the log tells every 30 s how much is free.
+**First try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. While the program loaded the model, Nebius
+took the machine away (`state_details.code` is `Preempted`). So 16 minutes were lost, and the program had made no mistake. The run
+reads this [code](https://docs.nebius.com/serverless/lifecycle) now: `Preempted` is ordered once more, and a program that failed
+(`ContainerFailed`) is not.
 
 **Not tested yet:** the real Wan on the L40S. The time to load it is still a guess.
 

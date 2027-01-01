@@ -46,6 +46,7 @@ class Cloud:
         self.jobs, self.files, self.cancelled = {}, {}, []
         self.lose = {}  # label -> recordings before Nebius takes the GPU back
         self.crash = {}  # label -> the log of a program that fails after the start
+        self.reclaim = set()  # labels of Jobs that lose their machine after the start
         self.hears = lambda row: row["text"]  # the answer of the imitated listener
         self.clip = None  # a real film file, if a test needs one
 
@@ -122,6 +123,11 @@ class Cloud:
             if job["label"] in self.crash:
                 if (self.t - job["created"]).total_seconds() > START_S:
                     job |= {"state": "FAILED", "finished": self.t, "started": self.t}
+                    job["reason"] = "ContainerFailed"
+                continue
+            if job["label"] in self.reclaim:  # as on 1 January 2027: a start, a reason and no end
+                if (self.t - job["created"]).total_seconds() > START_S:
+                    job |= {"state": "FAILED", "started": self.t, "reason": "Preempted"}
                 continue
             pause = int(job["option"]["--pause-after"]) or None
             lost = self.lose.get(job["label"])
@@ -152,6 +158,8 @@ class Cloud:
             status["finished_at"] = job["finished"].isoformat()
         if "started" in job:
             status["started_at"] = job["started"].isoformat()
+        if "reason" in job:
+            status["state_details"] = {"code": job["reason"], "message": "stopped by the platform"}
         meta = {"id": args[3], "created_at": job["created"].isoformat()}
         return json.dumps({"metadata": meta, "status": status})
 

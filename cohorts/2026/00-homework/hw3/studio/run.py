@@ -53,6 +53,7 @@ __all__ = ["Studio", "estimate"]
 WORKER = Path(__file__).with_name("worker.py")
 START_S = 392  # homework 3: from the order of a Job to its first saved file
 POLL_S = 10
+AGAIN = ("Preempted", "NotEnoughResources")  # no fault of the program, so a new Job can help
 LOG_LINES = 60  # of a failed Job, without progress bars
 
 
@@ -241,14 +242,25 @@ class Studio(Ledger):
     def _broken(self, labels: Sequence[str]) -> str | None:
         """Name the Jobs whose program failed, and show their logs.
 
-        A Job that lost its GPU can also be ``FAILED``, and a new one helps. But a Job that ran and
-        saved nothing at all would fail again and cost money again, as in lesson 2.3.
+        The reasons are the codes of Nebius (https://docs.nebius.com/serverless/lifecycle). A new Job helps
+        if the machine was taken away or none was free. Any other Job that saved nothing at all would
+        fail again and cost money again, as in lesson 2.3.
         """
         made = {result.job for result in self.results.values()}
         for label in labels:
             job = self.look(label)
-            ran = job["started"] != job["created"]
-            if job["state"] == "FAILED" and ran and f"{self.batch.run_id}/{label}" not in made:
+            reason = job.get("reason", "")  # a run from before 1 January 2027 has none
+            if reason == "Preempted":
+                print(
+                    f"   {label}: Nebius took the machine away. That is the risk of the low price"
+                )
+            if (
+                reason in AGAIN
+                or job["state"] != "FAILED"
+                or f"{self.batch.run_id}/{label}" in made
+            ):
+                continue
+            if reason or job["started"] != job["created"]:
                 self.logs[label] = self.log(label)
                 print(f"\nThe end of the log of {label}:\n" + "\n".join(self.logs[label]) + "\n")
         if self.logs:

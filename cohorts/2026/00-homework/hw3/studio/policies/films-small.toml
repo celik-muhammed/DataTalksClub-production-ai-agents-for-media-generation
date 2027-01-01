@@ -5,7 +5,7 @@ films = ["explain-a-model"]
 
 [jobs]
 platform = "gpu-l40s-a"
-preset = "1gpu-16vcpu-64gb"  # with 32 GB the program was stopped while it loaded the model
+preset = "1gpu-16vcpu-64gb"  # a reserve for a model of 34 GB. Nobody has measured yet if 32 GB are enough
 seconds_per_text = 160
 worth_seconds = 3600
 minutes = 40

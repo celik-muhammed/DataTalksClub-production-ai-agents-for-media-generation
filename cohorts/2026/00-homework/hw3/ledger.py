@@ -87,13 +87,17 @@ class Ledger:
         write_json(self.batch.folder / "price.json", {"usd_per_gpu_hour": self.price})
 
     def look(self, label: str) -> dict[str, Any]:
-        """Return state, start and end of a Job. An end that was seen once stays."""
+        """Return state, reason, start and end of a Job. An end that was seen once stays.
+
+        The reason is the word that Nebius gives for a failed Job, for example ``Preempted``.
+        """
         if (known := self._times.get(label)) and known["id"] == self.jobs[label]:
             return known
         job = job_info(self.jobs[label])
         state = job["status"]["state"]
         found = {"id": self.jobs[label], "state": state, "created": job["metadata"]["created_at"]}
         found["started"] = job["status"].get("started_at") or found["created"]
+        found["reason"] = (job["status"].get("state_details") or {}).get("code", "")
         if state in TERMINAL:
             try:
                 end = finished_time(self.batch, label, job)

@@ -6,6 +6,7 @@
 ## Contents
 
 - [TL;DR](#tldr)
+- [The lessons in short](#the-lessons-in-short)
 - [Crucial lessons](#crucial-lessons)
 - [The logic](#the-logic)
 - [What you need](#what-you-need)
@@ -18,6 +19,96 @@
 ## TL;DR
 
 Rent a GPU by code, make ten pictures with one style, measure every second, and delete the GPU. Then look at the pictures: they can be fast, cheap and still wrong.
+
+## The lessons in short
+
+**The one question behind all of them:** How do I get one picture from a rented GPU, and what does it really cost?
+
+**New here?** Read from top to bottom, and then open the lesson. **Coming back?** Read only "Remember", answer the questions in your head, and then open the answer.
+
+### 1.1 Which model for which job?
+
+- **Purpose:** Before you rent anything, you choose. A wrong choice costs money later. ([lesson](../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md))
+- **You learn:** what goes into a model and what comes out (text, picture, sound, video), and six questions for each piece: task, model, GPU, licence, what drives the cost, and is a ready-made service simpler?
+- **Remember:** First the task, then the model, then the GPU on which it fits **and** one piece costs the least. A faster GPU can be cheaper.
+- **In our run:** the task was text to picture, the model Sana, the GPU an L40S.
+
+<details>
+<summary><b>Question:</b> Why is a video so much more expensive than a picture?</summary>
+
+It has many pictures, and the model makes more steps. So check the still picture first, and make a video only from a good one.
+
+</details>
+
+### 1.1b What does "consistent" mean?
+
+- **Purpose:** "The pictures should match" can mean five different things. Each one needs another tool. ([lesson](../../../../01-consistent-media-generation-on-serverless-gpus/01-consistency.md))
+- **You learn:** the five kinds: the same file again, the same person, no flicker in a video, the same look in all pieces, the same voice.
+- **Remember:** A seed repeats a picture. It does not keep a person or a style.
+- **In our run:** all ten pictures had seed 7 and one style, and three still ignored the white background.
+
+<details>
+<summary><b>Question:</b> You want the same girl in a new scene. What do you give the model?</summary>
+
+Her picture, not only a description of her. This is called a reference image.
+
+</details>
+
+### 1.2 The first picture
+
+- **Purpose:** You rent a GPU, get one picture, and give the GPU back. ([lesson](../../../../01-consistent-media-generation-on-serverless-gpus/02-first-generation.md))
+- **You learn:** how to start an Endpoint, how to wait until the model answers, what must stay the same to get the same file, and how to stop it.
+- **Remember:** `RUNNING` means that the machine is on. It does not mean that the model is ready. And it costs money also while nobody asks.
+- **In our run:** the machine needed 156.65 s, and the model 37.32 s more.
+
+<details>
+<summary><b>Question:</b> You forgot to write down the seed. What have you lost?</summary>
+
+You cannot make this picture again. A setting that nobody has saved cannot be repeated.
+
+</details>
+
+### 1.3 Containers
+
+- **Purpose:** A program that runs on your laptop can fail in the cloud, because the cloud sees only what is in its container. ([lesson](../../../../01-consistent-media-generation-on-serverless-gpus/03-containers.md))
+- **You learn:** what belongs into the package (system, libraries with fixed versions, your code) and what comes only at the start (model files, secrets, the bucket).
+- **Remember:** The container is thrown away at the end. What is not in the bucket is gone. And a secret never goes into the package.
+- **In our run:** we used the ready container of the course, so we built none.
+
+<details>
+<summary><b>Question:</b> The Job has ended well, but there is no picture. What is the first thing to check?</summary>
+
+Where it was saved. A folder inside the container disappears with it. The picture has to go into the bucket.
+
+</details>
+
+### 1.4 Endpoint or Job?
+
+- **Purpose:** The same model can wait for questions, or work through a list and stop. This decides what you pay while nothing happens. ([lesson](../../../../01-consistent-media-generation-on-serverless-gpus/04-serving-vs-batch.md))
+- **You learn:** an Endpoint is for somebody who waits for each answer. A Job is for a list, and it ends by itself.
+- **Remember:** Does a person wait for every single piece? No? Then take a Job.
+- **In our run:** homework 1 used an Endpoint to learn it. From homework 2 on we use Jobs for many pictures.
+
+<details>
+<summary><b>Question:</b> 200 pictures until tomorrow, and nobody waits for a single one. Endpoint or Job?</summary>
+
+A Job. All orders are known, the model is loaded once, and nothing has to be stopped by hand.
+
+</details>
+
+### 1.5 What does it cost?
+
+- **Purpose:** A price for one hour does not say what one picture costs. You measure it. ([lesson](../../../../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md))
+- **You learn:** to divide the cost into a part that you pay once for each run (`F`) and a part for each picture (`c`), and to compare it with a ready-made service.
+- **Remember:** Cost for one picture = `F / N + c`. Few pictures: the start decides. Many pictures: the drawing decides.
+- **In our run:** with ten pictures the start was 91% of the cost.
+
+<details>
+<summary><b>Question:</b> Four machines at the same time instead of one. Is that cheaper?</summary>
+
+No, only faster. Each machine pays its own start.
+
+</details>
 
 ## Crucial lessons
 

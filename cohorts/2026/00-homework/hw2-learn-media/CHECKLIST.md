@@ -6,6 +6,7 @@
 ## Contents
 
 - [TL;DR](#tldr)
+- [The lessons in short](#the-lessons-in-short)
 - [Crucial lessons](#crucial-lessons)
 - [The logic](#the-logic)
 - [What you need](#what-you-need)
@@ -18,6 +19,40 @@
 ## TL;DR
 
 A picture of machine learning can look good and teach something wrong. So one fact becomes one yes or no question, code draws test pictures with known answers, and the judge has to pass this test before it may look at ours.
+
+## The lessons in short
+
+**The one question behind all of them:** Can a judge check a picture about machine learning, where one wrong dot makes the lesson wrong?
+
+**New here?** Read from top to bottom, and then open the lesson. **Coming back?** Read only "Remember", answer the questions in your head, and then open the answer.
+
+### An agent for real lesson pictures
+
+- **Purpose:** Homework 2 makes a bicycle. Here the same agent makes pictures for *support vector machines*, where the content must be exact. ([notebook 03](03-gpu-tools-project.ipynb))
+- **You learn:** to let an agent plan and order, while an engine keeps the limits, the receipts and the names.
+- **Remember:** The report comes from the receipts and not from what the agent says.
+- **In our run:** 4 pictures in one Job, about $0.30 (estimate).
+
+<details>
+<summary><b>Question:</b> Why does the limit stand in a file and not only in the notebook?</summary>
+
+The notebook forgets everything when it starts again. Then the limit would begin again at zero.
+
+</details>
+
+### A judge that has to pass a test
+
+- **Purpose:** A judge that is good at bicycles can fail at plots. So it gets a test for this subject. ([notebook 04](04-judge-loop-project.ipynb))
+- **You learn:** to make questions from facts, to draw test pictures with known answers, and to let code decide.
+- **Remember:** Does the judge miss something? Look first if you have asked for it.
+- **In our run:** 44 of 44 right answers in the last run, after we had made the questions clearer two times.
+
+<details>
+<summary><b>Question:</b> The judge refuses a picture that looks right to you. What do you do first?</summary>
+
+Read its answers one by one. Once our question was unclear, and the picture was right.
+
+</details>
 
 ## Crucial lessons
 

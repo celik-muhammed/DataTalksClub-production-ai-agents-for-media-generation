@@ -6,6 +6,7 @@
 ## Contents
 
 - [TL;DR](#tldr)
+- [The lessons in short](#the-lessons-in-short)
 - [Crucial lessons](#crucial-lessons)
 - [The logic](#the-logic)
 - [What you need](#what-you-need)
@@ -18,6 +19,82 @@
 ## TL;DR
 
 Code draws the picture from real data. An AI speaks the same numbers. A second AI, which never sees the text, writes down what it hears. Code turns both into a video. So each number has one source.
+
+## The lessons in short
+
+**The one question behind all of them:** How do I make 200 small lessons with picture, voice and video, in which no number is wrong?
+
+**New here?** Read from top to bottom, and then open the lesson. **Coming back?** Read only "Remember", answer the questions in your head, and then open the answer.
+
+### 06: a sample that failed
+
+- **Purpose:** We tried our own painted study cards, with ten pictures first. ([notebook 06](06-factory-sample-project.ipynb))
+- **You learn:** why a small sample and a limit for quality save money.
+- **Remember:** A stopped run is a result.
+- **In our run:** stopped after 10 pictures, for $0.34.
+
+<details>
+<summary><b>Question:</b> Why did these cards fail, and the course's gifts did not?</summary>
+
+The cards asked for numbers and fine actions, for example three houses. The model cannot count well. A gift is one thing.
+
+</details>
+
+### 07: pictures by code
+
+- **Purpose:** A plot has to be right, so code calculates and draws it from real data. ([notebook 07](07-factory-project.ipynb))
+- **You learn:** to get picture, numbers and text from one calculation.
+- **Remember:** Nobody types a result by hand.
+- **In our run:** 50 posters and 150 plots, free, in about 1 minute.
+
+<details>
+<summary><b>Question:</b> A text is too long for its box. What should the program do?</summary>
+
+Stop with an error and write no file. A cut text would look finished.
+
+</details>
+
+### 07.1: the voice
+
+- **Purpose:** A voice can read a number wrong, and nobody sees it. So a second AI listens. ([notebook 07.1](07.1-audio-generation.ipynb))
+- **You learn:** to write for the ear, to check sound automatically, and to pay only for what is missing.
+- **Remember:** The listener never sees the text. "Not heard" is never a pass.
+- **In our run:** 200 recordings, 199 good by the listener and 1 by a person.
+
+<details>
+<summary><b>Question:</b> The listener writes nonsense for one recording. Is the recording bad?</summary>
+
+Perhaps. The listener can be wrong too. Here a person listened, and the recording was right.
+
+</details>
+
+### 07.2: the videos
+
+- **Purpose:** Picture and voice are good already. So the video needs no AI, and it cannot bring in a new mistake. ([notebook 07.2](07.2-video-generation.ipynb))
+- **You learn:** to find the pauses in the voice, to move the camera to the right number, and to add subtitles.
+- **Remember:** Cut, never paint.
+- **In our run:** 199 videos, $0.
+
+<details>
+<summary><b>Question:</b> One text has changed. Which videos are made again?</summary>
+
+Only those that use this text. All others keep their name and their file.
+
+</details>
+
+### 08: one film with its own rules
+
+- **Purpose:** We tried if an AI scene at the beginning makes a film better. ([notebook 08](08-films-project.ipynb))
+- **You learn:** to set the length and the form for each platform, and to throw an idea away when it does not help.
+- **Remember:** Each second has to explain something.
+- **In our run:** the scene with a car explained no machine learning, so the owner decided against it.
+
+<details>
+<summary><b>Question:</b> An effect was expensive and looks great. Why leave it out?</summary>
+
+The money is gone either way. The question is only if the learner understands more.
+
+</details>
 
 ## Crucial lessons
 

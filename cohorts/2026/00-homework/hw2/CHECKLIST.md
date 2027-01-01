@@ -6,6 +6,7 @@
 ## Contents
 
 - [TL;DR](#tldr)
+- [The lessons in short](#the-lessons-in-short)
 - [Crucial lessons](#crucial-lessons)
 - [The logic](#the-logic)
 - [What you need](#what-you-need)
@@ -18,6 +19,68 @@
 ## TL;DR
 
 The agent may plan and order. It may not decide if the result is good. A second model looks at the picture, and code blocks the expensive video until there is a `PASS`.
+
+## The lessons in short
+
+**The one question behind all of them:** How does an AI order media by itself, without wasting money and without praising its own mistakes?
+
+**New here?** Read from top to bottom, and then open the lesson. **Coming back?** Read only "Remember", answer the questions in your head, and then open the answer.
+
+### 2.1 Prepare
+
+- **Purpose:** An agent can only use what works without it. So you first make a picture and a video by hand. ([lesson](../../../../02-multi-agent-media-workflows/01-environment-preparation.md))
+- **You learn:** how picture and video hang together: the picture becomes the first frame of the video. And how addresses and keys come from `.env`.
+- **Remember:** First the tool, then the agent.
+- **In our run:** the first cells of our notebook test login, bucket and key before a GPU is ordered.
+
+<details>
+<summary><b>Question:</b> Why is the picture made before the video?</summary>
+
+A picture is cheap. If it is wrong, you see it before you pay for the video.
+
+</details>
+
+### 2.2 The first agent
+
+- **Purpose:** You give a language model two tools, and it decides itself when it uses them. ([lesson](../../../../02-multi-agent-media-workflows/02-agent.md))
+- **You learn:** what an agent is (a model, an instruction, tools), and how to see each of its tool calls.
+- **Remember:** The answer of an agent sounds sure, also when it is wrong. Look at the tool calls and at the file.
+- **In our run:** an agent praised a "big bow" that is not in its picture.
+
+<details>
+<summary><b>Question:</b> The agent writes: "Your video is ready and looks beautiful." What do you know now?</summary>
+
+Only that it has called the tools. It got back a path, and it has not seen the picture.
+
+</details>
+
+### 2.3 The agent rents the GPU
+
+- **Purpose:** An agent needs a GPU for a few seconds. It should not run all day. ([lesson](../../../../02-multi-agent-media-workflows/03-gpu-tools.md))
+- **You learn:** who decides what: the agent decides *when* it needs a picture, the code decides everything that costs money or needs a key.
+- **Remember:** Cleaning up belongs into the code around the agent, because an instruction helps only while the agent runs.
+- **In our run:** it asked for 6 pictures. The code allowed 4, and nothing was paid for the refused order.
+
+<details>
+<summary><b>Question:</b> Nebius takes the machine away in the middle. Should the code order it again?</summary>
+
+Yes, but only in this case, and only once. If our own program has failed, the same order would fail again.
+
+</details>
+
+### 2.4 The judge
+
+- **Purpose:** Somebody has to look at the picture before the expensive video. It may not be the one who made it. ([lesson](../../../../02-multi-agent-media-workflows/04-judge-loop.md))
+- **You learn:** to write rules that one can see, to test a judge with known pictures, and to build a gate in code.
+- **Remember:** No video without a `PASS`, and the code enforces it, not the prompt.
+- **In our run:** the same picture got `PASS` with the short brief and `RETRY` with the full one.
+
+<details>
+<summary><b>Question:</b> Judge A lets one bad picture through. Judge B refuses one good picture. Which one do you take?</summary>
+
+B. A bad picture that gets through pays for a whole video. A refused good one costs only a new try.
+
+</details>
 
 ## Crucial lessons
 

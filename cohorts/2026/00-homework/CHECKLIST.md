@@ -8,6 +8,7 @@
 - [TL;DR](#tldr)
 - [How to use this list](#how-to-use-this-list)
 - [The lists of the homeworks](#the-lists-of-the-homeworks)
+- [The learning path](#the-learning-path)
 - [Crucial lessons](#crucial-lessons)
 - [The logic](#the-logic)
 - [What you need](#what-you-need)
@@ -54,6 +55,39 @@ Each one adds the steps of its own topic:
 | [hw4](hw4/CHECKLIST.md) | labels, traces, go or no-go | about $0.13 (estimate) |
 | [hw2-learn-media](hw2-learn-media/CHECKLIST.md), optional | a judge for exact pictures of machine learning | about $0.30 (estimate) |
 | [hw3-learn-media](hw3-learn-media/CHECKLIST.md), optional | pictures by code, a voice with a second listener, videos | $0.73 for 200 recordings, the rest is free |
+
+## The learning path
+
+The course has four modules with 18 lessons. Each module answers one question, and the next one needs its answer:
+
+```mermaid
+flowchart LR
+    A["Module 1<br/>one picture,<br/>its real cost"] --> B["Module 2<br/>an agent orders,<br/>a judge looks"]
+    B --> C["Module 3<br/>hundreds, with stops<br/>and limits"]
+    C --> D["Module 4<br/>proof: go<br/>or no-go"]
+    D --> E["Your own<br/>project"]
+```
+
+| Module | The question | Why it comes at this place | Its lessons in short |
+|---|---|---|---|
+| 1 | How do I get one picture, and what does it really cost? | Without one measured picture every plan is a guess | [6 lessons](hw1/CHECKLIST.md#the-lessons-in-short) |
+| 2 | How does an AI order media without wasting money? | Now that one picture works, a program may do it, but with somebody who checks | [4 lessons](hw2/CHECKLIST.md#the-lessons-in-short) |
+| 3 | How do I make hundreds, when machines disappear? | A way that works for 4 can become expensive with 200 | [4 lessons and the homework](hw3/CHECKLIST.md#the-lessons-in-short) |
+| 4 | May real people get them? | Many pieces exist. Now you need a proof that they are good enough | [4 lessons](hw4/CHECKLIST.md#the-lessons-in-short) |
+| Optional | How do I do this for exact lessons about machine learning? | The same way for our own subject | [the judge](hw2-learn-media/CHECKLIST.md#the-lessons-in-short), [picture, voice and video](hw3-learn-media/CHECKLIST.md#the-lessons-in-short) |
+
+**You are new**
+
+1. Read the [glossary](README.md#glossary-for-beginners), then "The lessons in short" of module 1.
+2. Open the lesson itself. Then look at our notebook and its result. You can do all this without an account.
+3. Answer the question below each lesson **before** you open the answer. Not sure? Read this lesson again, and go on only then.
+4. Do the boxes of the module. Paid runs are not needed to understand it.
+
+**You come back after some weeks**
+
+1. Read only the lines "Remember" of all modules.
+2. Answer the questions. A wrong answer shows you the one lesson to open again.
+3. Then read the [crucial lessons](#crucial-lessons) and the [gotchas](#gotchas) here, before you start something new.
 
 ## Crucial lessons
 

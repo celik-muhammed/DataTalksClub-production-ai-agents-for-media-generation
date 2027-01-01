@@ -6,6 +6,7 @@
 ## Contents
 
 - [TL;DR](#tldr)
+- [The lessons in short](#the-lessons-in-short)
 - [Crucial lessons](#crucial-lessons)
 - [The logic](#the-logic)
 - [What you need](#what-you-need)
@@ -18,6 +19,82 @@
 ## TL;DR
 
 Split many orders into a few Spot Jobs. Save each picture at once in the bucket. Look at the first ten before you pay for the rest. After a stop order only what is missing, and prove it with fingerprints.
+
+## The lessons in short
+
+**The one question behind all of them:** How do I make hundreds of pieces, when the machine can disappear at any time and the money is limited?
+
+**New here?** Read from top to bottom, and then open the lesson. **Coming back?** Read only "Remember", answer the questions in your head, and then open the answer.
+
+### 3.1 Many orders in a few Jobs
+
+- **Purpose:** One picture for each Job would pay the start every time. So each Job gets a part of the list. ([lesson](../../../../03-batch-media-generation-at-scale/01-batch-jobs.md), [our notebook](01-batch-jobs.ipynb))
+- **You learn:** to divide a list, to run two Jobs at the same time, and to account for each order: done or missing, and by which Job.
+- **Remember:** A message says "finished". Only the file in the bucket proves it.
+- **In our run:** 25 of 25 pictures, and both Jobs worked at the same time for 182.5 s.
+
+<details>
+<summary><b>Question:</b> A Job says <code>COMPLETED</code>, but one picture is missing. What do you order?</summary>
+
+Only the missing one. And first you look at its error.
+
+</details>
+
+### 3.2 The machine disappears
+
+- **Purpose:** Spot machines are cheap, because Nebius may take them back. So a stop is normal and no accident. ([lesson](../../../../03-batch-media-generation-at-scale/02-spot-and-interruption.md), [our notebook](02-spot-resume.ipynb))
+- **You learn:** to stop a Job on purpose, to see what is saved, and to order only the rest.
+- **Remember:** A picture counts when it is complete in the bucket. Everything in the memory of the machine is lost.
+- **In our run:** 5 pictures were saved before the stop, 20 were drawn after it, and none twice.
+
+<details>
+<summary><b>Question:</b> How do you prove that no picture was drawn again?</summary>
+
+Save the fingerprint of each finished file before you go on, and compare it at the end.
+
+</details>
+
+### 3.3 What does a *good* picture cost?
+
+- **Purpose:** A cheap picture that nobody can use is not cheap. ([lesson](../../../../03-batch-media-generation-at-scale/03-optimizing-cost.md), [our notebook](03-batch-costs.ipynb))
+- **You learn:** to compare 1, 5 and 25 orders for each Job, first by the deadline and then by the cost for each accepted picture.
+- **Remember:** Divide the whole cost by the pictures that passed, not by all pictures.
+- **In our run:** this is the recorded example of the course: one accepted picture costs $0.2034 with 1 order for each Job, and $0.0087 with 25.
+
+<details>
+<summary><b>Question:</b> Why was one big Job as fast as five small ones?</summary>
+
+Nearly all of the time is the start, and drawing takes only seconds. Five Jobs pay five starts to save a little drawing.
+
+</details>
+
+### 3.4 Limits
+
+- **Purpose:** A run that goes wrong should stop by itself, before the money is gone. ([lesson](../../../../03-batch-media-generation-at-scale/04-run-limits.md), [our notebook](04-run-limits.ipynb))
+- **You learn:** to set money, time and quality before the start, and to look after the first group.
+- **Remember:** `COMPLETED` can also mean "stopped by a limit". So read the reason.
+- **In our run:** our own first idea was stopped after 10 pictures, for $0.3446. 200 bad pictures would have cost much more.
+
+<details>
+<summary><b>Question:</b> 3 of the first 5 pictures pass, and you wanted 70%. What happens?</summary>
+
+Three of five is 60%, so the run stops. You do not lower the limit. You find the cause.
+
+</details>
+
+### Homework 3: all together
+
+- **Purpose:** You put the four lessons into one run with 200 orders. ([task](../../homework/03-batch-media-generation-at-scale/homework.md), [our notebook](05-factory-course.ipynb))
+- **You learn:** to plan a run from the first limit to the last proof.
+- **Remember:** Small first, then all, and a proof for each number.
+- **In our run:** 19.70 minutes, 4 Jobs at the same time, $1.5512, and nothing drawn twice.
+
+<details>
+<summary><b>Question:</b> What would you do first if you had to do it again?</summary>
+
+Look for equal orders. Our 200 orders were only 89 different pictures.
+
+</details>
 
 ## Crucial lessons
 

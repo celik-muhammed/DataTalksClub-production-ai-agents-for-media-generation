@@ -30,6 +30,28 @@ def test_every_folder_has_a_checklist():
 def test_all_have_the_same_sections(path):
     heads = re.findall(r"^## (.+)$", path.read_text("utf-8"), re.M)
     assert [head for head in heads if head in SECTIONS] == SECTIONS
+    assert ("The learning path" if path.parent == HERE else "The lessons in short") in heads
+
+
+def test_every_lesson_of_the_course_has_a_summary():
+    """Purpose, content, one thing to remember, our result, and a question with its answer."""
+    course = {
+        str(path.relative_to(HERE.parents[2]))
+        for path in HERE.parents[2].glob("0[1-4]-*/0*.md")
+    }
+    found = []
+    for path in LISTS[1:]:
+        section = path.read_text("utf-8").split("## The lessons in short\n")[1]
+        lessons = section.split("\n## ")[0].split("\n### ")[1:]
+        assert lessons
+        for lesson in lessons:
+            parts = ("- **Purpose:** ", "- **You learn:** ", "- **Remember:** ", "- **In our run:** ")
+            places = [lesson.index(part) for part in (*parts, "<summary><b>Question:</b> ", "</summary>\n\n")]
+            assert places == sorted(places), lesson.splitlines()[0]
+            assert not re.search(r"<summary>.*`.*</summary>", lesson)  # GitHub shows no code there
+            assert lesson.rstrip().endswith("</details>")
+            found += re.findall(r"\[lesson\]\((?:\.\./)+(0[^)]+)\)", lesson)
+    assert sorted(found) == sorted(course)  # each lesson exactly once
 
 
 @every

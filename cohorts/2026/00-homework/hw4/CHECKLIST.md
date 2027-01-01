@@ -6,6 +6,7 @@
 ## Contents
 
 - [TL;DR](#tldr)
+- [The lessons in short](#the-lessons-in-short)
 - [Crucial lessons](#crucial-lessons)
 - [The logic](#the-logic)
 - [What you need](#what-you-need)
@@ -18,6 +19,68 @@
 ## TL;DR
 
 First a person labels some pictures, then the judge looks at all. Each picture gets a trace with its time, cost and verdict. Goals that were written down **before** decide if real people may get the pictures.
+
+## The lessons in short
+
+**The one question behind all of them:** May real people get these pictures, and how can I prove my answer?
+
+**New here?** Read from top to bottom, and then open the lesson. **Coming back?** Read only "Remember", answer the questions in your head, and then open the answer.
+
+### 4.1 Is the judge right?
+
+- **Purpose:** Until now the judge decided, and nobody has judged the judge. ([lesson](../../../../04-evaluation-observability-production/01-evaluating-media-quality.md), [our notebook](01-media-quality.ipynb))
+- **You learn:** to label pictures yourself, to compare your labels with the judge, and to measure the pictures with *other* pictures.
+- **Remember:** Your labels come first. After you have seen the answer of the judge, they are worth nothing.
+- **In our run:** the 10 pictures are chosen and shown. The labels are the next step.
+
+<details>
+<summary><b>Question:</b> The judge refuses every picture. Is it a bad judge?</summary>
+
+You cannot know it yet. The pictures can be bad, or the judge can be too strict. Your labels answer this.
+
+</details>
+
+### 4.2 A style of our own (optional)
+
+- **Purpose:** One can train a small addition to a model, a LoRA, so that all pictures get the same style. This lesson asks if that is worth it. ([lesson](../../../../04-evaluation-observability-production/02-fine-tune-style.md))
+- **You learn:** to write the rule down before the experiment, and to compare old and new with the same orders.
+- **Remember:** An experiment may end with "we keep the old one". The course did exactly this.
+- **In our run:** only read. The addition needed 29% more time for drawing, and 20% was allowed.
+
+<details>
+<summary><b>Question:</b> The new pictures look nicer, but a detail of the order is still missing. Keep the addition?</summary>
+
+No, if the rule from before says that the details must be right and the cost must stay below the limit.
+
+</details>
+
+### 4.3 The diary of each picture
+
+- **Purpose:** Files and logs are in many places. A trace shows the whole life of one picture on one page. ([lesson](../../../../04-evaluation-observability-production/03-tracing-mlflow.md), [our notebook](02-tracing-mlflow.ipynb))
+- **You learn:** to see what happened, where the time went and where the money went, and to calculate three numbers from it.
+- **Remember:** Success rate, p95 and cost for each accepted piece. A picture that nobody has checked is not a success.
+- **In our run:** built and tested with imitated pictures. The real one comes after the labels.
+
+<details>
+<summary><b>Question:</b> What does "p95 is 2 seconds" mean?</summary>
+
+95 of 100 pictures were ready in 2 seconds or less. The slowest five can take much longer.
+
+</details>
+
+### 4.4 Go or no-go?
+
+- **Purpose:** "It looks good" is no decision. Here goals and proofs decide. ([lesson](../../../../04-evaluation-observability-production/04-production-readiness.md), [our notebook](03-production-readiness.ipynb))
+- **You learn:** to set goals with a reason, and to check five things: goes on after a stop, safety, permissions, licences, and the mark "made by AI".
+- **Remember:** Goals missed: no-go. Goals reached and something open: only with an owner and a date.
+- **In our run:** we expect a no-go, because 11 of the first 20 judged pictures passed and the goal is 90%. This is a guess until the run is done.
+
+<details>
+<summary><b>Question:</b> You miss the goal by a little. May you change the goal?</summary>
+
+Only if you can say why the old one was wrong, and you write it down. Not because the number looks bad.
+
+</details>
 
 ## Crucial lessons
 

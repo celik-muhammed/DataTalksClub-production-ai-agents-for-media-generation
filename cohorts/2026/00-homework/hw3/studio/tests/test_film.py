@@ -17,7 +17,9 @@ from ..pictures.posters import POSTERS
 from ..records import load
 
 RATE = 24000
-TEXTS = {record.id: record.text for record in load(RECORDS) if record.kind == "poster"}
+ALL = {record.id: record for record in load(RECORDS)}
+TEXTS = {name: record.text for name, record in ALL.items() if record.kind == "poster"}
+PLOTS = [name for name, record in ALL.items() if record.kind == "plot"]
 
 
 def voice(seconds: list[float], gap: float = 0.35) -> tuple[np.ndarray, list[tuple[float, float]]]:
@@ -82,6 +84,22 @@ def test_the_camera_finds_its_way_over_every_poster(name, close):
             assert a <= x0 and b <= y0 and x1 <= c and y1 <= d
 
 
+@pytest.mark.parametrize("name", PLOTS)
+def test_a_single_plot_draws_itself_and_stays_in_sight(name):
+    said = lines(ALL[name].text)
+    shots = film.plot_story(ALL[name], said)
+    assert shots[0].wipe and not any(shot.wipe for shot in shots[1:])
+    assert shots[0].draw < next(line.start for line in said if line.text == ALL[name].question) or (
+        shots[0].draw == film.WIPE_S
+    )
+    assert all(a.start < b.start for a, b in pairwise(shots))
+    assert shots[-1].start == said[-1].start
+    for shot in shots:
+        left, top, right, _ = film._window(shot.view, 1600, 1200, film.SHAPES["tall"])
+        tall = film.SHAPES["tall"]
+        assert (1200 - top) * tall.wide / (right - left) + tall.page[0] < tall.safe + 2
+
+
 @pytest.mark.parametrize("name", TEXTS)
 def test_nothing_that_counts_is_below_the_buttons_of_the_apps(name):
     tall, high = film.SHAPES["tall"], 1350
@@ -116,20 +134,20 @@ def test_the_last_picture_is_the_untouched_poster(shape):
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
-def test_a_film_has_picture_voice_and_subtitles(tmp_path: Path):
+@pytest.mark.parametrize("name", ["ridge", "ridge-2"])
+def test_a_film_has_picture_voice_and_subtitles(tmp_path: Path, name):
     from PIL import Image
 
-    text = TEXTS["ridge"]
+    text = ALL[name].text
     sound, _ = voice([0.1 + len(part) / 60 for part in film.sentences(speech.spoken(text))], 0.2)
     with wave.open(str(tmp_path / "voice.wav"), "wb") as file:
         file.setparams((1, 2, RATE, 0, "NONE", ""))
         file.writeframes((sound * 32767).astype("<i2").tobytes())
-    Image.new("RGB", (1080, 1350), "white").save(tmp_path / "poster.png")
-    out = tmp_path / "films" / "ridge.mp4"
+    Image.new("RGB", (1080, 1350), "white").save(tmp_path / "picture.png")
+    out = tmp_path / "films" / f"{name}.mp4"
     said = film.save(
-        POSTERS["ridge"], tmp_path / "poster.png", tmp_path / "voice.wav",
-        text, speech.spoken(text), out,
-    )  # fmt: skip
+        ALL[name], tmp_path / "picture.png", tmp_path / "voice.wav", speech.spoken(text), out
+    )
     assert out.read_bytes()[4:8] == b"ftyp"
     assert out.with_suffix(".vtt").read_text("utf-8").count("-->") == len(said)
-    assert sorted(path.name for path in out.parent.iterdir()) == ["ridge.mp4", "ridge.vtt"]
+    assert sorted(path.name for path in out.parent.iterdir()) == [f"{name}.mp4", f"{name}.vtt"]

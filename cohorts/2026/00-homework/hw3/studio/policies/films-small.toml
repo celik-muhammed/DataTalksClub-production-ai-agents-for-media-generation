@@ -1,4 +1,4 @@
-# One film, to try the whole way. Its recording is already there from the small run of notebook 07.
+# One film, to try the whole way. Its recording is already there from the small run of notebook 07.1.
 name = "films-small"
 why = "Try the whole way once, as cheap as possible."
 films = ["explain-a-model"]

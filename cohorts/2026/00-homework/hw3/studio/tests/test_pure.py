@@ -127,12 +127,14 @@ def test_choose_takes_different_ones_and_always_the_same():
 
 def test_the_ready_policies_are_valid_and_different():
     ready = {
-        path.stem: read(path.stem) for path in POLICIES.glob("*.toml") if "films" not in path.stem
+        path.stem: read(path.stem)
+        for path in POLICIES.glob("*.toml")
+        if not path.stem.startswith("film")
     }
     assert set(ready) == {"small", "course", "research"}
     assert len({p.fingerprint() for p in ready.values()}) == 3
     with pytest.raises(
-        FileNotFoundError, match="Ready ones: course, films, films-small, research, small"
+        FileNotFoundError, match="Ready ones: course, film, films, films-small, research, small"
     ):
         read("big")
 
@@ -220,3 +222,31 @@ def test_each_fault_is_found_and_named(changes, verdict, words):
     found = check(TEXT, result(**changes), Checks())
     assert found.verdict == verdict
     assert words in "; ".join(found.problems)
+
+
+def test_pictures_are_drawn_only_if_they_are_missing_or_old(tmp_path, monkeypatch):
+    from .. import draw
+
+    drawn = []
+    target = tmp_path / "records.jsonl"
+    some = [r for r in load(draw.RECORDS) if r.id in ("ridge", "ridge-2")]
+
+    def fake(out, workers, target):
+        drawn.append(workers)
+        for one in some:
+            path = out / f"{one.kind}s" / f"{one.id}.png"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"picture")
+        save(some, target)
+        return some
+
+    monkeypatch.setattr(draw, "draw", fake)
+    for _ in range(2):
+        assert draw.ready(tmp_path, 1, target) == some
+    assert len(drawn) == 1
+    (tmp_path / "posters" / "ridge.png").unlink()
+    draw.ready(tmp_path, 1, target)
+    assert len(drawn) == 2
+    monkeypatch.setattr(draw, "version", lambda _: "another library")
+    draw.ready(tmp_path, 1, target)
+    assert len(drawn) == 3

@@ -5,7 +5,7 @@ the plots comes from the poster, so a film can never show another number than th
 
 Notes
 -----
-For users: notebook 08 makes the films. It needs the program ``ffmpeg`` or the package imageio-ffmpeg.
+For users: the notebooks 07.2 and 08 make the films. They need the program ``ffmpeg`` or the package imageio-ffmpeg.
 
 For developers: the steps are pure functions, and only `save` writes files.
 
@@ -35,10 +35,11 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from .pictures.posters import BOXES, FONTS, INK, PAPER, View
+from .pictures.posters import BOXES, FONTS, INK, PAPER, POSTERS, View
 
 if TYPE_CHECKING:
     from .pictures.poster_types import Comparison, Topic
+    from .records import Record
 
 __all__ = [
     "SHAPES",
@@ -49,6 +50,7 @@ __all__ = [
     "frames",
     "length",
     "pauses",
+    "plot_story",
     "save",
     "scene",
     "sentences",
@@ -59,6 +61,7 @@ __all__ = [
 FPS = 25
 MOVE_S = 0.8  # the camera needs this time from one place to the next
 WIPE_S = 1.2  # a plot needs this time to appear
+DRAW_S = 4.0  # the first plot takes longer, because nothing else moves then
 OPENING_S, FADE_S = 5.0, 0.6  # the AI scene at the start, and its end
 END_S = 1.0  # the whole poster stays this long after the last word
 EVERYTHING: View = (0.0, 0.0, 1.0, 1.0)
@@ -128,6 +131,10 @@ class Shot:
         A box that gets a coloured frame.
     wipe : tuple of View
         Plots that appear from left to right. Before this shot they are covered.
+    draw : float
+        The plots need so many seconds to appear.
+    cover, ground : str
+        The colour over a plot that is not there yet, and the one around the picture.
     title : float
         The height of the title of a plot, as a share of the poster. It is never covered.
     """
@@ -136,6 +143,9 @@ class Shot:
     view: View
     mark: View | None = None
     wipe: tuple[View, ...] = ()
+    draw: float = WIPE_S
+    cover: str = "white"
+    ground: str = PAPER
     title: float = 0.030
 
 
@@ -243,19 +253,23 @@ def storyboard(
     -----
     The order of the sentences is the one of `records.describe`: title, tagline, question, then the three
     numbers, the warning and the data. A comparison has its lesson in the place of numbers and warning.
+    The first plot draws itself from the first second on, because people decide then if they stay.
     """
     from .pictures.poster_types import Topic
 
     box = BOXES["topic" if isinstance(poster, Topic) else "comparison"]
     small = box["small"](len(poster.plots) - 1) if isinstance(poster, Topic) else []
     first = 1 + len(sentences(poster.tagline)) + 1
-    shots = [Shot(0, _around(box["head"]))]
+    rows = [box["cells"][n : n + 3] for n in range(0, 9, 3)] if "cells" in box else [[box["main"]]]
+    begin = lines[first - 1].start
+    slow = max(WIPE_S, min(DRAW_S, begin - 0.5))
+    shots = [Shot(0, _around(box["head"], *rows[0]), None, tuple(rows[0]), slow)]
     rest = list(lines[first:])
     if isinstance(poster, Topic):
         cards = box["cards"]
         for n, line in enumerate(rest[:3]):
             if n < 2:
-                view, wipe = _around(box["main"], *cards), (box["main"],) if n == 0 else ()
+                view, wipe = _around(box["main"], *cards), ()
                 if close and n == 1:  # the small plots are in sight now, so they appear now
                     view, wipe = _around(cards[1]), tuple(small)
             else:
@@ -266,15 +280,31 @@ def storyboard(
             Shot(rest[3].start, _around(*([careful] if close else box["advice"])), careful)
         )
     else:
-        # Three rows of plots while the voice reads the question and the lesson.
-        begin, end = lines[first - 1].start, lines[-1].start
-        rows = [box["cells"][n : n + 3] for n in range(0, 9, 3)]
-        for n, row in enumerate(rows):
-            shots.append(Shot(begin + (end - begin) * n / 4, _around(*row), None, tuple(row)))
+        # The other two rows of plots while the voice reads the question and the lesson.
+        step = (lines[-1].start - begin) / 3
+        for n, row in enumerate(rows[1:]):
+            shots.append(Shot(begin + step * n, _around(*row), None, tuple(row)))
         view = _around(box["lesson"]) if close else EVERYTHING
-        shots.append(Shot(begin + (end - begin) * 3 / 4, view, box["lesson"]))
+        shots.append(Shot(begin + step * 2, view, box["lesson"]))
     shots.append(Shot(lines[-1].start, EVERYTHING))
     return [replace(shot, title=box["title"]) for shot in shots]
+
+
+def plot_story(record: Record, lines: Sequence[Line]) -> list[Shot]:
+    """Return what the camera shows while the voice reads the text of a single plot.
+
+    The plot draws itself, and then a frame shows the line below it and the data while they are read. The
+    places are the ones of `posters.plot_file`. The view is a little smaller than `EVERYTHING`, so that the
+    whole picture stays above the buttons of the apps.
+    """
+    view, plot = (0.0, 0.001, 1.0, 1.0), (0.0, 0.11, 1.0, 1.0)
+    question = [line.text for line in lines].index(record.question)
+    slow = max(WIPE_S, min(DRAW_S, lines[question].start - 0.5))
+    shots = [Shot(0, view, None, (plot,), slow, PAPER, title=0.16)]
+    if question + 2 < len(lines):
+        shots.append(Shot(lines[question + 1].start, view, (0.03, 0.05, 0.97, 0.10)))
+    shots.append(Shot(lines[-1].start, view, (0.03, 0.006, 0.97, 0.046)))
+    return [replace(shot, ground=INK) for shot in shots]
 
 
 def _window(view: View, width: int, height: int, shape: Shape) -> np.ndarray:
@@ -337,8 +367,9 @@ def _strip(text: str, title: str, note: str, shape: Shape) -> Any:
     place = (shape.wide - min(shape.side, 65), low - top - 8)
     pen.text(place, note, fill="#aeb7c6", font=_font("Regular", 22), anchor="rb")
     if first - top > 100:
-        place = (shape.wide / 2, (first - top) * 0.62)
-        pen.text(place, title, fill="#aeb7c6", font=_font("Bold", 58), anchor="mm")
+        place = (shape.wide / 2, (first - top) * 0.6)
+        rows = "\n".join(_rows(pen, title, _font("Bold", 50), shape.wide - 2 * shape.side))
+        pen.text(place, rows, fill="white", font=_font("Bold", 50), anchor="mm", align="center")
     for size in range(shape.size, 27, -2):
         face = _font("Medium", size)
         rows = _rows(pen, text, face, shape.wide - 2 * shape.side)
@@ -369,7 +400,7 @@ def frames(
     seconds : float
         The length of the film.
     title : str
-        The topic. It stands in the strip of an upright film.
+        The question or the topic. It stands in the strip of an upright film.
     note : str
         One short line below the subtitles, for example that the voice is an AI.
     shape : Shape
@@ -391,9 +422,9 @@ def frames(
         if now:
             window = windows[now - 1] + (window - windows[now - 1]) * _ease(age / MOVE_S)
         covered = [
-            (view, _ease((time - other.start - MOVE_S / 2) / WIPE_S))
+            (view, other.cover, other.title, _ease((time - other.start - wait) / other.draw))
             for other in shots for view in other.wipe
-            if time < other.start + MOVE_S / 2 + WIPE_S
+            if time < other.start + (wait := MOVE_S / 2 if other.start else 0) + other.draw
         ]  # fmt: skip
         text = next((line.text for line in reversed(lines) if time >= line.start), text)
         new = (now, *np.round(window, 2), text, covered)
@@ -473,7 +504,7 @@ def scene(clip: Path, shape: Shape) -> Iterator[bytes]:
 
 
 def _look(
-    picture: Any, window: np.ndarray, shot: Shot, covered: Sequence[tuple[View, float]],
+    picture: Any, window: np.ndarray, shot: Shot, covered: Sequence[tuple[View, str, float, float]],
     shape: Shape, image: Any, draw: Any,
 ) -> Any:  # fmt: skip
     """Cut one window out of the poster. Plots that are not there yet are covered from the right."""
@@ -481,7 +512,7 @@ def _look(
     scale = shape.wide / (window[2] - window[0])
     inside = np.clip(window, 0, [width, height, width, height])
     place = np.round((inside - window[[0, 1, 0, 1]]) * scale).astype(int)
-    page = image.new("RGB", (shape.wide, shape.deep), PAPER)
+    page = image.new("RGB", (shape.wide, shape.deep), shot.ground)
     size = (int(place[2] - place[0]), int(place[3] - place[1]))
     page.paste(
         picture.resize(size, image.Resampling.BICUBIC, box=tuple(inside), reducing_gap=2.0),
@@ -495,12 +526,12 @@ def _look(
         )
         return list((edges - window[[0, 1, 0, 1]]) * scale)
 
-    for view, done in covered:
+    for view, colour, above, done in covered:
         x0, y0, x1, y1 = pixels(view)
-        edge, title = 6 * scale, shot.title * height * scale  # both are never covered
+        edge, title = 6 * scale, above * height * scale  # both are never covered
         left, right = x0 + edge, x1 - edge
         here = min(left + (right - left) * done, right)
-        pen.rectangle((here, y0 + title, right, y1 - edge), fill="white")
+        pen.rectangle((here, y0 + title, right, y1 - edge), fill=colour)
     if shot.mark:
         x0, y0, x1, y1 = pixels(shot.mark)
         pen.rounded_rectangle((x0 - 4, y0 - 4, x1 + 4, y1 + 4), 16, outline="#d95f02", width=5)
@@ -555,18 +586,19 @@ def _program() -> str:
 
 
 def save(
-    poster: Topic | Comparison, picture: Path, voice: Path, text: str, spoken: str, out: Path,
+    record: Record, picture: Path, voice: Path, spoken: str, out: Path,
     opening: Path | None = None, shape: Shape = SHAPES["tall"],
 ) -> list[Line]:  # fmt: skip
     """Make one film, and its subtitles next to it. An unfinished film never has the final name.
 
     Parameters
     ----------
-    poster : Topic or Comparison
+    record : Record
+        A poster or a single plot, with the text that people read.
     picture, voice : Path
-        The poster (PNG) and its recording (WAV, one channel, 16 bit).
-    text, spoken : str
-        What people read, and what the voice got.
+        Its picture (PNG) and its recording (WAV, one channel, 16 bit).
+    spoken : str
+        What the voice got.
     out : Path
         The MP4 file.
     opening : Path, optional
@@ -579,11 +611,14 @@ def save(
     with wave.open(str(voice)) as file:
         rate = file.getframerate()
         sound = np.frombuffer(file.readframes(file.getnframes()), "<i2") / 32768
-    read, said = sentences(text), sentences(spoken)
+    read, said = sentences(record.text), sentences(spoken)
     if len(read) != len(said):
         raise ValueError(f"{len(read)} sentences to read, but {len(said)} to hear")
     lines = [Line(a, *b) for a, b in zip(read, align(said, sound, rate), strict=True)]
-    shots = storyboard(poster, lines, close=shape.high > shape.wide)
+    if record.kind == "poster":
+        shots = storyboard(POSTERS[record.id], lines, close=shape.high > shape.wide)
+    else:
+        shots = plot_story(record, lines)
     assert all(a.start <= b.start for a, b in pairwise(shots)), "the camera goes back in time"
     out.parent.mkdir(parents=True, exist_ok=True)
     half = out.with_suffix(".part.mp4")
@@ -594,9 +629,9 @@ def save(
         "-movflags", "+faststart", str(half),
     ]  # fmt: skip
     with Image.open(picture) as page, subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:  # noqa: S603
-        note, question = "Real data, AI voice", read[1 + len(sentences(poster.tagline))]
+        note, question = "Real data, AI voice", record.question
         page = page.convert("RGB")
-        film = frames(page, shots, lines, length(voice), poster.title, note, shape)
+        film = frames(page, shots, lines, length(voice), question, note, shape)
         if opening:
             film = with_opening(film, scene(opening, shape), question, shape)
         for raw in film:

@@ -1,0 +1,7 @@
+# The recommended film: a true plot explains one idea of machine learning. Nothing is ordered or paid.
+name = "film"
+why = "Explain one idea of machine learning with its true plots, from the first second on."
+films = ["explain-a-model"]
+seeds = []         # no AI scene at the start: a car explains no machine learning
+shape = "tall"     # 9:16 for phones, "wide" is 16:9 for a website
+length = "medium"  # 16 to 34 seconds

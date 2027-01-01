@@ -23,7 +23,8 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 __all__ = [
-    "LENGTHS", "POLICIES", "Change", "Checks", "FilmPolicy", "Jobs", "Limits", "Policy", "Video", "Voice", "read",
+    "LENGTHS", "POLICIES", "Change", "Checks", "FilmPolicy", "Jobs", "Limits", "Policy", "Video", "Voice", "length_of",
+    "read",
 ]  # fmt: skip
 
 POLICIES = Path(__file__).with_name("policies")
@@ -37,6 +38,20 @@ LENGTHS = {
     "long": (35, 60),  # YouTube Shorts: an ad should stay below 60
     "extended": (61, 180),  # the most for YouTube Shorts and for the recommendations of Instagram
 }
+
+
+def length_of(seconds: float) -> str:
+    """Return the name of a length.
+
+    Examples
+    --------
+    >>> length_of(26.2), length_of(9.9)
+    ('medium', 'short')
+    """
+    for name, (low, high) in LENGTHS.items():
+        if low <= round(seconds) <= high:
+            return name
+    raise ValueError(f"{seconds} s is not between 5 and 180 s")
 
 
 class _Rules(BaseModel):
@@ -272,7 +287,8 @@ class FilmPolicy(_Rules):
     voices : str
         The policy of the recordings that the films use. They are not made again.
     seeds : tuple of int
-        The first one is for the first try. The others are ordered together if it is not good.
+        For an AI scene at the start: the first one is for the first try, the others are ordered together if
+        it is not good. Empty: no AI scene, so nothing is ordered.
     shape : str
         ``"tall"`` (9:16) for phones and social media, ``"wide"`` (16:9) for a website. The form of the
         scene has to fit to it.
@@ -286,7 +302,7 @@ class FilmPolicy(_Rules):
     why: str = Field(min_length=10)
     films: tuple[str, ...] = Field(min_length=1)
     voices: str = "course"
-    seeds: tuple[int, ...] = Field((1, 2, 3), min_length=1)
+    seeds: tuple[int, ...] = (1, 2, 3)
     shape: Literal["tall", "wide"] = "tall"
     length: Literal["bumper", "short", "medium", "long", "extended"] = "medium"
     min_light: float = Field(0.02, ge=0, lt=1)
@@ -329,7 +345,7 @@ def read(name: str | Path, form: type[Any] = Policy, **changes: Any) -> Any:
     name : str or Path
         ``"small"``, ``"course"``, ``"research"``, or a path that ends with ``.toml``.
     form : type, optional
-        `Policy`, or `FilmPolicy` for ``"films"`` and ``"films-small"``.
+        `Policy`, or `FilmPolicy` for ``"film"``, ``"films"`` and ``"films-small"``.
     **changes
         Values that replace the ones of the file, for example ``records=5``.
 

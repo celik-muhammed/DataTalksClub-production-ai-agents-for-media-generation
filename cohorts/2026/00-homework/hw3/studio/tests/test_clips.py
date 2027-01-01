@@ -17,7 +17,7 @@ from .. import clip_worker, film, films, worker
 from ..clips import SCENES, Clips, brief
 from ..draw import RECORDS
 from ..pictures.posters import POSTERS
-from ..policy import LENGTHS, POLICIES, FilmPolicy, read
+from ..policy import LENGTHS, POLICIES, FilmPolicy, length_of, read
 from ..records import load
 from .conftest import camera
 
@@ -49,7 +49,7 @@ def studio(cloud, judge, run="films", chosen_by_person=None, **changes):
 
 
 def test_every_policy_for_films_is_valid():
-    for path in POLICIES.glob("films*.toml"):
+    for path in POLICIES.glob("film*.toml"):
         policy = read(path, FilmPolicy)
         assert policy.name == path.stem
         fields = [record.field for record in films.pick(ALL, policy.films)]
@@ -191,15 +191,28 @@ def test_a_wrong_length_is_refused_before_a_gpu_is_ordered(seconds):
         films.fits(silence(seconds), read("films", FilmPolicy))
 
 
+def test_the_recommended_film_orders_nothing():
+    policy = read("film", FilmPolicy)
+    assert (policy.seeds, policy.shape, policy.length) == ((), "tall", "medium")
+
+
 def test_the_five_lengths_leave_no_gap():
     ends = list(LENGTHS.values())
     assert all(a[1] + 1 == b[0] for a, b in pairwise(ends))
+    assert [length_of(s) for s in (5, 6.4, 6.6, 34.4, 180)] == [
+        "bumper", "bumper", "short", "medium", "extended",
+    ]  # fmt: skip
+    with pytest.raises(ValueError, match="between 5 and 180"):
+        length_of(4)
 
 
 def test_no_film_without_a_recording(cloud):
     chosen = films.pick(ALL, ["ridge"])
-    with pytest.raises(LookupError, match="notebook 07"):
+    with pytest.raises(LookupError, match="notebook 07.1"):
         films.voices(cloud.batch(), chosen, read("course"))
+    with pytest.raises(LookupError, match="notebook 07.1"):
+        films.voices(cloud.batch(), chosen, read("course"), every=False)
+    assert not cloud.jobs
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
@@ -215,23 +228,77 @@ def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch)
     names = ("dbscan", "ridge")
     made = studio(cloud, Judge("propeller"), films=names)
     result = made.run()
+    (tmp_path / "posters").mkdir()
     for name in names:
-        Image.new("RGB", (1080, 1350), "white").save(tmp_path / f"{name}.png")
+        Image.new("RGB", (1080, 1350), "white").save(tmp_path / "posters" / f"{name}.png")
     sound = worker.wav(np.zeros(worker.RATE, dtype="float32"))
     monkeypatch.setattr(
         film, "align", lambda said, *_: [(n / 10, n / 10 + 0.1) for n in range(len(said))]
     )
-    lines = films.build(made, dict.fromkeys(names, sound), tmp_path, tmp_path / "out")
+    records = films.pick(ALL, names)
+    sounds = dict.fromkeys(names, sound)
+    monkeypatch.setattr(films, "length_of", lambda _: "bumper")  # 1 s is too short for a name
+    lines = films.build(records, sounds, tmp_path, tmp_path / "out", clips=made)
     assert [line["opening"] for line in lines] == ["no", "yes"]
     assert [line["chosen_by"] for line in lines] == ["", "judge"]
     with (tmp_path / "out" / "films.csv").open() as file:
         assert [row["tries"] for row in csv.DictReader(file)] == ["3", "2"]
-    folder = films.keep(made, tmp_path / "out", tmp_path / "proof")
+    folder = films.keep(tmp_path / "out", tmp_path / "proof", made)
     assert json.loads((folder / "summary.json").read_text()) == result
     assert {"scenes.jpg", "films.csv", "policy.json"} <= {path.name for path in folder.iterdir()}
     first = next(film.scene(tmp_path / "out" / "films" / "ridge.mp4", film.SHAPES["tall"]))
     red, green, _ = np.frombuffer(first, "uint8").reshape(-1, 1080, 3)[400, 30]
     assert red > 200 and green < 60
+
+
+def test_a_video_is_made_only_once(tmp_path, monkeypatch):
+    made, bad = [], set()
+
+    def save(record, picture, voice, spoken, out, *_):
+        if record.id in bad:
+            raise ValueError("2 sentences, but only 0 pauses")
+        made.append(record.id)
+        out.write_bytes(b"film")
+        out.with_suffix(".vtt").write_text("WEBVTT")
+
+    monkeypatch.setattr(film, "save", save)
+    records = films.select(ALL, "ridge, ridge-2")
+    for record in records:
+        path = tmp_path / f"{record.kind}s" / f"{record.id}.png"
+        path.parent.mkdir()
+        path.write_bytes(b"picture")
+    sounds = {record.id: silence(20)["ridge"] for record in records}
+
+    def build(shape="tall"):
+        made.clear()
+        films.build(records, sounds, tmp_path, tmp_path / "out", shape)
+        return sorted(made)
+
+    assert build() == ["ridge", "ridge-2"]
+    assert build() == []
+    (tmp_path / "plots" / "ridge-2.png").write_bytes(b"another picture")
+    assert build() == ["ridge-2"]
+    (tmp_path / "out" / "films" / "ridge.mp4").unlink()
+    assert build() == ["ridge"]
+    assert build("wide") == ["ridge", "ridge-2"]
+    bad.add("ridge")
+    assert build() == ["ridge-2"]  # one bad recording does not stop the others
+    assert "ridge-2" in (tmp_path / "out" / "films.csv").read_text()
+    assert "ridge.mp4" not in (tmp_path / "out" / "films.csv").read_text()
+    bad.add("ridge-2")
+    with pytest.raises(ValueError, match="no film could be made"):
+        build("wide")
+
+
+def test_which_videos_are_wanted():
+    assert [record.id for record in films.select(ALL)] == [films.FIRST]
+    assert [record.id for record in films.select(ALL, "ridge-2, ridge,ridge")] == [
+        "ridge-2",
+        "ridge",
+    ]
+    assert len(films.select(ALL, "all")) == 200
+    with pytest.raises(KeyError, match="no pictures with these names: car"):
+        films.select(ALL, "car")
 
 
 def test_all_films_are_posters():

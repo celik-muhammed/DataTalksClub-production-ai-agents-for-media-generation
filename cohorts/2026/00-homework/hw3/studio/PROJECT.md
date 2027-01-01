@@ -1,10 +1,10 @@
 # Spoken numbers from real data plots
 
 > A small factory: code draws 200 true pictures about machine learning, an AI voice explains each one, and a second model
-> listens if every number is right. Our own project next to [homework 3](../README.md).
+> listens if every number is right. Then code makes videos from both. Our own project next to [homework 3](../README.md).
 
 **Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73. 197 of them are good, 3 need the ear of
-a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet, and the film still needs its AI opening. Every place that waits for a
+a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet. Every place that waits for a
 run says so.
 
 | | |
@@ -80,7 +80,8 @@ alias studio='uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "veg
 | the answer of a data set | `studio answer ../../../../out/studio/<run>` | free |
 
 The estimates use $2.50 for one GPU hour, our price of 1 January 2027. Each policy has its own limit for cost and time, and the
-run stops there. [Notebook 07](../07-factory-project.ipynb) does the same steps and shows the results.
+run stops there. Three notebooks do the same steps and show the results:
+[07 pictures](../07-factory-project.ipynb), [07.1 audio](../07.1-audio-generation.ipynb) and [07.2 video](../07.2-video-generation.ipynb). Only 07.1 can order a GPU.
 
 The storage and the login are set up as in the [main guide](../../README.md#part-0--one-time-setup). No key is in this repository.
 
@@ -116,7 +117,7 @@ The storage and the login are set up as in the [main guide](../../README.md#part
 | weather | 25 | farming | 5 |
 | food | 21 | sport | 4 |
 
-Count them yourself: `records.diversity` in section 1 of the notebook. A small run does not take the first records. `choose` takes
+Count them yourself: `records.diversity` in section 2 of [notebook 07](../07-factory-project.ipynb). A small run does not take the first records. `choose` takes
 the ones that are as different as possible.
 
 <a id="look-inside"></a>
@@ -264,7 +265,7 @@ The [Standard criteria](../../../review_criteria/mediagen-capstone.yaml) and the
 | System, 100 image **and** audio records | only audio comes from a GPU |
 | Agent with two tools | no, the steps are fixed on purpose |
 | Image | no, code draws the pictures |
-| Video | one film, [section 12](#films). Its AI opening is still missing |
+| Video | made by code from picture and voice, [section 12](#films). An AI scene was tried and is only an option |
 | Audio | yes, 200 recordings, [section 7](#7-what-it-can-prove) |
 | Cost for each recording | yes: `targets`, and each step in `events.jsonl` |
 | Reliability | yes, section 7. The real proof comes with the run. |
@@ -287,33 +288,36 @@ records, the recordings and the films.
 <a id="films"></a>
 ## 12. The films
 
-[Notebook 08](../08-films-project.ipynb) makes one upright film of about 26 seconds. [`films.toml`](policies/films.toml) has the rules for ten, one for
-each field of life.
+[Notebook 07.2](../07.2-video-generation.ipynb) makes a video from any picture with a good recording, or from all of them. It has no GPU
+price and no Job, so it cannot order anything. [Notebook 08](../08-films-project.ipynb) makes single films with rules for the length,
+and can put an AI scene at the start.
 
 ```mermaid
 flowchart LR
-    S["A sentence<br/>about a scene"] --> W["Wan makes 5 seconds<br/>on a Spot Job"] --> J{"Good?"}
-    J -- yes --> F["Film"]
-    J -- no --> R["Two other tries<br/>in one Job"] --> J
-    P["True poster"] --> C["Camera follows the voice"] --> F
-    V["Recording of<br/>notebook 07"] --> C
+    P["True picture<br/>of notebook 07"] --> C["Camera follows the voice"] --> F["Film"]
+    V["Good recording<br/>of notebook 07.1"] --> C
+    S["Option in 08: a sentence<br/>about a scene"] -.-> W["Wan makes 5 seconds<br/>on a Spot Job"] -.-> J{"Good?"}
+    J -. yes .-> F
+    J -. no .-> R["Two other tries<br/>in one Job"] -.-> J
 ```
 
 | Decision | Why |
 |---|---|
 | Upright, 1080 x 1920 | [YouTube](https://support.google.com/google-ads/answer/16041697?hl=en-AU) and [Meta](https://www.facebook.com/business/ads-guide/update/image/instagram-reels) want this form. `shape = "wide"` gives 1920 x 1080 for a website, and then the scene has to be wide too. |
 | Nothing that counts is at the top or at the bottom | The apps lay their buttons there. [Meta](https://www.facebook.com/business/ads-guide/update/image/instagram-reels) wants 14% at the top, 35% at the bottom and 6% at each side free. Only the last picture, the whole poster, goes lower. |
-| The question stands over the first scene | [Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators) and [TikTok](https://ads.tiktok.com/business/en/guides/video-advertising-guide) want the reader in the first 3 seconds. |
+| The film starts with the question, and the first plot draws itself | [Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators) and [TikTok](https://ads.tiktok.com/business/en/guides/video-advertising-guide) want the reader in the first 3 seconds. |
 | The plots are cut out of the finished poster | A video model changes letters and numbers. Here every pixel of a plot comes from the poster. |
-| AI makes only the opening, and the film says so | It shows where the data come from. It explains nothing, so it cannot explain anything wrong. |
+| No AI scene, unless you order one | A car on a road explains no machine learning. If there is a scene, the film says that AI made it. |
+| A video is made once | Next to it lies a fingerprint of its picture, its recording, its texts and the code. Only if one of them changes, the video is made again. |
+| One bad recording never stops the others | It is named, and the rest goes on. |
 | The scenes have no faces, letters or numbers | These are the things that the picture models of the homeworks got wrong. |
 | The camera finds the sentences by the pauses | The voice stops between two sentences. So no second paid Job is needed for the times. |
 | Code looks first, then a judge, three times | A black or frozen clip needs no judge. In homework 3 one look was sometimes luck. |
 | Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. Its spot price is [fixed](https://nebius.com/preemptible-vms): $0.8484 per hour for this machine ([price list](https://docs.nebius.com/compute/resources/pricing)). |
 | A clip that is not good never costs a film | Then the film has only its true part, and `films.csv` says `opening: no`. |
 
-**Length.** `length` in the policy has one of [five names](../README.md#five-lengths). A film that does not fit is refused before a
-GPU is ordered. All 50 recordings of the posters give films of `medium` length. The name only checks a film, it does not cut or stretch it.
+**Length.** In notebook 08, `length` in the policy has one of [five names](../README.md#five-lengths). A film that does not fit is refused before a
+GPU is ordered. All 50 recordings of the posters give films of `medium` length, a single plot gives about 10 to 21 seconds. The name only checks a film, it does not cut or stretch it.
 
 | File | What it does |
 |---|---|
@@ -321,19 +325,20 @@ GPU is ordered. All 50 recordings of the posters give films of `medium` length. 
 | [`clips.py`](clips.py) | the scenes, the order, the judge. It uses the steps and the limits of [`run.py`](run.py) |
 | [`clip_worker.py`](clip_worker.py) | runs in the Job |
 | [`films.py`](films.py) | puts everything together |
-| [`films.toml`](policies/films.toml), [`films-small.toml`](policies/films-small.toml) | the rules |
+| [`film.toml`](policies/film.toml), [`films-small.toml`](policies/films-small.toml), [`films.toml`](policies/films.toml) | the rules of notebook 08: recommended, one AI scene, ten AI scenes |
 
 **Proofs:** `test_the_last_picture_is_the_untouched_poster` compares a film with its poster, pixel by pixel before the compression.
 `test_the_camera_finds_its_way_over_every_poster` and
-`test_nothing_that_counts_is_below_the_buttons_of_the_apps` go over all 50 posters. `test_clips.py` tests the order, the repairs and the judge
+`test_nothing_that_counts_is_below_the_buttons_of_the_apps` go over all 50 posters, `test_a_single_plot_draws_itself_and_stays_in_sight` over all 150 plots, and
+`test_a_video_is_made_only_once` counts. `test_clips.py` tests the order, the repairs and the judge
 with an imitated cloud.
 
-**First try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. While the program loaded the model, Nebius
+**The AI scene, first try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. While the program loaded the model, Nebius
 took the machine away (`state_details.code` is `Preempted`). So 16 minutes were lost, and the program had made no mistake. The run
 reads this [code](https://docs.nebius.com/serverless/lifecycle) now: `Preempted` is ordered once more, and a program that failed
 (`ContainerFailed`) is not.
 
-**Second try, 1 January 2027** ([proof](../runs/hw3-films-small-2-aba2bd904b05/summary.json)): the real Wan made three clips.
+**The AI scene, second try, 1 January 2027** ([proof](../runs/hw3-films-small-2-aba2bd904b05/summary.json)): the real Wan made three clips.
 
 | | Measured |
 |---|---|
@@ -347,7 +352,7 @@ camera does not look from the side. In two of them the car is missing in a part 
 bad choice: a car from outside nearly always has a number plate. The saved outcome `every film has an opening` is wrong, and the
 program says it right now.
 
-**A person decides in the end:** `HW3_CHOOSE=explain-a-model=2` takes a refused scene without a new Job. The verdict of the judge
+**A person decides in the end:** `HW3_POLICY=films-small HW3_CHOOSE=explain-a-model=2` takes a refused scene without a new Job. The verdict of the judge
 stays in `films.csv`, next to `chosen_by: person`.
 
 **What we look at for the next version:** can a video model move a real plot without changing its numbers? That would be a second

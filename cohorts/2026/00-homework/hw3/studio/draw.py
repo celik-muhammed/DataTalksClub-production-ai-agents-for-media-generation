@@ -15,16 +15,18 @@ records.py : Makes the words.
 
 from __future__ import annotations
 
+import hashlib
 import os
 from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
+from importlib.metadata import version
 from multiprocessing import get_context
 from pathlib import Path
 from typing import Any
 
 from . import records
 
-__all__ = ["RECORDS", "SHEETS", "contact_sheet", "draw", "sheets"]
+__all__ = ["RECORDS", "SHEETS", "contact_sheet", "draw", "ready", "sheets"]
 
 RECORDS = Path(__file__).with_name("records.jsonl")
 SHEETS = Path(__file__).with_name("sheets")  # two small pictures with all others, for Git
@@ -53,6 +55,30 @@ def draw(out: Path, workers: int, target: Path = RECORDS) -> list[records.Record
         parts = pool.map(_draw_one, names, [out] * len(names))
         found = [record for part in parts for record in part]
     records.save(found, target)
+    return found
+
+
+def _made_from(target: Path) -> str:
+    """Return a fingerprint of the code, the libraries and the records that the pictures come from."""
+    here = Path(__file__).parent
+    code = sorted((here / "pictures").rglob("*.py")) + [Path(__file__), here / "records.py", target]
+    found = hashlib.sha256()
+    for path in code:
+        found.update(hashlib.sha256(path.read_bytes()).digest())
+    for name in ("numpy", "matplotlib", "scikit-learn"):
+        found.update(f"{name} {version(name)} ".encode())
+    return found.hexdigest()
+
+
+def ready(out: Path, workers: int, target: Path = RECORDS) -> list[records.Record]:
+    """Return the records, and draw the pictures only if they are missing or old."""
+    stamp = out / "pictures.made-from"
+    if target.exists() and stamp.exists() and stamp.read_text("utf-8") == _made_from(target):
+        found = records.load(target)
+        if all((out / f"{r.kind}s" / f"{r.id}.png").exists() for r in found):
+            return found
+    found = draw(out, workers, target)
+    stamp.write_text(_made_from(target), "utf-8")
     return found
 
 

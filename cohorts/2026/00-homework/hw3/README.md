@@ -60,9 +60,11 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
-| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
-| [`08-films-project.ipynb`](08-films-project.ipynb) | **our own project goes on**: one upright film of 26 seconds, true plots with an AI opening | paid with `HW3_REAL=yes` | ⏳ the true part is done, the AI opening is missing |
-| [`studio/`](studio/PROJECT.md) | the code of 07 and 08: pictures, texts, voice, checks, data set, films | | tests in [`studio/tests`](studio/tests) |
+| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**, step 1: 200 true pictures | free | ✅ all 200 |
+| [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
+| [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ⏳ tested here with 4 real recordings, your first run is next |
+| [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | ✅ film from true plots. AI scene: an experiment that is over |
+| [`studio/`](studio/PROJECT.md) | the code of 07, 07.1, 07.2 and 08: pictures, texts, voice, checks, data set, videos | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
@@ -266,54 +268,78 @@ HW3_RUN=hw3-covers-2 HW3_REAL=yes uv run --extra notebooks python -m nbconvert -
 
 ### Our own project, notebook 07
 
-Code draws 50 posters and 150 plots from real data. An AI voice explains each one, a second model listens, and every number is
-checked. The result is a data set for study and research projects. Everything about it, with the proof of each claim, is in
-[`PROJECT.md`](studio/PROJECT.md).
+Three steps, one notebook for each. Every step can run alone and reads the finished work of the step before. So you never start from
+zero, and nothing is paid twice.
+
+| Step | What it makes | Cost |
+|---|---|---|
+| [07](07-factory-project.ipynb) | 200 true pictures from real data: 50 posters and 150 plots | free, about 1 minute |
+| [07.1](07.1-audio-generation.ipynb) | a spoken explanation for each picture, every number checked | **paid**, only with `HW3_REAL=yes`: $0.73 for all 200 |
+| [07.2](07.2-video-generation.ipynb) | a video from picture and voice, with subtitles | free |
+
+Everything about it, with the proof of each claim, is in [`PROJECT.md`](studio/PROJECT.md).
 
 ![All 50 posters](studio/sheets/all-posters.jpg)
 
-It needs two packages more, so the command is a little longer:
+**07, the pictures.** No GPU and no account:
 
 ```bash
 git pull
-# free check: draws the 200 pictures and shows an estimate
 uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
-# first a small real run: 5 recordings, about $0.28 (estimate)
-HW3_POLICY=small HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
-# then all 200, about $0.75 to $1.02 (estimate)
-HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
+```
+
+**07.1, the audio.** Our 200 recordings are done. With the same run name the last command orders nothing and only shows them:
+
+```bash
+# free check: counts what is missing and shows an estimate
+uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.1-audio-generation.ipynb
+# a small real run: 5 recordings, about $0.28 (estimate) if they are not there yet
+HW3_POLICY=small HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.1-audio-generation.ipynb
+# all 200, about $0.75 to $1.02 (estimate) if they are not there yet
+HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.1-audio-generation.ipynb
 nebius ai job list
+```
+
+**07.2, the video.** It cannot order anything, it only reads the good recordings from the bucket:
+
+```bash
+# one video, explain-a-model
+uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
+# some videos
+HW3_VIDEOS=k-means-1,hierarchical-clustering uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
+# one for every good recording, 197 videos
+HW3_VIDEOS=all uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07.2-video-generation.ipynb
+```
+
+Then save the results:
+
+```bash
 git add cohorts/2026/00-homework/hw3
-git commit -m "HW3: our own project, spoken explanations"
+git commit -m "HW3: our own project"
 git push origin homework
 ```
 
 ### The films, notebook 08
 
-One upright film for social media, about 26 seconds long. It starts with 5 seconds of an AI scene. Then the camera goes over the true poster, and the voice
-explains it. The recordings of notebook 07 have to be there first. [Five lengths](#five-lengths) and a wide
-form are settings.
+One film with its own rules. The recommended settings are in [`film.toml`](studio/policies/film.toml): upright, `medium` length, no
+AI scene, no cost. Use it if a film must have a fixed length, or if you want to try an AI scene at the start. For many videos at
+once use 07.2.
 
 ```bash
 git pull
-# one film, about $0.25, or $0.50 with a repair. It stops at $0.75
-HW3_RUN=hw3-films-small-2 HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
-nebius ai job list
-git add cohorts/2026/00-homework/hw3
-git commit -m "HW3: films from true plots"
-git push origin homework
+uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
 ```
 
 #### Five lengths
 
-A film has one of five lengths. `length` in [the policy](studio/policies/films-small.toml) names it, and a film that does not fit is refused
-before a GPU is ordered. Without this line it is `medium`.
+A film has one of five lengths. `length` in [the policy of notebook 08](studio/policies/film.toml) names it, and a film that does not fit is refused
+before a GPU is ordered. Without this line it is `medium`. Notebook 07.2 does not refuse: it only writes the name into its table.
 
 | Name | Seconds | Where the value comes from | What fits in |
 |---|---|---|---|
 | `bumper` | 5-6 | YouTube [bumper ads](https://support.google.com/youtube/answer/2375464?hl=en): at most 6 s | one sentence |
-| `short` | 7-15 | LinkedIn: [7 to 15 s are most often watched to the end](https://business.linkedin.com/marketing-solutions/success/best-practices/video-ad-tips) | one plot |
-| **`medium`** | **16-34** | TikTok: [21 to 34 s work best](https://ads.tiktok.com/business/en/guides/video-advertising-guide). LinkedIn: about 30 s | one poster, **our film** |
+| `short` | 7-15 | LinkedIn: [7 to 15 s are most often watched to the end](https://business.linkedin.com/marketing-solutions/success/best-practices/video-ad-tips) | one plot, **most of our 150** |
+| **`medium`** | **16-34** | TikTok: [21 to 34 s work best](https://ads.tiktok.com/business/en/guides/video-advertising-guide). LinkedIn: about 30 s | one poster, **all of our 50** |
 | `long` | 35-60 | YouTube Shorts ads: [below 60 s](https://support.google.com/google-ads/answer/16041697?hl=en-AU) | two posters |
 | `extended` | 61-180 | the most for [YouTube Shorts](https://support.google.com/youtube/answer/15424877?hl=en) and for the [recommendations of Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators) | a small lesson |
 
@@ -323,23 +349,20 @@ before a GPU is ordered. Without this line it is `medium`.
   [YouTube](https://developers.google.com/youtube/data/reference/rest/v3/search/list) and LinkedIn, but with other limits. `extended`
   is our word.
 
-#### First try
+#### The AI scene, an experiment that is over
 
-**1 January 2027:** the film is there with its voice and subtitles, but without the AI scene. The Job loaded 34 GB in
-about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk
-of the low price. The run ordered a second Job, which was right, but the limit of $0.50 was too small for two starts and stopped it.
-Estimated cost: $0.53. Now the limit is $0.75.
+Two paid tries on 1 January 2027, about $1.03 together. The video model works on a Spot Job, but a car on a road explains no machine
+learning. So the film starts with the true plot now, and the scene is only an option (`HW3_POLICY=films-small`).
 
-#### Second try
+| Try | What happened |
+|---|---|
+| First, $0.53 | The Job loaded 34 GB in about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk of the low price. The limit of $0.50 was too small for two starts. Now it is $0.75. |
+| Second, $0.50 | Three scenes, 172 seconds of GPU time for each one, 36.9 minutes in all. The judge refused [all three](runs/hw3-films-small-2-aba2bd904b05/scenes.jpg), mostly because of letters on the number plates. |
 
-**1 January 2027:** the video model made three scenes, 172 seconds of GPU time for each one. The whole run took 36.9 minutes and about
-$0.50. The judge refused [all three](runs/hw3-films-small-2-aba2bd904b05/scenes.jpg), mostly because of letters on the number plates.
-So the film still has only its true part. What we measured is in [PROJECT.md](studio/PROJECT.md#films).
-
-A person may take a refused scene. This orders nothing:
+What we measured is in [PROJECT.md](studio/PROJECT.md#films). A person may still take a refused scene. This orders nothing:
 
 ```bash
-HW3_CHOOSE=explain-a-model=2 HW3_RUN=hw3-films-small-2 HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
+HW3_POLICY=films-small HW3_CHOOSE=explain-a-model=2 HW3_RUN=hw3-films-small-2 HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
 ```
 
 ## Troubleshooting
@@ -367,8 +390,9 @@ When it prints your account, start the same command again. If the browser cannot
 | `No clear price ...` | The price page and the Nebius CLI gave no single price. For the L40S of the films this was a mistake of ours until 1 January 2027: its price is fixed, so it is in no live list. Then `git pull` is enough. | Look at the [live prices](https://nebius.com/spot-prices) and put `HW3_PRICE=<price>` before the command. |
 | `Not started: too few of the saved pictures passed` | The free check says that the paid run would stop. Only in notebook 05. | Look at the pictures first. Nothing was paid. |
 | `has other rules or texts. Choose a new run name.` | The policy or the texts changed after this run began. | Put `HW3_RUN=<new name>` before the command. Recordings that are still right are used again. |
-| `No good recording for: ...` in notebook 08 | The voice of this poster is missing. | Run [notebook 07](#our-own-project-notebook-07) with all 200 first. |
-| `The program ffmpeg is missing` in notebook 08 | The package for films is not in the command. | Use the whole command from [notebook 08](#the-films-notebook-08), with `imageio-ffmpeg`. |
+| `No good recording for: ...` in notebook 07.2 or 08 | The voice of this picture is missing or not good. | Run [notebook 07.1](#our-own-project-notebook-07) first, or choose another picture. |
+| `The program ffmpeg is missing` in notebook 07.2 or 08 | The package for videos is not in the command. | Use the whole command from [above](#our-own-project-notebook-07), with `imageio-ffmpeg`. |
+| `No film for ...: 9 sentences, but only 7 pauses` | The voice made no clear stop between two sentences, so the subtitles cannot follow. | Nothing. The other videos are made. |
 | `Nebius took the machine away` | A Spot machine is cheap, because Nebius may take it back at any time. | Nothing. One new Job is ordered by itself, within the limits. If it happens again, run the command later with a new `HW3_RUN`. |
 | `stopped, because a program failed` | The program in the Job ended by a mistake. No second Job is ordered, because it would fail too. | Read the end of its log in section 3 of the notebook, and send it to us. After the repair use a new `HW3_RUN`. |
 | the computer goes off | The cloud does not notice it. | Each Job ends by itself at its time limit. Look at `nebius ai job list`, then run the same command again. |
@@ -412,8 +436,9 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
 - [x] Its free check and the small real run.
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
-- [x] `08-films-project.ipynb`: the true part of the film, 26 seconds.
-- [ ] The AI opening of this film.
+- [x] `08-films-project.ipynb`: a film from true plots, 26 seconds. The AI scene is only an option.
+- [x] Notebook 07 in three steps: pictures, audio, video.
+- [ ] The first run of 07.2 on your computer.
 - [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
 - [ ] Before the research run: the check learns `½` and words that sound the same.
 - [ ] A short text for a post.

@@ -1,2 +1,2 @@
-file_name,topic,field,question,seconds,length,shape,data,page,sha256
-films/explain-a-model.mp4,Explain a Model,cars,What decides how far a car goes with one gallon?,26.2,medium,tall,398 cars from 1970 to 1982,auto_examples/inspection/plot_partial_dependence.html,e3ef8ac843fe5c7c39fcafd2609f3276655b31d0b5cea1eb60870879f3613c3f
+file_name,topic,field,question,seconds,length,shape,data,page,sha256,ai_mark
+films/explain-a-model.mp4,Explain a Model,cars,What decides how far a car goes with one gallon?,26.2,medium,tall,398 cars from 1970 to 1982,auto_examples/inspection/plot_partial_dependence.html,8e7603d3a6212e493dbe79c2c6a1e389eb2276b4efe61dd557776bff5ccdcf7d,compositeSynthetic

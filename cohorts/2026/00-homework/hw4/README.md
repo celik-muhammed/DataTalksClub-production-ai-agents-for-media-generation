@@ -74,12 +74,20 @@ Everything runs on your computer, in the main folder of this repository. Git sav
 bash cohorts/2026/00-homework/rerun.sh hw4/01
 ```
 
-**Step 2, you.** Open [`01-media-quality.ipynb`](01-media-quality.ipynb) and look at the 10 pictures in section 2. Write `PASS` or `RETRY` for each one into the column `original_brief` of
-`labels.csv`, and the reason into `note`. Leave `content` and `style` empty:
+**Step 2, you, free.** Look at the 10 pictures and press `PASS` or `RETRY`:
 
 ```bash
-code cohorts/2026/00-homework/hw4/01-media-quality.ipynb cohorts/2026/00-homework/hw4/labels.csv
+bash cohorts/2026/00-homework/rerun.sh label
 ```
+
+The terminal shows an address. Open it in your browser. Each answer is saved at once, and the keys `P`, `R` and the arrows work too. **Finish** saves your labels on GitHub.
+You can stop after some pictures and start the same command again later.
+
+- **Jupyter runs in plain Docker?** Only port 8888 is open there. Stop Jupyter and put `--host 0.0.0.0 --port 8888` behind the command.
+- **By hand:** look at section 2 of [`01-media-quality.ipynb`](01-media-quality.ipynb), and write into the columns `original_brief` and `note` of [`labels.csv`](labels.csv). Leave `content` and `style` empty.
+- **An AI has looked at the pictures too,** without knowing any verdict. Its opinion is in `proposal.csv`. The page shows it only **after** your answer. So please do not open this file before.
+- **No time at all?** Put `--take-proposal` behind the command. Then the AI's opinion is used for everything that is open. Each note says so, and the result is only the agreement of two AIs. It
+  does not show that a person trusts the judge.
 
 **Step 3, about $0.13 (estimate), no GPU.** Without your 10 labels it refuses to start:
 
@@ -200,7 +208,9 @@ All measuring is done by the course's own files, and none of them was changed.
 | [`02-tracing-mlflow.ipynb`](02-tracing-mlflow.ipynb) | lesson 4.3: traces and the three numbers | free | 🟡 after 01 |
 | [`03-production-readiness.ipynb`](03-production-readiness.ipynb) | lesson 4.4: goals, checklist, decision, brief | free | 🟡 after 02 |
 | [`own_run.py`](own_run.py) | brings our run into the form of module 4 | | tests in [`test_own_run.py`](test_own_run.py) |
-| `labels.csv` | your 10 labels | | made by step 1 |
+| [`label.py`](label.py), [`label.html`](label.html) | the page for your labels. It can show pictures, recordings and videos, so other projects can use it | free | tests in [`test_label.py`](test_label.py) |
+| `proposal.csv` | the opinion of an AI. Open it only after your own labels | | written on 1 January 2027 |
+| [`labels.csv`](labels.csv) | your 10 labels | | 🟡 still empty |
 | `runs/<run>/` | all results, for Git | | made by steps 3 and 4 |
 
 ## Troubleshooting
@@ -208,6 +218,9 @@ All measuring is done by the course's own files, and none of them was changed.
 | What you see | Why | What to do |
 |---|---|---|
 | `First write your labels into hw4/labels.csv` | The judge may not see the pictures before you | Write `PASS` or `RETRY` for the named pictures, save, run again |
+| `These pictures are not on this computer yet` | Step 1 has not run here | Run step 1, it is free |
+| `Open the address that the terminal shows, with its key` | The address is old or not complete | Each start has a new key. Copy the whole address from the terminal |
+| `Port 8765 is not free` | The page is still open in another terminal | Finish it there, or put `--port 8766` behind the command |
 | `use PASS, RETRY, or leave it blank` | Another word is in `labels.csv` | Correct it. Small letters are fine |
 | `These labels are for different inputs` | `id` or `input_hash` was changed | Get the file back: `git checkout -- cohorts/2026/00-homework/hw4/labels.csv`. Labels that were not in Git are then gone, so copy them first |
 | `... pictures have a verdict. First: ...` | Notebook 01 was not run for real | Run the command in the message |

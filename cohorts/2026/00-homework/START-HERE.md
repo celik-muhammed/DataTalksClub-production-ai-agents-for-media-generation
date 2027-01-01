@@ -129,6 +129,7 @@ Everything here has tests that need no GPU and no account. Run them all with one
 | Test a judge on pictures with known answers, then ask yes or no questions | [`judge_tools.py`](hw2-learn-media/judge_tools.py) | the questions belong to one idea |
 | Measure an Endpoint and always delete it | [`gpu_run.py`](hw1/gpu_run.py) | yes |
 | Cut off painted signatures, find the live price | [`factory.py`](hw3/factory.py) | yes |
+| Let a person label pictures, recordings or videos in the browser, without seeing the opinion of an AI first | [`label.py`](hw4/label.py), [`label.html`](hw4/label.html) | yes |
 | Write labels, traces, goals and a go or no-go for a finished run | [`own_run.py`](hw4/own_run.py) with the files of module 4 | pictures, one judge |
 | Run any notebook again | [`rerun.sh`](rerun.sh), [list](README.md#quick-rerun) | |
 

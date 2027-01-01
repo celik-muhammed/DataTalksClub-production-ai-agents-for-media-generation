@@ -93,6 +93,6 @@ def test_the_packages_are_the_ones_of_the_project(path):
 
 @every
 def test_each_command_is_in_the_helper(path):
-    names = {line.split()[0] for line in (HERE / "rerun.sh").read_text("utf-8").splitlines() if line}
+    names = {"label", "check"} | {line.split()[0] for line in (HERE / "rerun.sh").read_text("utf-8").splitlines() if line}
     for name in re.findall(r"rerun\.sh (\S+?)(?: real)?`", path.read_text("utf-8")):
         assert name in names, name

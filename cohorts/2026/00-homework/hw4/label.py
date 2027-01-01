@@ -1,0 +1,319 @@
+"""Look at each picture in the browser and write the labels of a person, without an account or a GPU.
+
+The big picture::
+
+    pictures of hw4/01 -> this page (PASS, RETRY, reason) -> hw4/labels.csv -> the judge may look
+
+Notes
+-----
+For users: ``bash cohorts/2026/00-homework/rerun.sh label`` starts it and saves your labels on GitHub
+at the end. Each answer is saved at once, so you can stop and go on later.
+
+For developers: `Sheet` and `serve` know nothing about our run. They take pictures, recordings or
+videos, so another project can use them with its own `Item` list and its own way to save. Three rules
+keep the labels honest:
+
+- the page never shows a verdict of the judge,
+- the proposal of an AI is sent to the page only after the person has answered,
+- an answer that is changed afterwards says so in its note.
+
+The server needs the key in its address, and it listens only on this computer if you do not say
+something else. It uses only the standard library.
+
+See Also
+--------
+own_run.py : Chooses the pictures and counts who wrote the labels.
+test_label.py : The tests.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import mimetypes
+import secrets
+import sys
+import threading
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlsplit
+
+HERE = Path(__file__).resolve().parent
+PAGE = HERE / "label.html"
+PROPOSAL = HERE / "proposal.csv"
+VERDICTS = ("PASS", "RETRY")
+AI = "AI proposal: "
+CHANGED = "Changed after the AI's proposal: "
+MOST_LETTERS = 500  # of one reason
+
+__all__ = ["Item", "Sheet", "main", "read_proposals", "serve"]
+
+type Label = dict[str, str]
+
+
+@dataclass(frozen=True)
+class Item:
+    """One thing to label.
+
+    Parameters
+    ----------
+    id : str
+        Its name in the file of the labels.
+    media : Path
+        A picture, a recording or a video. The ending of the file decides how it is shown.
+    must : str
+        What has to be there.
+    """
+
+    id: str
+    media: Path
+    must: str
+
+
+@dataclass
+class Sheet:
+    """The labels of one person, saved after every answer.
+
+    Parameters
+    ----------
+    items : sequence of Item
+        What the person sees, in this order.
+    labels : dict of str to dict
+        One row for each item, with at least ``original_brief`` and ``note``. An empty
+        ``original_brief`` means that nobody has answered.
+    save : callable
+        Gets all labels and writes them.
+    must_not : str
+        What may not be there, the same for all items.
+    proposals : mapping of str to dict, optional
+        What an AI would say. It stays hidden until the person has answered.
+
+    Raises
+    ------
+    ValueError
+        If items and labels do not have the same names.
+    """
+
+    items: Sequence[Item]
+    labels: dict[str, Label]
+    save: Callable[[dict[str, Label]], None]
+    must_not: str = ""
+    proposals: Mapping[str, Label] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        names = [item.id for item in self.items]
+        if sorted(names) != sorted(self.labels):
+            raise ValueError("Items and labels must have the same names, each one once")
+        self._lock = threading.Lock()
+
+    def by_a_person(self, name: str) -> bool:
+        """Return whether a person has answered. A proposal that was only taken over does not count."""
+        label = self.labels[name]
+        return bool(label["original_brief"]) and not label["note"].startswith(AI)
+
+    def view(self) -> dict[str, Any]:
+        """Return what the page may know now."""
+        items = []
+        for item in self.items:
+            label, done = self.labels[item.id], self.by_a_person(item.id)
+            kind = (mimetypes.guess_type(item.media.name)[0] or "image/png").split("/")[0]
+            shown = {"id": item.id, "must": item.must, "kind": kind, "verdict": "", "note": ""}
+            if done:
+                shown |= {"verdict": label["original_brief"], "note": label["note"]}
+                if item.id in self.proposals:
+                    proposal = self.proposals[item.id]
+                    shown["ai"] = {"verdict": proposal["original_brief"], "note": proposal["note"]}
+            items.append(shown)
+        return {"must_not": self.must_not, "items": items}
+
+    def answer(self, name: str, verdict: str, note: str = "") -> None:
+        """Write the answer of the person and save it.
+
+        Raises
+        ------
+        ValueError
+            If the name or the verdict is unknown, or the reason is too long.
+        """
+        if name not in self.labels or verdict not in VERDICTS:
+            raise ValueError("Unknown name or verdict")
+        note = " ".join(str(note).split()).removeprefix(CHANGED)
+        if len(note) > MOST_LETTERS or note.startswith(AI):
+            raise ValueError(f"The reason may have {MOST_LETTERS} letters and not begin with {AI!r}")
+        with self._lock:
+            old = self.labels[name]
+            if self.by_a_person(name) and name in self.proposals:
+                if old["original_brief"] != verdict or old["note"].startswith(CHANGED):
+                    note = CHANGED + note
+            label = {**old, "original_brief": verdict, "note": note}
+            self.save({**self.labels, name: label})  # first the file, then the memory
+            self.labels[name] = label
+
+    def take_proposals(self) -> int:
+        """Use the proposal of the AI for everything that is still open, and return how many.
+
+        The notes say that an AI wrote them, so nobody mistakes them for the labels of a person.
+        """
+        new = {
+            name: {
+                **label,
+                "original_brief": self.proposals[name]["original_brief"],
+                "note": AI + self.proposals[name]["note"],
+            }
+            for name, label in self.labels.items()
+            if not label["original_brief"] and name in self.proposals
+        }
+        self.save({**self.labels, **new})
+        self.labels.update(new)
+        return len(new)
+
+
+def read_proposals(path: Path) -> dict[str, Label]:
+    """Return the proposals of the AI, or nothing if there is no such file."""
+    if not path.is_file():
+        return {}
+    with path.open(newline="", encoding="utf-8") as file:
+        found = {row["id"]: row for row in csv.DictReader(file)}
+    wrong = [name for name, row in found.items() if row["original_brief"] not in VERDICTS]
+    if wrong:
+        raise ValueError(f"{path.name}: use PASS or RETRY for {', '.join(wrong)}")
+    return found
+
+
+def serve(sheet: Sheet, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+    """Return a server for the page. Start it with ``serve_forever``, its address is ``url``.
+
+    The button "Finish" ends ``serve_forever``.
+    """
+    key = secrets.token_urlsafe(16)
+    media = {item.id: item.media for item in sheet.items}
+
+    class Handler(BaseHTTPRequestHandler):
+        def reply(self, status: int, body: bytes = b"", kind: str = "text/plain") -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def data(self, value: Any) -> None:
+            self.reply(200, json.dumps(value).encode(), "application/json")
+
+        def known(self, given: str) -> bool:
+            if secrets.compare_digest(given.encode(), key.encode()):
+                return True
+            self.reply(403, b"Open the address that the terminal shows, with its key")
+            return False
+
+        def do_GET(self) -> None:
+            address = urlsplit(self.path)
+            query = parse_qs(address.query)
+            if not self.known(query.get("key", [""])[0]):
+                return
+            if address.path == "/":
+                self.reply(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif address.path == "/api":
+                self.data(sheet.view())
+            elif address.path == "/media" and (name := query.get("id", [""])[0]) in media:
+                kind = mimetypes.guess_type(media[name].name)[0] or "application/octet-stream"
+                self.reply(200, media[name].read_bytes(), kind)
+            else:
+                self.reply(404)
+
+        def do_POST(self) -> None:
+            if not self.known(self.headers.get("X-Key", "")):
+                return
+            if self.path == "/finish":
+                self.data({"finished": True})
+                threading.Thread(target=self.server.shutdown, daemon=True).start()
+                return
+            try:
+                size = int(self.headers.get("Content-Length", 0))
+                if not 0 < size <= 10_000:
+                    raise ValueError("The answer is empty or too long")
+                sent = json.loads(self.rfile.read(size))
+                sheet.answer(str(sent["id"]), str(sent["verdict"]), str(sent.get("note", "")))
+            except (ValueError, KeyError, TypeError) as error:
+                self.reply(400, str(error).encode())
+                return
+            self.data(sheet.view())
+
+        def log_message(self, *_: Any) -> None:
+            """Keep the terminal quiet, so that the address stays in sight."""
+
+    server = ThreadingHTTPServer((host, port), Handler)
+    shown = "127.0.0.1" if host in {"0.0.0.0", "::"} else host
+    server.url = f"http://{shown}:{server.server_address[1]}/?key={key}"
+    return server
+
+
+def our_sheet() -> Sheet:
+    """Return the ten pictures of homework 3 that hw4/01 has chosen and loaded."""
+    sys.path.insert(0, str(HERE))
+    import own_run  # noqa: I001  (it adds the folders of the course)
+    import media_quality as quality
+    import orders
+    from batch_costs import picture_brief
+
+    evidence, _ = own_run.proof()
+    course = orders.course()
+    folder = own_run.OUT / own_run.RUN
+    chosen = own_run.choose(course, evidence)
+    golden = [
+        line
+        for line in own_run.rows(course, evidence, chosen, picture_brief, folder)
+        if line["split"] == "golden"
+    ]
+    if missing := [line["id"] for line in golden if not line["image"].is_file()]:
+        raise SystemExit(
+            f"These pictures are not on this computer yet: {', '.join(missing)}\n"
+            "First, free: bash cohorts/2026/00-homework/rerun.sh hw4/01"
+        )
+    return Sheet(
+        [Item(line["id"], line["image"], line["gift"]) for line in golden],
+        quality.read_labels(own_run.LABELS, golden, own_run.REFERENCE),
+        lambda labels: quality.write_labels(own_run.LABELS, labels),
+        must_not=golden[0]["brief"].split("Must not show: ")[1].rstrip("."),
+        proposals=read_proposals(PROPOSAL),
+    )
+
+
+def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> None:
+    """Show the page until the person presses "Finish", or take over the proposals of the AI."""
+    parser = argparse.ArgumentParser(description="Label the pictures of hw4 in the browser.")
+    parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 inside plain Docker")
+    parser.add_argument("--port", type=int, default=8765, help="8888 inside plain Docker")
+    parser.add_argument(
+        "--take-proposal",
+        action="store_true",
+        help="use the AI's proposal for all open pictures, marked as written by an AI",
+    )
+    options = parser.parse_args(arguments)
+    sheet = sheet or our_sheet()
+    if options.take_proposal:
+        print(f"{sheet.take_proposals()} labels are taken from the AI. Their notes say so.")
+        return
+    try:
+        server = serve(sheet, options.host, options.port)
+    except OSError as error:
+        raise SystemExit(f"Port {options.port} is not free ({error}). Use: --port 8766") from error
+    print(f"\nOpen this address in your browser:\n\n    {server.url}\n")
+    print("Each answer is saved at once. Press Finish on the page when you are done.", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print()
+    finally:
+        server.server_close()
+    done = sum(sheet.by_a_person(item.id) for item in sheet.items)
+    print(f"{done} of {len(sheet.items)} pictures are labeled by a person")
+
+
+if __name__ == "__main__":
+    main()

@@ -123,7 +123,7 @@ Own code: [`own_run.py`](own_run.py). All measuring is done by the course's file
 - [ ] **M1 · 👤 person** Write the goals with a reason: success rate, time, cost for each accepted picture. *Done when:* they are saved before you see a result.
 - [ ] **M2 · 🤖 AI** Choose the pictures for the person by chance, and take no picture twice. *Done when:* the same start number chooses the same pictures again.
 - [ ] **M3 · 🤖 AI** Show picture and brief, and **not** the verdict: `bash cohorts/2026/00-homework/rerun.sh hw4/01`. *Done when:* the page with the pictures has no answer of the judge.
-- [ ] **M4 · 👤 person** Write `PASS` or `RETRY` for each picture, with a reason. *Done when:* all ten are saved in `labels.csv`.
+- [ ] **M4 · 👤 person** Write `PASS` or `RETRY` for each picture, with a reason: `bash cohorts/2026/00-homework/rerun.sh label`. *Done when:* all ten are saved in `labels.csv`.
 - [ ] **M5 · 👤 person** Start the judge for all others: `bash cohorts/2026/00-homework/rerun.sh hw4/01 real`. *Done when:* each picture has a verdict. Expected cost: about $0.13 (estimate), and it stops at $0.50.
 - [ ] **M6 · 🤖 AI** Write one trace for each picture: text, drawing, judging, each with time and cost: `bash cohorts/2026/00-homework/rerun.sh hw4/02`. *Done when:* the sum of all traces is the cost of the run.
 - [ ] **M7 · 🤖 AI** Fill in the five rows: goes on after a stop, safety, permissions, licences, AI mark: `bash cohorts/2026/00-homework/rerun.sh hw4/03`. *Done when:* each row has a proof, and each red row an owner and a date.
@@ -152,6 +152,7 @@ Own code: [`own_run.py`](own_run.py). All measuring is done by the course's file
 
 ## Use it in another project
 
+- Take [`label.py`](label.py) and [`label.html`](label.html) for your own labels. They show pictures, recordings and videos, and keep the opinion of an AI hidden until you have answered.
 - **Every project needs its own labels.** A judge that is right about Christmas cards can be wrong about plots.
 - Write the trace while the run is going, not afterwards as we did here. Then no time is missing.
 - Fill in the course's [one-page brief](../../../../04-evaluation-observability-production/code/capstone_brief.md). It is made for the Capstone.

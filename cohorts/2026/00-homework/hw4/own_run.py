@@ -70,6 +70,7 @@ __all__ = [
     "decide",
     "judge_cost",
     "judge_rest",
+    "labels_by",
     "proof",
     "readiness",
     "ready",
@@ -432,6 +433,26 @@ def ready(run: str = RUN, out: Path = OUT) -> Path:
 def answers(reviews: Mapping[str, Review]) -> dict[str, dict[str, str]]:
     """Return the verdicts in the form of lesson 4.1. An answer that is no verdict is left out."""
     return {i: {"overall": r["verdict"]} for i, r in reviews.items() if r["verdict"] in VERDICTS}
+
+
+def labels_by(labels: Mapping[str, Mapping[str, str]]) -> dict[str, int]:
+    """Count who wrote the labels, read from the first words of each ``note``.
+
+    An AI that labels for an AI judge shows only that two models agree. So the result has to say
+    which labels a person wrote. ``label.py`` writes these notes.
+    """
+    found = {"person": 0, "person_changed_after_the_ai": 0, "ai": 0}
+    for label in labels.values():
+        if not label["original_brief"]:
+            continue
+        note = label.get("note") or ""
+        if note.startswith("AI proposal: "):
+            found["ai"] += 1
+        elif note.startswith("Changed after the AI's proposal: "):
+            found["person_changed_after_the_ai"] += 1
+        else:
+            found["person"] += 1
+    return found
 
 
 def by_gift(lines: Sequence[Mapping[str, Any]], reviews: Mapping[str, Review]) -> list[dict]:

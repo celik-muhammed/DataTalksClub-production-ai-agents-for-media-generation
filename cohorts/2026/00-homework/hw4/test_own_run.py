@@ -321,3 +321,18 @@ def test_the_saved_results_fit_together():
     brief = (saved / "capstone_brief.md").read_text("utf-8")
     for key in slo.LABELS:
         assert f"| {metrics[key]} |" in brief
+
+
+def test_it_is_known_who_wrote_the_labels():
+    def label(verdict, note=""):
+        return {"original_brief": verdict, "note": note}
+
+    labels = {
+        "a": label("PASS", "the gift is there"),
+        "b": label("RETRY"),
+        "c": label("RETRY", "AI proposal: no gift"),
+        "d": label("PASS", "Changed after the AI's proposal: fine"),
+        "e": label(""),
+    }
+    found = own.labels_by(labels)
+    assert found == {"person": 2, "person_changed_after_the_ai": 1, "ai": 1}

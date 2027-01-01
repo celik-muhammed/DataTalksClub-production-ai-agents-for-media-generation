@@ -4,6 +4,7 @@
 #   bash cohorts/2026/00-homework/rerun.sh                             show the list
 #   bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2        run it. Nothing is paid without the word "real"
 #   bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.1 real   run it for real, this may cost money
+#   bash cohorts/2026/00-homework/rerun.sh label                       label the 10 pictures of hw4 in the browser, free
 #   bash cohorts/2026/00-homework/rerun.sh check                       run all tests: no GPU, no login, nothing is changed
 #   NO_PUSH=1 bash cohorts/2026/00-homework/rerun.sh ...               run it, but save nothing on GitHub
 #
@@ -41,7 +42,7 @@ hw3-learn-media/08   check  HW3_REAL  hw3-learn-media/08-films-project.ipynb    
 "
 
 show() {
-    sed -n '4,10s/^# \{0,1\}//p' "$1"
+    sed -n '4,11s/^# \{0,1\}//p' "$1"
     echo
     printf '%-21s %-28s %s\n' "Name" "Cost" "Notebook"
     local name cost _ file _more
@@ -82,6 +83,15 @@ check() {
     uv run --extra notebooks "${packages[@]}" python -m pytest "$1" -q -n auto -p no:cacheprovider
 }
 
+update() { # go to the main folder of the repository and get the newest files
+    cd "$(git rev-parse --show-toplevel)"
+    if [ "$(git branch --show-current)" != "$BRANCH" ]; then
+        echo "You are on the branch $(git branch --show-current). First: git switch $BRANCH" >&2
+        return 2
+    fi
+    git pull --no-rebase --no-edit origin "$BRANCH"
+}
+
 main() {
     local wanted=${1:-} real=${2:-} self folder line name cost variable file more part
     self=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/rerun.sh
@@ -92,6 +102,14 @@ main() {
     if [ "$*" = check ]; then
         cd "$(dirname "$self")/../../.."
         check cohorts/2026/00-homework
+        return
+    fi
+    if [ "$wanted" = label ]; then # everything after the word goes to label.py
+        cd "$(dirname "$self")"
+        folder=$PWD
+        update
+        uv run --extra notebooks python "$folder/hw4/label.py" "${@:2}"
+        [ -n "${NO_PUSH:-}" ] || save "$folder/hw4" "labels of hw4"
         return
     fi
     if [ $# -gt 2 ] || { [ -n "$real" ] && [ "$real" != real ]; }; then
@@ -121,12 +139,7 @@ main() {
 
     cd "$(dirname "$self")"
     folder=$PWD
-    cd "$(git rev-parse --show-toplevel)"
-    if [ "$(git branch --show-current)" != "$BRANCH" ]; then
-        echo "You are on the branch $(git branch --show-current). First: git switch $BRANCH" >&2
-        return 2
-    fi
-    git pull --no-rebase --no-edit origin "$BRANCH"
+    update
 
     local packages=()
     if [ "$more" = LEARN_MEDIA ]; then

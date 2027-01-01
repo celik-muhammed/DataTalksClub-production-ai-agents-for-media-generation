@@ -141,6 +141,7 @@ a real judge works today.
 | `bash cohorts/2026/00-homework/rerun.sh hw3/05` | **homework 3**, free check. It also shows the finished run again | no GPU, a few calls to the judge |
 | `HW3_RUN=hw3-course-3 bash cohorts/2026/00-homework/rerun.sh hw3/05 real` | **homework 3**, a new full run | about $1.55, 20 minutes |
 | `bash cohorts/2026/00-homework/rerun.sh hw4/01` | module 4: shows 10 pictures for [your labels](hw4/README.md#run-it) | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh label` | module 4: a page in your browser to label these 10 pictures | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw4/01 real` | module 4: the judge looks at all pictures. It needs your 10 labels first | no GPU, about $0.13 (estimate), at most $0.50 |
 | `bash cohorts/2026/00-homework/rerun.sh hw4/02` | module 4: time and cost of each picture | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw4/03` | module 4: go or no-go | $0 |

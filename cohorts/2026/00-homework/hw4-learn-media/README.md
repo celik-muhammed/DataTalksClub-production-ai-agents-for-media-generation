@@ -71,7 +71,7 @@ The words (label, trace, p95, SLO) are explained in the [notes of module 4](../h
 Free, without a login, in less than a minute. It works in the main folder of this repository, gets the newest files first and saves the result on GitHub:
 
 ```bash
-bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
+git pull --ff-only origin homework && bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
 ```
 
 **Only look, save nothing on GitHub:**
@@ -136,6 +136,7 @@ Why a mark: since 2 August 2026 [the EU asks for one](https://www.goodwinlaw.com
 
 | What you see | Why | What to do |
 |---|---|---|
+| `There is no notebook with the name hw4-learn-media/01` | Your files are older than this notebook | Use the command [above](#run-it), it begins with `git pull` |
 | `Open this notebook from inside the course repository` | Jupyter was started in another folder | Use the command above |
 | `No module named 'mlflow'` | The notebook was opened without the helper | Use the command above, it adds MLflow |
 | The page of MLflow is empty | It shows only the last hour | Set the time to **All time** |

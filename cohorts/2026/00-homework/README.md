@@ -114,6 +114,10 @@ runs the notebook, and saves the result on GitHub. If the notebook stops with an
 > **Nothing orders a GPU without the word `real`.** New container or login gone? First the
 > [start block](../../../.devcontainer/README.md#quick-start).
 
+> [!NOTE]
+> **`There is no notebook with the name …`?** Your files are older than the notebook. Put `git pull --ff-only origin homework &&` before the line.
+> The newest script finds new names by itself, so you need this at most one time.
+
 ### Check the logic without an account
 
 For you, for another chat and for every reader: one line runs all tests in one to five minutes. It needs no GPU, no login and no private repository,
@@ -218,7 +222,7 @@ bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08
 **Module 4 for our recordings:** go or no-go, $0, no login, less than a minute ([what it shows](hw4-learn-media/README.md)):
 
 ```bash
-bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
+git pull --ff-only origin homework && bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
 ```
 
 **Optional: with the private repository `learn-media`.** No homework needs it. The project `learn-media` is built and reviewed in

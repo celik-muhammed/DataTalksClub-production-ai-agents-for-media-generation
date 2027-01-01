@@ -17,6 +17,7 @@
 - [What was repaired](#what-was-repaired)
 - [What came of it](#what-came-of-it)
 - [Run it](#run-it)
+- [Troubleshooting](#troubleshooting)
 - [Sources](#sources)
 
 ## TL;DR
@@ -366,6 +367,40 @@ The steps are in the [guide](../README.md#part-2--homework-2-media-agent).
 > After 2.3, check `nebius ai endpoint list` and `nebius ai job list`, or the pages
 > [Endpoints](https://console.nebius.com/serverless/endpoint) and [Jobs](https://console.nebius.com/serverless/job) in the console. Nothing may be `RUNNING`.
 > Never commit `.env`. This repository is public.
+
+## Troubleshooting
+
+### Log in again
+
+The login at Nebius ends after some time. Then you see one of these:
+
+- `Nebius refused to show project ...` at the start. Nothing was ordered and nothing was paid.
+- `AccessError: Authentication or permission failed` in the middle of a run. After the login, look with `nebius ai endpoint list` and
+  `nebius ai job list` that nothing is left `RUNNING`.
+
+In a terminal of the same container:
+
+```bash
+nebius iam whoami --no-browser   # open the link that it prints, and log in
+```
+
+When it prints your account, restart the kernel or start the command again. If the browser cannot open the last page, look at
+[the login in a container](../../../../.devcontainer/README.md#log-in-again).
+
+### Other messages
+
+| What you see | Why | What to do |
+|---|---|---|
+| `Unable to locate credentials` from `aws` | The key is in the profile `nebius`, but `aws` looks in the default one. | `export AWS_PROFILE=nebius`, then start Jupyter from the same terminal. Never `aws login`, it is for Amazon accounts. |
+| `The judge is busy`, error 529 | The model has too much work. | Wait. The notebook asks the same model again, for up to about 6 minutes per answer. |
+| `google/gemma-3-27b-it is unavailable on this account` | Nebius [removed the model](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026). | Use `zai-org/GLM-5.3-Flash`. |
+| `no model answered all test images` | No judge passed the test, so none may decide. | Read the errors in the table above the message, then run section 2 again. |
+| `NotEnoughResources` | No machine was free. It costs nothing. | Try later. In our own project: [`HW2_GPU=h100-spot`](#run-our-own-project). |
+| `The ... endpoint is STOPPED` | Nebius took the spot machine back. | Run it again, or use `pricing="on-demand"`, which costs more. |
+| `Job ... ended FAILED` | The program in the Job stopped. | `nebius ai job logs <job-id>` shows why. |
+| `There is no open job ...` or `The cloud still knows ...` | Messages of `media_tools.py close`. | See "Job deleted by hand?" in [Run our own project](#run-our-own-project). |
+
+Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](../README.md#troubleshooting).
 
 ## Sources
 

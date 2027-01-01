@@ -560,6 +560,28 @@ temporary bucket data, and check **Billing → Usage** the next day.
 
 ## Troubleshooting
 
+Messages of one homework: [homework 1](hw1/README.md#troubleshooting) · [homework 2](hw2/README.md#troubleshooting) ·
+[homework 3](hw3/README.md#troubleshooting). The container: [.devcontainer](../../../.devcontainer/README.md#troubleshooting).
+
+### Log in again
+
+This is the most common one. The login at Nebius ends after some time, and the notebooks stop **before** they order anything:
+
+```bash
+nebius iam whoami --no-browser   # open the link that it prints, and log in
+```
+
+When it prints your account, start the same command again.
+
+### Git
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `nothing to commit, working tree clean` after a run | the run stopped with an error, so the notebook was not saved | read the last lines of the error, repair it, run again |
+| `git push`: `rejected ... fetch first` | somebody else pushed before you | `git pull --no-rebase origin homework`, then `git push origin homework` |
+| `git pull`: `Your local changes ... would be overwritten by merge` | a file is changed here and on GitHub | `git diff` shows your changes. To keep them: `git stash`, `git pull`, `git stash pop` |
+| `git add` refuses `00-homework/...`: `beyond a symbolic link` | `00-homework` is only a link | write `git add cohorts/2026/00-homework` |
+
 ### Setup (Part 0)
 
 | Symptom | Cause | Fix |
@@ -572,7 +594,7 @@ temporary bucket data, and check **Billing → Usage** the next day.
 | Browser can't open `localhost:8888` | port not published | add `-p 127.0.0.1:8888:8888` ([0.2](#02-start-the-container)) |
 | `aws`: `Unable to locate credentials` | `aws` looks in the default profile, but the key is in the profile `nebius` | `export AWS_PROFILE=nebius`. Do not use `aws login`: it is for Amazon accounts |
 | `Failed to spawn: jupyter` (os error 2) | the start file of Jupyter in `.venv` is missing or names a folder that is gone, for example after a move | `python -m nbconvert` in place of `jupyter nbconvert`; full repair: `uv sync --extra notebooks --reinstall` |
-| `AccessError: Authentication or permission failed` | the Nebius login has probably expired, or the profile has the wrong project | `nebius iam whoami --no-browser`, open the link, then start Jupyter again from the same shell |
+| `AccessError: Authentication or permission failed` | the login has probably expired, or the profile has the wrong project | [log in again](#log-in-again), then start Jupyter again from the same shell. `nebius config get parent-id` must show your project |
 | Login / keys gone after restart | container started without the volumes | use both `--mount type=volume` lines ([0.2](#02-start-the-container)) |
 
 ### Notebooks (Parts 1–3)

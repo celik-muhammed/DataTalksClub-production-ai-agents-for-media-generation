@@ -10,6 +10,7 @@
 - [TL;DR](#tldr)
 - [My answers](#my-answers)
 - [Run it again](#run-it-again)
+- [Troubleshooting](#troubleshooting)
 - [How it works](#how-it-works)
 - [The numbers](#the-numbers)
 - [What I learned](#what-i-learned)
@@ -97,6 +98,31 @@ watch -n 10 nebius ai endpoint list
   delete it with `nebius ai endpoint delete --id <id>`.
 
 The code is in [`gpu_run.py`](gpu_run.py), with 11 tests in [`test_gpu_run.py`](test_gpu_run.py).
+
+## Troubleshooting
+
+### Log in again
+
+The login at Nebius ends after some time. Then you see `AssertionError: Log in again in a terminal: ...`.
+Nothing was ordered and nothing was paid. In a terminal of the same container:
+
+```bash
+nebius iam whoami --no-browser   # open the link that it prints, and log in
+```
+
+When it prints your account, start the notebook again. If the browser cannot open the last page, look at
+[the login in a container](../../../../.devcontainer/README.md#log-in-again).
+
+### Other messages
+
+| What you see | Why | What to do |
+|---|---|---|
+| `The Endpoint is ... Maybe no l40s is free now.` | No machine was free, or Nebius took it back. The notebook has deleted its Endpoint. | Run it again later. Or use the other GPU: put `HW1_GPU=h100 HW1_PRICE=<price>` before the command, with the [price of today](https://nebius.com/prices). |
+| `An Endpoint of an earlier run is still there` | An earlier run was stopped hard, for example the computer went off. It may cost money. | Delete the Endpoint that the message names. It begins with `hw1-sana-`. Your other Endpoints are not meant. |
+| `STILL THERE, it may cost money` | Nebius did not delete the Endpoint in time. | Look at the [Endpoints page](https://console.nebius.com/serverless/endpoint) and delete it there. |
+| `and the model never answered` | The machine ran, but the model did not start. The Endpoint is deleted. | Run it again. |
+
+Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](../README.md#troubleshooting).
 
 ## How it works
 

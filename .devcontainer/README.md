@@ -55,6 +55,42 @@ Edit `.devcontainer/policy.json`, then `bash .devcontainer/mediactl gen`. Preced
 - `docker`: `none` (default) | `docker-outside-of-docker` | `docker-in-docker`. Enable only if you build or push images from inside the container. These features need privileges, so the generator drops `--cap-drop=ALL` and `no-new-privileges` when one is on.
 - `RUNTIME_STRICT=true` makes missing credentials a failing start (CI).
 
+## Troubleshooting
+
+### Log in again
+
+The login at Nebius ends after some time. The container and its volumes are still fine. Then programs say
+`Log in again`, `AccessError: Authentication or permission failed`, or `doctor` prints `FAIL` beside `nebius`:
+
+```bash
+nebius iam whoami --no-browser   # open the link that it prints, and log in
+bash .devcontainer/mediactl doctor
+```
+
+After the login your browser goes to an address like `127.0.0.1:<port>`. This address belongs to the machine where the command
+runs, so in a container the last page may not open. The port is another one each time, and the command waits 15 minutes
+([Nebius guide](https://docs.nebius.com/cli/no-browser)). Two ways out:
+
+- **VS Code:** forward this port in the "Ports" view, then load the page again.
+- **Any container:** use a service account key, which needs no browser. See [above](#local-with-docker-compose-cpu-or-nvidia-gpu).
+
+### Other messages
+
+| What you see | Why | What to do |
+|---|---|---|
+| `No Nebius profile 'course'` | First start, or the volume is new. | `bash .devcontainer/mediactl auth` |
+| `Set NEBIUS_PROJECT_ID (environment or .env)` | The line in `.env` is missing or empty. | Fill it in. `.env` is in the main folder of the repository. |
+| `was created for a different project` | Only with a service account key: the profile and `.env` name two projects. | Put another name into `NEBIUS_PROFILE`, then `bash .devcontainer/mediactl init`. |
+| `No S3 credentials`, or `aws`: `Unable to locate credentials` | The storage key is missing, or `aws` looks in the wrong profile. | `aws configure --profile nebius` once, then `export AWS_PROFILE=nebius`. |
+| `BUCKET must be a bare bucket name` | There is `s3://` or a `/` in it. | Write only the name. |
+| `FAIL` beside `tools`, or `'nebius'` / `'aws'` not found | A new plain container has no programs yet. | `bash .devcontainer/scripts/bootstrap-plain-docker.sh` |
+| `Run as root` from the bootstrap script | It is made for plain containers such as `pytorch/pytorch`. | In this dev container the programs are already there. |
+| Login and keys are gone after a restart | The container started without its volumes, or with `down -v`. | Start it with both volumes, see [Plain docker run](#plain-docker-run-no-dev-containers). |
+| `Failed to spawn: jupyter` | The start file in `.venv` names a folder that is gone. | `python -m jupyterlab` or `python -m nbconvert` instead. |
+
+`doctor` does not check the key for the language models, `NEBIUS_API_KEY`. The notebooks check it themselves.
+More about the notebooks: [troubleshooting of the homeworks](../cohorts/2026/00-homework/README.md#troubleshooting).
+
 ## Assumptions to confirm against the repo
 1. `pyproject.toml` defines extras `notebooks` and `gpu`, and the project builds with `uv sync --no-install-project`.
 2. `uv.lock` at the repo root is current (the build uses `--frozen`).

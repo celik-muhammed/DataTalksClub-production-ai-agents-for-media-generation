@@ -14,6 +14,7 @@
 - [What the course notebooks showed](#what-the-course-notebooks-showed)
 - [Our own project](#our-own-project)
 - [Run it](#run-it)
+- [Troubleshooting](#troubleshooting)
 - [What was repaired](#what-was-repaired)
 - [What I learned](#what-i-learned)
 - [Still open](#still-open)
@@ -245,16 +246,9 @@ git commit -m "HW3: our factory run"
 git push origin homework
 ```
 
-| What you see | What it means |
-|---|---|
-| an error | Run the same command again. It goes on where it was. |
-| `stopped by the quality limit` | A real result and no error. Save it and look at the 10 pictures. |
-| `Nothing started: a GPU hour costs ...` | The spot price is above $3. Nothing was ordered, so try again later. |
-| `No clear price ...` | Look at the [live prices](https://nebius.com/spot-prices) and put `HW3_PRICE=<price>` before the command. |
-| the computer goes off | Each Job ends by itself after 15 minutes. |
-
 > [!IMPORTANT]
 > After an error run the same command again. It goes on with the same run, and nothing is ordered, drawn or judged twice.
+> What each message means is in [Troubleshooting](#troubleshooting).
 
 ### The sample, notebook 06
 
@@ -310,6 +304,37 @@ git add cohorts/2026/00-homework/hw3
 git commit -m "HW3: films from true plots"
 git push origin homework
 ```
+
+## Troubleshooting
+
+### Log in again
+
+The login at Nebius ends after some time. Then you see `Log in again in a terminal: nebius iam whoami --no-browser`.
+Nothing was ordered and nothing was paid. In a terminal of the same container:
+
+```bash
+nebius iam whoami --no-browser   # open the link that it prints, and log in
+```
+
+When it prints your account, start the same command again. If the browser cannot open the last page, look at
+[the login in a container](../../../../.devcontainer/README.md#log-in-again).
+
+### Other messages
+
+| What you see | Why | What to do |
+|---|---|---|
+| any error in the middle of a run | All open Jobs are cancelled. What is in the bucket stays. | Run the same command again. It goes on where it was. |
+| `This run is over, nothing is ordered` | This run name is finished. | Nothing, if you only want to read it. For a new run use a new name, such as `HW3_RUN=hw3-course-3`. |
+| `stopped by the quality limit`, `quality: ...` or `stopped by the limit of ...` | A limit for quality, time or money has stopped the run. A real result and no error. | Save it and look at the first pictures or recordings. |
+| `Nothing started: a GPU hour costs ...` | The spot price is above our limit. Nothing was ordered. | Try again later. |
+| `No clear price ...` | The price page and the Nebius CLI gave no single price. | Look at the [live prices](https://nebius.com/spot-prices) and put `HW3_PRICE=<price>` before the command. |
+| `Not started: too few of the saved pictures passed` | The free check says that the paid run would stop. Only in notebook 05. | Look at the pictures first. Nothing was paid. |
+| `has other rules or texts. Choose a new run name.` | The policy or the texts changed after this run began. | Put `HW3_RUN=<new name>` before the command. Recordings that are still right are used again. |
+| `No good recording for: ...` in notebook 08 | The voice of this poster is missing. | Run [notebook 07](#our-own-project-notebook-07) with all 200 first. |
+| `The program ffmpeg is missing` in notebook 08 | The package for films is not in the command. | Use the whole command from [notebook 08](#the-films-notebook-08), with `imageio-ffmpeg`. |
+| the computer goes off | The cloud does not notice it. | Each Job ends by itself at its time limit. Look at `nebius ai job list`, then run the same command again. |
+
+Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](../README.md#troubleshooting).
 
 ## What was repaired
 

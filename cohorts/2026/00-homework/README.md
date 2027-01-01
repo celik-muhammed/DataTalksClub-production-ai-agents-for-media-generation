@@ -126,7 +126,7 @@ bash 00-homework/rerun.sh hw3/08
 | `bash 00-homework/rerun.sh hw3/07.1` | our audio, free check | $0 |
 | `bash 00-homework/rerun.sh hw3/07.1 real` | our audio. The run with 200 is over, so it only shows it | $0 now, about $1 in an empty bucket |
 | `bash 00-homework/rerun.sh hw3/07.2` | one video | $0 |
-| `HW3_VIDEOS=all bash 00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0, we guess 15 to 30 minutes |
+| `HW3_VIDEOS=all bash 00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0. It took 60 minutes for 197 videos, 58 minutes of film. Finished videos are not made again |
 | `bash 00-homework/rerun.sh hw3/08` | one film with its own rules | $0 |
 
 - **Show this list in the terminal:** `bash 00-homework/rerun.sh`

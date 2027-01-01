@@ -156,7 +156,7 @@ uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "veg
 | The study finds an effect that is there, and none where none is | `test_the_study_finds_an_effect_that_is_there`, `test_the_study_finds_nothing_where_nothing_is` |
 | The numbers in the data descriptions are true | `test_the_typed_numbers_are_the_numbers_of_the_data` |
 | Every named page of scikit-learn exists in version 1.10 | `test_every_page_is_an_example_of_scikit_learn` |
-| The homework's factory still does the same | `test_factory.py`, 29 tests, after its time and cost part moved to `ledger.py` |
+| The homework's factory still does the same | `test_factory.py`, 35 tests, after its time and cost part moved to `ledger.py` |
 
 **What the tests do not prove:** the cloud and both models are imitated in them. Only a real run shows how well Kokoro speaks and how
 well Whisper listens.
@@ -332,6 +332,11 @@ GPU is ordered. All 50 recordings of the posters give films of `medium` length, 
 `test_nothing_that_counts_is_below_the_buttons_of_the_apps` go over all 50 posters, `test_a_single_plot_draws_itself_and_stays_in_sight` over all 150 plots, and
 `test_a_video_is_made_only_once` counts. `test_clips.py` tests the order, the repairs and the judge
 with an imitated cloud.
+
+**All videos, 1 January 2027** ([table](../runs/hw3-videos-tall/films.csv)): 197 videos, one for every good recording: 48 posters and
+149 single plots. They last 9.9 to 30.7 seconds, 58 minutes together: 89 are `short` and 108 are `medium`. Making them took 60 minutes on a
+normal computer, without a GPU, for $0. No video was made for `logistic-regression`, `naive-bayes-3` and `overfitting`, because a
+person has to listen to these three first.
 
 **The AI scene, first try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. While the program loaded the model, Nebius
 took the machine away (`state_details.code` is `Preempted`). So 16 minutes were lost, and the program had made no mistake. The run

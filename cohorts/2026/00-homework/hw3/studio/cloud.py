@@ -14,6 +14,8 @@ run.py : Uses the connection.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import shutil
 import subprocess
@@ -90,9 +92,10 @@ def connect(name: str, platform: str = "", preset: str = "") -> tuple[SpotBatch,
     if not login:
         raise RuntimeError("Log in again in a terminal: nebius iam whoami --no-browser")
 
-    batch = SpotBatch(bucket, run_id=live_id("hw3", name))
     if not platform:
-        return batch, 0.0
+        with contextlib.redirect_stdout(io.StringIO()):  # it speaks about Jobs, and there are none
+            return SpotBatch(bucket, run_id=live_id("hw3", name)), 0.0
+    batch = SpotBatch(bucket, run_id=live_id("hw3", name))
     size = {"preset": preset} if preset else {}
     price = os.environ.get("HW3_PRICE") or factory.spot_price(batch.region, platform, **size)
     return batch, float(price)

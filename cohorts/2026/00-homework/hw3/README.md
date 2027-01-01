@@ -62,11 +62,11 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**, step 1: 200 true pictures | free | ✅ all 200 |
 | [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
-| [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ first video made with the real bucket, $0 |
+| [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ [197 videos](runs/hw3-videos-tall/films.csv), 60 minutes on our computer, $0 |
 | [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | ✅ film from true plots. AI scene: an experiment that is over |
 | [`studio/`](studio/PROJECT.md) | the code of 07, 07.1, 07.2 and 08: pictures, texts, voice, checks, data set, videos | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
-| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
+| [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 35 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
 
 ## Verified by a second run
@@ -351,7 +351,7 @@ git pull --no-rebase --no-edit origin homework
 git push origin homework
 ```
 
-**07.2, all videos.** One for every good recording, 197. We guess 15 to 30 minutes. For a few write their names, for example
+**07.2, all videos.** One for every good recording, 197. Our run took 60 minutes. Finished videos are not made again. For a few write their names, for example
 `HW3_VIDEOS=k-means-1,hierarchical-clustering`:
 
 ```bash
@@ -488,7 +488,7 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
 - [x] `08-films-project.ipynb`: a film from true plots, 26 seconds. The AI scene is only an option.
 - [x] Notebook 07 in three steps: pictures, audio, video.
-- [x] The first run of 07.2 with the real bucket.
+- [x] 07.2 with the real bucket: 197 videos, one for every good recording.
 - [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
 - [ ] Before the research run: the check learns `½` and words that sound the same.
 - [ ] A short text for a post.

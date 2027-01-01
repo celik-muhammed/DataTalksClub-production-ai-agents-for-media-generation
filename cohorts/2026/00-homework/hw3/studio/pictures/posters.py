@@ -42,6 +42,35 @@ INK, SOFT, EDGE, PAPER, TINT = "#14213d", "#5b6475", "#dfe3ea", "#fbfaf7", "#eaf
 LEFT, FULL, GAP = 0.05, 0.90, 0.021
 THIRD = (FULL - 2 * GAP) / 3
 
+type View = tuple[float, float, float, float]  # left, bottom, right, top as shares of the page
+
+
+def _row(count: int, y: float, high: float) -> list[View]:
+    """Return boxes side by side."""
+    width = (FULL - GAP * (count - 1)) / count
+    left = [LEFT + n * (width + GAP) for n in range(count)]
+    return [(x, y, x + width, y + high) for x in left]
+
+
+# The place of every box. The films read it too, so the camera always finds the right part.
+HEAD: View = (LEFT, 0.842, LEFT + FULL, 0.995)
+BOXES: dict[str, dict[str, Any]] = {
+    "topic": {
+        "head": HEAD,
+        "main": (LEFT, 0.518, LEFT + FULL, 0.828),
+        "cards": _row(3, 0.444, 0.060),
+        "small": lambda count: _row(count, 0.224, 0.206),
+        "advice": _row(3, 0.055, 0.155),
+        "title": 0.030,  # the height of the title of a plot
+    },
+    "comparison": {
+        "head": (LEFT, 0.900, LEFT + FULL, 0.995),
+        "cells": [box for n in range(3) for box in _row(3, 0.652 - n * 0.254, 0.240)],
+        "lesson": (LEFT, 0.055, LEFT + FULL, 0.103),
+        "title": 0.056,
+    },
+}
+
 
 def _style() -> dict[str, Any]:
     """Return the Matplotlib settings. The font of the course is used if it is there."""

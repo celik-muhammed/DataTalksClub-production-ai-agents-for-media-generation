@@ -1,0 +1,11 @@
+LDA and QDA in one picture.
+
+A path separates two groups. It can be straight or curved.
+LDA gives both species the same shape, so its border is straight. QDA does not, so its border bends.
+
+Real data: 100 iris flowers of two species.
+Cover: Sana 1.6B on Nebius, chosen by an AI judge. Plot: scikit-learn and Matplotlib.
+Official page: https://scikit-learn.org/stable/auto_examples/classification/plot_lda_qda.html
+
+Made with an AI assistant in Production AI Agents for Generative Media.
+@DataTalksClub @Nebius

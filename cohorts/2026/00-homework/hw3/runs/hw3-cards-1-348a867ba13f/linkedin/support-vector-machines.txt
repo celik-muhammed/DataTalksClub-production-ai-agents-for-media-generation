@@ -1,0 +1,11 @@
+Support vector machines in one picture.
+
+The border is the middle of the widest road between two groups.
+Solid line: the border. Dashed lines: the sides of the road. Only the circled flowers hold it.
+
+Real data: 100 iris flowers of two species.
+Cover: Sana 1.6B on Nebius, chosen by an AI judge. Plot: scikit-learn and Matplotlib.
+Official page: https://scikit-learn.org/stable/auto_examples/svm/plot_iris_svc.html
+
+Made with an AI assistant in Production AI Agents for Generative Media.
+@DataTalksClub @Nebius

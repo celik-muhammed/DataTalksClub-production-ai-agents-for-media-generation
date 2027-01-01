@@ -58,7 +58,13 @@ save() {
         return
     fi
     git commit -m "Run again: $name"
-    if ! { git pull --no-rebase --no-edit origin "$BRANCH" && git push origin "$BRANCH"; }; then
+    if ! git pull --no-rebase --no-edit origin "$BRANCH"; then
+        git merge --abort 2>/dev/null || true # never leave half a merge behind
+        echo "GitHub has another version of the same files. Your result is safe in a commit on this computer." >&2
+        echo "To put your version on GitHub: git pull --no-rebase --no-edit -X ours origin $BRANCH && git push origin $BRANCH" >&2
+        return 1
+    fi
+    if ! git push origin "$BRANCH"; then
         echo "The result is saved in a commit on this computer, but it is not on GitHub yet." >&2
         echo "Later, or where your GitHub login works: git push origin $BRANCH" >&2
         return 1

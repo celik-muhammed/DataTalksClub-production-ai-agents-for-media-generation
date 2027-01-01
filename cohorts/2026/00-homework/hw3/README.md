@@ -406,8 +406,8 @@ learning. So the film starts with the true plot now, and the scene is only an op
 
 | Try | What happened |
 |---|---|
-| First, $0.53 | The Job loaded 34 GB in about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk of the low price. The limit of $0.50 was too small for two starts. Now it is $0.75. |
-| Second, $0.50 | Three scenes, 172 seconds of GPU time for each one, 36.9 minutes in all. The judge refused [all three](runs/hw3-films-small-2-aba2bd904b05/scenes.jpg), mostly because of letters on the number plates. |
+| [First](runs/hw3-films-small-bf210a595fac/summary.json), $0.53 | The Job loaded 34 GB in about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk of the low price. The limit of $0.50 was too small for two starts. Now it is $0.75. |
+| [Second](runs/hw3-films-small-2-aba2bd904b05/summary.json), $0.50 | Three scenes, 172 seconds of GPU time for each one, 36.9 minutes in all. The judge refused [all three](runs/hw3-films-small-2-aba2bd904b05/scenes.jpg), mostly because of letters on the number plates. |
 
 What we measured is in [PROJECT.md](studio/PROJECT.md#films). A person may still take a refused scene. This orders nothing:
 

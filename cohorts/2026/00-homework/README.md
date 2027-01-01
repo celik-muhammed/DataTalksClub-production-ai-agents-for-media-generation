@@ -131,6 +131,9 @@ bash 00-homework/rerun.sh hw3/08
 
 - **Show this list in the terminal:** `bash 00-homework/rerun.sh`
 - **Only run, save nothing on GitHub:** put `NO_PUSH=1` before the line.
+- **Delete an old run that you do not need any more.** Look at its name in `hw1/runs` or `hw3/runs`, then:
+  `git rm -r cohorts/2026/00-homework/hw3/runs/<name> && git commit -m "Delete an old run" && git push origin homework`. Git still has it in its
+  history. Is the run named in a README? Then it is the proof of a number there, so keep it.
 - **Another setting of a notebook** also goes before the line, for example `HW3_SHAPE=wide`.
 - The costs are from our own runs or are estimates. The price of today is on the [price page](https://nebius.com/spot-prices).
 
@@ -625,6 +628,7 @@ When it prints your account, start the same command again.
 |---|---|---|
 | `nothing to commit, working tree clean` after a run | the run stopped with an error, so the notebook was not saved | read the last lines of the error, repair it, run again |
 | `git push`: `rejected ... fetch first` | somebody else pushed before you | `git pull --no-rebase origin homework`, then `git push origin homework` |
+| `CONFLICT (content)` in a notebook | two computers, or you and an AI, changed the same notebook | To keep your version: `git merge --abort`, then `git pull --no-rebase --no-edit -X ours origin homework`, then `git push origin homework` |
 | `git pull`: `Your local changes ... would be overwritten by merge` | a file is changed here and on GitHub | `git diff` shows your changes. To keep them: `git stash`, `git pull`, `git stash pop` |
 | `git add` refuses `00-homework/...`: `beyond a symbolic link` | `00-homework` is only a link | write `git add cohorts/2026/00-homework` |
 

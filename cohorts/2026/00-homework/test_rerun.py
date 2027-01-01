@@ -126,6 +126,23 @@ def test_a_newer_commit_on_github_is_no_problem(repo, tmp_path):
     assert repo.git("rev-parse", "HEAD") == repo.git("rev-parse", "origin/homework")
 
 
+def test_two_versions_of_one_file_leave_no_half_merge(repo, tmp_path):
+    repo.git("clone", "-q", "origin", "other", at=tmp_path)
+    other, file = tmp_path / "other", f"{PLACE}/hw3/03-batch-costs.ipynb"
+    (other / file).write_text("another result\n")
+    repo.git("commit", "-qam", "the same file", at=other)
+    (tmp_path / "bin" / "uv").write_text(  # the other computer pushes while this notebook runs
+        f"#!/bin/bash\necho mine > '{repo.work / file}'\ngit -C '{other}' push -q origin homework\n"
+    )
+    done, _ = repo("hw3/03")
+    assert done.returncode == 1 and "-X ours" in done.stderr
+    assert repo.git("status", "--porcelain") == ""
+    assert (repo.work / file).read_text() == "mine\n"
+    repo.git("pull", "--no-rebase", "--no-edit", "-X", "ours", "origin", "homework")
+    repo.git("push", "origin", "homework")
+    assert (repo.work / file).read_text() == "mine\n"
+
+
 def test_a_broken_notebook_saves_nothing(repo):
     before = repo.git("rev-parse", "origin/homework")
     done, _ = repo("hw3/03", BREAK="yes")

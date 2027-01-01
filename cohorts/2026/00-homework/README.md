@@ -58,7 +58,7 @@
 | 3, lessons | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
 | **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
 | 3, extra sample | [same notes](hw3/README.md#our-own-project) | [06 factory, our own cards](hw3/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
-| 3, our project | | `07-factory-project.ipynb`, for machine learning | ⏳ planned |
+| 3, our project | [same notes](hw3/README.md#our-own-project-notebook-07) | [07 cards for the learn site](hw3/07-factory-project.ipynb): a drawn cover next to a true plot | ⏳ free check is next |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 

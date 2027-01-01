@@ -40,6 +40,12 @@ LIGHT = ("#cfe4f2", "#f8dcc8", "#cdeadf")
 SITE = "https://scikit-learn.org/stable/"
 SPECIES = ("setosa", "versicolor", "virginica")
 
+DIABETES_NAMES = {
+    "age": "age", "sex": "sex", "bmi": "body mass index", "bp": "blood pressure",
+    "s1": "cholesterol", "s2": "LDL", "s3": "HDL", "s4": "cholesterol / HDL",
+    "s5": "triglycerides (log)", "s6": "blood sugar",
+}  # fmt: skip
+
 type Facts = dict[str, Any]
 
 
@@ -203,7 +209,7 @@ def logistic_regression(ax: Any) -> Facts:
     half = float(-model.intercept_[0] / model.coef_[0, 0])
     ax.axvline(half, color=GREY, ls="--", lw=1)
     ax.axhline(0.5, color=GREY, ls="--", lw=1)
-    ax.legend(fontsize=8, loc="center right")
+    ax.legend(fontsize=8, loc=(0.78, 0.2))
     ax.set(xlabel="mean radius of the cell nuclei", ylabel="probability of malignant")
     return {
         "half": half,
@@ -221,8 +227,12 @@ def lasso(ax: Any) -> Facts:
     strength, weights, _ = lasso_path(
         _standard(x), y - y.mean(), alphas=np.logspace(1.8, -1, 100), max_iter=10_000
     )
-    for row in weights:
-        ax.plot(strength, row, lw=1.6)
+    strong = {"bmi": BLUE, "s5": ORANGE, "bp": GREEN}  # three colors can be told apart, ten cannot
+    for name, row in zip(DIABETES_NAMES, weights, strict=True):
+        ax.plot(strength, row, lw=2, color=strong.get(name, "#c3c8d0"), zorder=2 + (name in strong))
+        if name in strong:
+            ax.plot([], [], lw=2, color=strong[name], label=DIABETES_NAMES[name])
+    ax.legend(fontsize=8, loc="upper right")
     ax.axhline(0, color="black", lw=0.6)
     ax.set(xscale="log", xlabel="strength of the penalty", ylabel="weight")
     used = (weights != 0).sum(0)  # the path goes from the strongest penalty to the weakest

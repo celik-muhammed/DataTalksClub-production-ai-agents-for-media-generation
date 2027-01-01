@@ -199,6 +199,29 @@ question of the research project, and the pilot of learn-media can take these pi
 
 ### Run it
 
+```bash
+uv run --extra notebooks \
+  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
+```
+
+```bash
+uv run --extra notebooks \
+  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
+```
+
+```bash
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
+nebius ai endpoint list
+nebius ai job list
+git add cohorts/2026/00-homework/hw2
+git commit -m "HW2: run again to verify"
+git push origin homework
+```
+
+### Run it again as own project
+
 learn-media is a private repository, so clone it once, on your computer, in the main folder of this repository. `out/` is ignored by git:
 
 ```bash

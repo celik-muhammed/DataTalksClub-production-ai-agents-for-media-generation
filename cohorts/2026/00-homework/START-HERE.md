@@ -28,7 +28,7 @@ flowchart LR
 |---|---|---|
 | Homework 1, 2, 3 | ✅ done, and run a second time to verify | [all 17 answers](ANSWERS.md), [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
-| Project 07.1: 200 spoken explanations | 🟡 199 good, 1 needs a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
+| Project 07.1: 200 spoken explanations | ✅ 200 good: 199 by the listener, 1 by a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
 | Project 07.2: 199 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
 | Notebook 08: one film with its own rules | ✅ done, 26.2 seconds, $0 | [08](hw3-learn-media/08-films-project.ipynb), [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4) |
 | Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2-learn-media/result-svm.json) |
@@ -38,9 +38,9 @@ Only `hw2-learn-media` needs the private repository.
 
 **Still open**
 
-- A person listens to `naive-bayes-3`, 13 seconds: `out/studio/hw3-voice-course-2-079365462d17/audio/naive-bayes-3.af_bella.words.1.wav`. The listener
-  wrote only "2. 2. 2. …", so this plot is the only one without a video ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). No new Job is needed for it.
-- A person listens to the list in
+- The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
+  ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
+- A person listens to the other recordings in
   [`labels.csv`](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/labels.csv). Until then nobody knows how often the listener itself is wrong.
 - The research run with 1,600 recordings, about $2.75 (estimate).
 - A short public post, which is optional for the homeworks.

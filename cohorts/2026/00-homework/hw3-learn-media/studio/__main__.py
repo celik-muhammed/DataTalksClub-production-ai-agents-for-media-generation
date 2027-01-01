@@ -59,6 +59,9 @@ def save_proof(batch_folder: Path, policy: Policy, folder: Path, data: Path | No
     for name in PROOF:
         shutil.copyfile(batch_folder / name, folder / name)
     if data:
+        from .release import keep_answers
+
+        keep_answers(folder / "labels.csv", data / "labels.csv")
         for name in TABLES:
             shutil.copyfile(data / name, folder / name)
         (folder / "samples").mkdir(exist_ok=True)

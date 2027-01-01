@@ -16,8 +16,8 @@
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
 5. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
 
-**State on 1 January 2027:** all three homeworks are done and run a second time to verify. Our own project has 200 pictures, 199 good recordings
-and 199 videos → [Where everything is](#where-everything-is).
+**State on 1 January 2027:** all three homeworks are done and run a second time to verify. Our own project has 200 pictures, 200 good recordings
+(one of them judged by a person) and 199 videos → [Where everything is](#where-everything-is).
 
 > [!WARNING]
 > **Deadlines** (from [`cohort.yaml`](../cohort.yaml), all UTC):
@@ -80,7 +80,7 @@ and 199 videos → [Where everything is](#where-everything-is).
 
 | What | Notes | Notebooks | State |
 |---|---|---|---|
-| Our own project | [notes](hw3-learn-media/README.md#our-own-project-notebook-07) | [07 pictures](hw3-learn-media/07-factory-project.ipynb), [07.1 audio](hw3-learn-media/07.1-audio-generation.ipynb), [07.2 video](hw3-learn-media/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3-learn-media/studio/PROJECT.md)) | ✅ all 200 recordings, 199 good, 199 videos, $1.10 for all three voice runs |
+| Our own project | [notes](hw3-learn-media/README.md#our-own-project-notebook-07) | [07 pictures](hw3-learn-media/07-factory-project.ipynb), [07.1 audio](hw3-learn-media/07.1-audio-generation.ipynb), [07.2 video](hw3-learn-media/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3-learn-media/studio/PROJECT.md)) | ✅ all 200 recordings, 199 good and 1 judged by a person, 199 videos, $1.10 for all three voice runs |
 | One film | [notes](hw3-learn-media/README.md#the-films-notebook-08) | [08 film](hw3-learn-media/08-films-project.ipynb): one film with its own rules, an AI scene is an option | ✅ done, [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4), $0 |
 | Extra sample of homework 3 | [notes](hw3-learn-media/README.md#what-the-sample-showed-notebook-06) | [06 factory, our own cards](hw3-learn-media/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
 | A test with `learn-media`, a private repository | [notes](hw2-learn-media/README.md) | [03 pictures](hw2-learn-media/03-gpu-tools-project.ipynb), [04 decision](hw2-learn-media/04-judge-loop-project.ipynb) | ✅ done |

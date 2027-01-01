@@ -212,8 +212,9 @@ measured. An imitated second run with everything that the listener really wrote 
 
 `time-series`, `k-means` and `naive-bayes-2` are good at once. For `naive-bayes-3` the listener wrote only numbers in a row
 ("2. 2. 2. 2. 3. 4. …") and nothing of the text. The sound lasts 13.3 seconds and is as loud as `naive-bayes-2`, which has nearly the same text, so
-it is probably a mistake of the listener. Nobody has listened yet, so it counts as not good and has no video. One recording alone
-is not worth a new Job.
+it is probably a mistake of the listener. The owner listened on 1 January 2027: every number is right and the words are
+clear. The answer stands in [`labels.csv`](../runs/hw3-voice-course-2-079365462d17/labels.csv). It was not blind, because text and problem were known.
+The measured result stays 199, because the program did not hear the last one.
 
 **The first real run** (`small`, 1 January 2027, [all files](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/hw3-learn-media/runs/hw3-voice-small-a0456ee3834e), in the history of Git):
 
@@ -388,7 +389,7 @@ with an imitated cloud.
 **All videos, 1 January 2027** ([table](../runs/hw3-videos-tall/films.csv)): 199 videos, one for every good recording: 50 posters and
 149 single plots. They last 9.9 to 30.7 seconds, 59 minutes together: 89 are `short` and 110 are `medium`. The first 197 took 60 minutes on a
 normal computer, without a GPU, for $0. After the second run only 9 were made, in 4.4 minutes: 2 new ones and 7 with a changed picture or voice.
-No video was made for `naive-bayes-3`, because a person has to listen to it first.
+No video was made for `naive-bayes-3`. A person has confirmed the recording since, but the program only makes videos for what the listener accepted.
 
 **The AI scene, first try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. While the program loaded the model, Nebius
 took the machine away (`state_details.code` is `Preempted`). So 16 minutes were lost, and the program had made no mistake. The run

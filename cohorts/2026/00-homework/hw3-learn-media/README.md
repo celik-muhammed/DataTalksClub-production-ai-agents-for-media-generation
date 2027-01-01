@@ -30,12 +30,12 @@
 | | Made by | Result | Time | Cost | Proof |
 |---|---|---|---|---|---|
 | **Images** | code: scikit-learn and Matplotlib | 50 posters and 150 plots from real data | about 1 minute | $0 | [posters](studio/sheets/all-posters.jpg), [plots](studio/sheets/all-plots.jpg) |
-| **Audio** | Kokoro speaks, Whisper listens, on a Spot Job | 200 recordings, 199 good | 18.24 min for all, 4.74 min for the repair | $1.10 for three runs | [last run](runs/hw3-voice-course-2-079365462d17/README.md) |
+| **Audio** | Kokoro speaks, Whisper listens, on a Spot Job | 200 recordings, all good: 199 by the listener, 1 by a person | 18.24 min for all, 4.74 min for the repair | $1.10 for three runs | [last run](runs/hw3-voice-course-2-079365462d17/README.md) |
 | **Video** | code: cuts the finished picture, ffmpeg writes the file | 199 videos with subtitles | about 60 minutes on a normal computer | $0 | [table](runs/hw3-videos-tall/films.csv), [example](runs/hw3-videos-tall/example.mp4) |
 
 - **Two things did not work,** and we say so: an AI scene at the start of a film ($1.03, [section 8](#the-ai-scene-an-experiment-that-is-over)) and
   study cards painted by an image model ($0.34, [section 9](#9-the-extra-sample-notebook-06)).
-- **One recording is open:** for `naive-bayes-3` the listener wrote nonsense, so a person has to listen.
+- **One recording needed a person:** for `naive-bayes-3` the listener wrote nonsense. The owner listened on 1 January 2027: every number is right and the words are clear.
 
 > [!NOTE]
 > **The name.** The folder is called `hw3-learn-media`, because its results are meant for the project `learn-media`. It needs **no** file from that private
@@ -213,14 +213,14 @@ flowchart TD
 |---|---|---|---|---|
 | [A first look](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/hw3-learn-media/runs/hw3-voice-small-a0456ee3834e) (history of Git) | 5 | 5 | 4.76 min | $0.18 |
 | [All 200](runs/hw3-voice-course-b7f38ec2977e/README.md), with a planned interruption | 196, and their repairs | 197 of 200 | 18.24 min | $0.73 |
-| [Four better texts](runs/hw3-voice-course-2-079365462d17/README.md) | 4 | 199 of 200 | 4.74 min | $0.18 |
+| [Four better texts](runs/hw3-voice-course-2-079365462d17/README.md) | 4 | 199 of 200, and the last one by a person | 4.74 min | $0.18 |
 
 - **Nothing was made twice,** also not after the planned interruption.
 - **Most failures sounded right.** The listener wrote "won is perfect" for "one is perfect", and "Two simple" for "Too simple". A listener cannot know which word was meant.
 - **Short titles are hard.** "Clue two" became "Clutu" three times. Now the text says "Second clue".
 - **The listener can fail completely.** For `naive-bayes-3` it wrote "2. 2. 2. 2. 3. 4. …". The page of Whisper warns that it can write words that nobody spoke. Length and loudness of the
-  recording are normal, so the voice is probably fine, but only a person can say it.
-- **We do not know yet how often the listener is wrong.** For this a person listens to the 20 recordings in
+  recording are normal. The owner listened to it: the voice is right, the listener was wrong.
+- **We do not know yet how often the listener is wrong.** For this a person listens to the recordings in
   [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv).
 
 **Lesson:** write texts for the ear. Use full words, no lonely number after a short word, and "first" or "second" and not "one" or "two".
@@ -290,7 +290,7 @@ flowchart LR
 ### What really happened
 
 - **All 197 videos of the first run** took 60 minutes on a normal computer. After the repair of four texts only 9 were made again or new, in 4.4 minutes.
-- **No video without a good recording.** So `naive-bayes-3` has none.
+- **No video without a good recording.** `naive-bayes-3` has none yet: the program only knows the listener, not the answer of the person.
 - **VS Code plays no AAC sound.** So the examples in `runs/` have MP3 sound. Your own videos keep AAC, the usual sound of MP4 files.
 - **An AI scene at the start did not help.** A car on a road explains no machine learning ([the experiment](#the-ai-scene-an-experiment-that-is-over)).
 
@@ -540,7 +540,7 @@ HW3_RUN=hw3-covers-2 HW3_REAL=yes uv run --extra notebooks python -m nbconvert -
 |---|---|---|---|
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**, step 1: 200 true pictures | free | ✅ all 200 |
-| [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 199 good, $0.73 and $0.18 for a repair |
+| [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 199 good and 1 judged by a person, $0.73 and $0.18 for a repair |
 | [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ [199 videos](runs/hw3-videos-tall/films.csv), about 60 minutes on our computer, $0 |
 | [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | ✅ [one film](runs/hw3-film-9d2f19987979/example.mp4), 26.2 seconds, $0. AI scene: an experiment that is over |
 | [`studio/`](studio/PROJECT.md) | the code of 07, 07.1, 07.2 and 08: pictures, texts, voice, checks, data set, videos | | tests in [`studio/tests`](studio/tests) |
@@ -574,8 +574,9 @@ These messages belong to our own notebooks:
 
 **Open**
 
-- [ ] A person listens to `naive-bayes-3`, the only plot without a video.
-- [ ] A person listens to the 20 recordings in [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv).
+- [x] A person listens to `naive-bayes-3`. Done on 1 January 2027: all is right.
+- [ ] The video of `naive-bayes-3`, the only plot without one. The program must first learn to accept the answer of a person.
+- [ ] A person listens to the other recordings in [`labels.csv`](runs/hw3-voice-course-2-079365462d17/labels.csv).
 - [ ] The research run with 1,600 recordings, about $2.75 (estimate): [does it help to write numbers as words?](studio/PROJECT.md#8-the-research-question)
 
 ## 13. Sources

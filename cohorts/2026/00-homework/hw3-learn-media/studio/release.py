@@ -279,6 +279,27 @@ def release(
     return folder
 
 
+def keep_answers(saved: Path, new: Path) -> None:
+    """Fill the empty lines of a new ``labels.csv`` with the answers that a person gave before.
+
+    Parameters
+    ----------
+    saved : Path
+        The older file, for example the one in Git. Nothing happens if it is missing.
+    new : Path
+        The file that will replace it. Its own answers win.
+    """
+    if not (saved.exists() and _filled(saved)):
+        return
+    with saved.open(newline="", encoding="utf-8") as file:
+        old = {x["file_name"]: x for x in csv.DictReader(file) if x["every_number_right"]}
+    with new.open(newline="", encoding="utf-8") as file:
+        lines = list(csv.DictReader(file))
+    lines = [x if x["every_number_right"] else old.pop(x["file_name"], x) for x in lines]
+    here = {x["file_name"] for x in lines}
+    _write_csv(new, _LABELS, [*lines, *(x for name, x in old.items() if name not in here)])
+
+
 def _filled(path: Path) -> bool:
     with path.open(newline="", encoding="utf-8") as file:
         return any(line.get("every_number_right") for line in csv.DictReader(file))

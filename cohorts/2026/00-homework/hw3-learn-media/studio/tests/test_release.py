@@ -9,7 +9,7 @@ import subprocess
 import pytest
 
 from ..policy import read
-from ..release import COLUMNS, people, release, rows
+from ..release import COLUMNS, keep_answers, people, release, rows
 from ..run import Studio
 from ..study import agreement, pairs, read_rows, study
 from .conftest import record
@@ -167,3 +167,15 @@ def test_the_card_says_that_earlier_runs_paid(cloud, records, tmp_path):
     again, result = finished(cloud, records, name="hw3-again")
     card = (release(again, result, tmp_path / "two") / "README.md").read_text("utf-8")
     assert f"{result['reused_from_earlier_runs']} recordings come from earlier runs" in card
+
+
+def test_answers_in_git_are_never_lost(tmp_path):
+    head = "file_name,every_number_right,words_clear,note\n"
+    saved, new = tmp_path / "saved.csv", tmp_path / "new.csv"
+    new.write_text(head + "a,,,\nb,no,no,new\nc,,,\n")
+    keep_answers(saved, new)  # the first run: nothing was saved before
+    assert new.read_text() == head + "a,,,\nb,no,no,new\nc,,,\n"
+    saved.write_text(head + 'a,yes,yes,"old, kept"\nb,yes,yes,old\nc,,,\nd,no,yes,gone\n')
+    keep_answers(saved, new)
+    lines = new.read_text().splitlines()
+    assert lines[1:] == ['a,yes,yes,"old, kept"', "b,no,no,new", "c,,,", "d,no,yes,gone"]

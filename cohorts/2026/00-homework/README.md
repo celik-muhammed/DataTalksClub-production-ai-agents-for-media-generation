@@ -107,12 +107,18 @@ flowchart LR
 
 ## Quick rerun
 
-One line for each notebook. Copy it into a terminal in the main folder of the repository. [`rerun.sh`](rerun.sh) gets the newest files,
+**First, after each start of the container:** this line installs what is missing, asks for the login only if it is gone, and checks everything.
+At the end it must say `Ready`. [What its lines mean](../../../.devcontainer/README.md#quick-start).
+
+```bash
+bash .devcontainer/mediactl setup && export AWS_PROFILE=nebius
+```
+
+**Then** one line for each notebook. Copy it into a terminal in the main folder of the repository. [`rerun.sh`](rerun.sh) gets the newest files,
 runs the notebook, and saves the result on GitHub. If the notebook stops with an error, nothing is saved.
 
 > [!TIP]
-> **Nothing orders a GPU without the word `real`.** New container or login gone? First the
-> [start block](../../../.devcontainer/README.md#quick-start).
+> **Nothing orders a GPU without the word `real`.** No container yet? [Start one](../../../.devcontainer/README.md#quick-start).
 
 > [!NOTE]
 > **`There is no notebook with the name …`?** Your files are older than the notebook. Put `git pull --ff-only origin homework &&` before the line.
@@ -562,8 +568,7 @@ Open the `http://127.0.0.1:8888/lab?token=...` link that Jupyter prints.
 # host
 docker run ...                                   # 0.2
 # container
-bash .devcontainer/mediactl setup                # programs, packages, login, settings, check
-export AWS_PROFILE=nebius
+bash .devcontainer/mediactl setup && export AWS_PROFILE=nebius   # programs, packages, login, settings, check
 uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
 </details>
@@ -780,6 +785,18 @@ nebius iam whoami --no-browser   # open the link that it prints, and log in
 ```
 
 When it prints your account, start the same command again.
+
+### Do `nebius` and `aws` work?
+
+They have two different logins, so one can work while the other fails. This changes nothing and costs nothing:
+
+```bash
+nebius iam whoami --no-browser   # the login: prints your account
+aws s3 ls --profile nebius       # the storage key: prints your buckets
+bash .devcontainer/mediactl doctor   # all together, also the .env of the notebooks
+```
+
+Something fails? [Six single checks, a diagram and the messages of both programs](../../../.devcontainer/README.md#do-nebius-and-aws-work).
 
 ### Git
 

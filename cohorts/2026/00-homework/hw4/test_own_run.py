@@ -331,8 +331,8 @@ def test_it_is_known_who_wrote_the_labels():
         "a": label("PASS", "the gift is there"),
         "b": label("RETRY"),
         "c": label("RETRY", "AI proposal: no gift"),
-        "d": label("PASS", "Changed after the AI's proposal: fine"),
+        "d": label("PASS", "After the AI's proposal: fine"),
         "e": label(""),
     }
     found = own.labels_by(labels)
-    assert found == {"person": 2, "person_changed_after_the_ai": 1, "ai": 1}
+    assert found == {"person": 2, "person_after_the_ai": 1, "ai": 1}

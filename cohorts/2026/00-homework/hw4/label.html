@@ -14,7 +14,7 @@
   @media (max-width:820px) { main { grid-template-columns:minmax(0,1fr) } }
   #media { overflow:auto; max-height:88vh; border-radius:10px; background:#0002; text-align:center }
   #media img, #media video { display:block; width:100%; cursor:zoom-in }
-  #media.near img { width:220%; cursor:zoom-out }
+  #media.near img { cursor:zoom-out }
   #media audio { width:100%; margin:40px 0 }
   h1 { font-size:24px; margin:0 0 4px }
   .soft { color:var(--soft); font-size:15px }
@@ -31,7 +31,8 @@
   #pass[aria-pressed=true] { background:var(--pass); color:#fff } #retry[aria-pressed=true] { background:var(--retry); color:#fff }
   textarea { width:100%; font:inherit; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink) }
   #reasons { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 } #reasons button { font-size:15px; padding:5px 10px }
-  #ai { border-left:4px solid var(--mark) }
+  #ai { border-left:4px solid var(--mark) } #ai button { margin-top:6px; padding:5px 10px; font-size:15px }
+  #frame { position:relative } #media.near #frame { width:220% } #place { position:absolute; border:3px solid #ff3b30; border-radius:6px; box-shadow:0 0 0 2px #fffa; pointer-events:none }
   .row { display:flex; gap:10px; justify-content:space-between; margin-top:14px }
   #state { min-height:1.5em }
 </style>
@@ -39,14 +40,15 @@
   <div id="media"></div>
   <section>
     <h1 id="title"></h1>
-    <div class="soft">Your answer comes first. An AI's opinion is shown only after it. Click the picture to see it larger.</div>
+    <div class="soft">First decide yourself, then compare with the AI. Click the picture to see it larger.</div>
     <div id="dots" aria-label="All pictures"></div>
     <div class="rule"><p><b>PASS</b>, if you clearly see: <b id="must"></b></p><p>and if there is none of this: <span id="mustnot"></span></p><p><b>RETRY</b>, if one of the two is not true.</p></div>
     <label for="note">Reason, in a few words (write it first)</label>
     <textarea id="note" rows="2" maxlength="450"></textarea>
     <div id="reasons"></div>
     <div id="verdicts"><button id="pass">PASS</button><button id="retry">RETRY</button></div>
-    <div id="ai" class="rule" hidden></div>
+    <button id="ask">Show the answer and the reason of the AI</button>
+    <div id="ai" class="rule" hidden><p><b>Answer of the AI:</b> <b id="aiverdict"></b> <span id="same"></span></p><p><b>Its reason:</b> <span id="aireason"></span></p><p class="soft" id="aiplace">The red box in the picture shows the place.</p><button id="take">Use this answer and reason</button></div>
     <div id="state" class="soft" role="status"></div>
     <div class="row"><button id="back">← Back</button><button id="next">Next →</button><button id="finish">Finish</button></div>
   </section>
@@ -63,15 +65,29 @@ function show() {
   if (box.dataset.id !== item.id) {
     const tag = document.createElement({audio: "audio", video: "video"}[item.kind] || "img");
     tag.src = address;
-    if (tag.tagName === "IMG") { tag.alt = "Picture " + item.id; tag.onclick = () => box.classList.toggle("near"); } else tag.controls = true;
-    box.classList.remove("near"); box.replaceChildren(tag); box.dataset.id = item.id;
+    if (tag.tagName === "IMG") { tag.alt = "Picture " + item.id; tag.onclick = click => {  // go near to the place of the click
+      const x = click.offsetX / tag.clientWidth, y = click.offsetY / tag.clientHeight;
+      if (box.classList.toggle("near")) box.scrollTo(x * tag.clientWidth - box.clientWidth / 2, y * tag.clientHeight - box.clientHeight / 2);
+    }; } else tag.controls = true;
+    const frame = document.createElement("div"); frame.id = "frame"; frame.append(tag);
+    box.classList.remove("near"); box.replaceChildren(frame); box.dataset.id = item.id;
     $("note").value = item.note;
   }
   $("title").textContent = `${at + 1} of ${data.items.length}: ${item.id}`;
   $("must").textContent = item.must; $("mustnot").textContent = data.must_not || "nothing is forbidden";
   $("pass").setAttribute("aria-pressed", item.verdict === "PASS"); $("retry").setAttribute("aria-pressed", item.verdict === "RETRY");
   $("ai").hidden = !item.ai;
-  if (item.ai) $("ai").textContent = `${item.ai.verdict === item.verdict ? "The AI says the same" : "The AI says something else"}: ${item.ai.verdict}, ${item.ai.note}. Keep your answer, unless you now see something new.`;
+  $("ask").hidden = !item.has_ai || !!item.ai;
+  $("place")?.remove();
+  if (item.ai) {
+    $("aiverdict").textContent = item.ai.verdict; $("aireason").textContent = item.ai.note;
+    $("same").textContent = !item.verdict ? "" : item.ai.verdict === item.verdict ? "(the same as you)" : "(not the same as you. Change yours only if you see something new)";
+    $("take").hidden = !!item.verdict; $("aiplace").hidden = !item.ai.where;
+    if (item.ai.where) {
+      const [x0, y0, x1, y1] = item.ai.where, place = document.createElement("div"); place.id = "place";
+      Object.assign(place.style, {left: x0 + "%", top: y0 + "%", width: x1 - x0 + "%", height: y1 - y0 + "%"}); $("frame").append(place);
+    }
+  }
   $("dots").replaceChildren(...data.items.map((x, n) => {
     const b = document.createElement("button"); b.textContent = (n + 1) + (x.verdict ? " ✓" : ""); b.setAttribute("aria-current", n === at);
     b.onclick = () => go(n); return b;
@@ -89,6 +105,14 @@ async function answer(verdict) {
   } catch (error) { $("state").textContent = "NOT saved: " + error.message; }
 }
 $("reasons").append(...REASONS.map(text => { const b = document.createElement("button"); b.textContent = text; b.onclick = () => { $("note").value = [$("note").value, text].filter(Boolean).join(", "); }; return b; }));
+$("ask").onclick = async () => {
+  try {
+    const got = await post("/show", {id: data.items[at].id});
+    if (!got.ok) throw new Error(await got.text());
+    data = await got.json(); show();
+  } catch (error) { $("state").textContent = "Not shown: " + error.message; }
+};
+$("take").onclick = () => { const ai = data.items[at].ai; $("note").value = ai.note; answer(ai.verdict); };
 $("pass").onclick = () => answer("PASS"); $("retry").onclick = () => answer("RETRY");
 $("back").onclick = () => go(at - 1); $("next").onclick = () => go(at + 1);
 $("finish").onclick = async () => {

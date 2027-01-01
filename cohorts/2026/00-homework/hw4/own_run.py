@@ -441,15 +441,15 @@ def labels_by(labels: Mapping[str, Mapping[str, str]]) -> dict[str, int]:
     An AI that labels for an AI judge shows only that two models agree. So the result has to say
     which labels a person wrote. ``label.py`` writes these notes.
     """
-    found = {"person": 0, "person_changed_after_the_ai": 0, "ai": 0}
+    found = {"person": 0, "person_after_the_ai": 0, "ai": 0}
     for label in labels.values():
         if not label["original_brief"]:
             continue
         note = label.get("note") or ""
         if note.startswith("AI proposal: "):
             found["ai"] += 1
-        elif note.startswith("Changed after the AI's proposal: "):
-            found["person_changed_after_the_ai"] += 1
+        elif note.startswith("After the AI's proposal: "):
+            found["person_after_the_ai"] += 1
         else:
             found["person"] += 1
     return found

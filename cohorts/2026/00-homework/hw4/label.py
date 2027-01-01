@@ -14,8 +14,8 @@ videos, so another project can use them with its own `Item` list and its own way
 keep the labels honest:
 
 - the page never shows a verdict of the judge,
-- the proposal of an AI is sent to the page only after the person has answered,
-- an answer that is changed afterwards says so in its note.
+- the proposal of an AI stays hidden until the person has answered or asks for it,
+- an answer that comes after the proposal says so in its note.
 
 The server needs the key in its address, and it listens only on this computer if you do not say
 something else. It uses only the standard library.
@@ -47,7 +47,7 @@ PAGE = HERE / "label.html"
 PROPOSAL = HERE / "proposal.csv"
 VERDICTS = ("PASS", "RETRY")
 AI = "AI proposal: "
-CHANGED = "Changed after the AI's proposal: "
+AFTER = "After the AI's proposal: "
 MOST_LETTERS = 500  # of one reason
 
 __all__ = ["Item", "Sheet", "main", "read_proposals", "serve"]
@@ -90,7 +90,8 @@ class Sheet:
     must_not : str
         What may not be there, the same for all items.
     proposals : mapping of str to dict, optional
-        What an AI would say. It stays hidden until the person has answered.
+        What an AI would say: ``original_brief``, ``note``, and ``where`` with four numbers in percent of
+        the picture (left, top, right, bottom). It stays hidden until the person has answered or asks.
 
     Raises
     ------
@@ -124,9 +125,16 @@ class Sheet:
             shown = {"id": item.id, "must": item.must, "kind": kind, "verdict": "", "note": ""}
             if done:
                 shown |= {"verdict": label["original_brief"], "note": label["note"]}
-                if item.id in self.proposals:
+            if item.id in self.proposals:
+                shown["has_ai"] = True
+                if done or label["note"].startswith(AFTER):
                     proposal = self.proposals[item.id]
-                    shown["ai"] = {"verdict": proposal["original_brief"], "note": proposal["note"]}
+                    where = [float(number) for number in (proposal.get("where") or "").split()]
+                    shown["ai"] = {
+                        "verdict": proposal["original_brief"],
+                        "note": proposal["note"],
+                        "where": where if len(where) == 4 else None,
+                    }
             items.append(shown)
         return {"must_not": self.must_not, "items": items}
 
@@ -140,17 +148,33 @@ class Sheet:
         """
         if name not in self.labels or verdict not in VERDICTS:
             raise ValueError("Unknown name or verdict")
-        note = " ".join(str(note).split()).removeprefix(CHANGED)
+        note = " ".join(str(note).split()).removeprefix(AFTER.strip()).strip()
         if len(note) > MOST_LETTERS or note.startswith(AI):
             raise ValueError(f"The reason may have {MOST_LETTERS} letters and not begin with {AI!r}")
         with self._lock:
             old = self.labels[name]
-            if self.by_a_person(name) and name in self.proposals:
-                if old["original_brief"] != verdict or old["note"].startswith(CHANGED):
-                    note = CHANGED + note
-            label = {**old, "original_brief": verdict, "note": note}
-            self.save({**self.labels, name: label})  # first the file, then the memory
-            self.labels[name] = label
+            changed = self.by_a_person(name) and old["original_brief"] != verdict
+            if name in self.proposals and (changed or old["note"].startswith(AFTER)):
+                note = AFTER + note
+            self._write(name, {**old, "original_brief": verdict, "note": note})
+
+    def show_proposal(self, name: str) -> None:
+        """Let the page show the proposal before the answer, and remember that in the file.
+
+        Raises
+        ------
+        ValueError
+            If there is no proposal for this name.
+        """
+        if name not in self.proposals or name not in self.labels:
+            raise ValueError("There is no proposal for this one")
+        with self._lock:
+            if not self.by_a_person(name):
+                self._write(name, {**self.labels[name], "original_brief": "", "note": AFTER})
+
+    def _write(self, name: str, label: Label) -> None:
+        self.save({**self.labels, name: label})  # first the file, then the memory
+        self.labels[name] = label
 
     def take_proposals(self) -> int:
         """Use the proposal of the AI for everything that is still open, and return how many.
@@ -238,7 +262,10 @@ def serve(sheet: Sheet, host: str = "127.0.0.1", port: int = 8765) -> ThreadingH
                 if not 0 < size <= 10_000:
                     raise ValueError("The answer is empty or too long")
                 sent = json.loads(self.rfile.read(size))
-                sheet.answer(str(sent["id"]), str(sent["verdict"]), str(sent.get("note", "")))
+                if self.path == "/show":
+                    sheet.show_proposal(str(sent["id"]))
+                else:
+                    sheet.answer(str(sent["id"]), str(sent["verdict"]), str(sent.get("note", "")))
             except (ValueError, KeyError, TypeError) as error:
                 self.reply(400, str(error).encode())
                 return

@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE))
 
 import label as page
 
-AI = {"a": {"original_brief": "RETRY", "note": "a secret opinion"}, "b": {"original_brief": "PASS", "note": "fine"}}
+AI = {"a": {"original_brief": "RETRY", "note": "a secret opinion", "where": "1 2 30 40"}, "b": {"original_brief": "PASS", "note": "fine"}}
 
 
 @pytest.fixture
@@ -63,7 +63,7 @@ def running(sheet):
 def test_the_opinion_of_the_ai_comes_only_after_the_answer(sheet):
     with running(sheet) as (ask, _):
         _, before = ask("/api")
-        assert b"secret" not in before and b"ai" not in before.replace(b"main", b"")
+        assert b"secret" not in before and b'"ai"' not in before
         _, after = ask("/api", {"id": "a", "verdict": "PASS", "note": "I see it"})
         first, second, _ = json.loads(after)["items"]
         assert first["ai"]["note"] == "a secret opinion" and "ai" not in second
@@ -75,17 +75,31 @@ def test_every_answer_is_saved_at_once_and_the_rest_stays(sheet):
     assert sheet.saved[-1]["b"]["original_brief"] == ""
 
 
-def test_a_changed_answer_says_so(sheet):
+def test_an_answer_that_was_changed_after_the_proposal_says_so(sheet):
     sheet.answer("a", "PASS", "there")
     sheet.answer("a", "PASS", "there, really")  # only another reason
     assert sheet.labels["a"]["note"] == "there, really"
     sheet.answer("a", "RETRY", "now I see it")
-    assert sheet.labels["a"]["note"] == page.CHANGED + "now I see it"
-    sheet.answer("a", "PASS", page.CHANGED + "no")
-    assert sheet.labels["a"]["note"] == page.CHANGED + "no"
+    assert sheet.labels["a"]["note"] == page.AFTER + "now I see it"
+    sheet.answer("a", "PASS", page.AFTER + "no")
+    assert sheet.labels["a"]["note"] == page.AFTER + "no"
     sheet.answer("c", "PASS")  # no proposal, so nothing could change the mind
     sheet.answer("c", "RETRY")
     assert sheet.labels["c"]["note"] == ""
+
+
+def test_who_asks_for_the_proposal_gets_it_and_the_file_remembers(sheet):
+    with running(sheet) as (ask, _):
+        status, got = ask("/show", {"id": "a"})
+        first, second, _ = json.loads(got)["items"]
+        assert status == 200 and first["ai"]["note"] == "a secret opinion" and first["verdict"] == ""
+        assert first["ai"]["where"] == [1, 2, 30, 40] and first["note"] == ""
+        assert second["has_ai"] and "ai" not in second
+        assert ask("/show", {"id": "c"})[0] == 400
+    again = page.Sheet(sheet.items, sheet.saved[-1], print, proposals=AI)  # a new start
+    assert "ai" in again.view()["items"][0] and not again.by_a_person("a")
+    again.answer("a", "RETRY", "yes, I see it")
+    assert again.labels["a"]["note"] == page.AFTER + "yes, I see it" and again.by_a_person("a")
 
 
 def test_when_saving_fails_nothing_looks_saved(sheet):

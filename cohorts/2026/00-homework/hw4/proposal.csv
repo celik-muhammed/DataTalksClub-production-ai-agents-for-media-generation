@@ -1,11 +1,11 @@
-id,original_brief,note
-k23,RETRY,"no flashlight, only a small Christmas tree in its place. Also dark marks like a signature in the snow on the left"
-k35,PASS,"the crane is large and complete, no letters seen"
-k58,PASS,"both skates are clearly visible. A tree grows out of them, which is strange but not forbidden"
-k81,PASS,"the trampoline is large and complete, no letters seen"
-k104,RETRY,"the piano is right, but letters like a brand name stand above the keys"
-k124,RETRY,"the board is right, but its border is full of marks like letters"
-k135,RETRY,"the rocket is right, but a small white mark like two letters is below the gift on the left. Small, so a close decision"
-k139,PASS,"the racing track is clearly visible, no letters seen. There is no car on it"
-k162,RETRY,"sketchbook and pencils are right, but a small label with letters lies in the snow on the left. One pencil is bent. A close decision"
-k190,RETRY,an open book with empty pages. Nothing shows that it is a photo album. A close decision
+id,original_brief,note,where
+k23,RETRY,"no flashlight, only a small Christmas tree in its place. Also dark marks like a signature in the snow on the left",8 83 29 98
+k35,PASS,"the crane is large and complete, no letters seen",
+k58,PASS,"both skates are clearly visible. A tree grows out of them, which is strange but not forbidden",
+k81,PASS,"the trampoline is large and complete, no letters seen",
+k104,RETRY,"the piano is right, but letters like a brand name stand above the keys",39 68 59 77
+k124,RETRY,"the board is right, but its border is full of marks like letters",24 68 83 93
+k135,RETRY,"the rocket is right, but a small white mark like two letters is below the gift on the left. Small, so a close decision",7 91 15 97
+k139,PASS,"the racing track is clearly visible, no letters seen. There is no car on it",
+k162,RETRY,"sketchbook and pencils are right, but a small label with letters lies in the snow on the left. One pencil is bent. A close decision",15 89 22 96
+k190,RETRY,an open book with empty pages. Nothing shows that it is a photo album. A close decision,27 75 78 96

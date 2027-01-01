@@ -85,7 +85,8 @@ You can stop after some pictures and start the same command again later.
 
 - **Jupyter runs in plain Docker?** Only port 8888 is open there. Stop Jupyter and put `--host 0.0.0.0 --port 8888` behind the command.
 - **By hand:** look at section 2 of [`01-media-quality.ipynb`](01-media-quality.ipynb), and write into the columns `original_brief` and `note` of [`labels.csv`](labels.csv). Leave `content` and `style` empty.
-- **An AI has looked at the pictures too,** without knowing any verdict. Its opinion is in `proposal.csv`. The page shows it only **after** your answer. So please do not open this file before.
+- **An AI has looked at the pictures too,** without knowing any verdict. Its opinion is in `proposal.csv`. The page shows its answer, its reason and the place in the picture **after** your answer, or earlier with a button.
+  Then the note says "After the AI's proposal", because you are not independent any more. So decide first if you can.
 - **No time at all?** Put `--take-proposal` behind the command. Then the AI's opinion is used for everything that is open. Each note says so, and the result is only the agreement of two AIs. It
   does not show that a person trusts the judge.
 

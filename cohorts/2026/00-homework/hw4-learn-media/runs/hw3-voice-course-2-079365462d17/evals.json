@@ -1,0 +1,14 @@
+{
+  "original_brief_agreement": {
+    "paired": 20,
+    "matched": 16,
+    "agreement": 0.8,
+    "human_pass_judge_retry": 4,
+    "human_retry_judge_pass": 0
+  },
+  "labels_by": {
+    "person": 1,
+    "person_after_the_ai": 19,
+    "ai": 0
+  }
+}

@@ -55,6 +55,7 @@ Each one adds the steps of its own topic:
 | [hw4](hw4/CHECKLIST.md) | labels, traces, go or no-go | $0.12 |
 | [hw2-learn-media](hw2-learn-media/CHECKLIST.md), optional | a judge for exact pictures of machine learning | about $0.30 (estimate) |
 | [hw3-learn-media](hw3-learn-media/CHECKLIST.md), optional | pictures by code, a voice with a second listener, videos | $0.73 for 200 recordings, the rest is free |
+| [hw4-learn-media](hw4-learn-media/CHECKLIST.md), optional | module 4 for sound: several runs as one product, go with conditions | $0 |
 
 ## The learning path
 
@@ -74,7 +75,7 @@ flowchart LR
 | 2 | How does an AI order media without wasting money? | Now that one picture works, a program may do it, but with somebody who checks | [4 lessons](hw2/CHECKLIST.md#the-lessons-in-short) |
 | 3 | How do I make hundreds, when machines disappear? | A way that works for 4 can become expensive with 200 | [4 lessons and the homework](hw3/CHECKLIST.md#the-lessons-in-short) |
 | 4 | May real people get them? | Many pieces exist. Now you need a proof that they are good enough | [4 lessons](hw4/CHECKLIST.md#the-lessons-in-short) |
-| Optional | How do I do this for exact lessons about machine learning? | The same way for our own subject | [the judge](hw2-learn-media/CHECKLIST.md#the-lessons-in-short), [picture, voice and video](hw3-learn-media/CHECKLIST.md#the-lessons-in-short) |
+| Optional | How do I do this for exact lessons about machine learning? | The same way for our own subject | [the judge](hw2-learn-media/CHECKLIST.md#the-lessons-in-short), [picture, voice and video](hw3-learn-media/CHECKLIST.md#the-lessons-in-short), [go or no-go](hw4-learn-media/CHECKLIST.md#the-lessons-in-short) |
 
 **You are new**
 

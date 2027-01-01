@@ -65,6 +65,7 @@
 | [`hw4`](hw4/README.md) | only the course: the lessons of module 4, with our run of homework 3 | no, module 4 has none. The projects need it |
 | [`hw2-learn-media`](hw2-learn-media/README.md) | homework 2 tried with the engine of `learn-media`. It needs that private repository | no |
 | [`hw3-learn-media`](hw3-learn-media/README.md) | our own project: pictures, voices and videos about machine learning. It needs no private repository | no |
+| [`hw4-learn-media`](hw4-learn-media/README.md) | module 4 for the 200 recordings of our own project | no |
 
 `hw3-learn-media` uses `factory.py`, `ledger.py` and `orders.py` of `hw3`, so there is only one copy of them.
 
@@ -85,6 +86,7 @@
 | What | Notes | Notebooks | State |
 |---|---|---|---|
 | Our own project | [notes](hw3-learn-media/README.md#our-own-project-notebook-07) | [07 pictures](hw3-learn-media/07-factory-project.ipynb), [07.1 audio](hw3-learn-media/07.1-audio-generation.ipynb), [07.2 video](hw3-learn-media/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3-learn-media/studio/PROJECT.md)) | ✅ all 200 recordings, 199 good and 1 judged by a person, 199 videos, $1.10 for all three voice runs |
+| Module 4 for our recordings | [notes](hw4-learn-media/README.md) | [01 go or no-go](hw4-learn-media/01-go-or-no-go.ipynb): labels, time and cost, decision | ✅ done: [go with conditions](hw4-learn-media/README.md#what-the-run-showed), all goals reached, the AI mark is missing |
 | One film | [notes](hw3-learn-media/README.md#the-films-notebook-08) | [08 film](hw3-learn-media/08-films-project.ipynb): one film with its own rules, an AI scene is an option | ✅ done, [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4), $0 |
 | Extra sample of homework 3 | [notes](hw3-learn-media/README.md#what-the-sample-showed-notebook-06) | [06 factory, our own cards](hw3-learn-media/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
 | A test with `learn-media`, a private repository | [notes](hw2-learn-media/README.md) | [03 pictures](hw2-learn-media/03-gpu-tools-project.ipynb), [04 decision](hw2-learn-media/04-judge-loop-project.ipynb) | ✅ done |
@@ -189,6 +191,7 @@ bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media --host 0.0.0.0 --po
 | `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2` | one video | $0 |
 | `HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2` | a video for every good recording | $0. All 199 take about 60 minutes the first time. Finished videos are not made again |
 | `bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08` | one film with its own rules | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01` | module 4 for our 200 recordings: go or no-go | $0 |
 
 **To copy one by one:**
 
@@ -210,6 +213,12 @@ HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/07.2
 
 ```bash
 bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08
+```
+
+**Module 4 for our recordings:** go or no-go, $0, no login, less than a minute ([what it shows](hw4-learn-media/README.md)):
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
 ```
 
 **Optional: with the private repository `learn-media`.** No homework needs it. The project `learn-media` is built and reviewed in

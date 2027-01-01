@@ -42,6 +42,7 @@ hw3-learn-media/07   free   -         hw3-learn-media/07-factory-project.ipynb  
 hw3-learn-media/07.1 check  HW3_REAL  hw3-learn-media/07.1-audio-generation.ipynb     $PLOTS
 hw3-learn-media/07.2 free   -         hw3-learn-media/07.2-video-generation.ipynb     $PLOTS|imageio-ffmpeg>=0.5,<1
 hw3-learn-media/08   check  HW3_REAL  hw3-learn-media/08-films-project.ipynb          $PLOTS|imageio-ffmpeg>=0.5,<1
+hw4-learn-media/01   free   -         hw4-learn-media/01-go-or-no-go.ipynb            $TRACES
 "
 
 show() {

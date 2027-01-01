@@ -76,6 +76,7 @@ __all__ = [
     "ready",
     "rows",
     "save",
+    "trust",
     "use_mlflow",
     "write_folder",
 ]
@@ -528,27 +529,29 @@ def decide(slo_passed: bool, checks: Mapping[str, Mapping[str, str]]) -> tuple[s
     return "no-go", "red rows without an owner or a date: " + ", ".join(red)
 
 
-def trust(evals: Mapping[str, Any]) -> str:
+def trust(evals: Mapping[str, Any], judge: str = "judge", things: str = "pictures") -> str:
     """Return what the agreement of labels and judge proves, and say who wrote the labels.
 
     Parameters
     ----------
     evals : mapping
         The saved ``evals.json`` of notebook 01.
+    judge, things : str, optional
+        Who was tested, and with what.
     """
     same, by = evals["original_brief_agreement"], evals["labels_by"]
     alone = by["person"]
     text = (
-        f"The judge agreed with {same['matched']} of {same['paired']} labels ({same['agreement']:.0%}). "
+        f"The {judge} agreed with {same['matched']} of {same['paired']} labels ({same['agreement']:.0%}). "
         f"It passed {same['human_retry_judge_pass']} that the labels refuse, and refused "
         f"{same['human_pass_judge_retry']} that the labels pass. "
     )
     if alone < same["paired"]:
         text += (
             f"But a person wrote only {alone} of these labels without seeing the answer of an AI first. "
-            "So this mostly shows how two AIs agree, and not yet that a person can trust the judge. "
+            f"So this mostly shows how two AIs agree, and not yet that a person can trust the {judge}. "
         )
-    return text + f"{same['paired']} pictures are few, so this is only a first look."
+    return text + f"{same['paired']} {things} are few, so this is only a first look."
 
 
 def readiness(
@@ -560,6 +563,8 @@ def readiness(
     risks: Sequence[str],
     about: str,
     source: str,
+    title: str = "Christmas pictures at scale (our practice run)",
+    form: str = "The form of lesson 4.4, filled by code with the run of homework 3. Our three projects can use it as a pattern.",
 ) -> tuple[str, str]:
     """Return the checklist and the one-page brief, in the form of the course's two templates.
 
@@ -582,6 +587,8 @@ def readiness(
         What the factory does.
     source : str
         Where the numbers come from.
+    title, form : str, optional
+        The head of the brief, and the sentence below it.
 
     Raises
     ------
@@ -618,9 +625,9 @@ def readiness(
 
 **Decision**, using the rule in `slo.md`: **{verdict}**, because {why}.
 """
-    brief = f"""# Capstone brief: Christmas pictures at scale (our practice run)
+    brief = f"""# Capstone brief: {title}
 
-The form of lesson 4.4, filled by code with the run of homework 3. Our three projects can use it as a pattern.
+{form}
 
 ## What the factory does
 

@@ -34,6 +34,7 @@
   [ended with no-go](../../../../04-evaluation-observability-production/04-production-readiness.md) too. [What the run showed](#what-the-run-showed).
 - **State:** ✅ all three notebooks ran for real on 1 January 2027. 🟡 One proof is weak: the 10 labels are the answers of an AI that the owner took over. So we do not know yet how often the
   judge agrees with a **person**. The same is true for the [20 labels of homework 3](../hw3/README.md).
+- **The same steps for our own recordings:** [hw4-learn-media](../hw4-learn-media/README.md), with another result.
 
 ## What the run showed
 

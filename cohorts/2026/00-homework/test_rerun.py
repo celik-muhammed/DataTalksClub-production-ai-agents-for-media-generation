@@ -71,7 +71,7 @@ def repo(tmp_path):
 
 
 def test_every_notebook_is_there():
-    assert len(NOTEBOOKS) == 18
+    assert len(NOTEBOOKS) == 19
     for _, _, file in NOTEBOOKS.values():
         assert (HERE / file).is_file()
     listed = {HERE / file for _, _, file in NOTEBOOKS.values()}

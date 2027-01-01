@@ -35,17 +35,18 @@ flowchart LR
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
 | Project 07.1: 200 spoken explanations | ✅ 200 good: 199 by the listener, 1 by a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
 | Project 07.2: 199 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
+| Module 4 for our 200 recordings | ✅ done, $0, result **go with conditions**: all three goals reached, $0.005519 for each accepted recording. The AI mark is missing in the files | [hw4-learn-media](hw4-learn-media/README.md#what-the-run-showed) |
 | Notebook 08: one film with its own rules | ✅ done, 26.2 seconds, $0 | [08](hw3-learn-media/08-films-project.ipynb), [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4) |
 | Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2-learn-media/result-svm.json) |
 
-**Folders:** `hw1`, `hw2`, `hw3` and `hw4` hold only what the course asks for. `hw2-learn-media` and `hw3-learn-media` hold our own tests, and no homework needs them.
+**Folders:** `hw1`, `hw2`, `hw3` and `hw4` hold only what the course asks for. `hw2-learn-media`, `hw3-learn-media` and `hw4-learn-media` hold our own tests, and no homework needs them.
 Only `hw2-learn-media` needs the private repository.
 
 **Still open**
 
 - Labels by a person alone. The 10 labels of [module 4](hw4/README.md#what-the-run-showed) and the 20 of [homework 3](hw3/README.md) are an AI's answers that the owner looked at and took
   over. So nobody knows yet how often the judge agrees with an independent person. **Each project needs about 10 labels that a person writes before any AI gives an answer.**
-- The steps of module 4 for our 200 recordings.
+- A mark in the recordings and videos that says "made by AI" and that a program can read. It costs $0, and nothing has to be made again ([why](hw4-learn-media/README.md#what-makes-it-a-full-go)).
 - The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
   ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
 - The listening model against a person. The 20 labels are written, 19 of them with the suggestions of an AI. Real own answers are still missing:
@@ -61,7 +62,7 @@ Only `hw2-learn-media` needs the private repository.
 | The 200 pictures | `out/studio/posters`, `out/studio/plots` | no, [07](hw3-learn-media/07-factory-project.ipynb) draws them again in 1 minute |
 | The recordings | the owner's bucket, and `out/studio/<run>/audio` | only some samples |
 | The 199 videos with subtitle files | `out/studio/hw3-videos-tall/films` on the owner's computer | one example, and the table |
-| Proof of each run | `hw1/runs`, `hw3/runs`, `hw3-learn-media/runs` | yes |
+| Proof of each run | `hw1/runs`, `hw3/runs`, `hw4/runs`, `hw3-learn-media/runs`, `hw4-learn-media/runs` | yes |
 
 ## 2. What was decided, and why
 
@@ -131,7 +132,8 @@ Everything here has tests that need no GPU and no account. Run them all with one
 | Measure an Endpoint and always delete it | [`gpu_run.py`](hw1/gpu_run.py) | yes |
 | Cut off painted signatures, find the live price | [`factory.py`](hw3/factory.py) | yes |
 | Let a person label pictures, recordings or videos in the browser, without seeing the opinion of an AI first | [`label.py`](hw4/label.py), [`label.html`](hw4/label.html) | yes |
-| Write labels, traces, goals and a go or no-go for a finished run | [`own_run.py`](hw4/own_run.py) with the files of module 4 | pictures, one judge |
+| Write labels, traces, goals and a go or no-go for a finished run | [`own_run.py`](hw4/own_run.py) with the files of module 4 | pictures and sound, one judge |
+| Count several runs that made one product together | [`voice_run.py`](hw4-learn-media/voice_run.py) | our voice runs, as an example |
 | Run any notebook again | [`rerun.sh`](rerun.sh), [list](README.md#quick-rerun) | |
 
 The design and its reasons are in [PROJECT.md](hw3-learn-media/studio/PROJECT.md), section 3.

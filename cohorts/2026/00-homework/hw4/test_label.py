@@ -113,7 +113,7 @@ def test_the_second_question_must_be_answered_too(sheet):
 
 
 def test_labels_that_measure_the_ai_never_show_it_before_the_answer(sheet):
-    sheet.early = False
+    sheet.early = sheet.take = False
     with running(sheet) as (ask, _):
         assert ask("/show", {"id": "a"})[0] == 400 and not sheet.saved
         assert not json.loads(ask("/api")[1])["items"][0]["has_ai"]

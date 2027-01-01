@@ -33,7 +33,7 @@
 - **Answer:** **no-go.** 102 of 200 pictures passed (51%), and the goal is 90%. The course's own example
   [ended with no-go](../../../../04-evaluation-observability-production/04-production-readiness.md) too. [What the run showed](#what-the-run-showed).
 - **State:** ✅ all three notebooks ran for real on 1 January 2027. 🟡 One proof is weak: the 10 labels are the answers of an AI that the owner took over. So we do not know yet how often the
-  judge agrees with a **person**. [`rerun.sh label hw3`](../hw3/README.md) can show it, for free.
+  judge agrees with a **person**. The same is true for the [20 labels of homework 3](../hw3/README.md).
 
 ## What the run showed
 

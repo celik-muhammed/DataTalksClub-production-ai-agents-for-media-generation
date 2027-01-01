@@ -106,8 +106,10 @@ class Sheet:
         The verdicts that the labels test: ``original_brief`` and ``note``. The page never shows them
         before the answer.
     early : bool, optional
-        May the person ask for the proposal before the own answer? Use False if the labels measure
-        exactly this AI.
+        May the person ask for the proposal before the own answer?
+    take : bool, optional
+        May the person take the proposal over with one click? Use False if the labels measure exactly
+        this AI.
     rule : str, optional
         The sentence between "PASS, if" and `Item.must`.
     second : str, optional
@@ -130,6 +132,7 @@ class Sheet:
     proposals: Mapping[str, Label] = field(default_factory=dict)
     judge: Mapping[str, Label] = field(default_factory=dict)
     early: bool = True
+    take: bool = True
     rule: str = "you clearly see:"
     second: str = ""
     reasons: Sequence[str] = REASONS
@@ -171,7 +174,7 @@ class Sheet:
                         "where": where if len(where) == 4 else None,
                     }
             items.append(shown)
-        words = {name: getattr(self, name) for name in ("must_not", "rule", "second", "who", "said")}
+        words = {name: getattr(self, name) for name in ("must_not", "rule", "second", "who", "said", "take")}
         return words | {"reasons": list(self.reasons), "items": items}
 
     def answer(self, name: str, verdict: str, note: str = "", second: str = "") -> None:
@@ -426,7 +429,7 @@ def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> 
     else:
         sheet, report = sheet or our_sheet(), None
     if options.take_proposal:
-        if not sheet.early:
+        if not (sheet.early and sheet.take):
             raise SystemExit("Here the labels measure the AI, so they cannot be taken from it")
         print(f"{sheet.take_proposals()} labels are taken from the AI. Their notes say so.")
         return

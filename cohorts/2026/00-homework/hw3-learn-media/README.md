@@ -229,8 +229,8 @@ flowchart TD
 bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media
 ```
 
-The page shows the text and plays the voice. You answer two questions: is every number right, and is every word clear? Only after your answer
-it shows what the listening model heard. The model is measured here, so there is no button to see it earlier. **Finish** saves your answers on
+The page shows the text and plays the voice. You answer two questions: is every number right, and is every word clear? After your answer
+it shows what the listening model heard. Not sure? A button shows it earlier, and then the note says so. Your answer without help is worth the most, because this model is measured here. **Finish** saves your answers on
 GitHub. When all are labeled, the terminal shows how often the model was wrong.
 
 **Lesson:** write texts for the ear. Use full words, no lonely number after a short word, and "first" or "second" and not "one" or "two".

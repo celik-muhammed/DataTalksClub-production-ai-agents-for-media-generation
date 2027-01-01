@@ -178,7 +178,16 @@ bash cohorts/2026/00-homework/rerun.sh label hw3
 comparison at the end counts your own answers separately. These suggestions are in `proposal.csv`. They are an opinion, and the AI that wrote them had read the judge's verdicts
 before. So only your own answers can test the judge.
 
-Your answers are saved in [`labels.csv`](labels.csv). An empty `original_brief` means that nobody has looked yet.
+**Result on 1 January 2027:** judge and labels agree on 17 of 20 pictures. The owner looked at all 20, but took each answer over from the AI's suggestion. So this is **not** an
+independent test by a person. The three differences are still useful:
+
+| Picture | Label | Judge | What we learn |
+|---|---|---|---|
+| `k02`, wooden train | PASS | RETRY | The judge took the lamps of the train for a face. Our rule "no faces" does not say what counts as a face |
+| `k11`, sled | RETRY | PASS | The judge did not see marks like a written name on the side |
+| `k179`, fairy wand | RETRY | PASS | The same file as `k74`, which the judge refused. It contradicts itself |
+
+The answers are in [`labels.csv`](labels.csv).
 
 - **200 orders are only 89 different pictures.** The course's list has 89 different gifts. Orders with the same gift have the
   same prompt, and Sana drew exactly the same file for them.

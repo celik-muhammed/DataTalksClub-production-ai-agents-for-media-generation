@@ -169,3 +169,12 @@ def test_module_4():
     ):
         assert text in " ".join(notes.split()), text
     assert cost / 140 <= 0.012 < cost / 139
+
+
+def test_the_labels_of_homework_3():
+    judge = saved("hw3/runs/hw3-course-2-7469c71d0c3a/evidence.json")["reviews"]
+    labels = table("hw3/labels.csv")
+    other = {x["id"] for x in labels if x["original_brief"] != judge[x["id"]]["verdict"]}
+    notes = (HERE / "hw3/README.md").read_text("utf-8")
+    assert f"agree on {len(labels) - len(other)} of {len(labels)} pictures" in notes
+    assert all(f"| `{name}`, " in notes for name in other)

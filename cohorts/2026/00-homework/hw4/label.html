@@ -50,7 +50,7 @@
     <textarea id="note" rows="2" maxlength="450"></textarea>
     <div id="reasons"></div>
     <div id="verdicts"><button id="pass">PASS</button><button id="retry">RETRY</button></div>
-    <button id="ask">Show the answer and the reason of the AI</button>
+    <button id="ask">Show the answer and the reason of <span class="who"></span></button>
     <div id="ai" class="rule" hidden><p><b>Answer of <span class="who"></span>:</b> <b id="aiverdict"></b> <span id="same"></span></p><p><b id="said"></b> <span id="aireason"></span></p><p class="soft" id="aiplace">The red box in the picture shows the place.</p><button id="take">Use this answer and reason</button></div>
     <div id="judge" class="rule" hidden><p><b>Answer of the judge:</b> <b id="judgeverdict"></b></p><p><b>Its reason:</b> <span id="judgereason"></span></p></div>
     <div id="state" class="soft" role="status"></div>
@@ -89,7 +89,7 @@ function show() {
   if (item.ai) {
     $("aiverdict").textContent = item.ai.verdict; $("aireason").textContent = item.ai.note;
     $("same").textContent = !item.verdict ? "" : item.ai.verdict === item.verdict ? "(the same as you)" : "(not the same as you. Change yours only if you see something new)";
-    $("take").hidden = !!item.verdict; $("aiplace").hidden = !item.ai.where;
+    $("take").hidden = !!item.verdict || !data.take; $("aiplace").hidden = !item.ai.where;
     if (item.ai.where) {
       const [x0, y0, x1, y1] = item.ai.where, place = document.createElement("div"); place.id = "place";
       Object.assign(place.style, {left: x0 + "%", top: y0 + "%", width: x1 - x0 + "%", height: y1 - y0 + "%"}); $("frame").append(place);

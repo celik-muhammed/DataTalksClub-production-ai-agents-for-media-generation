@@ -8,11 +8,12 @@ The big picture::
 Notes
 -----
 For users: ``bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media`` starts it. You see the text
-and hear the voice. What the listening model heard is shown only after your answer.
+and hear the voice. What the listening model heard is shown after your answer, or earlier with a button.
+Then the note says so.
 
-For developers: here the page never shows the model before the answer, not even on request. The labels
-measure this model, so a label that copies it is worth nothing. The page shows numbers and no file
-names, because a name tells whether a recording is a repair.
+For developers: the labels measure this model, so nobody can take its answer over with one click, and
+`report` counts the labels that were written without help. The page shows numbers and no file names,
+because a name tells whether a recording is a repair.
 
 See Also
 --------
@@ -99,7 +100,7 @@ def recordings(proof: Path = PROOF, data: Path = DATA) -> Sheet:
         labels,
         save,
         proposals=heard,
-        early=False,
+        take=False,
         rule="you hear every number exactly as in this text:",
         second="Is every word clear?",
         reasons=REASONS,
@@ -114,6 +115,12 @@ def report(proof: Path = PROOF) -> str:
     done = [row for row in rows if row["every_number_right"]]
     if len(done) < len(rows):
         return f"{len(rows) - len(done)} recordings are still open. The comparison comes when all are labeled."
-    return "The listening model against you: " + json.dumps(
-        agreement(read_rows(proof / "metadata.csv"), rows), indent=2
-    )
+    from label import AFTER
+
+    lines = read_rows(proof / "metadata.csv")
+    text = "The listening model against you: " + json.dumps(agreement(lines, rows), indent=2)
+    alone = [row for row in rows if not row["note"].startswith(AFTER)]
+    text += f"\nWithout any help you wrote {len(alone)} of {len(rows)} labels."
+    if 0 < len(alone) < len(rows):
+        text += " Only these: " + json.dumps(agreement(lines, alone), indent=2)
+    return text

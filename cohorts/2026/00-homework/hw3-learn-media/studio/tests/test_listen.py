@@ -41,7 +41,7 @@ def places(tmp_path):
 def test_nothing_tells_the_model_or_the_repair_before_the_answer(places):
     view = listen.recordings(*places).view()
     assert len(view["items"]) == 20 and {x["kind"] for x in view["items"]} == {"audio"}
-    assert not any(x["has_ai"] or "ai" in x for x in view["items"])
+    assert not any("ai" in x for x in view["items"]) and not view["take"]
     assert ".wav" not in json.dumps(view)
 
 
@@ -56,9 +56,11 @@ def test_the_answers_go_into_the_file_and_are_compared(places):
     assert sheet.view()["items"][0]["ai"]["note"]
     again = listen.recordings(proof, data)  # a new start goes on
     assert again.labels["recording 01"] == {"original_brief": "RETRY", "second": "yes", "note": "a number is missing"}
+    again.show_proposal("recording 02")
     for item in again.items[1:]:
         again.answer(item.id, again.proposals[item.id]["original_brief"], "", "yes")
-    assert '"labels": 20' in listen.report(proof)
+    told = listen.report(proof)
+    assert '"labels": 20' in told and '"labels": 19' in told and "you wrote 19 of 20 labels" in told
 
 
 def test_another_sound_file_is_refused(places):

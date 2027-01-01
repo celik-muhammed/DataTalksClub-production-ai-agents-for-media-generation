@@ -43,8 +43,9 @@ Only `hw2-learn-media` needs the private repository.
 
 **Still open**
 
-- Labels by a person. The 10 labels of module 4 are an AI's answers that the owner took over. So the owner labels the 20 judged pictures of homework 3: `rerun.sh label hw3`
-  ([why](hw3/README.md)). **A chat never tells the owner what the judge said about these 20 pictures before the labels are written.** After that, the steps of module 4 for our 200 recordings.
+- Labels by a person alone. The 10 labels of [module 4](hw4/README.md#what-the-run-showed) and the 20 of [homework 3](hw3/README.md) are an AI's answers that the owner looked at and took
+  over. So nobody knows yet how often the judge agrees with an independent person. **Each project needs about 10 labels that a person writes before any AI gives an answer.**
+- The steps of module 4 for our 200 recordings.
 - The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
   ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
 - A person listens to the other recordings in

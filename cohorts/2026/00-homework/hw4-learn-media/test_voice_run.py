@@ -78,6 +78,15 @@ def test_every_file_counts_and_an_old_table_has_no_marks(tmp_path):
     assert voice_run.marked(*places) == {"recordings": (2, 3), "videos": (1, 1), "example files": (1, 1)}
 
 
+def test_the_notes_tell_the_saved_decision():
+    notes = " ".join((HERE / "README.md").read_text("utf-8").split())
+    found = voice_run.marked()
+    assert ", ".join(f"{some} of {every} {name}" for name, (some, every) in found.items()) in notes
+    saved = (HERE / "runs" / voice_run.RUNS[-1].name / "readiness.md").read_text("utf-8")
+    decision = saved.split("**Decision**, using the rule in `slo.md`: **")[1].split("**")[0]
+    assert f"- **Answer:** **{decision}.**" in notes
+
+
 def test_the_sentence_about_trust_speaks_about_recordings():
     evals = voice_run.compared()
     text = voice_run.trust(evals)

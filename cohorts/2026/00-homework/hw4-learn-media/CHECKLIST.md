@@ -59,7 +59,7 @@ The start. It is 72.4% of the cost, and speaking is only 2.3%. So put more texts
 - **Purpose:** All goals are reached, and still something is missing. ([the lesson of the course](../../../../04-evaluation-observability-production/04-production-readiness.md))
 - **You learn:** to say "yes, but first this", with a person and a date.
 - **Remember:** A red row without a person and a date is a no-go.
-- **In our run:** go with conditions. The AI mark is missing in all files that we looked at.
+- **In our run:** first go with conditions, because no file had an AI mark. After all files got it, the same notebook said go.
 
 <details>
 <summary><b>Question:</b> The brief says "voice by AI". Why is this not enough?</summary>

@@ -357,7 +357,7 @@ flowchart LR
   [code of practice](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) asks the **makers of AI systems** for
   [a signature and mostly for a second mark](https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-33-the-final-code-of-practice-on-transparency-of-ai-generate-102n4yx), for example a hidden one. What you owe as somebody who publishes such files is a question for a lawyer.
 
-Mark everything that is already there, and then decide again. All of it costs $0 and orders nothing, but it needs your [login](../README.md#05-log-in-to-nebius):
+**Done on 1 January 2027:** all 206 recordings (also the failed tries), all 199 videos and the single film. After new recordings or videos, the same lines mark what is new and decide again. All of it costs $0 and orders nothing, but it needs your [login](../README.md#05-log-in-to-nebius):
 
 ```bash
 git pull --ff-only origin homework &&

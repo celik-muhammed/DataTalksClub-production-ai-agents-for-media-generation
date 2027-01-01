@@ -35,7 +35,7 @@ flowchart LR
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
 | Project 07.1: 200 spoken explanations | ✅ 200 good: 199 by the listener, 1 by a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
 | Project 07.2: 199 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
-| Module 4 for our 200 recordings | ✅ done, $0, result **go with conditions**: all three goals reached, $0.005519 for each accepted recording. The AI mark is missing in the files | [hw4-learn-media](hw4-learn-media/README.md#what-the-run-showed) |
+| Module 4 for our 200 recordings | ✅ done, $0, result **go**: all three goals reached, $0.005519 for each accepted recording, and all 206 recordings and 199 videos say in the file that an AI made the voice. Weak: only 1 of 20 labels is by a person alone | [hw4-learn-media](hw4-learn-media/README.md#what-the-run-showed) |
 | Notebook 08: one film with its own rules | ✅ done, 26.2 seconds, $0 | [08](hw3-learn-media/08-films-project.ipynb), [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4) |
 | Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2-learn-media/result-svm.json) |
 
@@ -46,7 +46,7 @@ Only `hw2-learn-media` needs the private repository.
 
 - Labels by a person alone. The 10 labels of [module 4](hw4/README.md#what-the-run-showed) and the 20 of [homework 3](hw3/README.md) are an AI's answers that the owner looked at and took
   over. So nobody knows yet how often the judge agrees with an independent person. **Each project needs about 10 labels that a person writes before any AI gives an answer.**
-- A mark in the recordings and videos that says "made by AI" and that a program can read. The program is ready. The owner has to run [these lines](hw3-learn-media/README.md#the-ai-mark-in-each-file) once, for $0.
+- Later, if wanted: a small visible AI sign in the videos ([why not now](hw3-learn-media/README.md#12-what-it-cannot-do-and-what-is-open)). The mark for programs is done.
 - The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
   ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
 - The listening model against a person. The 20 labels are written, 19 of them with the suggestions of an AI. Real own answers are still missing:

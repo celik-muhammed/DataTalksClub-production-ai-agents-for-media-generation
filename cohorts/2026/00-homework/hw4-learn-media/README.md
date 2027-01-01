@@ -14,7 +14,7 @@
 - [The big picture](#the-big-picture)
 - [Run it](#run-it)
 - [Where the money went](#where-the-money-went)
-- [What makes it a full "go"](#what-makes-it-a-full-go)
+- [From "go with conditions" to "go"](#from-go-with-conditions-to-go)
 - [What is different from hw4](#what-is-different-from-hw4)
 - [The files](#the-files)
 - [Troubleshooting](#troubleshooting)
@@ -26,7 +26,7 @@
 - **Question:** may real people get our 200 recordings?
 - **Way:** the same as in module 4. Labels check the listening model, each text gets a diary with time and cost, and goals that were written down first decide.
 - **Cost:** $0. One notebook reads files that are already in Git. No GPU, no login, no language model.
-- **Answer:** **go with conditions.** All three goals are reached. One of five questions is red: no file says in a way that a program can read that an AI made the voice.
+- **Answer:** **go.** All three goals are reached, and all five questions are green. The first answer was "go with conditions", because [the files had no AI mark](#from-go-with-conditions-to-go).
 - 🟡 **One proof is weak:** only 1 of 20 labels was written without the suggestion of an AI.
 
 ## What the run showed
@@ -44,7 +44,7 @@ The goals stand in [`observe.py`](../hw3-learn-media/studio/observe.py) since be
 - **The listening model is careful.** Labels and model agree on 16 of 20 recordings. It passed no recording that the labels refuse, and the 4 others were false alarms. A false alarm costs a repair, and a
   missed mistake would reach a learner. So this is the better side to be wrong on.
 - **The newest run alone would flatter us.** It made only 4 recordings and used 196 again, so its own cost is $0.0009 for each accepted one. The honest number has all runs in it.
-- **Four of the five questions are green.** Red is the AI mark: no file has one yet.
+- **All five questions are green.** The last one was the AI mark: all 206 recordings and all 199 videos have it now.
 
 Everything is in [`capstone_brief.md`](runs/hw3-voice-course-2-079365462d17/capstone_brief.md), one page in the form of the course.
 
@@ -56,9 +56,9 @@ flowchart TD
     V --> T["A diary for each text<br/>time, cost, verdict"]
     L --> A["Is the listening<br/>model right? 16 of 20"]
     T --> G{"Goals reached?<br/>3 of 3"}
-    G --> F{"Five questions<br/>4 green, 1 red"}
+    G --> F{"Five questions<br/>5 green"}
     A --> B["The brief"]
-    F --> D["Go with conditions:<br/>the AI mark"]
+    F --> D["Go"]
     D --> B
 ```
 
@@ -103,17 +103,22 @@ bash cohorts/2026/00-homework/rerun.sh label hw3-learn-media
 
 Together $1.0982. Checking a recording costs more than speaking it, and both are small next to the start of the machine. So **checking everything is cheap, and many small Jobs are expensive.**
 
-## What makes it a full "go"
+## From "go with conditions" to "go"
 
-| Open | Who | Until |
+Both decisions are from 1 January 2027, with the same rule and the same goals:
+
+| | AI mark | Decision |
 |---|---|---|
-| A mark in each recording and video that a program can read. [The program for it](../hw3-learn-media/README.md#the-ai-mark-in-each-file) is ready, it is free, and nothing has to be spoken again. The row becomes green by itself when all files have it | owner of this repository | 18 January 2027 (a proposal, before the second attempt closes) |
-| Some labels by a person alone. No rule asks for it, but the sentence about trust stays weak without them | owner of this repository | before real people get the recordings |
+| First run | no file had one | go with conditions |
+| After [the marking](../hw3-learn-media/README.md#the-ai-mark-in-each-file) | 206 of 206 recordings, 199 of 199 videos, 5 of 5 example files | **go** |
 
-Why a mark: since 2 August 2026 [the EU asks for one](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force). The notebook counts the
-files with a [code of the IPTC](https://cv.iptc.org/newscodes/digitalsourcetype/). **Green does not mean that the law is met:** our mark is one layer without a signature.
+Nothing was spoken or filmed again. Without the mark, the example files in Git are the old files, byte by byte.
 
-**Mark all files and decide again.** It costs $0, and it needs your [login](../README.md#05-log-in-to-nebius), because the recordings come from your bucket:
+- **Go does not mean that the law is met.** Since 2 August 2026 [the EU asks for a mark](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force). Ours is one
+  layer without a signature, with a [code of the IPTC](https://cv.iptc.org/newscodes/digitalsourcetype/).
+- **One thing should come before real people get the recordings:** some labels by a person alone. The rule of the course does not ask for it, but without them nobody knows how far to trust the listening model.
+
+**Mark all files and decide again,** for example after new recordings. It costs $0, and it needs your [login](../README.md#05-log-in-to-nebius), because the recordings come from your bucket:
 
 ```bash
 git pull --ff-only origin homework &&

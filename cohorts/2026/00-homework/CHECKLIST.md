@@ -55,7 +55,7 @@ Each one adds the steps of its own topic:
 | [hw4](hw4/CHECKLIST.md) | labels, traces, go or no-go | $0.12 |
 | [hw2-learn-media](hw2-learn-media/CHECKLIST.md), optional | a judge for exact pictures of machine learning | about $0.30 (estimate) |
 | [hw3-learn-media](hw3-learn-media/CHECKLIST.md), optional | pictures by code, a voice with a second listener, videos | $0.73 for 200 recordings, the rest is free |
-| [hw4-learn-media](hw4-learn-media/CHECKLIST.md), optional | module 4 for sound: several runs as one product, go with conditions | $0 |
+| [hw4-learn-media](hw4-learn-media/CHECKLIST.md), optional | module 4 for sound: several runs as one product, a mark in each file, go | $0 |
 
 ## The learning path
 

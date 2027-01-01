@@ -86,7 +86,7 @@
 | What | Notes | Notebooks | State |
 |---|---|---|---|
 | Our own project | [notes](hw3-learn-media/README.md#our-own-project-notebook-07) | [07 pictures](hw3-learn-media/07-factory-project.ipynb), [07.1 audio](hw3-learn-media/07.1-audio-generation.ipynb), [07.2 video](hw3-learn-media/07.2-video-generation.ipynb): 200 true pictures, a voice for each one, every number checked, then videos ([all about it](hw3-learn-media/studio/PROJECT.md)) | ✅ all 200 recordings, 199 good and 1 judged by a person, 199 videos, $1.10 for all three voice runs |
-| Module 4 for our recordings | [notes](hw4-learn-media/README.md) | [01 go or no-go](hw4-learn-media/01-go-or-no-go.ipynb): labels, time and cost, decision | ✅ done: [go with conditions](hw4-learn-media/README.md#what-the-run-showed), all goals reached, the AI mark is missing |
+| Module 4 for our recordings | [notes](hw4-learn-media/README.md) | [01 go or no-go](hw4-learn-media/01-go-or-no-go.ipynb): labels, time and cost, decision | ✅ done: [go](hw4-learn-media/README.md#what-the-run-showed), all goals reached, and every file says that its voice is from an AI |
 | One film | [notes](hw3-learn-media/README.md#the-films-notebook-08) | [08 film](hw3-learn-media/08-films-project.ipynb): one film with its own rules, an AI scene is an option | ✅ done, [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4), $0 |
 | Extra sample of homework 3 | [notes](hw3-learn-media/README.md#what-the-sample-showed-notebook-06) | [06 factory, our own cards](hw3-learn-media/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
 | A test with `learn-media`, a private repository | [notes](hw2-learn-media/README.md) | [03 pictures](hw2-learn-media/03-gpu-tools-project.ipynb), [04 decision](hw2-learn-media/04-judge-loop-project.ipynb) | ✅ done |
@@ -225,7 +225,7 @@ bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08
 git pull --ff-only origin homework && bash cohorts/2026/00-homework/rerun.sh hw4-learn-media/01
 ```
 
-**Put the AI mark into all recordings and videos,** then decide again. $0, nothing is ordered or made again ([what it does](hw3-learn-media/README.md#the-ai-mark-in-each-file)):
+**Put the AI mark into all recordings and videos,** then decide again. Done on 1 January 2027, and a new run does no harm. $0, nothing is ordered or made again ([what it does](hw3-learn-media/README.md#the-ai-mark-in-each-file)):
 
 ```bash
 git pull --ff-only origin homework &&

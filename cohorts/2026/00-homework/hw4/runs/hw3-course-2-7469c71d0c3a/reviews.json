@@ -1,0 +1,2470 @@
+{
+  "k100": {
+    "id": "k100",
+    "name": "Victor",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k100/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1352,
+    "image_sha256": "719e33ff8396dc3911cc105a1f5e41f02507a288e17bebea105e7ed62641bcc7",
+    "reasons": [],
+    "fix": "None needed. The illustration matches the brief: the glowing dome-shaped planetarium projector is clearly the centered hero object, projecting constellation lines and stars into the night sky, resting on a book-like base in the snow. Two decorated Christmas trees with twinkling lights, multiple wrapped presents, and gently falling snow are all present in a warm, vibrant, whimsical children's-book style. No people, faces, lettering, signatures, or logos appear anywhere in the image."
+  },
+  "k101": {
+    "id": "k101",
+    "name": "Tina",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k101/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1886,
+    "image_sha256": "6a26fc08dd5d25fe4d2caafa093dc56e07dc9d53ee294503d8df13654fb0575a",
+    "reasons": [
+      "Lettering: several faint glowing yellow shapes in the night sky (e.g., around the upper-left and upper-center) look like lowercase letters/glyphs rather than plain sparkles, which conflicts with the requirement of no text/letters.",
+      "The fishing rod is visible but reads as a minor foreground element while the tree dominates the center, weakening its role as the hero object (not glowing as distinctly as described)."
+    ],
+    "fix": "Regenerate with the sparkles constrained to simple shapes: add \"sparkles are plain round dots and four-pointed stars only, no letter-like, glyph-like or symbol shapes anywhere\" and re-emphasize \"no text, no letters, no writing of any kind\". Optionally also make the fishing rod slightly larger and more clearly glowing softly to read as the hero object."
+  },
+  "k102": {
+    "id": "k102",
+    "name": "Yuki",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k102/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 5448,
+    "image_sha256": "4d84596aa83716a5493b67b0c3f70d68f202f55dd6fd11fba9f4d6ca1ff03898",
+    "reasons": [
+      "The toy train is anthropomorphized: the engine front reads as a face — two eye-like spots above the big glowing round lamp (nose) with a grinning, slatted red cowcatcher below (mouth). This violates the brief's 'no faces, no characters' rule.",
+      "The second car's glowing window pair also contributes to a face-like appearance on the train."
+    ],
+    "fix": "Regenerate with the train kept strictly faceless and mechanical. Suggested prompt addition: \"plain faceless wooden toy train — flat front with a single round brass headlight and a simple cowcatcher, no eyes, no mouth, no anthropomorphic features, no character\". Keep the rest of the scene (wooden track, snow, starry sky, lit trees, wrapped presents) unchanged."
+  },
+  "k103": {
+    "id": "k103",
+    "name": "Carter",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k103/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 473,
+    "image_sha256": "5512c68934fefd9bd61063f8ea846b0512245fb09cb01ff4c30cc88c9300c1a7",
+    "reasons": [
+      "A signature/handwriting-like scribble is visible in the bottom-right corner next to the gift, violating 'no lettering, no signatures'.",
+      "Minor: the scribble sits close to a present, so the 'no text/signature' rule is the only failure; all other required elements (glowing play tent on snow under starry sky, decorated tree, presents, twinkling lights, falling snow) are clearly visible and no people/faces/logos appear."
+    ],
+    "fix": "Add explicit negative guidance and cleanup to the prompt, e.g.: \"clean uncluttered bottom corners, no artist signature, no watermark, no handwriting, no scribbles, no marks or lettering anywhere in the image.\" Also consider stating \"empty snow in the foreground corners\" so the model doesn't fill the bottom-right area with signature-like strokes."
+  },
+  "k104": {
+    "id": "k104",
+    "name": "Ruby",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k104/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 940,
+    "image_sha256": "5dbd2f662b41566a3203ce9c9cb3f9f9214025d334a2b3a88349f11242b9cbad",
+    "reasons": [
+      "Hero object mismatch: the image shows a full-size concert grand piano (with lid raised, pedals and a music score on the stand), not the specified TOY piano — a small, child-sized miniature instrument.",
+      "Lettering violation: small text/letter marks are visible on the front of the piano (like a nameplate/model marking), which counts as text/lettering under 'Must not show'.",
+      "Text on the open sheet music resting on the piano: the page contains tiny note/text-like markings, again violating the no-text/no-letters rule.",
+      "Minor brief deviation: the scene includes two large decorated trees; the brief calls for 'a small decorated Christmas tree' around the hero object."
+    ],
+    "fix": "Regenerate emphasizing a child's TOY piano as the hero: replace the concert grand with a small, colorful miniature toy piano (child-sized, upright or tiny grand, bright painted wood, chunky little keys), keep it glowing softly on the snow. Explicitly forbid text of any kind: \"blank sheet music with only abstract squiggle lines and no letters\", \"no text, no letters, no numbers, no logos, no nameplates or inscriptions on the piano\", \"no people, no faces\". Keep the starry sky, snowy ground, decorated trees, presents and falling snow."
+  },
+  "k105": {
+    "id": "k105",
+    "name": "Hannah",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k105/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 1033,
+    "image_sha256": "eaf30e15b3534231b8e8131df1e250a4ff5af3bdbaa1ee59e16e2ba450c87b42",
+    "reasons": [],
+    "fix": ""
+  },
+  "k106": {
+    "id": "k106",
+    "name": "Felix",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k106/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1482,
+    "image_sha256": "43acda5b3c353c3c13a7a9ed62f0da4649bb40055a410c44ff3ead49a59ae41e",
+    "reasons": [
+      "The must-show hero object is not clearly a 'bead jewelry kit' — only a single strand of colorful beads lies on the snow in front of the tree, which reads as a finished necklace or bead garland rather than a jewelry-making kit (no loose beads, string/spool, bead box or other kit components are visible).",
+      "The hero beads do not read as 'glowing softly' — they appear flat and matte, and the glow in the scene is instead on the star atop the tree."
+    ],
+    "fix": "Strengthen the hero-object description in the prompt so the kit is unmistakable, e.g.: \"...centered in the foreground on the snow, an open bead jewelry kit: a small open wooden box with compartments full of colorful glossy beads, loose beads scattered on the snow, a spool of elastic thread, and a half-strung beaded bracelet, all bathed in a soft magical glow...\" Keep the rest of the scene unchanged (starry sky, decorated tree, presents, twinkling lights, falling snow, whimsical style, no people/faces/text/logos)."
+  },
+  "k107": {
+    "id": "k107",
+    "name": "Kate",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k107/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1966,
+    "image_sha256": "e852a8819d1fbc0eaa40bffffc80e01e0403bd3e0725ecd7fb81f7d7ad630903",
+    "reasons": [],
+    "fix": "No changes needed."
+  },
+  "k108": {
+    "id": "k108",
+    "name": "Frank",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k108/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1140,
+    "image_sha256": "719e33ff8396dc3911cc105a1f5e41f02507a288e17bebea105e7ed62641bcc7",
+    "reasons": [],
+    "fix": ""
+  },
+  "k109": {
+    "id": "k109",
+    "name": "Rose",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k109/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 753,
+    "tokens_out": 870,
+    "image_sha256": "72911f8d992356f5a35bfb8973e115ec4ef015edb5605333c702670aa0dd0ec5",
+    "reasons": [
+      "Missing hero object: the required glow-in-the-dark star chart (a chart/map of constellations) is not depicted — instead there is a glowing star on top of the Christmas tree and an open blank book on the snow.",
+      "Lettering violation: yellow glyph shapes resembling letters (E, F, M, W, etc.) are scattered across the night sky, violating the 'no text, no letters' and 'must not show lettering' constraints."
+    ],
+    "fix": "Rewrite the prompt to make the hero unmistakable: \"a large parchment star chart lying flat on the snow in the center of the scene, drawn as a constellation map with connected star points and constellation lines, glowing softly in the dark\" — not a glowing tree-top star and not an open blank book. Remove all floating letter/glyph shapes from the sky (replace with plain stars and snowflakes only). Add explicit negative guidance: \"no letters, no glyphs, no floating symbols, no text of any kind.\" Keep the small decorated tree, wrapped presents, twinkling lights, falling snow, and warm whimsical children's-book style, all arranged around the star chart."
+  },
+  "k110": {
+    "id": "k110",
+    "name": "Bob",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k110/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1141,
+    "image_sha256": "2681a776ca8e10845cb1f5610e5af375fe4be1c5e1b0f4b77ed5174a2a261974",
+    "reasons": [
+      "Must show FAILS: the hero object does not read clearly as a jewelry making kit — it appears as a decorated wooden tray/gift box with a single ring on top; no visible kit contents (beads, threads, clasps, tools, compartments). The Christmas tree standing on the box further obscures and distracts from the hero object.",
+      "Risk of lettering: the yellow squiggle mark on the front of the box (and similar marks along the edges) can be read as a letter/wording, which the brief forbids (no text, no letters).",
+      "Composition issue: the jewelry making kit is used as a pedestal for the tree instead of being the clearly visible, glowing centerpiece, so it is not 'clearly visible' as required."
+    ],
+    "fix": "Regenerate with the hero object made unmistakable: \"an open jewelry making kit in the foreground center of the snow, its compartments clearly filled with colorful beads, charms, spools of thread, clasps and small tools, softly glowing under a starry night sky, decorated Christmas tree behind it (not standing on the kit), wrapped presents and twinkling lights around it.\" Add: \"plain decorated box surfaces with only simple geometric patterns — no letters, no writing, no squiggles that resemble letters, no text, no signatures, no logos, no brand names, no people, no faces, no characters.\" Keep the warm, vibrant, whimsical children's-book storybook style."
+  },
+  "k111": {
+    "id": "k111",
+    "name": "Diana",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k111/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 555,
+    "image_sha256": "4d84596aa83716a5493b67b0c3f70d68f202f55dd6fd11fba9f4d6ca1ff03898",
+    "reasons": [],
+    "fix": ""
+  },
+  "k112": {
+    "id": "k112",
+    "name": "Diana",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k112/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 534,
+    "image_sha256": "52024da1bd3560e4c5c49b18052a3eaad39373f75142d4811969fab5a91f2fc8",
+    "reasons": [],
+    "fix": "No changes needed. The toy construction crane is the clear centered hero, glowing softly on snow under a starry night sky, surrounded by decorated trees, wrapped presents, twinkling lights and falling snow in a warm, whimsical children's-book style. No people, faces, lettering, signatures, or logos/brand names appear anywhere in the image."
+  },
+  "k113": {
+    "id": "k113",
+    "name": "Iris",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k113/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 1153,
+    "image_sha256": "7ce20b0b362632f63c9fac20744e6f52d47907da255815d20b8332e67654384b",
+    "reasons": [],
+    "fix": ""
+  },
+  "k114": {
+    "id": "k114",
+    "name": "Lily",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k114/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1311,
+    "image_sha256": "6769853bd6843a51ff6fcf6694424b62db1288888e696dbc6d187b2377466c7d",
+    "reasons": [],
+    "fix": ""
+  },
+  "k115": {
+    "id": "k115",
+    "name": "Uma",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k115/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 487,
+    "image_sha256": "81179abc714306fb15ab1de33b28526df50a5a5a85b00e5ca93e5d9c76e8b6a6",
+    "reasons": [],
+    "fix": ""
+  },
+  "k117": {
+    "id": "k117",
+    "name": "Sara",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k117/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 3165,
+    "image_sha256": "039cd7aa4b05619be6d0711479fc12fb16c0c589744e8f90828f2fafb634796c",
+    "reasons": [],
+    "fix": ""
+  },
+  "k118": {
+    "id": "k118",
+    "name": "Yuki",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k118/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 832,
+    "image_sha256": "020d7096a4d81fb4f2fe46d3478a9001eafd6fe8b6b6daf9d14c20993c4f7549",
+    "reasons": [
+      "Hero object mismatch: the image shows a sewing MACHINE sitting on a large book, not a sewing kit (a box/tin with thread spools, needles, etc.). 'Must show: a sewing kit' is not satisfied.",
+      "Visible lettering: the word 'SEWING' (or similar) is printed on the sewing machine body, violating 'Must not show: lettering'.",
+      "Visible lettering: cursive text-like lettering appears on the spine/cover of the red book, violating 'Must not show: lettering'.",
+      "The book is a large unrelated hero element that competes with the required sewing kit and shifts the scene away from the brief."
+    ],
+    "fix": "Rewrite the prompt to feature an actual sewing kit: \"a small open sewing kit box with spools of colorful thread, needles, scissors and buttons spilling out, glowing softly with warm golden light, placed on snow under a starry night sky\". Add explicit text suppression: \"all objects plain and unadorned, no writing, no letters, no words, no labels, no logos on any object or packaging\". Remove the red book (it triggered decorative lettering and distracts from the hero object), and keep the present boxes blank and unlabeled."
+  },
+  "k119": {
+    "id": "k119",
+    "name": "Adam",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k119/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1659,
+    "image_sha256": "e739f02579e9ee69cfe14275493f0f17468888aeea6e6dd3144420569068d607",
+    "reasons": [
+      "Hero object mismatch: the central wooden piece reads as a plain table/bench, not a toy tool bench — no toy tools (hammer, wrench, saw), pegboard, or workbench features are visible; the items on top look like ornaments, not tools.",
+      "Composition conflict: a large decorated Christmas tree sits dead-center on/behind the bench and dominates the image, obscuring the hero object — the brief calls for a SMALL tree around the bench, with the bench as the centerpiece.",
+      "The 'glowing softly' effect is on the tree/star rather than the toy tool bench, so the hero doesn't read as the softly glowing element."
+    ],
+    "fix": "Rewrite the prompt so the tool bench is unmistakably the hero and the tree stays a small side prop: \"Whimsical children's-book Christmas illustration, centered composition. HERO: a brightly colored toy tool bench with visible toy tools (hammer, wrench, saw), a pegboard and toy vise, softly glowing with warm light, standing alone on snow under a starry night sky. Beside it (small, clearly secondary to the bench): a small decorated Christmas tree. Around it: wrapped presents, twinkling string lights, gentle falling snow. Warm, vibrant colors. No people, no faces, no characters, no text, no letters, no signatures, no logos, no brand names.\" This forces the bench (with actual tools) to dominate the frame while the tree is reduced and moved aside."
+  },
+  "k12": {
+    "id": "k12",
+    "name": "Vera",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k12/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 632,
+    "image_sha256": "ed50949f349dd725701af5c238b11e7bdc225012fbd1a139471abfb38789db28",
+    "reasons": [],
+    "fix": ""
+  },
+  "k120": {
+    "id": "k120",
+    "name": "Vera",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k120/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 1007,
+    "image_sha256": "bdf33b81fc126527396bade63a46569fe8c79319baa89fc00914dda25757b37a",
+    "reasons": [],
+    "fix": "None"
+  },
+  "k121": {
+    "id": "k121",
+    "name": "Xander",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k121/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 356,
+    "image_sha256": "5512c68934fefd9bd61063f8ea846b0512245fb09cb01ff4c30cc88c9300c1a7",
+    "reasons": [],
+    "fix": "No changes needed — the illustration matches the brief."
+  },
+  "k122": {
+    "id": "k122",
+    "name": "Isla",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k122/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 725,
+    "image_sha256": "443a64ade8406965988d31453d65210d779787da203aec1f19fc9e261489be9c",
+    "reasons": [
+      "Missing hero object: the required reading lamp is not visible anywhere in the illustration.",
+      "The central composition is dominated by an open storybook with a tree growing out of it, which replaced the lamp instead of accompanying it.",
+      "The brief's other elements (small decorated tree, wrapped presents, twinkling lights, falling snow, starry night sky, warm whimsical style) are present and correctly rendered.",
+      "No people, faces, lettering, signatures, or logos appear — Must-not-show list is satisfied."
+    ],
+    "fix": "Rewrite the prompt so the lamp is unmistakably the central subject, e.g.: \"Magical Christmas children's-book illustration, centered composition. A classic reading lamp stands upright on the snow at the very center, glowing softly with warm golden light under a starry night sky with gentle falling snow. Around the lamp: a small decorated Christmas tree, wrapped presents, and twinkling lights. Warm vibrant colors, whimsical storybook style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\" Explicitly name the lamp as the hero object in the first sentence and optionally add a negative-style clause such as \"no open book, no book as the centerpiece\" to prevent the storybook motif from substituting for the lamp."
+  },
+  "k123": {
+    "id": "k123",
+    "name": "Ian",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k123/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 751,
+    "tokens_out": 990,
+    "image_sha256": "62ec566203dda34dfa18c445104b7fbf610309e3d0431b6dea5aea66359d12cc",
+    "reasons": [],
+    "fix": ""
+  },
+  "k124": {
+    "id": "k124",
+    "name": "Hannah",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k124/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 5395,
+    "image_sha256": "15b3f747902caf35d4dfc01b24b685c969f1c853dfa1568e652da8819add5a0c",
+    "reasons": [],
+    "fix": ""
+  },
+  "k125": {
+    "id": "k125",
+    "name": "Owen",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k125/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 431,
+    "image_sha256": "5512c68934fefd9bd61063f8ea846b0512245fb09cb01ff4c30cc88c9300c1a7",
+    "reasons": [],
+    "fix": "No changes needed — the illustration matches the brief: a glowing red play tent sits centered on snow beneath a starry night sky, surrounded by decorated Christmas trees, wrapped presents, twinkling lights, and falling snow in a warm, whimsical children's-book style. No people, faces, lettering, signatures, or logos are present."
+  },
+  "k126": {
+    "id": "k126",
+    "name": "Owen",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k126/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 530,
+    "image_sha256": "dfc9fe3cd34cbc0ad1d72ac199a6ff0395300d4d901e84e7d7a46f924cc812fe",
+    "reasons": [
+      "The books in the central stack display garbled, pseudo-lettering on their spines and front cover (e.g. 'COONNOS', 'Libsnnmis', 'Sighe', 'palms'), which reads as text/lettering — a Must-not-show violation (brief says no text, no letters).",
+      "Everything else complies: centered glowing stack of storybooks, snowy ground, starry night sky, decorated trees, wrapped presents, twinkling lights and falling snow are all present in a warm, whimsical children's-book style with no people, faces, signatures or logos."
+    ],
+    "fix": "Add an explicit instruction such as: \"All books have plain, blank covers and spines with no lettering, titles, writing, or markings of any kind\" — replace the current wording about book appearance so garbled pseudo-text on spines cannot be generated. Optionally add \"decorated with simple solid-color bands, stars or snowflake patterns only\" as a text-free decoration guideline."
+  },
+  "k127": {
+    "id": "k127",
+    "name": "Owen",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k127/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 268,
+    "image_sha256": "1d83e800a549eba774cb7b31c9aa89b492aeb1fe43360118ea7ee489848b455c",
+    "reasons": [],
+    "fix": ""
+  },
+  "k128": {
+    "id": "k128",
+    "name": "Owen",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k128/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 743,
+    "tokens_out": 651,
+    "image_sha256": "1d83e800a549eba774cb7b31c9aa89b492aeb1fe43360118ea7ee489848b455c",
+    "reasons": [
+      "The guitar's headstock shows lettering that reads as a brand name/logo, violating the 'no text, no letters, no brand names' rule.",
+      "A lone snowflake-shaped mark near the bottom center of the snow looks like a watermark/stamp (possible stock-image watermark), which reads as a logo/signature."
+    ],
+    "fix": "Add to the prompt: \"plain unmarked guitar headstock with no lettering, no brand name, no logo, no watermarks anywhere in the image.\" Also consider adding \"clean smooth snow ground with no stamped symbols\" so no stray mark/watermark appears in the snow."
+  },
+  "k129": {
+    "id": "k129",
+    "name": "Yara",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k129/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 684,
+    "image_sha256": "a17bc4782164afbd4989484c4b89727d0eea7834ade86595ecf960f9ceb1bf83",
+    "reasons": [
+      "Missing must-show element: the hero object 'a craft kit' does not appear anywhere in the illustration. The centered object is an open book, which is not a craft kit.",
+      "Scene mismatch: the composition centers on an open storybook instead of the required glowing craft kit on snow.",
+      "Minor: the brief asks for 'warm' colors but the palette is dominated by cool blues; this is secondary to the missing hero object."
+    ],
+    "fix": "Make the craft kit the unmistakable focal point: rewrite the hero line as \"a large open craft kit box, its lid propped up, overflowing with colorful craft supplies — ribbons, beads, pom-poms, colored paper, safety scissors, glue stick — glowing softly, sitting centered on the snow directly beneath the starry sky.\" Strengthen it with \"the craft kit is the main subject of the composition, larger and brighter than everything else.\" Explicitly exclude the substitute object with a negative clause: \"no open books, no storybook, no book-shaped object\" (the model currently swaps the craft kit for a book). Keep the rest of the scene (small decorated tree, wrapped presents, twinkling lights, falling snow, whimsical children's-book style, no people/faces/text/logos) unchanged."
+  },
+  "k13": {
+    "id": "k13",
+    "name": "Nils",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k13/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 685,
+    "image_sha256": "eb3d86d2040b69991adbcd87add5f8851803a4c1fb791a6fae68b92a38630b17",
+    "reasons": [],
+    "fix": "No changes needed. The chess set is clearly visible as the centered hero object, glowing softly on snow, with decorated trees, wrapped presents, twinkling lights, falling snow, and a starry night sky all present. The whimsical children's-book style and warm vibrant palette match the brief, and no people, faces, lettering, signatures, or logos appear."
+  },
+  "k130": {
+    "id": "k130",
+    "name": "Yuki",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k130/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 2233,
+    "image_sha256": "842022a133dd7b078050fd03c15bf885356338c483e6c2221a5965e4e7e0fd72",
+    "reasons": [],
+    "fix": "No changes needed — the illustration matches the brief: a sparkly, glowing tiara-style crown is the clear hero object, centered on snow under a starry sky, with decorated trees, wrapped presents, twinkling lights and falling snow in a warm, whimsical storybook style. No people, faces, lettering, signatures, logos or brand names are present (the open storybook's pages are blank)."
+  },
+  "k131": {
+    "id": "k131",
+    "name": "Isla",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k131/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 822,
+    "image_sha256": "4d84596aa83716a5493b67b0c3f70d68f202f55dd6fd11fba9f4d6ca1ff03898",
+    "reasons": [],
+    "fix": "No changes needed. The wooden train track set with a wooden locomotive and carriage is clearly the central hero on snow under a starry night sky; decorated trees, wrapped presents, twinkling lights, and falling snow are all present. No people, faces, text, letters, signatures, or brand marks appear anywhere."
+  },
+  "k132": {
+    "id": "k132",
+    "name": "Max",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k132/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 862,
+    "image_sha256": "0c98adc6dce1047cb1f07544f6dd7634e62eb6cbc466631c4a93e04c5862eeac",
+    "reasons": [
+      "Lettering is clearly visible on the front and side panels of the chest (looks like handwritten words / 'Merry ...' style script), which violates the 'no text / no letters' rule and the Must-not-show item 'lettering'.",
+      "The hero box reads more like a decorated wooden treasure chest than a clearly identifiable box of art supplies; the contents (crayons/markers) are visible on top but the box itself lacks art-supply cues.",
+      "The glow around the box is a strong magical sparkle burst rather than the 'glowing softly' described in the brief."
+    ],
+    "fix": "Regenerate with the box explicitly blank: \"a plain wooden chest with smooth, empty panels decorated only with painted dots and star shapes — no writing, no text, no letters, no numbers, no labels anywhere in the image.\" Add to the negative constraints: \"no lettering, no inscriptions, no signage, no text on the box or presents.\" Keep everything else (centered glowing chest with crayons/markers, snowy starry scene, trees, wrapped gifts) unchanged."
+  },
+  "k133": {
+    "id": "k133",
+    "name": "Kara",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k133/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 977,
+    "image_sha256": "facff17cb35901ee0c083b41f061cdf6a35bbc73bc136c7a0d7c5f72b6dfc76e",
+    "reasons": [
+      "The hero machine does not clearly read as a karaoke machine: it has no microphone and no speaker grilles, and its crank lever, row of buttons, and top marquee make it look like a slot machine/jukebox instead.",
+      "Text/lettering is visible, violating 'no text, no letters': the screen shows text-like marks, and the glowing green panel near the base contains letter-like characters."
+    ],
+    "fix": "Rewrite the hero-object description so it reads unmistakably as a karaoke machine, e.g.: \"a rounded red-and-gold karaoke machine with a large blank glowing screen (showing only sparkles and colorful music notes, no words), two round speaker grilles, a row of simple knobs, and a wireless microphone resting in a cradle on the side; remove any crank lever, coin slot, or slot-machine elements; no letters, text, numbers, or labels anywhere on the machine or in the scene.\""
+  },
+  "k134": {
+    "id": "k134",
+    "name": "Paul",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k134/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 474,
+    "image_sha256": "15930999642c16a569d5021d2b4139b1479ae7d3a4a6345de4ef14ada8c68978",
+    "reasons": [],
+    "fix": ""
+  },
+  "k135": {
+    "id": "k135",
+    "name": "Xara",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k135/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 960,
+    "image_sha256": "92d8c619af50abbbd78e6507f672b6bef28a3641f29557b450538b255e2b6ce5",
+    "reasons": [
+      "A small white handwritten-style signature/lettering (reads like 'Liv'/'Lia') is visible on the snow in the bottom-left corner — violates 'no lettering, no signatures'.",
+      "Brief deviation: the rocket is lifting off with a fiery exhaust plume and snow spray, not 'placed on snow' as requested.",
+      "Brief deviation: the Christmas trees are large and undecorated rather than 'a small decorated Christmas tree'."
+    ],
+    "fix": "Add an explicit negative instruction to the prompt such as: \"no signature, no watermark, no monogram, no text or lettering anywhere in the image or its corners.\" Also consider restating: \"rocket resting/parked on the snow with a soft glow (not launching)\", \"one small decorated Christmas tree\", and \"clean unmarked borders\"."
+  },
+  "k136": {
+    "id": "k136",
+    "name": "Ethan",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k136/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 908,
+    "image_sha256": "12e7897b4ae7ce925b850165ba9fcd18a94b6a3392b74d8522d8f9a71061e3dc",
+    "reasons": [
+      "Visible lettering/text appears on multiple book spines in the stack (e.g., 'GRATIS OF XTRAVAGANZA', 'LovE', and other garbled pseudo-words), directly violating 'no text, no letters' and the 'Must not show: lettering' rule.",
+      "The hero stack reads as thick hardcover books rather than comic books, only partially matching 'Must show: a stack of comic books'.",
+      "The overall palette is dominated by cool blues; the brief calls for warm, vibrant colors, though some warm accents (lights, red books) are present."
+    ],
+    "fix": "Regenerate with explicit text suppression on the hero object: \"a stack of comic books with plain, blank colorful covers and spines, absolutely no titles, no words, no letters, no writing anywhere in the image.\" Optionally reinforce warm tone: \"warm glowing golden light radiating from the stack, cozy warm palette.\""
+  },
+  "k138": {
+    "id": "k138",
+    "name": "Bella",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k138/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 751,
+    "tokens_out": 1293,
+    "image_sha256": "62ec566203dda34dfa18c445104b7fbf610309e3d0431b6dea5aea66359d12cc",
+    "reasons": [],
+    "fix": ""
+  },
+  "k139": {
+    "id": "k139",
+    "name": "Kara",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k139/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 559,
+    "image_sha256": "3a1e22de7b960bdb38e230eed639afa23bd379161245a67a4d9734837bffae9e",
+    "reasons": [],
+    "fix": "No changes needed — the image matches the brief: the toy racing track is clearly the hero object glowing on the snow, flanked by a decorated Christmas tree and wrapped presents, under a starry night sky with falling snow and twinkling lights. No people, faces, lettering, signatures, logos or brand names are present."
+  },
+  "k14": {
+    "id": "k14",
+    "name": "Astrid",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k14/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 770,
+    "image_sha256": "acdb2bbefa762920bce1229f763f51bd5c0c3ef65b52c6c70f871c2d94eb6180",
+    "reasons": [
+      "Lettering is present: the words 'Ho Ho Ho!' are clearly visible in the bottom-left corner, violating 'no text / no lettering'.",
+      "A garbled signature-like scribble/text appears directly below the 'Ho Ho Ho!' lettering in the bottom-left corner, violating 'no signatures'.",
+      "The hero object reads as a whimsical cottage/gift-box house rather than a clearly identifiable dollhouse, so the must-show item is only weakly satisfied."
+    ],
+    "fix": "Add explicit negative guidance against lettering to the prompt, e.g. \"no text, no letters, no words, no 'Ho Ho Ho', no greeting, no watermark, no signature, no monogram, nothing written anywhere in the image, clean unmarked background.\" Also strengthen the hero object so it clearly reads as a dollhouse: \"a colorful toy dollhouse with visible tiny rooms, miniature furniture and many small windows, glowing warmly on the snow.\" Regenerate and check the bottom corners for stray text before approving."
+  },
+  "k140": {
+    "id": "k140",
+    "name": "Owen",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k140/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1315,
+    "image_sha256": "e852a8819d1fbc0eaa40bffffc80e01e0403bd3e0725ecd7fb81f7d7ad630903",
+    "reasons": [],
+    "fix": ""
+  },
+  "k141": {
+    "id": "k141",
+    "name": "Xara",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k141/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1263,
+    "image_sha256": "acdb2bbefa762920bce1229f763f51bd5c0c3ef65b52c6c70f871c2d94eb6180",
+    "reasons": [
+      "Small lettering/signature-like text is visible in the bottom-left corner on the snow, which violates 'no text, no letters, no signatures'.",
+      "The hero object reads as a full-sized cozy cottage (real door, steps, chimney) rather than a dollhouse, so 'a dollhouse' is not clearly shown."
+    ],
+    "fix": "Regenerate with two changes: (1) make the hero unmistakably a dollhouse — \"a miniature toy dollhouse at toy scale, front open/facade showing tiny rooms and furniture, toy-like proportions, centered on snow\" — so it cannot read as a full-sized cottage; (2) block the text artifacts with stronger negatives: \"absolutely no text, no letters, no numbers, no signatures, no watermark, no logo, no brand names anywhere in the image; clean, smooth, unmarked snow in the foreground corners.\" Keep the rest of the scene (starry night, decorated tree, gifts, lights, falling snow, warm whimsical children's-book style) unchanged."
+  },
+  "k142": {
+    "id": "k142",
+    "name": "Tom",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k142/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 515,
+    "image_sha256": "5512c68934fefd9bd61063f8ea846b0512245fb09cb01ff4c30cc88c9300c1a7",
+    "reasons": [],
+    "fix": ""
+  },
+  "k143": {
+    "id": "k143",
+    "name": "Uma",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k143/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 520,
+    "image_sha256": "caddde4ad0bced829f9d093ad4787217dadb331e43a0072e3515b93c01a997e0",
+    "reasons": [],
+    "fix": "No changes needed. The jigsaw puzzle is clearly visible as the glowing hero object, centered on the snow under a starry night sky, surrounded by a decorated tree, wrapped presents, twinkling lights, and falling snow in a warm, whimsical children's-book style. No people, faces, lettering, signatures, or logos appear."
+  },
+  "k144": {
+    "id": "k144",
+    "name": "Caleb",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k144/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 751,
+    "tokens_out": 591,
+    "image_sha256": "b1c5420b133ef36e08d6785b97e8b517fa054fbf3f1fe5f3eb905867c323bd01",
+    "reasons": [],
+    "fix": "No fix needed — the illustration satisfies the brief. The binoculars are the clear central hero object, glowing softly on snow beneath a starry night sky. Decorated trees, wrapped presents, twinkling lights, and falling snow are all present in a warm, vibrant, whimsical children's-book style. No people, faces, text, letters, signatures, or logos appear."
+  },
+  "k145": {
+    "id": "k145",
+    "name": "Isla",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k145/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 988,
+    "image_sha256": "7ce20b0b362632f63c9fac20744e6f52d47907da255815d20b8332e67654384b",
+    "reasons": [],
+    "fix": "No changes needed. The glowing science experiment (flask with bubbling liquid) is clearly the centered hero object, sitting on snow under a starry sky, with decorated trees, wrapped presents, twinkling lights and falling snow all present in a warm, whimsical style. No people, faces, lettering, signatures, logos or brand names appear."
+  },
+  "k146": {
+    "id": "k146",
+    "name": "Jake",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k146/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1691,
+    "image_sha256": "b7488251849f7394d2e3808324cf80a7da9dcd370b47b5443b32a24a89c18be5",
+    "reasons": [
+      "The unicorn has a clearly visible face: a large cartoon eye with eyelashes and a snout, which violates the 'Must not show: faces' requirement.",
+      "The unicorn is rendered as an expressive cartoon character (sitting, gazing upward, with a stylized eye and mouth), conflicting with the brief's 'no characters' instruction — it reads as a character rather than a plain plush toy."
+    ],
+    "fix": "Regenerate with a featureless plush toy instead of a cartoon character. Update the prompt to something like: \"A magical Christmas storybook illustration, centered composition: a soft plush unicorn toy with no face — no eyes, no facial features, no muzzle details — shown from behind or in a three-quarter back view so no face is visible, glowing softly on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no eyes, no characters, no text, no letters, no signatures, no logos, no brand names.\" Explicitly adding \"no eyes / no facial features / viewed from behind\" should stop the model from adding the expressive cartoon face."
+  },
+  "k147": {
+    "id": "k147",
+    "name": "Xara",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k147/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 751,
+    "tokens_out": 467,
+    "image_sha256": "b1c5420b133ef36e08d6785b97e8b517fa054fbf3f1fe5f3eb905867c323bd01",
+    "reasons": [],
+    "fix": ""
+  },
+  "k148": {
+    "id": "k148",
+    "name": "Zoe",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k148/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 789,
+    "image_sha256": "dfc9fe3cd34cbc0ad1d72ac199a6ff0395300d4d901e84e7d7a46f924cc812fe",
+    "reasons": [
+      "Lettering is clearly visible on the book spines: readable pseudo-text such as \"ABRAHAMLINCOLN\", \"OTHERNESS\", \"PUPPYSUMMER\" and numbers like \"10,000\", \"01\", \"8\", which violates the \"no text, no letters\" rule.",
+      "All Must-show elements (stack of storybooks, snowy setting, starry sky, decorated trees, presents, lights, falling snow, whimsical style) are present and clearly visible."
+    ],
+    "fix": "Add explicit constraints to the prompt: \"plain book spines and covers in solid colors only, with no titles, words, letters, numbers, or any markings\" and add \"text, letters, words, numbers, typography, writing\" to the negative prompt so the hero stack of books renders completely text-free."
+  },
+  "k149": {
+    "id": "k149",
+    "name": "Carter",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k149/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1036,
+    "image_sha256": "020d7096a4d81fb4f2fe46d3478a9001eafd6fe8b6b6daf9d14c20993c4f7549",
+    "reasons": [
+      "Hero object mismatch: the image shows a vintage sewing MACHINE sitting on a large book, not a sewing kit (a box/tin with thread spools, needles, scissors). 'Must show: a sewing kit' is not satisfied.",
+      "Lettering violation: the sewing machine body clearly displays letters (reads like 'SEW D'), which violates the 'no text, no letters' rule.",
+      "Lettering violation: the red book cover and spine feature decorative gold script/text, also violating 'no text, no letters'. This lettering also reads like a possible brand/title name."
+    ],
+    "fix": "Update the prompt so the hero is explicitly a sewing kit, not a sewing machine: \"a small open sewing kit box with spools of thread, needles and scissors, glowing softly on the snow\". Add a hard negative to kill all writing: \"no text, no letters, no words, no labels, no markings anywhere — the kit and any book/present surfaces must be plain or decorated only with patterns (stars, dots, swirls), never with script or logos.\""
+  },
+  "k15": {
+    "id": "k15",
+    "name": "Erik",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k15/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 789,
+    "image_sha256": "8b3896e9cee6b2c7ae22e6f4f5ea1a74138127593c9210a744487854a3b16d2c",
+    "reasons": [],
+    "fix": ""
+  },
+  "k150": {
+    "id": "k150",
+    "name": "Diana",
+    "job_id": "aijob-e00pxstz4cpcd7m8jd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-3/cards/k150/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 999,
+    "image_sha256": "6a26fc08dd5d25fe4d2caafa093dc56e07dc9d53ee294503d8df13654fb0575a",
+    "reasons": [],
+    "fix": ""
+  },
+  "k151": {
+    "id": "k151",
+    "name": "Xara",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k151/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 470,
+    "image_sha256": "647ce0e5f67892b75b8063310c011513f6fdb270c1db0a3405e68a3419050f6c",
+    "reasons": [
+      "Lettering is visible on the handheld game console: small text-like marks such as 'IR' on the side edge and other printed letters/labels on the console body violate the 'no text, no letters' requirement.",
+      "Additional tiny printed labels/markings appear on the console's controls area, which read as lettering rather than blank decorative buttons."
+    ],
+    "fix": "Add an explicit ban on any device markings to the prompt, e.g.: \"The console is completely blank and unmarked — plain blank buttons and d-pad, plain blank screen, no letters, numbers, words, labels, icons, or brand marks anywhere on the device or in the scene. No text of any kind anywhere in the image.\" Also keep the existing \"no text, no letters, no logos, no brand names\" line and place it at both the start and end of the prompt for emphasis."
+  },
+  "k152": {
+    "id": "k152",
+    "name": "Owen",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k152/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 2117,
+    "image_sha256": "22162b9fad125580e4f3153d9bc7f44ce0581240f1d6e65ab78886e31ebd2118",
+    "reasons": [
+      "Hero object is not clearly a cookbook: the book is an open volume with blank, generic pages and no food/recipe/cooking cues (no cookies, mixing bowl, utensils, or pictorial recipes), so 'children's cookbook' cannot be identified as such.",
+      "The cookbook is reduced to a pedestal: the decorated Christmas tree grows directly out of the book, partially concealing it and making the tree, not the cookbook, the visual hero of the centered composition."
+    ],
+    "fix": "Make the hero unmistakably a cookbook and restore its prominence: rewrite the prompt as \"a children's cookbook lying closed (or open to a full-page picture) in the snow in the center foreground, slightly larger than the tree, its cover/pages showing only pictorial food imagery — gingerbread cookies, a mixing bowl, a wooden spoon, a steaming pie — glowing softly, with purely decorative squiggle lines instead of any letters; the small decorated Christmas tree stands beside it (not growing out of it), surrounded by wrapped presents, twinkling lights, gentle falling snow and a starry night sky, warm vibrant whimsical children's-book art style, no people, no faces, no text, no signatures, no logos.\""
+  },
+  "k153": {
+    "id": "k153",
+    "name": "Xander",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k153/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 787,
+    "image_sha256": "020d7096a4d81fb4f2fe46d3478a9001eafd6fe8b6b6daf9d14c20993c4f7549",
+    "reasons": [
+      "Hero object mismatch: the image shows a full sewing machine, not a sewing kit (a kit should be a box/basket with thread spools, needles, scissors, etc.)",
+      "Lettering visible on the sewing machine body (reads 'SEW D'), which violates the 'no text/letters/brand names' rule",
+      "Lettering visible on the large book under the machine (gold text on the spine/cover), violating the 'no text/letters' rule",
+      "The brief asks for 'a small decorated Christmas tree' but two large trees appear; minor, but the composition does not match the description"
+    ],
+    "fix": "Rewrite the prompt to feature the hero explicitly as a sewing kit: \"an open wooden sewing kit box with colorful thread spools, needles, scissors, buttons and a pin cushion, glowing softly on the snow\" — and explicitly exclude a sewing machine (\"no sewing machine, no appliance\"). Add strong anti-lettering constraints: \"all objects plain and unmarked, no text, no letters, no words, no labels, no writing, no book with inscriptions, blank covers and unbranded surfaces, no logos\". Keep the rest of the scene (starry night, decorated trees, wrapped presents, falling snow, whimsical children's-book style) unchanged."
+  },
+  "k154": {
+    "id": "k154",
+    "name": "Tina",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k154/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 1041,
+    "image_sha256": "eaf30e15b3534231b8e8131df1e250a4ff5af3bdbaa1ee59e16e2ba450c87b42",
+    "reasons": [],
+    "fix": "No changes needed — the scrapbook is clearly present as the hero object, and none of the prohibited elements appear."
+  },
+  "k155": {
+    "id": "k155",
+    "name": "Henry",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k155/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 523,
+    "image_sha256": "8b3e66784d1fa08ed31f054c7f5739777201bfbc67d34f50c6877343a21fa86a",
+    "reasons": [],
+    "fix": ""
+  },
+  "k156": {
+    "id": "k156",
+    "name": "Owen",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k156/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 578,
+    "image_sha256": "039c4b53b435bf673b187bb61b23106f02e1b9d82d4b959f04fc5f29c23243b9",
+    "reasons": [],
+    "fix": "No changes needed. The basketball hero object is clearly visible, glowing softly on snow under a starry night sky, surrounded by a decorated tree, wrapped presents, twinkling lights, and falling snow in a whimsical children's-book style. No people, faces, lettering, signatures, or logos appear."
+  },
+  "k157": {
+    "id": "k157",
+    "name": "Daisy",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k157/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1387,
+    "image_sha256": "8b3e66784d1fa08ed31f054c7f5739777201bfbc67d34f50c6877343a21fa86a",
+    "reasons": [
+      "Hero object is unrecognizable as a toy xylophone: the large centered object reads as a piano/keyboard, with equal-length dark-and-light keys in a dark frame, instead of a toy xylophone's colorful, graduated bars, wooden frame, and mallets.",
+      "The xylophone is not glowing softly — it renders dark and unlit, contradicting the brief.",
+      "Scale reads wrong for a 'toy': the instrument is oversized (picnic-table sized) rather than a small child's toy.",
+      "Minor: the Christmas tree is fairly large and directly behind the hero object rather than a small tree placed 'around' it."
+    ],
+    "fix": "Rewrite the hero-object part of the prompt to force xylophone recognition: \"a small wooden toy xylophone with a rainbow of graduated metal bars (red, orange, yellow, green, blue, purple) of different lengths in a bright wooden frame, two small mallets resting beside it, softly glowing with warm magical light, sitting on the snow\". Add explicit negatives: \"no piano, no keyboard, no equal-length keys\". Optionally add \"small toy scale, half the height of the Christmas tree\" so it reads as a toy, and reinforce \"soft glow around the xylophone\"."
+  },
+  "k159": {
+    "id": "k159",
+    "name": "Ian",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k159/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 413,
+    "image_sha256": "039c4b53b435bf673b187bb61b23106f02e1b9d82d4b959f04fc5f29c23243b9",
+    "reasons": [],
+    "fix": "No changes needed. The basketball is clearly visible glowing on the snow in the centered composition, with the decorated tree, wrapped presents, twinkling lights, falling snow, and starry sky all present. No people, faces, text, letters, signatures, or logos appear."
+  },
+  "k16": {
+    "id": "k16",
+    "name": "Linnea",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k16/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 743,
+    "tokens_out": 925,
+    "image_sha256": "bf6d5598b3e74ff9f2075bb490169a12886f344e939411fb8a9453623eb73e25",
+    "reasons": [
+      "Missing hero object: the required 'art supplies' do not appear anywhere in the illustration — no pencils, crayons, markers, paints, or brushes are visible.",
+      "Wrong focal point: the glowing centerpiece is an open storybook instead of the art supplies, contradicting the brief.",
+      "Tree scale mismatch: the brief asks for 'a small decorated Christmas tree' around the hero object, but the tree is large and dominates the composition, leaving no room for the hero supplies."
+    ],
+    "fix": "Rewrite the prompt so the hero object is unmistakable and central: \"Magical Christmas children's-book illustration, centered composition: a glowing set of art supplies — colored pencils, crayons, paintbrushes and a watercolor paint palette — resting on snow as the clear hero object in the middle of the frame, softly glowing under a starry night sky. Beside them, a small decorated Christmas tree, surrounded by wrapped presents, twinkling string lights, and gentle falling snow. Warm, vibrant colors, whimsical storybook style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\" Explicitly state the supplies dominate the foreground center so the model does not substitute a book or tree as the focal point."
+  },
+  "k160": {
+    "id": "k160",
+    "name": "Jake",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k160/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 964,
+    "image_sha256": "b35eff31d6bbcbf0ed52a2116acec5209e7b79d0bb611fc41f088cd748fd839b",
+    "reasons": [],
+    "fix": ""
+  },
+  "k161": {
+    "id": "k161",
+    "name": "Frank",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k161/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 743,
+    "tokens_out": 1887,
+    "image_sha256": "1d83e800a549eba774cb7b31c9aa89b492aeb1fe43360118ea7ee489848b455c",
+    "reasons": [
+      "A small dark circular stamp/emblem-like mark is visible on the snow just below and right of the guitar's lower bout. Its round badge-like shape with an internal white pattern can read as a signature, watermark or logo, violating 'no signatures, no logos, no brand names'."
+    ],
+    "fix": "Keep the existing prompt and append: \"no stamps, no seals, no watermarks, no circular emblem or badge marks anywhere in the image; the snow in the foreground contains only the guitar, presents and clean snow.\" Regenerate so the area on the snow below/right of the guitar is plain white snow or, at most, a simple six-point snowflake."
+  },
+  "k162": {
+    "id": "k162",
+    "name": "Mia",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k162/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 751,
+    "tokens_out": 1367,
+    "image_sha256": "b2b10ee9a5beb90f2088ac531eb187911feb139f1d2b97a8e739c75f11256105",
+    "reasons": [
+      "The open sketchbook pages contain scribbles and red handwriting-like marks that can be read as lettering, violating 'no lettering / no text'.",
+      "The small ornament on the Christmas tree resembles a figure/snowman with a face-like appearance, risking a 'face/character' violation."
+    ],
+    "fix": "Regenerate keeping the same composition but: 1) make the sketchbook's open pages completely blank (or show only a simple line drawing with no letters, words or handwriting-like scribbles); 2) decorate the tree only with plain round baubles, stars and string lights — no figurine, snowman or character ornaments and no faces anywhere. Keep the glowing sketchbook with colored pencils, presents, snow and starry sky as before, and retain the no-people/no-text constraints."
+  },
+  "k163": {
+    "id": "k163",
+    "name": "Will",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k163/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 808,
+    "image_sha256": "c5782518fe2a60b0b4e8748538f93eee5e188d98c76975f8d0d09cee3745cf28",
+    "reasons": [
+      "Missing hero object: no dinosaur fossil dig kit is shown. The only possible fossil-like element is a small vague pyramid shape in the lower-right snow, which is not a recognizable dig kit (no excavation block, tools, brush, or kit box).",
+      "Must-not-show violation: a large cartoon dinosaur character with a clearly visible face (eyes, expression) dominates the scene. The brief forbids faces and characters.",
+      "The hero object was displaced by an animated dinosaur, likely because 'dinosaur' overshadowed 'fossil dig kit' in the prompt."
+    ],
+    "fix": "Rewrite the prompt to make the dig kit the unambiguous hero and ban living creatures. Suggested: \"Magical Christmas storybook illustration, centered composition. Hero object: an open dinosaur fossil dig kit box in the snow, showing a partially excavated dinosaur fossil skeleton in a sand block, with a small brush and chisel tools resting beside it, glowing softly, under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. Only objects — no living dinosaurs, no animals, no creatures, no people, no faces, no characters, no text, no letters, no signatures, no logos, no brand names.\""
+  },
+  "k164": {
+    "id": "k164",
+    "name": "Maya",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k164/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1366,
+    "image_sha256": "bb4434986fa6a683363ae51bf98eb1da8301c81618ac224e5ef4ee4eab6b041f",
+    "reasons": [
+      "The hero object does not read as tap shoes: the footwear shown is a pair of brown lace-up ankle/work boots with thick lug soles. Tap shoes should be low-cut, typically shiny/patent leather, with visible metal tap plates on the toe and heel — none of these identifying features are present.",
+      "Because the 'Must show' item is specifically 'a pair of tap shoes', the mismatch on the hero object fails the brief even though everything else is correct."
+    ],
+    "fix": "Specify the shoe style explicitly so the hero is unmistakably a tap shoe: \"a pair of classic black patent-leather tap shoes, low-cut oxford silhouette with ribbon laces, prominent silver metal tap plates clearly visible on the toes and heels, soft magical glow, resting on snow\". Add a negative instruction \"no boots, no hiking shoes\" so the model doesn't substitute lace-up ankle boots. Keep the rest of the scene (decorated tree, presents, twinkling lights, falling snow, starry sky, no people/faces/text) unchanged."
+  },
+  "k165": {
+    "id": "k165",
+    "name": "Vera",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k165/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 815,
+    "image_sha256": "ff6fd0111a8f19c4eed869c403df6e4998f156612adbb1b4fbb43784a5c55da6",
+    "reasons": [],
+    "fix": "No changes needed. The prompt could optionally specify \"tall riding boots with a heel\" if a more classically equestrian boot shape is desired, but the current result satisfies the brief."
+  },
+  "k166": {
+    "id": "k166",
+    "name": "Liam",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k166/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 445,
+    "image_sha256": "52024da1bd3560e4c5c49b18052a3eaad39373f75142d4811969fab5a91f2fc8",
+    "reasons": [],
+    "fix": "None needed — the illustration satisfies the brief. The toy construction crane is the clear centered hero, glowing softly on snow beneath a starry night sky, surrounded by decorated Christmas trees, wrapped presents, twinkling lights, and falling snow in a warm, vibrant children's-book style. No people, faces, lettering, signatures, logos, or brand names appear."
+  },
+  "k167": {
+    "id": "k167",
+    "name": "Nate",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k167/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1047,
+    "image_sha256": "647ce0e5f67892b75b8063310c011513f6fdb270c1db0a3405e68a3419050f6c",
+    "reasons": [
+      "Visible lettering/markings on the handheld console: a '(D)'-style badge near the lower-left edge and what reads as '500' near the lower-right — this violates the 'no text, no letters, no logos, no brand names' rule and the 'Must not show: lettering, signatures, logos or brand names' constraint.",
+      "The markings on the console also read as a potential model/brand label, doubling as a logo/brand-name violation."
+    ],
+    "fix": "Add an explicit unmarked-device constraint to the prompt, e.g.: \"The handheld game console is completely plain and unbranded — a smooth body with only a D-pad, round buttons and a blank glowing screen; no words, numbers, letters, badges or logos anywhere on the device or in the scene (no 'model' markings like '500').\" Keep the rest of the scene (tree, presents, snow, lights, starry sky) unchanged."
+  },
+  "k168": {
+    "id": "k168",
+    "name": "Kate",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k168/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1893,
+    "image_sha256": "fb17673d8efd06e9fd9778f6b57c87683bb29921d95b51606a537b5e79197743",
+    "reasons": [
+      "Hero object is split/duplicated: a bare headphone headband floats in the night sky with a dangling cable while a separate pair of ear cups sits on the snow, so there is no single coherent 'pair of headphones placed on snow'.",
+      "The disconnected, dangling cable from the floating band reads as a generation artifact.",
+      "The blue gift box at lower left carries scribble-like marks that read as illegible lettering, violating 'no lettering'.",
+      "The ear cups feature circular emblem-like designs that could be read as logos/brand marks, which is risky under 'no logos'."
+    ],
+    "fix": "Rewrite the prompt to lock the hero to a single coherent object and harden the negatives: \"A single complete pair of headphones — headband and two ear cups joined together as one object — glowing softly, resting on the snow in front of a small decorated Christmas tree under a starry night sky; no floating or detached parts, no dangling cables.\" Add: \"All surfaces are plain and smooth: gift boxes and headphones carry no writing, no scribbles, no printed labels, no badges, no emblems, no logos, no lettering of any kind.\""
+  },
+  "k169": {
+    "id": "k169",
+    "name": "George",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k169/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 5167,
+    "image_sha256": "d76d1e4f6dcc45a028a41caea433b027c4a6d16a5f4ae7226144dcb37146118a",
+    "reasons": [
+      "A tiny ambiguous figure-like object sits between the wrapped presents on the left side; it can be read as a small character/person, which conflicts with the requirement of no people, no faces, no characters.",
+      "The hero car shows no clear remote-control cues (no antenna, no remote, no toy-RC styling), so it could read as an ordinary car rather than clearly a remote-control car."
+    ],
+    "fix": "Regenerate with a prompt that removes the tiny figure and makes the RC identity unmistakable, e.g.: \"Magical Christmas storybook illustration for a child, centered composition. A small red toy remote-control car with a thin antenna on its roof, a tiny toy remote control lying in the snow beside it, glowing softly with warm headlights, on snow under a starry night sky. Around it: one small decorated Christmas tree, wrapped presents with plain ribbons, twinkling string lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. Objects only — absolutely no people, no faces, no figures, no characters, no text, no letters, no signatures, no logos, no brand names.\""
+  },
+  "k17": {
+    "id": "k17",
+    "name": "Oscar",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k17/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 577,
+    "image_sha256": "023881086b294468371e5be0606195f11df44dbd09c8f4238920b85a1a3b58f4",
+    "reasons": [],
+    "fix": "No changes needed. The drum (hero object) is clearly visible at center on the snow, surrounded by a decorated tree with a star, wrapped presents, glowing twinkle lights, falling snow, and a starry night sky. No people, faces, text, letters, signatures, or logos are present."
+  },
+  "k170": {
+    "id": "k170",
+    "name": "Sam",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k170/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 997,
+    "image_sha256": "bb4434986fa6a683363ae51bf98eb1da8301c81618ac224e5ef4ee4eab6b041f",
+    "reasons": [
+      "Must show 'a pair of tap shoes' is not clearly satisfied: the footwear depicted reads as lace-up ankle boots/dress shoes, with no visible metal taps (toe/heel plates) or the characteristic low heel that identify tap shoes.",
+      "The hero object is not centered: the shoes sit left of center while the Christmas tree occupies the middle, weakening the brief's 'centered composition' with the tap shoes as the hero."
+    ],
+    "fix": "Rewrite the hero-object part of the prompt to describe the shoe type explicitly, e.g.: \"hero object: a pair of low-heeled tap shoes with clearly visible shiny silver metal taps (metal plates) screwed onto the toes and heels, glowing softly, placed centered on snow under a starry night sky\". Avoid generic wording like \"shoes\" or \"boots\" alone, and consider placing the shoes front-and-center so they remain the focal point of the centered composition."
+  },
+  "k171": {
+    "id": "k171",
+    "name": "Tom",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k171/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 623,
+    "image_sha256": "54d1ecad9642671a61b94ee1664e6ade69247a3cbdf4b2f422cd7e6ba92ac8c2",
+    "reasons": [
+      "Missing must-show element: the hero object, a magic kit, does not appear anywhere in the illustration. The image instead shows an open storybook at the center, which does not satisfy the brief.",
+      "Composition mismatch: the centered object is a book rather than the magic kit, so the required hero object placement (on snow, glowing softly, centered under the starry sky) is unfilled."
+    ],
+    "fix": "Add an explicit, prominent magic kit as the central hero: \"an open glowing magic kit box sitting on the snow in the center of the composition, with a magician's wand, top hat, and playing cards spilling out, emitting a soft magical glow\". Keep the decorated tree, wrapped presents, twinkling lights, gentle falling snow, starry night sky, and whimsical children's-book style, and retain the restrictions: no people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters."
+  },
+  "k172": {
+    "id": "k172",
+    "name": "Noah",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k172/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1001,
+    "image_sha256": "0c98adc6dce1047cb1f07544f6dd7634e62eb6cbc466631c4a93e04c5862eeac",
+    "reasons": [
+      "Lettering violation: scrawled pseudo-text / letter-like glyphs appear on the front and side panels of the central box, which breaks the hard 'no text, no letters' rule.",
+      "Hero object unclear: the central box reads as a treasure chest with a small wrapped gift on top, not clearly a box of art supplies — crayons, pencils, markers or brushes are not clearly visible, so the required 'box of art supplies' is not unmistakably shown."
+    ],
+    "fix": "Regenerate with the hero made unmistakable and the chest surfaces clean: \"An open wooden art-supply box, its lid propped open, packed with clearly visible colored pencils, crayons, markers, paintbrushes and a small watercolor palette, glowing softly on snow under a starry night sky; smooth, plain wooden panels — absolutely no writing, no letters, no engravings, no symbols or glyphs on the box or anywhere in the scene; no text anywhere.\" Keep the decorated trees, wrapped presents, twinkling lights and falling snow as before."
+  },
+  "k173": {
+    "id": "k173",
+    "name": "Felix",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k173/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1977,
+    "image_sha256": "4d84596aa83716a5493b67b0c3f70d68f202f55dd6fd11fba9f4d6ca1ff03898",
+    "reasons": [],
+    "fix": "No changes needed. The illustration matches the brief: a wooden train track with a toy train is clearly visible in a centered composition on snow under a starry night sky, surrounded by decorated trees, wrapped presents, twinkling lights and falling snow. No people, faces, lettering, signatures, logos or brand names appear."
+  },
+  "k174": {
+    "id": "k174",
+    "name": "Riley",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k174/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 3027,
+    "image_sha256": "82b13e0602b68f642a543c9dc033aa240929329d7781c629f49c7fd74859ec8e",
+    "reasons": [
+      "The robot's screen clearly displays lines of code made of letter/text-like glyphs. The brief explicitly forbids text and letters, and 'lettering' is on the must-not-show list, so this is a violation even though it is part of the hero object."
+    ],
+    "fix": "Keep the overall composition, glowing centered robot, snow, presents, decorated trees, twinkling lights and starry sky. Replace the code-like characters on the robot's screen with abstract, non-textual glowing elements — colored progress bars, pixel blocks, dots, circuit lines, or simple icons (gear, snowflake, star) — so the robot still clearly reads as a coding robot without any lettering. Add stronger negative emphasis to the prompt: \"no text, no letters, no numbers, no code glyphs, no readable symbols anywhere.\""
+  },
+  "k175": {
+    "id": "k175",
+    "name": "Penny",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k175/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 753,
+    "tokens_out": 901,
+    "image_sha256": "72911f8d992356f5a35bfb8973e115ec4ef015edb5605333c702670aa0dd0ec5",
+    "reasons": [
+      "Missing hero object: the required glow-in-the-dark star chart is not visible anywhere in the scene; the open book at the bottom shows only blank white pages instead of a glowing constellation chart.",
+      "Composition inverted: the Christmas tree, which the brief specifies should be small and around the hero, is instead the large central focal point, while the supposed hero (the chart) is absent from the center.",
+      "Possible lettering: the glowing yellow glyphs scattered across the night sky resemble letters/characters, which the brief explicitly forbids (no text, no letters)."
+    ],
+    "fix": "Rewrite the prompt to make the hero object unmistakable and restore the intended composition: \"Centered foreground, lying flat on the snow: a large unrolled star chart / constellation map on parchment, glowing softly in the dark, showing constellations as glowing dots connected by thin lines only, no writing or labels on the chart. Around and behind the chart: a small decorated Christmas tree placed off to the side, several wrapped presents, twinkling string lights, gentle falling snow, starry night sky with plain glowing stars only. Warm vibrant colors, whimsical children's-book style. No people, no faces, no text, no letters, no numbers, no glyphs or floating symbols, no signatures, no logos, no brand names, no characters; blank pages on any book.\""
+  },
+  "k176": {
+    "id": "k176",
+    "name": "Frank",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k176/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 724,
+    "image_sha256": "92d8c619af50abbbd78e6507f672b6bef28a3641f29557b450538b255e2b6ce5",
+    "reasons": [
+      "A small white signature-like text mark is visible in the bottom-left corner of the image, which violates the 'no signatures, no lettering' requirement of the brief."
+    ],
+    "fix": "Regenerate with stronger negative prompting: \"no watermark, no signature, no text, no letters, no initials, no logo\" (or add it to the negative-prompt field), keeping the rest of the prompt unchanged. Alternatively, keep this image and inpaint/clean out the white mark in the bottom-left corner before use."
+  },
+  "k177": {
+    "id": "k177",
+    "name": "Peter",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k177/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 630,
+    "image_sha256": "e852a8819d1fbc0eaa40bffffc80e01e0403bd3e0725ecd7fb81f7d7ad630903",
+    "reasons": [],
+    "fix": ""
+  },
+  "k178": {
+    "id": "k178",
+    "name": "Wendy",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k178/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 827,
+    "image_sha256": "6769853bd6843a51ff6fcf6694424b62db1288888e696dbc6d187b2377466c7d",
+    "reasons": [],
+    "fix": ""
+  },
+  "k18": {
+    "id": "k18",
+    "name": "Saga",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k18/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 835,
+    "image_sha256": "8a3c6d15c61a4409766e20fa8aa023e9b70c45590536780a030a8d7ded28e63a",
+    "reasons": [],
+    "fix": ""
+  },
+  "k180": {
+    "id": "k180",
+    "name": "Charlie",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k180/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1016,
+    "image_sha256": "25c332e1547960c8f7691ecd8a443e946250fb1e7c96d2e50dd3a7e08479f2ff",
+    "reasons": [
+      "Must show — art set: not clearly visible. The central focus is a large decorated Christmas tree, not an art set. The only candidate is a small open book in the foreground with a few scattered colorful items that could be crayons/pencils, but this does not read unmistakably as an art set.",
+      "Composition mismatch: the brief calls for the art set as the glowing, centered hero object on the snow; instead the tree dominates the center and the potential art set is a tiny background detail.",
+      "Scale mismatch: the brief asks for a small decorated Christmas tree around the art set, but the image shows a very large tree as the main subject."
+    ],
+    "fix": "Rewrite the prompt so the art set is the unmistakable centered hero: e.g., \"An open art set (wooden box with crayons, colored pencils, paint pots and brushes) glowing softly on the snow in the center foreground, with a small decorated Christmas tree behind it, wrapped presents and twinkling lights around it, gentle falling snow and a starry night sky above. Whimsical children's-book style, warm vibrant colors. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\" Keep the scene elements but make the art set large and unmistakable rather than incidental props near a book."
+  },
+  "k181": {
+    "id": "k181",
+    "name": "Yuki",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k181/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 519,
+    "image_sha256": "92df11902d52183f9f0a19fb7d1c702a4c0fe7cc4ef485d605947cf42f4ce8b9",
+    "reasons": [],
+    "fix": "No changes needed — the image matches the brief."
+  },
+  "k182": {
+    "id": "k182",
+    "name": "Sara",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k182/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 837,
+    "image_sha256": "6769853bd6843a51ff6fcf6694424b62db1288888e696dbc6d187b2377466c7d",
+    "reasons": [],
+    "fix": ""
+  },
+  "k183": {
+    "id": "k183",
+    "name": "Lily",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k183/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 751,
+    "tokens_out": 616,
+    "image_sha256": "62ec566203dda34dfa18c445104b7fbf610309e3d0431b6dea5aea66359d12cc",
+    "reasons": [],
+    "fix": ""
+  },
+  "k184": {
+    "id": "k184",
+    "name": "Kara",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k184/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 688,
+    "image_sha256": "dfc9fe3cd34cbc0ad1d72ac199a6ff0395300d4d901e84e7d7a46f924cc812fe",
+    "reasons": [
+      "Lettering appears on the book spines (pseudo-text such as 'Lil commenam', 'DE COMWCIKLES', 'SOFOMARIES', etc.), which directly violates the brief's 'no text, no letters' rule and the 'Must not show: lettering' requirement.",
+      "The stacked books read as decorated book covers rather than plain blank spines, making the text violations highly visible at the center of the composition."
+    ],
+    "fix": "Add an explicit spine constraint to the prompt, e.g.: \"Stack of plain storybooks with completely blank spines — solid colors and simple decorations only, absolutely no text, no letters, no words, no typography anywhere on the books or in the scene (no titles, no signatures, no logos). Whimsical children's-book Christmas scene: glowing book stack on snow under a starry night sky, small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow, warm vibrant colors, no people, no faces, no characters.\""
+  },
+  "k185": {
+    "id": "k185",
+    "name": "Ethan",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k185/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 955,
+    "image_sha256": "9b429809ed6c8ee9a4b2f0ba2c59dc9f3e6ae2734316827bce7806f2c88e8630",
+    "reasons": [
+      "Lettering is clearly visible on the robot's chest plate (appears to read something like 'DIGG'/'BIGG'), violating the 'no text, no letters / lettering' requirement.",
+      "The robot has a distinct face with two glowing eyes and a mouth/grille on its front panel, which conflicts with the 'no faces' restriction; a faceless robot (e.g., plain visor or simple light panel) should be specified.",
+      "Minor: the brief calls for a small decorated Christmas tree, but the large foreground tree on the left dominates and is only sparsely decorated; consider explicitly requesting a small decorated tree if size matters for the composition."
+    ],
+    "fix": "Add explicit negative constraints for the robot's design: \"the robot has a smooth featureless faceplate with only simple glowing light dots (no eyes, no mouth, no face) and a plain solid-colored chest panel with absolutely no writing, letters, numbers, symbols or logos.\" Reinforce globally: \"no text, no letters, no signage anywhere in the image.\""
+  },
+  "k186": {
+    "id": "k186",
+    "name": "Charlie",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k186/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 621,
+    "image_sha256": "c6ce05f411e147a7e3cc4006a447391481e3f377799903794f9320d1c8514a02",
+    "reasons": [],
+    "fix": ""
+  },
+  "k187": {
+    "id": "k187",
+    "name": "Zara",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k187/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 872,
+    "image_sha256": "2681a776ca8e10845cb1f5610e5af375fe4be1c5e1b0f4b77ed5174a2a261974",
+    "reasons": [
+      "Hero object missing: the jewelry making kit is not clearly visible. The central object under the tree reads as a plain decorative/puzzle box with vague trinkets on top — no beads, threads, clasps, tools or compartments that identify it as a jewelry making kit.",
+      "Because the kit is unidentifiable, the required 'glowing softly' hero element is also not conveyed — the glow in the scene comes from the tree's star and lights, not the kit."
+    ],
+    "fix": "Rewrite the prompt so the kit itself is unmistakable: \"open jewelry making kit box lying in the snow in the foreground, showing divided compartments filled with colorful beads, spools of thin cord, small clasps, tiny pliers and scissors, softly glowing with warm golden light, placed in front of the decorated Christmas tree under a starry night sky, surrounded by wrapped presents, twinkling lights and falling snow, whimsical children's book style, no people, no faces, no text, no letters, no logos.\""
+  },
+  "k188": {
+    "id": "k188",
+    "name": "Yuki",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k188/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 476,
+    "image_sha256": "ff6fd0111a8f19c4eed869c403df6e4998f156612adbb1b4fbb43784a5c55da6",
+    "reasons": [],
+    "fix": "No changes needed — the pair of riding boots is clearly visible as the centered hero on snow under a starry sky, flanked by decorated trees and wrapped gifts with twinkling lights and falling snow. No people, faces, lettering, signatures, or logos appear."
+  },
+  "k189": {
+    "id": "k189",
+    "name": "Brooke",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k189/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 751,
+    "tokens_out": 1366,
+    "image_sha256": "9610cbf105078e63e52db174b05410cca6c43b01d394df189805fa8ca0512e59",
+    "reasons": [
+      "The footwear does not read as ballet slippers: the shoes have visible heels and look like high-heeled pumps/party shoes instead of flat ballet slippers with ribbons.",
+      "The shoes appear as three separate shoe shapes rather than a clearly matching pair, which muddles the hero object.",
+      "The slippers are not glowing softly as specified; they are only lit by surrounding light with no soft glow of their own."
+    ],
+    "fix": "Regenerate with the hero object specified explicitly: \"a single pair of flat pink satin ballet slippers with ribbon laces tied in bows, lying side by side on the snow, emitting a soft magical glow.\" Emphasize \"flat, heelless ballet slippers (no high heels, no pumps)\" and \"exactly two matching shoes seen from the same angle\" to remove the heel and extra-shoe ambiguity. Keep everything else: small decorated Christmas tree, wrapped presents, twinkling lights, falling snow, starry sky, whimsical children's-book style, no people/faces/text/logos."
+  },
+  "k19": {
+    "id": "k19",
+    "name": "Viktor",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k19/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 642,
+    "image_sha256": "dc46a673fac4b5c107073240be3acbb2312f36d0b01f0bbd7a29f39f7eec3225",
+    "reasons": [
+      "Missing hero object: the science kit is not shown anywhere in the illustration. The centerpiece is instead a Christmas tree standing on an open storybook.",
+      "Because the science kit is absent, the central focus contradicts the brief, even though the surrounding elements (tree, presents, snow, lights, starry sky) match."
+    ],
+    "fix": "Rewrite the prompt so the science kit is unmistakably the hero object in the center, e.g.: \"Magical Christmas storybook illustration, centered composition. In the middle, sitting on snow under a starry night sky, a glowing science kit — an open kit box with a microscope, colorful test tubes, beakers and flasks — softly luminous. Beside it, a small decorated Christmas tree; around it, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\" Explicitly avoid open books as the centerpiece, since the model substituted a storybook for the kit."
+  },
+  "k190": {
+    "id": "k190",
+    "name": "Eva",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k190/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1391,
+    "image_sha256": "274fce0b8a21f18135d19041f86aa4e7ecfdf2078c971c2f9415bc3d5bbff91b",
+    "reasons": [
+      "The hero object is not clearly shown: the open book at the bottom reads as a plain storybook with blank pages, not a recognizable photo album.",
+      "The album is not glowing softly as specified — the only glow comes from the tree's star, so the hero object does not match the brief.",
+      "Composition hierarchy is inverted: the Christmas tree is large and dominates the center while the album sits small at the bottom edge, contradicting the brief where the album is the centered hero and the tree is 'small', placed around it."
+    ],
+    "fix": "Rewrite the prompt to make the photo album the unmistakable central hero: e.g., \"A magical children's-book Christmas illustration, centered composition: a glowing photo album lies open on the snow in the center foreground as the main focus, its pages softly radiating warm golden light, empty photo sleeves visible. Behind and beside it, a SMALL decorated Christmas tree with twinkling fairy lights, a few wrapped presents scattered around, gentle falling snow, starry night sky, warm vibrant colors, whimsical storybook style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\" Add negative emphasis: \"the album, not the tree, is the focal point; tree must be small compared to the album.\""
+  },
+  "k191": {
+    "id": "k191",
+    "name": "Bella",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k191/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 683,
+    "image_sha256": "719e33ff8396dc3911cc105a1f5e41f02507a288e17bebea105e7ed62641bcc7",
+    "reasons": [],
+    "fix": ""
+  },
+  "k192": {
+    "id": "k192",
+    "name": "Alice",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k192/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 927,
+    "image_sha256": "d76d1e4f6dcc45a028a41caea433b027c4a6d16a5f4ae7226144dcb37146118a",
+    "reasons": [],
+    "fix": "No changes needed — the illustration satisfies the brief. The whimsical toy-style red car with softly glowing lights sits on snow beneath a starry night sky, accompanied by a small decorated tree, wrapped presents, twinkling lights and falling snow, all in warm, vibrant children's-book colors. No people, faces, lettering, signatures, logos or brand names are visible."
+  },
+  "k193": {
+    "id": "k193",
+    "name": "Bella",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k193/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 2454,
+    "image_sha256": "b7488251849f7394d2e3808324cf80a7da9dcd370b47b5443b32a24a89c18be5",
+    "reasons": [
+      "The plush unicorn is depicted with a clearly visible face — a large cartoon eye with eyelashes, a nostril and a mouth — which appears in the 'Must not show: faces' list.",
+      "The big-eyed, anthropomorphized styling also reads as a cute 'character' design, which the brief's 'no characters' rule excludes (even though 'characters' is not in the Must-not list, it is in the brief text)."
+    ],
+    "fix": "The prompt's \"no faces\" rule conflicts with drawing a front-facing plush toy. Amend the prompt to remove the face from view while keeping everything else, e.g.: \"...a plush unicorn seen from behind in a three-quarter rear view, face turned away from the viewer, no eyes, no facial features, no anthropomorphic expression, glowing softly, sitting on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no characters, no text, no letters, no signatures, no logos, no brand names.\" Alternatively, if a cute toy face is actually intended, the brief's Must-not list should be changed to \"no human faces\" — but as written, the current image cannot pass."
+  },
+  "k194": {
+    "id": "k194",
+    "name": "Bella",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k194/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 2259,
+    "image_sha256": "9b429809ed6c8ee9a4b2f0ba2c59dc9f3e6ae2734316827bce7806f2c88e8630",
+    "reasons": [
+      "Lettering is visible on the robot's chest panel — white pseudo-text resembling 'DIGC' appears on the red chest plate, violating 'no text / no lettering'.",
+      "The robot is drawn with a cartoon face: two large round eyes on its head and a mouth-like element, which reads as a face/character, conflicting with 'no faces, no characters'.",
+      "Minor: the decorated Christmas trees appear as large framing trees at the edges rather than the 'small decorated Christmas tree' around the robot specified in the scene."
+    ],
+    "fix": "Regenerate keeping the same scene but remove all markings from the robot. Revised prompt: \"A magical Christmas storybook illustration, centered composition. A toy robot glowing softly, standing on snow under a starry night sky. The robot has a smooth, blank metal face plate with a single soft glowing light instead of eyes, and its chest and body are plain painted panels with absolutely no letters, no writing, no labels, no logos, no brand names. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no eyes, no text, no letters, no signatures, no logos, no brand names, no characters.\" Add negative prompt: \"text, letters, writing, labels, watermark, signature, logo, faces, human features\"."
+  },
+  "k195": {
+    "id": "k195",
+    "name": "Olivia",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k195/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 666,
+    "image_sha256": "6a26fc08dd5d25fe4d2caafa093dc56e07dc9d53ee294503d8df13654fb0575a",
+    "reasons": [],
+    "fix": "No changes needed. The fishing rod with its reel is clearly visible resting on the snow in the foreground, the glowing decorated Christmas tree is centered, wrapped presents flank both sides, twinkling lights and falling snow fill the starry night sky, and there are no people, faces, lettering, signatures, logos, or brand names present."
+  },
+  "k196": {
+    "id": "k196",
+    "name": "Riley",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k196/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 538,
+    "image_sha256": "4d84596aa83716a5493b67b0c3f70d68f202f55dd6fd11fba9f4d6ca1ff03898",
+    "reasons": [],
+    "fix": ""
+  },
+  "k197": {
+    "id": "k197",
+    "name": "Tom",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k197/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 3182,
+    "image_sha256": "13474ca4052490d5cebdb941e8adc45f2892930b19507079d3f6220e98b1c8d7",
+    "reasons": [],
+    "fix": ""
+  },
+  "k198": {
+    "id": "k198",
+    "name": "Iris",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k198/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1012,
+    "image_sha256": "e739f02579e9ee69cfe14275493f0f17468888aeea6e6dd3144420569068d607",
+    "reasons": [
+      "Hero object missing: the centerpiece is a plain wooden coffee/side table topped with Christmas baubles, not a toy tool bench — there are no tools, vise, pegboard, workbench features, or toy tool elements visible.",
+      "The decorated Christmas tree is large and dominant in the center rather than a small tree placed around the bench as described in the brief.",
+      "Because the 'tool bench' is absent, the central composition reads as a decorated table scene rather than the requested hero-object illustration."
+    ],
+    "fix": "Rewrite the prompt so the hero object is unmistakable: \"a child's toy tool bench as the hero object, centered on the snow, glowing softly — bright red and yellow toy workbench with a toy vise clamped to the edge, a pegboard back panel with hanging toy hammer, screwdriver, wrench and saw, toy screws and gears scattered on the worktop.\" Keep the starry night sky, falling snow, twinkling lights, wrapped presents and warm vibrant storybook style. Optionally change \"a decorated Christmas tree\" to \"a small decorated Christmas tree standing beside the bench\" so the bench remains the clear centerpiece and the tree reads as supporting scenery."
+  },
+  "k199": {
+    "id": "k199",
+    "name": "Frank",
+    "job_id": "aijob-e00f7wh6wd7jgzxwj0",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-4/cards/k199/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 999,
+    "image_sha256": "0e9934d80cdccc129f6c1fe3af73b42307c1bb610f6af8463132c1931871b8f7",
+    "reasons": [
+      "Hero object mismatch: the image shows a tall tower/stack of assembled bricks, not 'a box of building bricks' — no box/container is visible, so the required hero object is missing.",
+      "The bricks read as solid masonry/construction bricks rather than toy building bricks (no visible studs or toy-like plastic blocks), making the 'building bricks' interpretation ambiguous.",
+      "The brief calls for a small decorated Christmas tree around the box; the trees in the image are large and pushed to the frame edges, with none accompanying the hero object."
+    ],
+    "fix": "Rewrite the prompt to make the hero object unmistakable and container-based: \"A magical Christmas storybook illustration, centered composition: an open toy box filled with colorful toy building bricks (plastic construction bricks with round studs, some bricks spilling onto the snow), the box glowing softly, sitting on snow under a starry night sky. A small decorated Christmas tree stands right beside the box, with a few wrapped presents and twinkling string lights around it, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters. Do not show an assembled brick tower, castle or wall — only the box with loose toy bricks.\""
+  },
+  "k20": {
+    "id": "k20",
+    "name": "Elsa",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k20/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1517,
+    "image_sha256": "1e5e5234880b7f5c06c23b2e46849de0f74607059e07c19fef2373e3e6b1aaaa",
+    "reasons": [
+      "The hero object is not clearly a toy kitchen: the central red object reads as a small ambiguous stove/box perched on top of an open storybook, and its kitchen features (burners, oven, sink) are hard to make out under the glowing tree.",
+      "The toy kitchen is not placed on the snow as specified — it sits on an open book, and the glowing tree, not the kitchen, dominates the centered composition.",
+      "The kitchen is very small relative to the scene, so the 'must show' item is only marginally recognizable for a 6-year-old viewer."
+    ],
+    "fix": "Make the toy kitchen the unmistakable hero: have it stand directly on the snow (not on an open book), sized so its recognizable kitchen features — burners, pots and pans, oven door with handle, little sink — are clearly visible in the centered composition, glowing softly. Move the decorated glowing tree behind it so it doesn't obscure or compete with the kitchen, and add a prompt line like \"a charming toy play kitchen with stovetop, oven and sink, clearly recognizable, standing on the snow\" while keeping the existing festive trees, presents, lights and snowfall, and the ban on people, faces, text, letters, signatures, logos and brand names."
+  },
+  "k21": {
+    "id": "k21",
+    "name": "Bjorn",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k21/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 743,
+    "tokens_out": 1285,
+    "image_sha256": "0d16fdd1b23cb01e49644bcef56e43f20b0649de6079315484d22204d4f5a2b5",
+    "reasons": [
+      "A tiny red figure with what appears to be eyes/limbs sits at the bottom center of the snow — it reads as a small character with a face, violating 'no people, no faces, no characters'.",
+      "The kite is flying airborne in the sky instead of being 'placed on snow' as the brief specifies — the hero object's placement deviates from the scene description."
+    ],
+    "fix": "Regenerate with the hero kite clearly resting on the snow (strings trailing on the ground) rather than flying, and explicitly forbid the tiny figure: add \"no people, no faces, no characters, no small figures, no creatures\" to the negative prompt, and remove the small red object at bottom center. Keep the rest of the scene (tree, presents, lights, snowfall) unchanged."
+  },
+  "k22": {
+    "id": "k22",
+    "name": "Maja",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k22/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 507,
+    "image_sha256": "f43171adb4e01111858e2f425ef48c3fc1cb0a6b5226dced3c9b4491bed4837d",
+    "reasons": [],
+    "fix": ""
+  },
+  "k23": {
+    "id": "k23",
+    "name": "Arvid",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k23/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 743,
+    "tokens_out": 609,
+    "image_sha256": "ee907de0faa8cfd67811826f6f864a2123a7c4fe662b7d1b692545b08e10e751",
+    "reasons": [
+      "Missing must-show element: the hero flashlight is not visible anywhere in the scene. The glowing object on the tree is a star/topper, and the small red object on the snow is unidentifiable and not clearly a flashlight.",
+      "The hero object is not centered as the focal point of the composition; the glowing star on the tree dominates instead of the flashlight."
+    ],
+    "fix": "Add the flashlight as the clear hero object: revise the prompt to something like \"...a glowing flashlight lying on the snow in the foreground, warm soft light beam pointing up into the starry sky, placed prominently in front of a small decorated Christmas tree and wrapped presents...\" Emphasize \"large, clearly visible flashlight, soft warm glow on snow\" so it becomes the unmistakable focal point rather than a background element. Keep all existing negative constraints (no people, no faces, no text, no logos)."
+  },
+  "k24": {
+    "id": "k24",
+    "name": "Alma",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k24/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 800,
+    "image_sha256": "76d99673f88af3fd37a7159d38da8f37eb8c38a94ce0ee8875e37fc902aed841",
+    "reasons": [],
+    "fix": "No changes needed — the illustration satisfies the brief: the glowing stuffed fox is clearly the hero in a centered composition on snow under a night sky with twinkling lights, decorated trees, and wrapped presents, in a warm whimsical children's-book style, with no people, faces, text, letters, signatures, or logos present."
+  },
+  "k25": {
+    "id": "k25",
+    "name": "Will",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k25/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 533,
+    "image_sha256": "dfc9fe3cd34cbc0ad1d72ac199a6ff0395300d4d901e84e7d7a46f924cc812fe",
+    "reasons": [
+      "The book spines in the hero stack display visible lettering/nonsense words (e.g. 'StoryBookes', 'Lilacness', 'Christmas'), which violates the 'no text, no letters' and 'must not show lettering' rule.",
+      "The red book spine includes a gold squiggle that reads as a signature, violating the 'no signatures' requirement."
+    ],
+    "fix": "Regenerate with the books' spines explicitly blank: add to the prompt \"book spines are completely blank, decorated only with plain colors and simple geometric patterns such as stripes, stars or dots — absolutely no text, letters, words, writing, titles or signatures anywhere on the books\". Keep everything else (stack of books on snow, starry sky, trees, presents, falling snow) unchanged."
+  },
+  "k26": {
+    "id": "k26",
+    "name": "Kara",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k26/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 735,
+    "image_sha256": "41edbe86f0f4f254dbe52b6c26286f994ce57507d2a78eb1b5d849c551c541fb",
+    "reasons": [],
+    "fix": ""
+  },
+  "k27": {
+    "id": "k27",
+    "name": "Kate",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k27/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 865,
+    "image_sha256": "c6ce05f411e147a7e3cc4006a447391481e3f377799903794f9320d1c8514a02",
+    "reasons": [],
+    "fix": ""
+  },
+  "k28": {
+    "id": "k28",
+    "name": "Uma",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k28/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1007,
+    "image_sha256": "842022a133dd7b078050fd03c15bf885356338c483e6c2221a5965e4e7e0fd72",
+    "reasons": [
+      "Hero object mismatch: the image shows a large golden royal crown (conical shape with three points, orbs, and a star on top) rising from an open book, not the sparkly tiara required by the brief.",
+      "The hero object is not placed on the snow as specified — it sits on top of an open storybook instead, so the tiara-on-snow requirement is not met.",
+      "The tiara is the one item under 'Must show', and nothing resembling a delicate, semicircular jeweled tiara is visible anywhere in the scene."
+    ],
+    "fix": "Regenerate with the hero object specified explicitly as a tiara, not a crown: \"centered on the snow under a starry night sky, a delicate sparkly princess tiara — a small semicircular jeweled band with slim ornate peaks and glittering gemstones — glowing softly as it rests directly on the snow.\" Remove the crown and the open book (or at most keep a closed book as a side prop), so the tiara itself sits on the snow. Keep everything else: small decorated Christmas trees, wrapped presents, twinkling lights, gentle falling snow, warm vibrant colors, whimsical children's-book style, no people, faces, or any text."
+  },
+  "k29": {
+    "id": "k29",
+    "name": "Adam",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k29/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 1378,
+    "image_sha256": "43acda5b3c353c3c13a7a9ed62f0da4649bb40055a410c44ff3ead49a59ae41e",
+    "reasons": [],
+    "fix": ""
+  },
+  "k30": {
+    "id": "k30",
+    "name": "Leo",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k30/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1470,
+    "image_sha256": "22162b9fad125580e4f3153d9bc7f44ce0581240f1d6e65ab78886e31ebd2118",
+    "reasons": [
+      "The hero object does not read as a children's cookbook: it is a generic open book with a Christmas tree growing out of the pages, with no cookbook cues (no food, recipe or kitchen imagery on the cover or pages).",
+      "The hero object is not the focal point: the large decorated Christmas tree dominates the center and the book sits beneath it as a pedestal, whereas the brief calls for the cookbook as the hero with a small tree around it."
+    ],
+    "fix": "Make the cookbook the unmistakable, central hero: e.g., \"a children's cookbook lying closed on the snow in the center of the scene, its colorful cover illustrated with gingerbread cookies, cupcakes and a mixing bowl (no words), glowing softly with warm golden light; a small decorated Christmas tree standing beside it (not growing out of it), wrapped presents and twinkling string lights arranged around it; gentle falling snow, starry night sky, warm vibrant colors, whimsical children's-book art style; no people, no faces, no text, no letters, no signatures, no logos.\" Alternatively, if keeping the open book, show illustrated food dishes on the pages so it clearly reads as a cookbook while remaining letter-free, and shrink/reposition the tree to the side so the book stays the focal point."
+  },
+  "k31": {
+    "id": "k31",
+    "name": "Victor",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k31/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 448,
+    "image_sha256": "c6ce05f411e147a7e3cc4006a447391481e3f377799903794f9320d1c8514a02",
+    "reasons": [],
+    "fix": "No changes needed. The glowing microphone is clearly the hero at center, snow, starry sky, decorated trees, gifts and twinkling lights are all present, and there are no people, faces, text, letters, signatures, or logos anywhere in the image."
+  },
+  "k33": {
+    "id": "k33",
+    "name": "Uma",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k33/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1719,
+    "image_sha256": "d76d1e4f6dcc45a028a41caea433b027c4a6d16a5f4ae7226144dcb37146118a",
+    "reasons": [
+      "The car is present but does not clearly read as a remote-control car: there is no antenna, and no controller or other toy cue is visible, so it looks like an ordinary car.",
+      "The wrapped presents are nearly as tall as the car, which undermines the 'toy remote-control car' scale and makes the vehicle appear full-size.",
+      "The small decorated tree is smaller than the car, further muddling the toy-vs-real scale the brief relies on."
+    ],
+    "fix": "Add a small antenna on the rear/side of the car and place a tiny toy remote controller (with a simple antenna) on the snow near it so the toy reads as remote-controlled. Slightly reduce the size of the wrapped presents relative to the car so the car clearly reads as a toy. Keep everything else: snow, decorated tree, gifts, lights, starry sky, and the no-people/no-text constraints."
+  },
+  "k34": {
+    "id": "k34",
+    "name": "Xara",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k34/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 439,
+    "image_sha256": "eb3d86d2040b69991adbcd87add5f8851803a4c1fb791a6fae68b92a38630b17",
+    "reasons": [],
+    "fix": "No changes needed. The chess set is the clear central hero object, glowing softly on the snow under a starry night sky, surrounded by decorated trees, wrapped presents, twinkling lights, and falling snow in a warm, whimsical children's-book style. No people, faces, lettering, signatures, or logos appear."
+  },
+  "k35": {
+    "id": "k35",
+    "name": "Ian",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k35/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 799,
+    "image_sha256": "52024da1bd3560e4c5c49b18052a3eaad39373f75142d4811969fab5a91f2fc8",
+    "reasons": [],
+    "fix": ""
+  },
+  "k36": {
+    "id": "k36",
+    "name": "Yuki",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k36/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 623,
+    "image_sha256": "c32f845170c7030fcd56dc6f4ead4a837ca96a820a5b2beb1952b1281b5be58f",
+    "reasons": [
+      "Missing hero object: no paint set is visible anywhere in the illustration — the central object is a Christmas tree standing on an open storybook, so the required 'paint set' is entirely absent.",
+      "The composition is centered on the tree/book rather than on the requested hero object, which would have been the paint set glowing softly on the snow."
+    ],
+    "fix": "Rewrite the prompt so the paint set is the unmistakable focal point: \"A magical Christmas storybook illustration. In the center foreground, resting on a snowy clearing under a starry night sky, lies a glowing paint set — an open watercolor tin with a row of vividly colored paint pans (red, yellow, blue, green, orange, purple) clearly visible, with two wooden paintbrushes lying beside it, casting a soft warm glow on the snow. Around it in the background: a small decorated Christmas tree, wrapped presents with bows, twinkling fairy lights, and gently falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\" Explicitly naming the paint box, its colored pans, and the brushes gives the model concrete visual anchors so the hero object is guaranteed to appear and read clearly at a glance."
+  },
+  "k37": {
+    "id": "k37",
+    "name": "Paul",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k37/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 484,
+    "image_sha256": "fc07ae3c470a2d81f45aee0d693c007940cc0b51744093ce392e65b7d5de9077",
+    "reasons": [],
+    "fix": ""
+  },
+  "k38": {
+    "id": "k38",
+    "name": "Isla",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k38/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 753,
+    "tokens_out": 893,
+    "image_sha256": "72911f8d992356f5a35bfb8973e115ec4ef015edb5605333c702670aa0dd0ec5",
+    "reasons": [
+      "Missing hero object: no glow-in-the-dark star chart is visible. The image shows a decorative golden star on top of the Christmas tree and a blank open book on the snow, but there is no chart/map of stars or constellations as required.",
+      "Lettering present: small glyph/letter-like symbols are scattered across the night sky (tiny yellow character shapes), violating the 'no text, no letters' constraint.",
+      "Composition mismatch: the glowing star sits on the tree as a topper rather than a star chart placed on the snow, so the required hero element is not represented."
+    ],
+    "fix": "Rewrite the prompt so the hero object is unmistakable: \"open storybook lying flat on the snow in the center, its pages showing a glowing star chart — dark pages with white constellation dots connected by thin luminous lines forming star patterns, softly glowing in the dark.\" Explicitly forbid star toppers and glyphs: \"the tree has no star on top, sky contains only plain round dots as stars, no symbols, no letters, no writing anywhere, no people, no faces, no logos.\""
+  },
+  "k39": {
+    "id": "k39",
+    "name": "Owen",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k39/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 451,
+    "image_sha256": "15930999642c16a569d5021d2b4139b1479ae7d3a4a6345de4ef14ada8c68978",
+    "reasons": [],
+    "fix": "No changes needed. The illustration satisfies the brief: the train set (locomotive with carriage on tracks) is the hero object, softly glowing and centered on snow beneath a starry night sky; decorated Christmas trees, wrapped presents, twinkling lights, and falling snow surround it in a warm, vibrant children's-book style. No people, faces, lettering, signatures, logos, or brand names appear."
+  },
+  "k40": {
+    "id": "k40",
+    "name": "Peter",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k40/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 4499,
+    "image_sha256": "6769853bd6843a51ff6fcf6694424b62db1288888e696dbc6d187b2377466c7d",
+    "reasons": [],
+    "fix": ""
+  },
+  "k41": {
+    "id": "k41",
+    "name": "Uma",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k41/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 548,
+    "image_sha256": "54d1ecad9642671a61b94ee1664e6ade69247a3cbdf4b2f422cd7e6ba92ac8c2",
+    "reasons": [
+      "Must show 'a magic kit': FAIL — the hero object is missing. The centered object is an open storybook lying on the snow, not a magic kit (no magician's box, wand, top hat, cards or glowing kit elements are visible).",
+      "Everything else complies: decorated tree, wrapped presents, twinkling lights, falling snow, starry sky, warm vibrant children's-book style are all present, and there are no people, faces, lettering, signatures, logos or brand names."
+    ],
+    "fix": "Regenerate keeping the same snowy night scene, tree, presents and twinkling lights, but replace the open book with a clearly recognizable magic kit as the central hero: an open decorated magician's box on the snow containing a magic wand, a small top hat, playing cards and a glowing orb of light, softly illuminated with sparkles. Add \"a magic kit (magician's box with wand, top hat and glowing sparkles) as the central focal object\" prominently to the prompt, and explicitly exclude any book or storybook so it is not substituted for the hero object."
+  },
+  "k42": {
+    "id": "k42",
+    "name": "Seth",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k42/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 751,
+    "tokens_out": 914,
+    "image_sha256": "9610cbf105078e63e52db174b05410cca6c43b01d394df189805fa8ca0512e59",
+    "reasons": [
+      "The footwear does not read as ballet slippers: the two shoes in the foreground are clearly heeled pumps/party shoes with raised heels, not flat ballet slippers (must-show item not satisfied).",
+      "The hero object is not clearly the focal point — the decorated Christmas tree dominates the centered composition while the shoes sit small and low in the foreground.",
+      "The shoes also read as a single style of dress shoe rather than the soft, ribboned ballet-slipper look described in the brief."
+    ],
+    "fix": "Regenerate emphasizing the hero footwear explicitly: \"a pair of flat pink satin ballet slippers (ballet flats/pointe shoes) with long ribbons and small bows, no heels, softly glowing, placed centrally on snow as the main focus, slightly larger in frame, decorated Christmas tree smaller and behind them, starry night sky, falling snow, wrapped presents and twinkling lights around, warm vibrant whimsical children's-book style, no people, no faces, no text\"."
+  },
+  "k43": {
+    "id": "k43",
+    "name": "Xara",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k43/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1195,
+    "image_sha256": "842022a133dd7b078050fd03c15bf885356338c483e6c2221a5965e4e7e0fd72",
+    "reasons": [
+      "Hero object mismatch: the image shows a tall conical king's/Santa-style crown, not the sparkly tiara required by the brief.",
+      "Placement mismatch: the crown is sitting on/emerging from an open storybook, which is not in the brief — it was supposed to be placed directly on the snow.",
+      "The glow is very intense (bright golden radiance and lens-flare orbs), rather than 'glowing softly' as specified.",
+      "The crown is oversized relative to the scene, drawing attention away from the cozy, gentle storybook mood."
+    ],
+    "fix": "Rewrite the prompt to name the hero object precisely as a tiara, not a crown: e.g., \"a delicate sparkly princess tiara — a low, semicircular headpiece with slender points and glittering gems — lying flat directly on the snow, glowing softly.\" Explicitly exclude a crown and any book: \"no crown, no book.\" Keep the rest of the scene (decorated tree, presents, twinkling lights, falling snow, starry night sky, warm whimsical children's-book art style, centered composition, no people/faces/text/logos)."
+  },
+  "k44": {
+    "id": "k44",
+    "name": "Owen",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k44/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1423,
+    "image_sha256": "acdb2bbefa762920bce1229f763f51bd5c0c3ef65b52c6c70f871c2d94eb6180",
+    "reasons": [
+      "Small lettering/watermark-like scribbles appear in the bottom-left corner of the image (reads like a signature), violating 'no text, no letters, no signatures'.",
+      "Faint letter-like scribbles are also scattered on the snow in the lower foreground area.",
+      "The hero object reads as a full-size storybook cottage rather than a clearly miniature toy-scale dollhouse, so the required 'dollhouse' element is only ambiguous."
+    ],
+    "fix": "Strengthen the negatives and pin down the hero scale. Regenerate with prompt additions such as: \"a miniature toy-scale dollhouse (clearly a dollhouse, not a full-size cottage) glowing softly on the snow, wrapped presents large relative to it to emphasize its toy scale; absolutely no text, no letters, no words, no watermark, no signature, no logo anywhere in the image, clean background.\" If the corner scribble persists, crop/clean the bottom-left corner before delivery."
+  },
+  "k45": {
+    "id": "k45",
+    "name": "Sam",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k45/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 2441,
+    "image_sha256": "842022a133dd7b078050fd03c15bf885356338c483e6c2221a5965e4e7e0fd72",
+    "reasons": [
+      "Hero object mismatch: the central glowing object is a tall conical sparkly CROWN (three points with orb tips and a star on top) sitting on an open book, not the delicate, arched jewelled TIARA the brief requires — 'Must show: a sparkly tiara' is not clearly satisfied.",
+      "Brief calls for a small decorated Christmas tree around the hero; the image instead features two large, full-height trees flanking the scene, changing the scale and composition.",
+      "The tiara is depicted rising out of an open storybook rather than resting on the snow as specified, further distancing the hero from the brief."
+    ],
+    "fix": "Rewrite the hero-object wording so the model can't default to a crown or hat: \"The hero object: a delicate sparkly tiara — a slim, arched jewelled headband with glittering gems and soft magical glow — lying directly on the snow at center. A single SMALL decorated Christmas tree beside it, wrapped presents, twinkling lights, gentle falling snow, starry night sky, warm vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\" Explicitly add negatives like \"no crown, no hat\" if the generator keeps producing a crown."
+  },
+  "k46": {
+    "id": "k46",
+    "name": "Alice",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k46/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1003,
+    "image_sha256": "0c98adc6dce1047cb1f07544f6dd7634e62eb6cbc466631c4a93e04c5862eeac",
+    "reasons": [
+      "Must not show violated: clear fake lettering/text appears on the front panels of the central box (e.g. 'Ostember', 'AOU', 'Driged'-style gibberish), and the brief explicitly forbids any text or letters.",
+      "Must show is only weakly satisfied: the hero box reads as a treasure-chest rather than a box of art supplies; only a couple of brushes/tubes sit on the lid, with no clearly visible crayons, paints, pencils or other art supplies inside or spilling out of the box."
+    ],
+    "fix": "Regenerate with the box clearly identified as an art-supply box and all writing removed: \"a plain, unadorned wooden box with smooth blank panels, lid open, filled with and spilling art supplies — crayons, colored pencils, paintbrushes, watercolor paints — softly glowing, centered on snow under a starry night sky, surrounded by small decorated Christmas trees, wrapped presents, twinkling fairy lights, gentle falling snow, warm vibrant colors, whimsical children's-book illustration style. Absolutely no text, no letters, no writing, no inscriptions, no lettering, no signatures, no logos, no brand names, no people, no faces, no characters.\" Add negative-prompt terms: text, letters, lettering, writing, words, inscription, typography, watermark, signature, logo, people, faces."
+  },
+  "k47": {
+    "id": "k47",
+    "name": "Fiona",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k47/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1732,
+    "image_sha256": "f431d30095e8a1bcf700316893d4aa6b7be35b148188dd21b2867e010c0c8deb",
+    "reasons": [
+      "Lettering risk: the small pale gift box at the lower left carries dark scribble-like marks that read as handwriting/letters, violating 'no text, no letters'.",
+      "Hero object unclear: the jump rope is fragmented into three disconnected pieces — a large loop floating above the tree (reads as a garland/halo), a rope curve on the snow with one round red end, and a separate coiled rope beside the gifts. It does not read as one clearly identifiable jump rope resting on the snow.",
+      "The floating rope loop above the tree contradicts the brief's 'placed on snow' positioning for the hero object."
+    ],
+    "fix": "Regenerate with the prompt strengthened on two points: (1) \"a single intact jump rope with two red handles lying flat on the snow in the foreground center, glowing softly — the whole rope and both handles clearly visible, not draped over the tree or split into separate loops/coils\"; (2) \"all gift boxes completely plain with solid colors and ribbons only — no writing, scribbles, tags, or marks of any kind on any surface.\" Keep the centered tree, presents, lights, snowfall, and warm storybook palette."
+  },
+  "k48": {
+    "id": "k48",
+    "name": "Frank",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k48/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1769,
+    "image_sha256": "bdf33b81fc126527396bade63a46569fe8c79319baa89fc00914dda25757b37a",
+    "reasons": [
+      "The hero object does not clearly read as a hula hoop: the gold-rimmed oval under the tree, with its flat light-colored interior and a center crease, looks like an open book or a picture frame rather than a round tubular hoop, so the required hula hoop is not clearly visible.",
+      "The hula hoop is positioned so the Christmas tree stands inside it, which further obscures its hoop shape instead of showing it as a distinct ring on the snow."
+    ],
+    "fix": "Emphasize the hula hoop as a distinct, unmistakable object in the prompt, e.g.: \"a glowing hula hoop — a thin, hollow, round tube with red-and-gold stripes — lying flat on the snow next to a small decorated Christmas tree, clearly separate from the tree (not under or around it), starry night sky, wrapped presents, twinkling lights, falling snow, whimsical children's-book style, no people, no faces, no text.\" Consider adding a negative hint: \"not an open book, not a picture frame, not a rug.\""
+  },
+  "k49": {
+    "id": "k49",
+    "name": "Tina",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k49/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1115,
+    "image_sha256": "4d84596aa83716a5493b67b0c3f70d68f202f55dd6fd11fba9f4d6ca1ff03898",
+    "reasons": [],
+    "fix": "No changes needed."
+  },
+  "k50": {
+    "id": "k50",
+    "name": "Uma",
+    "job_id": "aijob-e00zs5ab0np5wx9yhd",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-1-rest/cards/k50/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 584,
+    "image_sha256": "b35eff31d6bbcbf0ed52a2116acec5209e7b79d0bb611fc41f088cd748fd839b",
+    "reasons": [],
+    "fix": "No fix needed — the illustration satisfies the brief. The glowing orange sleeping bag is clearly visible on the snow as the centered hero object, surrounded by decorated lit trees, wrapped presents with ribbons, twinkling lights, and falling snow under a starry night sky in a warm, whimsical children's-book style. No people, faces, lettering, signatures, or logos appear."
+  },
+  "k51": {
+    "id": "k51",
+    "name": "Quinn",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k51/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 303,
+    "image_sha256": "fc07ae3c470a2d81f45aee0d693c007940cc0b51744093ce392e65b7d5de9077",
+    "reasons": [],
+    "fix": ""
+  },
+  "k52": {
+    "id": "k52",
+    "name": "Alex",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k52/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 1065,
+    "image_sha256": "b35eff31d6bbcbf0ed52a2116acec5209e7b79d0bb611fc41f088cd748fd839b",
+    "reasons": [],
+    "fix": ""
+  },
+  "k54": {
+    "id": "k54",
+    "name": "Noah",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k54/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 430,
+    "image_sha256": "c4894df4316bbcdd018c2c17122e1ee31b66a0e5aed1ecd9cc37fc3790a44d06",
+    "reasons": [],
+    "fix": "No changes needed — the image matches the brief."
+  },
+  "k55": {
+    "id": "k55",
+    "name": "Adam",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k55/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 868,
+    "image_sha256": "b7488251849f7394d2e3808324cf80a7da9dcd370b47b5443b32a24a89c18be5",
+    "reasons": [],
+    "fix": ""
+  },
+  "k56": {
+    "id": "k56",
+    "name": "Xara",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k56/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 842,
+    "image_sha256": "c5782518fe2a60b0b4e8748538f93eee5e188d98c76975f8d0d09cee3745cf28",
+    "reasons": [
+      "Hero object missing: the image shows a living, standing dinosaur instead of a dinosaur fossil dig kit — the kit (excavation block, tools, kit box) is not clearly visible, only a small fossil-shaped rock in the corner.",
+      "Must-not-show violation: the living dinosaur is a character and has a clearly visible face (eyes, mouth, expression), which the brief explicitly forbids (no characters, no faces).",
+      "The hero-object glow/focus is on the dinosaur rather than on any dig kit, so the 'Must show' requirement fails."
+    ],
+    "fix": "Rewrite the prompt to eliminate the living dinosaur and make the dig kit the hero: \"A magical Christmas storybook illustration, centered composition. Hero object: a dinosaur fossil dig kit glowing softly on the snow — an open excavation box with a sand block revealing a partially exposed dinosaur skeleton fossil, plus small digging tools (brush, chisel, small hammer) laid beside it. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow, starry night sky. Warm, vibrant colors, whimsical children's-book art style. Only objects, no living creatures of any kind: no people, no animals, no dinosaurs, no faces, no characters, no text, no letters, no signatures, no logos, no brand names.\""
+  },
+  "k57": {
+    "id": "k57",
+    "name": "Xander",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k57/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 231,
+    "image_sha256": "8b3896e9cee6b2c7ae22e6f4f5ea1a74138127593c9210a744487854a3b16d2c",
+    "reasons": [],
+    "fix": "No changes needed. The illustration matches the brief: a softly glowing bicycle is clearly visible in the foreground on snow, surrounded by a decorated Christmas tree with a star topper, wrapped presents, twinkling lights, gentle falling snow, and a starry night sky. The style is warm, vibrant, and whimsical children's-book art. No people, faces, lettering, signatures, or logos appear."
+  },
+  "k58": {
+    "id": "k58",
+    "name": "Tina",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k58/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 751,
+    "tokens_out": 652,
+    "image_sha256": "62ec566203dda34dfa18c445104b7fbf610309e3d0431b6dea5aea66359d12cc",
+    "reasons": [],
+    "fix": ""
+  },
+  "k59": {
+    "id": "k59",
+    "name": "Zoe",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k59/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 751,
+    "tokens_out": 724,
+    "image_sha256": "9610cbf105078e63e52db174b05410cca6c43b01d394df189805fa8ca0512e59",
+    "reasons": [
+      "Hero object mismatch: the footwear in the foreground reads as a pair of heeled dress shoes/pumps with visible heels and dark openings, not ballet slippers (which should be flat, soft shoes, typically with ribbon ties).",
+      "Because the hero object is ambiguous, the 'glowing softly' ballet-slipper focal point required by the brief is not clearly satisfied."
+    ],
+    "fix": "Emphasize the footwear type explicitly in the prompt: \"a pair of flat pink ballet slippers (ballet flats) with ribbon bows tied around the ankles, soft satin texture, gently glowing, resting on snow in the foreground center — no heels, no high-heeled shoes.\" Keep the rest of the scene (decorated tree, presents, lights, snowfall, starry sky) unchanged."
+  },
+  "k60": {
+    "id": "k60",
+    "name": "Iris",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k60/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 846,
+    "image_sha256": "22116551a8c56f5585fca8d3c10c9a7b7ed6bf5f2f09891d07a0d199c80dabac",
+    "reasons": [],
+    "fix": "No changes needed."
+  },
+  "k61": {
+    "id": "k61",
+    "name": "Frank",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k61/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 555,
+    "image_sha256": "caddde4ad0bced829f9d093ad4787217dadb331e43a0072e3515b93c01a997e0",
+    "reasons": [],
+    "fix": "No changes needed. The jigsaw puzzle is clearly visible glowing on the snow in the foreground, with the decorated tree, wrapped presents, twinkling lights, and falling snow all present under a starry night sky. The whimsical children's-book style with warm, vibrant colors matches the brief, and there are no people, faces, text, letters, signatures, or logos anywhere in the image."
+  },
+  "k62": {
+    "id": "k62",
+    "name": "Ethan",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k62/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 572,
+    "image_sha256": "8b3896e9cee6b2c7ae22e6f4f5ea1a74138127593c9210a744487854a3b16d2c",
+    "reasons": [],
+    "fix": ""
+  },
+  "k63": {
+    "id": "k63",
+    "name": "Zara",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k63/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 1271,
+    "image_sha256": "8b3e66784d1fa08ed31f054c7f5739777201bfbc67d34f50c6877343a21fa86a",
+    "reasons": [],
+    "fix": "No changes needed. The toy xylophone (wooden bars in a frame, softly glowing) is clearly visible in the centered composition on the snow, flanked by a decorated Christmas tree and wrapped presents, with twinkling lights, falling snow, and a starry night sky — all in a warm, vibrant children's-book style. No people, faces, text, letters, signatures, logos, or brand names appear."
+  },
+  "k64": {
+    "id": "k64",
+    "name": "Daisy",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k64/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 428,
+    "image_sha256": "52024da1bd3560e4c5c49b18052a3eaad39373f75142d4811969fab5a91f2fc8",
+    "reasons": [],
+    "fix": "No changes needed — the illustration satisfies the brief: the toy crawler crane is the clear centered hero, glowing warmly, on snow under a starry night sky, surrounded by decorated trees, twinkling lights, wrapped presents, and falling snow in a vibrant children's-book style. No people, faces, text, letters, signatures, or logos are present (the crane cab is empty)."
+  },
+  "k65": {
+    "id": "k65",
+    "name": "Kate",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k65/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 2429,
+    "image_sha256": "bb4434986fa6a683363ae51bf98eb1da8301c81618ac224e5ef4ee4eab6b041f",
+    "reasons": [
+      "The hero footwear does not clearly read as tap shoes: the pair shown looks like brown lace-up ankle boots / dress boots, with no visible metal tap plates on the toe or heel and no shiny tap-shoe styling, so the required hero object 'a pair of tap shoes' is ambiguous."
+    ],
+    "fix": "Keep the overall composition, palette and style, but make the hero unmistakably tap shoes: replace \"tap shoes\" with \"a pair of shiny patent-leather children's tap shoes, viewed so the silver metal tap plates on the toes and heels are clearly visible, with a low Cuban heel and thin ribbon laces, softly glowing on the snow.\" Optionally drop the ankle-boot height to a low oxford silhouette so the shoes read as dance shoes rather than boots."
+  },
+  "k66": {
+    "id": "k66",
+    "name": "Nora",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k66/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 854,
+    "image_sha256": "acdb2bbefa762920bce1229f763f51bd5c0c3ef65b52c6c70f871c2d94eb6180",
+    "reasons": [
+      "A handwritten signature/lettering is clearly visible in the bottom-left corner of the snow — direct violation of the 'no text, no letters, no signatures' rule.",
+      "The hero building reads as a full-size cottage/house rather than a dollhouse; there are no scale cues (tiny proportions, toy-like features) to make it clearly a dollhouse as required by Must show."
+    ],
+    "fix": "Regenerate with the hero scaled down and unmistakably toy-like: \"a miniature wooden dollhouse (toy size, tiny doors and windows, small front porch), glowing softly on the snow, centered composition\". Explicitly remove the corner writing by adding to the prompt: \"plain unmarked snow in the foreground corners, no inscriptions, no artist signature, no watermark, no text, no letters of any kind,\" and keep the existing elements (decorated Christmas tree with star topper, wrapped presents, twinkling lights, falling snow, starry night sky, whimsical children's-book style)."
+  },
+  "k67": {
+    "id": "k67",
+    "name": "Xander",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k67/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 426,
+    "image_sha256": "eb3d86d2040b69991adbcd87add5f8851803a4c1fb791a6fae68b92a38630b17",
+    "reasons": [],
+    "fix": "No changes needed. The chess set is clearly the glowing hero object, centered on snow beneath a starry night sky, surrounded by decorated trees, wrapped presents, twinkling lights, and falling snow in a warm, whimsical children's-book style. No people, faces, lettering, signatures, or logos are present."
+  },
+  "k68": {
+    "id": "k68",
+    "name": "Mia",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k68/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 3526,
+    "image_sha256": "564038de41316f8868b26fc084b1e2124d7c14b0cc7d3ebe9e2ae785ac8c0d3a",
+    "reasons": [],
+    "fix": ""
+  },
+  "k69": {
+    "id": "k69",
+    "name": "Peter",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k69/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 749,
+    "tokens_out": 614,
+    "image_sha256": "0e9934d80cdccc129f6c1fe3af73b42307c1bb610f6af8463132c1931871b8f7",
+    "reasons": [],
+    "fix": "No changes needed. The glowing box of building bricks is clearly the hero at center, snow, starry sky, twinkling lights, presents, and decorated Christmas trees are all present, and there are no people, faces, text, or branding."
+  },
+  "k70": {
+    "id": "k70",
+    "name": "Brooke",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k70/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 753,
+    "tokens_out": 1399,
+    "image_sha256": "72911f8d992356f5a35bfb8973e115ec4ef015edb5605333c702670aa0dd0ec5",
+    "reasons": [
+      "Missing hero object: the required glow-in-the-dark star chart is not visible. There is an open book on the snow, but its pages are blank/white with no star chart, constellations or map design shown.",
+      "The glowing golden squiggle marks scattered in the night sky read as letter-like shapes (e.g. 'S', '2'-like glyphs), which violates the 'no text, no letters' rule.",
+      "The large star topper on the tree appears to have a face-like marking, violating the 'no faces, no characters' rule."
+    ],
+    "fix": "Regenerate with the hero object made explicit and unambiguous, e.g.: \"An unrolled star chart / celestial map lying open on the snow in the center of the scene, its surface covered with glowing constellation dots connected by thin luminous lines forming star patterns (Big Dipper, etc.), softly glowing in the dark under a starry night sky. Keep the small decorated tree, wrapped presents, twinkling lights and falling snow. Use only plain five-pointed stars, dots and sparkles in the sky — no letter-like or symbol-like shapes — and the tree-top star must be plain with no face. No people, no text, no letters, no logos.\""
+  },
+  "k71": {
+    "id": "k71",
+    "name": "Hannah",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k71/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 6520,
+    "image_sha256": "25c332e1547960c8f7691ecd8a443e946250fb1e7c96d2e50dd3a7e08479f2ff",
+    "reasons": [],
+    "fix": ""
+  },
+  "k72": {
+    "id": "k72",
+    "name": "Seth",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k72/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1104,
+    "image_sha256": "020d7096a4d81fb4f2fe46d3478a9001eafd6fe8b6b6daf9d14c20993c4f7549",
+    "reasons": [
+      "Hero object is wrong: the image shows a sewing MACHINE sitting on a large book, not a sewing kit (must show: a sewing kit).",
+      "Visible lettering 'SEW D' printed on the sewing machine body — violates 'no text, no letters' and the must-not-show rule for lettering/branding.",
+      "Text/lettering is visible along the spine and cover of the red book under the machine — violates the no-text/lettering requirement.",
+      "Minor deviation: the brief calls for 'a small decorated Christmas tree' but the image features two large trees filling the frame."
+    ],
+    "fix": "Rewrite the prompt so the hero is an actual sewing kit, not a machine: \"a small open wicker/tin sewing kit box filled with spools of colorful thread, needles, pincushion and scissors, glowing softly on the snow.\" Remove the book and sewing machine entirely. Add explicit anti-text constraints: \"no text, no letters, no words, no labels, no writing of any kind on any object; all surfaces plain and unmarked\" (this eliminates the 'SEW D' label and the book-spine lettering). Optionally specify \"one small decorated Christmas tree beside the kit\" instead of two large trees to match the brief. Keep: starry night sky, gentle falling snow, wrapped presents, twinkling lights, warm vibrant children's-book style, centered composition."
+  },
+  "k73": {
+    "id": "k73",
+    "name": "Mia",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k73/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1185,
+    "image_sha256": "842022a133dd7b078050fd03c15bf885356338c483e6c2221a5965e4e7e0fd72",
+    "reasons": [
+      "Hero object mismatch: the image shows a large golden royal crown (full circular band with pointed peaks and a star on top), not a sparkly tiara. A tiara is a small, delicate, semi-circular jeweled headpiece, which is what the brief requires.",
+      "Placement mismatch: the crown is not 'placed on snow' — it is rising out of an open storybook, an element not requested in the brief.",
+      "Composition issue: because the hero sits in a book, it is pushed toward the upper-middle of the frame rather than a clean centered hero on the snow."
+    ],
+    "fix": "Rewrite the prompt to force a true tiara and correct placement: \"A magical Christmas storybook illustration, centered composition. A delicate sparkly jeweled tiara (slender semi-circular headband with gemstones and glitter, glowing softly) resting directly on the snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. Do not draw a crown or royal crown with a star on top; do not include an open book. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\""
+  },
+  "k75": {
+    "id": "k75",
+    "name": "Noah",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k75/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 646,
+    "image_sha256": "6a26fc08dd5d25fe4d2caafa093dc56e07dc9d53ee294503d8df13654fb0575a",
+    "reasons": [],
+    "fix": "No changes needed. The illustration satisfies the brief: the fishing rod is clearly visible resting on the snow in the foreground, and the scene contains no people, faces, lettering, signatures, or logos/brand names."
+  },
+  "k76": {
+    "id": "k76",
+    "name": "Seth",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k76/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 666,
+    "image_sha256": "c32f845170c7030fcd56dc6f4ead4a837ca96a820a5b2beb1952b1281b5be58f",
+    "reasons": [
+      "Hero object missing: there is no paint set anywhere in the illustration. The central object is an open storybook with a Christmas tree growing out of it, not a paint set on the snow.",
+      "The composition contradicts the brief: the scene is built around the storybook/tree, so the required hero object was displaced entirely."
+    ],
+    "fix": "Rewrite the prompt so the paint set is the unambiguous central focal object. Suggested prompt: \"Magical Christmas children's storybook illustration, centered composition: a glowing watercolor paint set (open palette with colorful paint pans and two brushes) sitting on soft white snow in the center, under a starry night sky. Behind it a small decorated Christmas tree, surrounded by colorful wrapped presents, twinkling string lights, and gently falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters, no books.\""
+  },
+  "k77": {
+    "id": "k77",
+    "name": "Iris",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k77/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 969,
+    "image_sha256": "acdb2bbefa762920bce1229f763f51bd5c0c3ef65b52c6c70f871c2d94eb6180",
+    "reasons": [
+      "Small garbled lettering/watermark-like text is visible in the bottom-left corner of the image, violating the 'no text, no letters, no signatures' requirement.",
+      "The hero object reads as a full-size storybook cottage rather than a dollhouse: the presents and trees at its base are at house-like scale, so the 'Must show: a dollhouse' element is not clearly depicted as a miniature toy house."
+    ],
+    "fix": "Regenerate with the hero object explicitly a miniature toy dollhouse (e.g., \"a small toy dollhouse with a glowing interior, sitting on the snow, scale no larger than the surrounding presents\"). Add \"no text, no watermark, no signature, no lettering, plain clean background\" to the negative prompt, and inspect the lower corners of the output for any text artifacts."
+  },
+  "k78": {
+    "id": "k78",
+    "name": "Mia",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k78/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 2217,
+    "image_sha256": "82b13e0602b68f642a543c9dc033aa240929329d7781c629f49c7fd74859ec8e",
+    "reasons": [
+      "Lettering violation: the robot's head screen displays rows of code-like text/characters (a glowing purple terminal-style readout), which breaches the brief's 'no text, no letters' and the 'Must not show: lettering' rule.",
+      "Secondary risk: the yellow chest panel reads as a keypad with small character-like marks, another possible source of lettering."
+    ],
+    "fix": "Specify the screen content as abstract: e.g., \"the robot's screen glows with abstract pixel blocks and colorful light bars, no readable characters\", and make the chest keypad plain blank colored buttons. Add stronger negatives to the prompt: \"no text, no letters, no numbers, no code, no typography\" so the \"coding robot\" is conveyed through glowing lights, cables, and circuit patterns instead of rendered code text."
+  },
+  "k79": {
+    "id": "k79",
+    "name": "Paul",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k79/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 656,
+    "image_sha256": "81179abc714306fb15ab1de33b28526df50a5a5a85b00e5ca93e5d9c76e8b6a6",
+    "reasons": [],
+    "fix": ""
+  },
+  "k80": {
+    "id": "k80",
+    "name": "Emma",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k80/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 647,
+    "image_sha256": "dfc9fe3cd34cbc0ad1d72ac199a6ff0395300d4d901e84e7d7a46f924cc812fe",
+    "reasons": [
+      "Lettering appears on the book spines (pseudo-text such as 'eBookworms', 'Astronix Clees', 'D'Comikers', etc.), which violates the 'no text / no letters' rule.",
+      "The spine text reads like titles/brand names, which also falls under the prohibited 'logos or brand names' category."
+    ],
+    "fix": "Regenerate with book spines/covers rendered blank. Add to the prompt: \"plain book spines and covers with no text — solid or patterned covers decorated only with simple motifs (stars, snowflakes, ribbons, dots); no titles, no letters, no words, no typography anywhere.\" Include a negative prompt: \"text, letters, words, typography, writing, titles, labels, signatures, logos, watermarks, brand names, people, faces.\""
+  },
+  "k81": {
+    "id": "k81",
+    "name": "Riley",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k81/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 436,
+    "image_sha256": "92df11902d52183f9f0a19fb7d1c702a4c0fe7cc4ef485d605947cf42f4ce8b9",
+    "reasons": [],
+    "fix": ""
+  },
+  "k82": {
+    "id": "k82",
+    "name": "Eva",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k82/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1407,
+    "image_sha256": "295455400755d2300b014cb7c5f5b7fbc4b54a95305b9120eec66743dce05a7c",
+    "reasons": [
+      "The helicopter appears anthropomorphized: the front of the fuselage shows a large blue mouth-like oval and a round eye-like circle with a pupil, giving it a cartoon face. This violates the brief's explicit 'no faces, no characters' requirement."
+    ],
+    "fix": "Add an explicit non-anthropomorphism clause to the prompt, e.g.: \"a plain non-anthropomorphic toy remote-control helicopter with no eyes, no mouth and no face-like details — only a simple round white headlight; no cartoon faces or characters on any object.\" This keeps the glowing toy helicopter while eliminating the accidental face."
+  },
+  "k83": {
+    "id": "k83",
+    "name": "Henry",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k83/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 1178,
+    "image_sha256": "2681a776ca8e10845cb1f5610e5af375fe4be1c5e1b0f4b77ed5174a2a261974",
+    "reasons": [
+      "Must show FAILS: the hero object does not read as a jewelry making kit — the central item looks like a generic decorated gift chest/cake box with round containers, with no identifiable jewelry components (beads, threads, chains, charms, tools) visible; it is also small and dominated by the Christmas tree.",
+      "A small bear-like toy sits on top of the central box and can be perceived as a character/face, conflicting with the 'no people, no faces, no characters' requirement.",
+      "The box lid carries scribble-like squiggle patterns that can be mistaken for lettering/text, conflicting with 'no text, no letters'."
+    ],
+    "fix": "Rewrite the prompt so the kit is the unmistakable focal point: \"centered, prominent open jewelry making kit on the snow — an open case with compartments clearly filled with colorful beads, tiny jars, thin chains and a small pair of pliers, softly glowing; a small decorated Christmas tree and wrapped presents behind it under a starry night sky with gentle falling snow.\" Add negative guidance: \"plain, smooth kit box with simple geometric patterns only — no scribbles, no text-like marks, no toys, no bear figures, no faces anywhere; the kit, not the tree, is the largest subject.\""
+  },
+  "k84": {
+    "id": "k84",
+    "name": "Yara",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k84/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 614,
+    "image_sha256": "56a619de28b1e1c5e47791b95e1a2e473c283de48cd42a276ee29080c5e0094a",
+    "reasons": [],
+    "fix": ""
+  },
+  "k85": {
+    "id": "k85",
+    "name": "Kara",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k85/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 688,
+    "image_sha256": "039c4b53b435bf673b187bb61b23106f02e1b9d82d4b959f04fc5f29c23243b9",
+    "reasons": [],
+    "fix": "No changes needed — the image matches the brief."
+  },
+  "k86": {
+    "id": "k86",
+    "name": "Zoe",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k86/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 753,
+    "tokens_out": 788,
+    "image_sha256": "72911f8d992356f5a35bfb8973e115ec4ef015edb5605333c702670aa0dd0ec5",
+    "reasons": [
+      "Missing hero object: the required glow-in-the-dark star chart is not clearly visible. The open book at the bottom has plain white/blank pages with no constellations, star points, or chart lines; the glowing star sits on top of the tree instead.",
+      "Possible lettering: several small yellow squiggle-like glyphs in the night sky (upper half) resemble letters or runes, which conflicts with the 'no letters/lettering' requirement.",
+      "Composition偏离 brief: the glowing star crowns the Christmas tree rather than a star chart placed on the snow."
+    ],
+    "fix": "Add an explicit, prominent description of the hero object so the model renders it clearly: \"an open storybook lying on the snow in the foreground, its pages showing a glowing star chart with luminous constellations and bright star points connected by soft light lines, the chart emitting a soft green-gold glow.\" Also add \"clear legible-free decorations: only plain round star shapes in the sky, no runes, no glyphs, no letter-like symbols\" to eliminate the ambiguous yellow squiggles near the top of the sky that read as lettering."
+  },
+  "k87": {
+    "id": "k87",
+    "name": "Alex",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k87/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 1038,
+    "image_sha256": "9b429809ed6c8ee9a4b2f0ba2c59dc9f3e6ae2734316827bce7806f2c88e8630",
+    "reasons": [
+      "Lettering is visible on the robot's chest panel (looks like 'OITGT'), violating the 'no text/letters' rule and risk reading as a brand name.",
+      "The robot's head has large cartoon eyes and face-like features, violating the brief's 'no faces, no characters' requirement."
+    ],
+    "fix": "Add to the prompt: \"plain rectangular robot head with a smooth blank faceplate (no eyes, no facial features, just one small glowing indicator light), completely blank chest panel with no text, letters, numbers or markings anywhere on the robot or scene.\" Keep the rest: glowing toy robot centered on snow under a starry sky, small decorated Christmas tree, wrapped presents, twinkling lights, falling snow, warm whimsical children's-book style, no people, no characters."
+  },
+  "k88": {
+    "id": "k88",
+    "name": "Quinn",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k88/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 747,
+    "tokens_out": 383,
+    "image_sha256": "caddde4ad0bced829f9d093ad4787217dadb331e43a0072e3515b93c01a997e0",
+    "reasons": [],
+    "fix": ""
+  },
+  "k89": {
+    "id": "k89",
+    "name": "Tara",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k89/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 821,
+    "image_sha256": "5718caef0f77f55ab7e6d820bfc48473bb62596021219ee5d4d6dd3d6c922160",
+    "reasons": [
+      "A red cartoon creature/character with a visible face (eyes, body, arms and legs) appears in the bottom-left corner, directly violating 'no people, no faces, no characters' and the 'Must not show: people, faces' rule.",
+      "The toy cooking set (toy stove with pot and pan) is present but slightly undersized and visually competing with the large tree and presents, so the hero object is not the clear focal point required by the brief."
+    ],
+    "fix": "Regenerate with the character removed: add \"no creatures, no mascots, no animals, no eyes, no faces\" to the negative prompt and emphasize \"empty scene, only the toy cooking set, tree and presents.\" Keep the rest of the composition (centered stove with pot, decorated tree, gifts, snow, starry sky, twinkling lights) and increase the cooking set's size/glow slightly so it reads unmistakably as the hero object."
+  },
+  "k90": {
+    "id": "k90",
+    "name": "Gina",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k90/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 747,
+    "tokens_out": 838,
+    "image_sha256": "facff17cb35901ee0c083b41f061cdf6a35bbc73bc136c7a0d7c5f72b6dfc76e",
+    "reasons": [
+      "Hero object is not clearly a karaoke machine: it reads as a slot machine / arcade cabinet (rows of colorful buttons, marquee-style screen), with no microphone, speakers, or music-related cues visible.",
+      "Visible lettering on the machine: text-like marks on the screen and a 'ZEUS'-style wordmark glowing on the lower panel, violating the no-text/no-letters/no-brand-names rule."
+    ],
+    "fix": "Regenerate emphasizing the hero object is a karaoke machine: add a glowing microphone on a stand (or docked) beside it, speaker grilles on the front, and a music-note motif so it reads as karaoke rather than a slot machine. Explicitly require all screens and panels to be blank or showing only glowing color/abstract shapes — no letters, words, or readable symbols anywhere. Add \"no slot machine, no gambling imagery\" to the negative prompt, and keep the existing elements (snowy ground, starry sky, two decorated trees, wrapped presents, falling snow, whimsical children's-book style, centered composition)."
+  },
+  "k91": {
+    "id": "k91",
+    "name": "Ian",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k91/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 523,
+    "image_sha256": "5512c68934fefd9bd61063f8ea846b0512245fb09cb01ff4c30cc88c9300c1a7",
+    "reasons": [],
+    "fix": "None needed — the illustration satisfies the brief. The play tent is the clear hero object, centered on snow beneath a starry night sky, with decorated trees, wrapped presents, twinkling lights, and falling snow all present in a warm, whimsical children's-book style. No people, faces, lettering, signatures, or logos/brand names appear anywhere in the image."
+  },
+  "k92": {
+    "id": "k92",
+    "name": "Hugo",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k92/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 753,
+    "tokens_out": 819,
+    "image_sha256": "72911f8d992356f5a35bfb8973e115ec4ef015edb5605333c702670aa0dd0ec5",
+    "reasons": [
+      "Missing hero object: the required glow-in-the-dark star chart is not visible. There is a glowing star on top of the tree and a starry sky, but no star chart (constellation map/chart) placed on the snow.",
+      "Lettering violation: glowing gold rune-like letters/symbols are scattered across the sky (shapes resembling letters/characters), which falls under 'Must not show: lettering' (and the brief's 'no letters' rule)."
+    ],
+    "fix": "Add an explicit hero object: \"a glow-in-the-dark star chart (a glowing map/scroll showing constellations) lying open on the snow in the center, softly glowing.\" Remove the glowing rune/letter-like symbols from the sky and replace them with plain twinkling star dots only; add \"no symbols, no runes, no glyphs\" to the negative prompt. Keep the decorated tree, wrapped presents, twinkling lights, falling snow, and whimsical children's-book style, and re-emphasize \"no text, no letters, no people, no faces.\""
+  },
+  "k93": {
+    "id": "k93",
+    "name": "Charlie",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k93/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 1168,
+    "image_sha256": "c3d8bba8efafc5a888d6b5dad0bd8958d1023fed04e3ac662d4543a4a4a12353",
+    "reasons": [
+      "A small character-like figure with a face (purple/white) is riding a sled at the lower right of the stable, and a small animal sits on the snow at the lower left — the brief forbids people, faces and characters.",
+      "Lettering/numbering appears on the stable itself (a '32'-style number on the right wall and script-like marks on the front panel/signage), violating 'no text, no letters'."
+    ],
+    "fix": "Add an explicit ban on figures and text to the prompt: \"no people, no characters, no figures, no animals, no faces, no text, no letters, no numbers, no writing, no signage, no logos\". Also describe the stable walls as \"plain, clean toy-stable walls with simple painted decorations only (snowflakes, garland, wreath) and no signage or numbers\", and specify \"empty snowy foreground with only presents, trees and lights\"."
+  },
+  "k94": {
+    "id": "k94",
+    "name": "Leo",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k94/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 627,
+    "image_sha256": "eb3d86d2040b69991adbcd87add5f8851803a4c1fb791a6fae68b92a38630b17",
+    "reasons": [],
+    "fix": ""
+  },
+  "k96": {
+    "id": "k96",
+    "name": "Henry",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k96/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 749,
+    "tokens_out": 509,
+    "image_sha256": "dfc9fe3cd34cbc0ad1d72ac199a6ff0395300d4d901e84e7d7a46f924cc812fe",
+    "reasons": [
+      "Lettering appears on the book spines and covers (e.g., gibberish words and letter sequences like 'LIBIMNIH', 'S Doonermios', 'tixoioih'), violating 'Must not show: lettering' and the brief's 'no text, no letters' rule."
+    ],
+    "fix": "Add \"blank book spines and covers, no lettering, no readable characters, no typography\" to the prompt, e.g.: \"A magical Christmas storybook illustration, centered composition, a softly glowing stack of storybooks with completely blank spines and covers (no text, no letters, no typography), placed on snow under a starry night sky. Around it: a small decorated Christmas tree, wrapped presents, twinkling lights, gentle falling snow. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names, no characters.\""
+  },
+  "k97": {
+    "id": "k97",
+    "name": "Ian",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k97/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 743,
+    "tokens_out": 412,
+    "image_sha256": "fc07ae3c470a2d81f45aee0d693c007940cc0b51744093ce392e65b7d5de9077",
+    "reasons": [],
+    "fix": "No changes needed. The prompt matches the illustration well — keep it as is for future generations."
+  },
+  "k98": {
+    "id": "k98",
+    "name": "Caleb",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k98/illustration.png",
+    "verdict": "RETRY",
+    "tokens_in": 745,
+    "tokens_out": 742,
+    "image_sha256": "a17bc4782164afbd4989484c4b89727d0eea7834ade86595ecf960f9ceb1bf83",
+    "reasons": [
+      "Missing hero object: the craft kit is not shown. The image instead depicts an open storybook with a Christmas tree standing on it, surrounded by wrapped presents — no craft kit, craft box, or art-supply items are visible.",
+      "Brief adherence: since the required 'Must show: a craft kit' is absent, the illustration fails the core requirement despite otherwise matching the scene (snow, starry sky, twinkling lights, decorated tree, presents, whimsical style)."
+    ],
+    "fix": "Rewrite the prompt so the craft kit is unambiguous as the hero object, e.g.: \"Magical Christmas children's-book illustration, centered composition. Hero: an open craft kit box on the snow, glowing softly, with colorful craft supplies spilling out — paper sheets, ribbons, beads, pom-poms, safety scissors, glue stick, stickers. Around it: a small decorated Christmas tree, two or three wrapped presents, twinkling fairy lights, gentle falling snow under a starry night sky. Warm, vibrant colors, whimsical style. No people, no faces, no text, no letters, no logos, no brand names, no book or storybook — only the craft kit as the centerpiece.\""
+  },
+  "k99": {
+    "id": "k99",
+    "name": "Brooke",
+    "job_id": "aijob-e00hmadj8tgh49dqnq",
+    "key": "runs/03-batch-media-generation-at-scale/hw3-course-2-7469c71d0c3a/group-2/cards/k99/illustration.png",
+    "verdict": "PASS",
+    "tokens_in": 745,
+    "tokens_out": 651,
+    "image_sha256": "15930999642c16a569d5021d2b4139b1479ae7d3a4a6345de4ef14ada8c68978",
+    "reasons": [],
+    "fix": ""
+  }
+}

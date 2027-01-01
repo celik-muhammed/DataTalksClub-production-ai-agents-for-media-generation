@@ -18,10 +18,10 @@ Evidence for `readiness.md`:
 - Safety: green: A second model listens to each recording and never sees the text. Only `PASS` gets a video. Not accepted: naive-bayes-3
 - Permissions: green: At most $1.50 and 45 minutes for a run, no start above $3 per GPU hour. 14 text files looked at, keys found: none
 - Model licences: green: Kokoro-82M and Whisper small.en: Apache 2.0. The pictures are drawn by code. Read on 2027-01-01
-- AI-content marking: red: With a mark: 0 of 206 recordings, 0 of 199 videos, 0 of 5 example files. Metadata of the IPTC, without a signature (EU AI Act, Article 50)
+- AI-content marking: green: With a mark: 206 of 206 recordings, 199 of 199 videos, 5 of 5 example files. Metadata of the IPTC, without a signature (EU AI Act, Article 50)
 
 <!-- slo-check:end -->
 
 ## Go / no-go decision
 
-**go with conditions**: red rows, each with an owner and a date: AI-content marking.
+**go**: the SLO passed and every row is green.

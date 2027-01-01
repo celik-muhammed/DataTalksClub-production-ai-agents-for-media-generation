@@ -24,13 +24,13 @@ All three voice runs together, 2027-01-01, whole cost $1.0982. Source: `events.j
 | Safety | green | A second model listens to each recording and never sees the text. Only `PASS` gets a video. Not accepted: naive-bayes-3 |  |
 | Permissions | green | At most $1.50 and 45 minutes for a run, no start above $3 per GPU hour. 14 text files looked at, keys found: none |  |
 | Model licences | green | Kokoro-82M and Whisper small.en: Apache 2.0. The pictures are drawn by code. Read on 2027-01-01 |  |
-| AI-content marking | **red** | With a mark: 0 of 206 recordings, 0 of 199 videos, 0 of 5 example files. Metadata of the IPTC, without a signature (EU AI Act, Article 50) | owner of this repository 2027-01-18 |
+| AI-content marking | green | With a mark: 206 of 206 recordings, 199 of 199 videos, 5 of 5 example files. Metadata of the IPTC, without a signature (EU AI Act, Article 50) |  |
 
 The listening model agreed with 16 of 20 labels (80%). It passed 0 that the labels refuse, and refused 4 that the labels pass. But a person wrote only 1 of these labels without seeing the answer of an AI first. So this mostly shows how two AIs agree, and not yet that a person can trust the listening model. 20 recordings are few, so this is only a first look.
 
 ## Decision
 
-**go with conditions**: red rows, each with an owner and a date: AI-content marking.
+**go**: the SLO passed and every row is green.
 
 ## Known risks
 

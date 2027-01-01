@@ -1,0 +1,90 @@
+{
+  "fingerprint": "ea14a4b738a7",
+  "jobs": {
+    "film-1": {
+      "created": "2027-01-01T11:11:01.106007Z",
+      "finished": "2027-01-01T11:30:11.362846+00:00",
+      "id": "aijob-e00n0r8n4y2vbr09e7",
+      "started": "2027-01-01T11:14:33.293948368Z",
+      "state": "FAILED"
+    },
+    "film-1-1": {
+      "created": "2027-01-01T11:30:12.001632Z",
+      "finished": "2027-01-01T11:53:24.799576+00:00",
+      "id": "aijob-e00a28j0jvgptxwpab",
+      "started": "2027-01-01T11:43:53.736523144Z",
+      "state": "CANCELLED"
+    }
+  },
+  "made": {},
+  "made_again": [],
+  "policy": {
+    "films": [
+      "explain-a-model"
+    ],
+    "jobs": {
+      "extra_rounds": 1,
+      "interrupt_after": 0,
+      "minutes": 40,
+      "parallel": 4,
+      "platform": "gpu-l40s-a",
+      "preset": "1gpu-8vcpu-32gb",
+      "repair_from": 1,
+      "seconds_per_text": 160.0,
+      "worth_seconds": 3600.0
+    },
+    "limits": {
+      "budget_usd": 0.5,
+      "max_price": 3.0,
+      "min_pass": 0.0,
+      "minutes": 60.0,
+      "sample": 1
+    },
+    "min_light": 0.02,
+    "min_movement": 0.0005,
+    "name": "films-small",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "video": {
+      "fps": 24,
+      "frames": 121,
+      "guidance": 5.0,
+      "height": 480,
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "steps": 50,
+      "width": 832
+    },
+    "voices": "course",
+    "why": "Try the whole way once, as cheap as possible."
+  },
+  "run_id": "hw3-films-small-bf210a595fac",
+  "takes": [
+    {
+      "key": "ef3653f181d364f1725c93b8",
+      "take": {
+        "attempt": 1,
+        "piece": {
+          "avoid": "text, letters, numbers, subtitles, logo, watermark, signature, chart, diagram, faces, extra wheels, deformed objects, blurred details, still picture, overexposed, low quality, jpeg artifacts",
+          "fps": 24,
+          "frames": 121,
+          "guidance": 5.0,
+          "height": 480,
+          "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "prompt": "A blue American family car from the 1970s drives along an empty country road in warm evening light, seen from the side, the camera moves with the car.",
+          "seed": 1,
+          "steps": 50,
+          "version": "clip-1",
+          "width": 832
+        },
+        "record": "explain-a-model",
+        "slot": "explain-a-model",
+        "writing": "words"
+      },
+      "verdict": null
+    }
+  ],
+  "usd_per_gpu_hour": 0.7492
+}

@@ -1,0 +1,1 @@
+{"schema_version": 1, "run_id": "hw3-films-small-bf210a595fac", "record_id": "explain-a-model", "attempt": 1, "call_id": "ef3653f181d364f1725c93b8", "workload": "job", "event_id": "ef3653f181d3-1-v", "timestamp": "2027-01-01T11:53:25.585256+00:00", "kind": "gpu_tool", "name": "video", "status": "failed", "cost_usd": 0.0, "reasons": ["nothing was made"]}

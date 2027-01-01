@@ -1,0 +1,2 @@
+file_name,topic,field,question,seconds,opening,tries,problems,scene,seed,video_model,data,page,sha256
+films/explain-a-model.mp4,Explain a Model,cars,What decides how far a car goes with one gallon?,25.6,no,1,nothing was made,"A blue American family car from the 1970s drives along an empty country road in warm evening light, seen from the side, the camera moves with the car.",1,Wan-AI/Wan2.2-TI2V-5B-Diffusers@none,398 cars from 1970 to 1982,auto_examples/inspection/plot_partial_dependence.html,2b3a2c8e63684b10e15c3b02d55940c7a5db88fde237fdcfe93becd340821ed7

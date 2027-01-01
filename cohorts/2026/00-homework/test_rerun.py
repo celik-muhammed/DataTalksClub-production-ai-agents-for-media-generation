@@ -66,7 +66,7 @@ def repo(tmp_path):
         log = tmp_path / "log"
         return done, log.read_text().splitlines() if log.exists() else []
 
-    run.git, run.work = git, work
+    run.git, run.work, run.env = git, work, env
     return run
 
 
@@ -151,6 +151,26 @@ def test_a_newer_commit_on_github_is_no_problem(repo, tmp_path):
     assert done.returncode == 0, done.stderr
     assert (repo.work / "new.txt").exists()
     assert repo.git("rev-parse", "HEAD") == repo.git("rev-parse", "origin/homework")
+
+
+@pytest.mark.parametrize("known", [False, True])
+def test_a_notebook_that_is_new_on_github_runs_at_once(repo, tmp_path, known):
+    """The old script does not know the name, or the old packages. It gets the new one and starts again."""
+    repo.git("clone", "-q", "origin", "other", at=tmp_path)
+    script = tmp_path / "other" / PLACE / "rerun.sh"
+    old, new = "hw4-learn-media/01 ", "hw3/03 " if known else "hw9/01 "
+    line = f"{new} free - hw3/03-batch-costs.ipynb brand-new>=1\n"
+    kept = [x for x in script.read_text().splitlines(True) if not (known and x.startswith("hw3/03 "))]
+    script.write_text("".join(kept).replace(f"\n{old}", f"\n{line}{old}"))
+    repo.git("commit", "-qam", "a new notebook", at=script.parent)
+    repo.git("push", "-q", "origin", "homework", at=script.parent)
+    done = subprocess.run(
+        ["bash", f"{PLACE}/rerun.sh", new.strip()], cwd=repo.work, env=repo.env, capture_output=True, text=True
+    )
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.count("It starts again") == 1 and "There is no notebook" not in done.stderr
+    assert "brand-new>=1" in (tmp_path / "log").read_text()
+    assert repo.git("log", "-1", "--format=%s", "origin/homework").strip() == f"Run again: {new.strip()}"
 
 
 def test_two_versions_of_one_file_leave_no_half_merge(repo, tmp_path):

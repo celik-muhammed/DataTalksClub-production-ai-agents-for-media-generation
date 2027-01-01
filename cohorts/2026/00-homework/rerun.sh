@@ -20,6 +20,7 @@
 set -euo pipefail
 
 BRANCH=homework
+SELF=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/rerun.sh
 PLOTS='scikit-learn>=1.5,<2|vega_datasets>=0.9,<1'
 unset VIRTUAL_ENV # uv takes the .venv of this folder anyway, and an old path here only gives a warning
 TRACES='mlflow>=3.18,<3.19' # as in uv.lock of the course
@@ -87,31 +88,36 @@ check() {
     uv run --extra notebooks "${packages[@]}" python -m pytest "$1" -q -n auto -p no:cacheprovider
 }
 
-update() { # go to the main folder of the repository and get the newest files
+update() { # go to the main folder and get the newest files. A newer script starts again with the same words
+    local before
+    before=$(cksum <"$SELF")
     cd "$(git rev-parse --show-toplevel)"
     if [ "$(git branch --show-current)" != "$BRANCH" ]; then
         echo "You are on the branch $(git branch --show-current). First: git switch $BRANCH" >&2
         return 2
     fi
-    git pull --no-rebase --no-edit origin "$BRANCH"
+    git pull --no-rebase --no-edit origin "$BRANCH" || return
+    if [ "$(cksum <"$SELF")" != "$before" ]; then
+        echo "This script is newer now. It starts again."
+        exec bash "$SELF" "$@"
+    fi
 }
 
 main() {
-    local wanted=${1:-} real=${2:-} self folder line name cost variable file more part
-    self=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/rerun.sh
+    local wanted=${1:-} real=${2:-} folder line name cost variable file more part
     if [ -z "$wanted" ]; then
-        show "$self"
+        show "$SELF"
         return
     fi
     if [ "$*" = check ]; then
-        cd "$(dirname "$self")/../../.."
+        cd "$(dirname "$SELF")/../../.."
         check cohorts/2026/00-homework
         return
     fi
     if [ "$wanted" = label ]; then # everything after the word goes to label.py
-        cd "$(dirname "$self")"
+        cd "$(dirname "$SELF")"
         folder=$PWD
-        update
+        update "$@"
         uv run --extra notebooks python "$folder/hw4/label.py" "${@:2}"
         case "${2:-}" in
             hw3 | hw3-learn-media) name=$2 ;;
@@ -130,8 +136,10 @@ main() {
     esac
     line=$(awk -v wanted="$wanted" '$1 == wanted' <<<"$LIST")
     if [ -z "$line" ]; then
+        cd "$(dirname "$SELF")"
+        update "$@" || true # perhaps the name is new on GitHub
         echo "There is no notebook with the name $wanted. The list:" >&2
-        show "$self" >&2
+        show "$SELF" >&2
         return 2
     fi
     read -r name cost variable file more <<<"$line"
@@ -145,9 +153,9 @@ main() {
         [ "$real" != real ] || export "$variable=yes"
     fi
 
-    cd "$(dirname "$self")"
+    cd "$(dirname "$SELF")"
     folder=$PWD
-    update
+    update "$@"
 
     local packages=()
     if [ "$more" = LEARN_MEDIA ]; then

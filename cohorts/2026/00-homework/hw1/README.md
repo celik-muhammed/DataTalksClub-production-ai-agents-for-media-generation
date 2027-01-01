@@ -25,7 +25,7 @@
 - **Speed:** the median is **1.86 s** per picture. The first one took 5.77 s, because the model warms up.
 - **Cost:** about **$0.0004** per picture when one run makes 1000 of them.
 - **Start:** **188.55 s** from the order until the model answers. With ten pictures, that is most of the cost.
-- **Same seed, same picture:** four runs gave byte-identical files, the last one on a new Endpoint.
+- **Same seed, same picture:** five runs gave byte-identical files, the last two on new Endpoints.
 - **Main lesson:** the pictures were fast and cheap, but **none shows its topic correctly** (an AI's opinion, please look yourself).
 - **Corrected:** the startup time of 22 December (26.69 s) was wrong, see [below](#the-old-startup-time-was-too-low).
 
@@ -33,7 +33,8 @@
 
 ## My answers
 
-From [`answers.json`](runs/20261231T211131Z/answers.json) of the last run, on 1 January 2027 (31 December in UTC).
+From [`answers.json`](runs/20261231T211131Z/answers.json) of the run of 1 January 2027 (31 December in UTC).
+A second run on the same day [verified them](#verified-by-a-second-run).
 
 | # | Question | Answer | Check |
 |---|---|---|---|
@@ -54,9 +55,27 @@ The [notebook](hw1-gpu-media-worker.ipynb) orders the GPU, measures, and deletes
 took about 5 minutes and cost at most $0.064.
 
 ```bash
-uv run --extra notebooks \
-  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw1/hw1-gpu-media-worker.ipynb
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw1/hw1-gpu-media-worker.ipynb
+nebius ai endpoint list    # no hw1-sana-... may be left
+git add cohorts/2026/00-homework/hw1
+git commit -m "HW1: run again to verify"
+git push origin homework
 ```
+
+Each run gets its own folder in `runs/`, so older results stay.
+
+### Verified by a second run
+
+The same notebook ran again on 1 January 2027, with a new GPU ([`metrics.json`](runs/20270101T000815Z/metrics.json), [`answers.json`](runs/20270101T000815Z/answers.json)):
+
+| Evidence | First run | Second run | Result |
+|---|---|---|---|
+| 10 pictures | as on 22 December | as on 22 December | ✅ byte-identical |
+| Question 6, median | 1.86 s | 1.84 s | ✅ nearly the same |
+| Question 7, cost at N = 1000 | $0.000428 | $0.000423 | ✅ nearly the same |
+| Start and loading | 188.55 s | 193.97 s | ✅ 3% longer, it depends on Nebius |
+| Whole run | 305.5 s, at most $0.064 | 324.6 s, at most $0.068 | ✅ GPU deleted at the end |
 
 | What | Before | Now |
 |---|---|---|

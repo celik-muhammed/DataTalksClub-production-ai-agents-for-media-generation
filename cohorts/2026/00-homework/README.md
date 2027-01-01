@@ -96,6 +96,53 @@ Fill this in as you go. Write down **your own measured values**: the homeworks s
 | 3 | Q3 Total cost incl. recovery + reviews (USD) | 1.5486 | same file |
 | 3 | Q4 Redrawn pictures | 0 | same file |
 
+### Run everything again to verify it
+
+One homework at a time. Start the next one only when the last one is pushed and compared. All three cost about $2 (estimate).
+
+| Homework | Must be the same | May change | Verified |
+|---|---|---|---|
+| 1 | the 10 pictures | times and cost a little | ✅ [1 January 2027](hw1/README.md#verified-by-a-second-run) |
+| 2 | Q1, Q2 and Q5 | the pictures, and some verdicts, because an AI writes the prompts and judges | ⏳ next |
+| 3 | Q2, Q4 and the 200 pictures | minutes and cost a little, and some verdicts | ⏳ |
+
+**Homework 1,** about 5 minutes, at most $0.07:
+
+```bash
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw1/hw1-gpu-media-worker.ipynb
+nebius ai endpoint list
+git add cohorts/2026/00-homework/hw1
+git commit -m "HW1: run again to verify"
+git push origin homework
+```
+
+**Homework 2,** about $0.35. The second notebook needs no GPU:
+
+```bash
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
+nebius ai endpoint list
+nebius ai job list
+git add cohorts/2026/00-homework/hw2
+git commit -m "HW2: run again to verify"
+git push origin homework
+```
+
+**Homework 3,** about 20 minutes and $1.55. It needs a new name. With the old name it only shows the finished run:
+
+```bash
+git pull
+HW3_RUN=hw3-course-2 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/06-factory-course.ipynb
+nebius ai job list
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: run again to verify"
+git push origin homework
+```
+
+After each run the lists must show nothing that is `RUNNING`.
+
 ---
 
 ## Glossary for beginners
@@ -336,6 +383,7 @@ Q6 is the **median** of your 10 generation times, in seconds.
 | 1 | 2026-12-22 | Sana, L40S, restarted (token `…X25W`) | not recorded | 54.51 s (wait in step 2) | **1.84** | First call 5.79 s (warm-up outlier), others 1.77–1.95 s. Stopped at step 5: no clock cell yet, so no Q7. Notebook replaced by run 2. |
 | 2 | 2026-12-22 | Sana, L40S, restarted | 19.37 s (wrong) | 7.32 s | 1.87 | The clock was started by hand, too late. |
 | 3 | 2027-01-01 | Sana, L40S, new, ordered by code | 150.95 s | 37.60 s | **1.86** | **Use these numbers.** Q7 = $0.000428. At most $0.064 for the run. |
+| 4 | 2027-01-01 | Sana, L40S, new, ordered by code | 156.65 s | 37.32 s | **1.84** | Run again to verify: 10 of 10 files identical, Q7 = $0.000423. At most $0.068. |
 
 
 ---

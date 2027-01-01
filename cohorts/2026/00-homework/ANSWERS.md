@@ -13,7 +13,7 @@
 ## Homework 1: GPU Media Worker
 
 [Questions](../homework/01-consistent-media-generation-on-serverless-gpus/homework.md) · [our notes](hw1/README.md) ·
-proof: [`answers.json`](hw1/runs/20261231T211131Z/answers.json)
+proof: [`answers.json`](hw1/runs/20270101T000815Z/answers.json)
 
 | # | Question | Answer | How we know it |
 |---|---|---|---|
@@ -22,8 +22,8 @@ proof: [`answers.json`](hw1/runs/20261231T211131Z/answers.json)
 | 3 | Which modality? | **Image** | 10 PNG files |
 | 4 | How did you run it? | **Endpoint** | the notebook orders and deletes it |
 | 5 | Which GPU? | **L40S** | the order names this machine |
-| 6 | Median time per picture, in seconds | **1.86** | the middle of 10 measured times |
-| 7 | Cost per picture at N = 1000, in US dollars | **0.000428** | start (188.55 s) shared by 1000, plus 1.86 s, at $0.75 per hour |
+| 6 | Median time per picture, in seconds | **1.84** | the middle of 10 measured times |
+| 7 | Cost per picture at N = 1000, in US dollars | **0.000423** | start (193.97 s) shared by 1000, plus 1.84 s, at $0.75 per hour |
 
 Text for question 1:
 
@@ -47,17 +47,18 @@ What came after it: none of the ten pictures shows its topic correctly (an AI's 
 ## Homework 3: Factory Scale Challenge
 
 [Questions](../homework/03-batch-media-generation-at-scale/homework.md) · [our notes](hw3/README.md) ·
-[the notebook](hw3/05-factory-course.ipynb) · proof: [`summary.json`](hw3/runs/hw3-course-1-f491fec28dde/summary.json),
-[`evidence.json`](hw3/runs/hw3-course-1-f491fec28dde/evidence.json)
+[the notebook](hw3/05-factory-course.ipynb) · proof: [`summary.json`](hw3/runs/hw3-course-2-7469c71d0c3a/summary.json),
+[`evidence.json`](hw3/runs/hw3-course-2-7469c71d0c3a/evidence.json)
 
 | # | Question | Answer | Calculated again from the raw data |
 |---|---|---|---|
-| 1 | Minutes from the first Job to the end | **20.62** | the last Job ended after 18.10 minutes, then the judge looked at 10 more pictures |
+| 1 | Minutes from the first Job to the end | **19.7** | the last Job ended after 17.44 minutes, then the judge looked at 10 more pictures |
 | 2 | Most Spot Jobs at the same time | **4** | start and end of the 5 Jobs |
-| 3 | Cost with recovery and reviews, in US dollars | **1.5486** | 2,212 s of 5 Jobs at $2.50 per hour = $1.5359, plus $0.0127 for 20 reviews |
+| 3 | Cost with recovery and reviews, in US dollars | **1.5512** | 2,213 s of 5 Jobs at $2.50 per hour = $1.5366, plus $0.0146 for 20 reviews |
 | 4 | Saved pictures that were drawn again | **0** | 10 were saved before the cancel. The next Job got and drew exactly the other 40 |
 
-The second run gave 19.70 minutes, 4 Jobs, $1.5512 and 0, and the same 200 picture files. All costs are estimates: time multiplied by the price of that day.
+These are the newest runs. The runs before gave nearly the same: 1.86 s and $0.000428 for homework 1, the same six answers for homework 2, and 20.62 minutes,
+4 Jobs, $1.5486 and 0 with the same 200 picture files for homework 3. All costs are estimates: time multiplied by the price of that day.
 
 ## What only you can fill in
 

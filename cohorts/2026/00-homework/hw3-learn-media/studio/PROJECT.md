@@ -215,7 +215,7 @@ measured. An imitated second run with everything that the listener really wrote 
 it is probably a mistake of the listener. Nobody has listened yet, so it counts as not good and has no video. One recording alone
 is not worth a new Job.
 
-**The first real run** (`small`, 1 January 2027, [all files](../runs/hw3-voice-small-a0456ee3834e)):
+**The first real run** (`small`, 1 January 2027, [all files](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/hw3-learn-media/runs/hw3-voice-small-a0456ee3834e), in the history of Git):
 
 | | Estimate | Real |
 |---|---|---|

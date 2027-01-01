@@ -211,7 +211,7 @@ flowchart TD
 
 | Run | New recordings | Good | Time | Cost |
 |---|---|---|---|---|
-| [A first look](runs/hw3-voice-small-a0456ee3834e/README.md) | 5 | 5 | 4.76 min | $0.18 |
+| [A first look](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/hw3-learn-media/runs/hw3-voice-small-a0456ee3834e) (history of Git) | 5 | 5 | 4.76 min | $0.18 |
 | [All 200](runs/hw3-voice-course-b7f38ec2977e/README.md), with a planned interruption | 196, and their repairs | 197 of 200 | 18.24 min | $0.73 |
 | [Four better texts](runs/hw3-voice-course-2-079365462d17/README.md) | 4 | 199 of 200 | 4.74 min | $0.18 |
 
@@ -490,7 +490,7 @@ learning. So the film starts with the true plot now, and the scene is only an op
 
 | Try | What happened |
 |---|---|
-| [First](runs/hw3-films-small-bf210a595fac/summary.json), $0.53 | The Job loaded 34 GB in about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk of the low price. The limit of $0.50 was too small for two starts. Now it is $0.75. |
+| [First](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/hw3-learn-media/runs/hw3-films-small-bf210a595fac) (history of Git), $0.53 | The Job loaded 34 GB in about 14 minutes. Then [Nebius took the machine away](https://docs.nebius.com/compute/virtual-machines/preemptible): that is the risk of the low price. The limit of $0.50 was too small for two starts. Now it is $0.75. |
 | [Second](runs/hw3-films-small-2-aba2bd904b05/summary.json), $0.50 | Three scenes, 172 seconds of GPU time for each one, 36.9 minutes in all. The judge refused [all three](runs/hw3-films-small-2-aba2bd904b05/scenes.jpg), mostly because of letters on the number plates. |
 
 What we measured is in [PROJECT.md](studio/PROJECT.md#films). A person may still take a refused scene. This orders nothing:

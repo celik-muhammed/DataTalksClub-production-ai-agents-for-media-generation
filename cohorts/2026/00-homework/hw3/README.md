@@ -30,9 +30,9 @@
 
 - **What:** 200 pictures, drawn by several Spot Jobs at the same time. One Job is interrupted on purpose, and nothing may
   be drawn twice.
-- **State: done on 1 January 2027.** All 200 orders have a picture, after 20.62 minutes and for about $1.55. 4 Jobs
+- **State: done on 1 January 2027.** All 200 orders have a picture, after 19.70 minutes and for about $1.55. 4 Jobs
   worked at the same time, and nothing was drawn twice. 11 of 20 judged pictures passed.
-- **Verified:** a [second run](#verified-by-a-second-run) gave the same 200 pictures, byte for byte.
+- **Verified:** the [run before it](#verified-by-a-second-run) gave the same 200 pictures, byte for byte. This folder keeps the newest run.
 - **Before that,** our own study cards were [stopped by our quality limit](../hw3-learn-media/README.md#what-the-sample-showed-notebook-06) after 10 pictures.
 - **Main lesson:** the start is the price. One picture took about 400 s, 25 pictures in two Jobs about 7 minutes.
 - **The judge changed:** Nebius removed the course's judge on 21 December, see [below](#what-was-repaired).
@@ -41,15 +41,15 @@
 
 The form closed on 22 December, so these answers are practice. All three homeworks on one page: [ANSWERS.md](../ANSWERS.md).
 
-| # | Question | Field in [`summary.json`](runs/hw3-course-1-f491fec28dde/summary.json) | **Answer: notebook 05** | [Sample](../hw3-learn-media/README.md#what-the-sample-showed-notebook-06), stopped |
+| # | Question | Field in [`summary.json`](runs/hw3-course-2-7469c71d0c3a/summary.json) | **Answer: notebook 05** | [Sample](../hw3-learn-media/README.md#what-the-sample-showed-notebook-06), stopped |
 |---|---|---|---|---|
-| 1 | Minutes from the first order to the end | `actual_wall_min` | **20.62** | 10.01 |
+| 1 | Minutes from the first order to the end | `actual_wall_min` | **19.70** | 10.01 |
 | 2 | Most Spot Jobs at the same time | `peak_parallel_jobs` | **4** | 1 |
-| 3 | Whole cost with recovery and judge | `total_cost_usd` | **$1.5486** | $0.3446 |
+| 3 | Whole cost with recovery and judge | `total_cost_usd` | **$1.5512** | $0.3446 |
 | 4 | Pictures drawn again | `regenerated_count` | **0** | 0 |
 
-The cost is an estimate: the time of each Job from its order to its end, at $2.50 per hour, plus $0.0127 for the judge. The
-proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The sample has its own
+The cost is an estimate: the time of each Job from its order to its end, at $2.50 per hour, plus $0.0146 for the judge. The
+proof is in [`evidence.json`](runs/hw3-course-2-7469c71d0c3a/evidence.json). The sample has its own
 [`summary.json`](../hw3-learn-media/runs/hw3-covers-1-dc024968f588/summary.json) and [`evidence.json`](../hw3-learn-media/runs/hw3-covers-1-dc024968f588/evidence.json).
 
 ## The files
@@ -67,8 +67,8 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 
 ## Verified by a second run
 
-Notebook 05 ran again on 1 January 2027 with a new name, so everything was ordered and drawn again
-([`summary.json`](runs/hw3-course-2-7469c71d0c3a/summary.json), [`evidence.json`](runs/hw3-course-2-7469c71d0c3a/evidence.json)):
+Notebook 05 ran two times on 1 January 2027 with different names, so everything was ordered and drawn again. The answers above are from the second,
+newest run. The first one is in the [history of Git](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/hw3/runs/hw3-course-1-f491fec28dde) ([`summary.json`](runs/hw3-course-2-7469c71d0c3a/summary.json), [`evidence.json`](runs/hw3-course-2-7469c71d0c3a/evidence.json)):
 
 | Evidence | First run | Second run | Result |
 |---|---|---|---|
@@ -124,25 +124,51 @@ is enough.
 
 ### What the full run showed
 
-![The 20 pictures that the judge saw](runs/hw3-course-1-f491fec28dde/judged.jpg)
+![The 20 pictures that the judge saw](runs/hw3-course-2-7469c71d0c3a/judged.jpg)
 
 | Job | Pictures | Waited for the start | Worked |
 |---|---:|---:|---:|
-| group 1, cancelled by us | 10 | 219 s | 286 s, with the pause and the cancel |
-| rest of group 1 | 40 | 215 s | 209 s |
-| group 2 | 50 | 215 s | 216 s |
-| group 3 | 50 | 210 s | 216 s |
-| group 4 | 50 | 208 s | 218 s |
+| group 1, cancelled by us | 10 | 211 s | 279 s, with the pause and the cancel |
+| rest of group 1 | 40 | 210 s | 210 s |
+| group 2 | 50 | 211 s | 218 s |
+| group 3 | 50 | 220 s | 220 s |
+| group 4 | 50 | 214 s | 220 s |
 
-- **Nearly half of the GPU cost was waiting:** 1,065 of 2,212 seconds passed before a Job started.
+The same as a picture. Time in minutes and seconds since the first order:
+
+```mermaid
+gantt
+    dateFormat HH:mm:ss
+    axisFormat %M:%S
+    title 5 Jobs of the newest run
+    section group 1
+    wait for the GPU :done, t1, 00:00:00, 00:03:31
+    draw 10, then we cancel :crit, t2, 00:03:31, 00:08:10
+    section rest of 1
+    wait :done, t3, 00:09:51, 00:13:20
+    draw the missing 40 :active, t4, 00:13:20, 00:16:50
+    section group 2
+    wait :done, t5, 00:09:58, 00:13:29
+    draw 50 :active, t6, 00:13:29, 00:17:07
+    section group 3
+    wait :done, t7, 00:10:04, 00:13:44
+    draw 50 :active, t8, 00:13:44, 00:17:24
+    section group 4
+    wait :done, t9, 00:10:12, 00:13:46
+    draw 50 :active, t10, 00:13:46, 00:17:26
+```
+
+Between 8:10 and 9:51 no GPU runs: the judge looks at the first 10 pictures.
+
+- **Nearly half of the GPU cost was waiting:** 1,066 of 2,213 seconds passed before a Job started.
 - **The interruption worked.** 10 pictures were saved, the next Job drew only the other 40, and the 10 files are unchanged.
-- **11 of 20 judged pictures passed** (55%): 7 of the first 10, and 4 of the second 10. The other 180 were not judged.
+- **11 of 20 judged pictures passed** (55%): 6 of the first 10, and 5 of the second 10. The other 180 were not judged.
 - **200 orders are only 89 different pictures.** The course's list has 89 different gifts. Orders with the same gift have the
   same prompt, and Sana drew exactly the same file for them.
-- **The judge contradicted itself.** `k74` and `k179` are the same file with the same checklist. One got `PASS` and the other
-  `RETRY`. So one look is not enough for a hard decision. In [homework 2](../hw2/README.md) we ask three times.
+- **The judge contradicted itself.** `k74` and `k179` are the same file with the same checklist. One got `RETRY` and the other
+  `PASS`, and in the first run it was the other way round. So one look is not enough for a hard decision. In [homework 2](../hw2/README.md) we ask three times.
 
-All 200 pictures: [`all.jpg`](runs/hw3-course-1-f491fec28dde/all.jpg)
+All 200 pictures: [`all.jpg`](runs/hw3-course-2-7469c71d0c3a/all.jpg)
 
 ### Does it do what the homework asks?
 
@@ -182,6 +208,25 @@ flowchart TD
     M -- no --> R["Judge looks<br/>at 10 others"]
     P2 --> R
     R --> Z["summary.json<br/>evidence.json"]
+```
+
+**Why is nothing drawn twice?** The bucket is the memory, not the program:
+
+```mermaid
+sequenceDiagram
+    participant N as Notebook
+    participant J as Job
+    participant B as Bucket
+    N->>J: group 1, 50 orders
+    loop until we cancel
+        J->>B: save one complete PNG
+    end
+    N->>B: 10 pictures are there
+    N->>J: cancel, and wait until it has stopped
+    N->>B: which of the 50 are complete? Keep their fingerprints
+    N->>J: new Job with only the 40 missing orders
+    J->>B: save 40 pictures
+    N->>B: are the first 10 still the same files? yes, 0 drawn again
 ```
 
 | Question | Decision | Why |
@@ -291,7 +336,7 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 7. **Do not order numbers from this model.** "Three houses" gave four.
 8. **Do not weaken the check, repair the picture.** A cut of 7% took the pass rate of 25 pictures from 0 to 48%.
 9. **Look for equal orders first.** 89 pictures would have been enough for these 200 orders.
-10. **One look of a judge can be luck.** In the second run 4 of 20 verdicts changed for the same files.
+10. **One look of a judge can be luck.** Between our two runs 4 of 20 verdicts changed for the same files.
 
 ## Still open
 

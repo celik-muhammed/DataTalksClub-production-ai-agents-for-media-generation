@@ -180,11 +180,39 @@ bash cohorts/2026/00-homework/rerun.sh hw3-learn-media/08
 
 - **Show this list in the terminal:** `bash cohorts/2026/00-homework/rerun.sh`
 - **Only run, save nothing on GitHub:** put `NO_PUSH=1` before the line.
-- **Delete an old run that you do not need any more.** Look at its name in `hw1/runs`, `hw3/runs` or `hw3-learn-media/runs`, then:
-  `git rm -r cohorts/2026/00-homework/hw3/runs/<name> && git commit -m "Delete an old run" && git push origin homework`. Git still has it in its
-  history. Is the run named in a README? Then it is the proof of a number there, so keep it.
+- **After a new run, delete the old one:** [only the newest run is kept](#only-the-newest-run-is-kept).
 - **Another setting of a notebook** also goes before the line, for example `HW3_SHAPE=wide`.
 - The costs are from our own runs or are estimates. The price of today is on the [price page](https://nebius.com/spot-prices).
+
+### Only the newest run is kept
+
+Decided by the owner on 1 January 2027. The folders `runs/` hold the newest proof of each result. What the older runs showed stays written in the notes, and their
+files stay in the history of Git.
+
+```mermaid
+flowchart LR
+    A["New run<br/>gets its own folder"] --> B["Compare it with<br/>the run before"]
+    B --> C["Put the new numbers<br/>into the pages"]
+    C --> D["git rm the old folder"]
+    D --> E["rerun.sh check<br/>compares pages and files"]
+```
+
+| Result | Kept here | Deleted, [still in the history](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/tree/aa4a4d3/cohorts/2026/00-homework/) |
+|---|---|---|
+| Homework 1 | `20270101T000815Z` | three runs of 22 December, one of 31 December |
+| Homework 2 | `answers.json` and `pictures.jpg` of 1 January | two picture sheets of 31 December |
+| Homework 3 | `hw3-course-2` | `hw3-course-1`, the same 200 pictures |
+| Our voices | `hw3-voice-course-2`. Also the run with all 200 before it: only that one proves the interruption, and a test uses it | the first look with 5 recordings |
+| Our videos | `hw3-videos-tall`, `hw3-film` | an older copy of the same film |
+| Experiments | the last try of the AI scene, the 10 study cards | the first try of the AI scene, which Nebius had stopped |
+
+To delete an old run yourself:
+
+```bash
+git rm -r cohorts/2026/00-homework/hw3/runs/<name>
+git commit -m "Delete an old run"
+git push origin homework
+```
 
 ---
 
@@ -195,22 +223,22 @@ The questions in full, how each number was measured, and the text for the form: 
 
 | HW | Question | My answer | Evidence (cell / file) |
 |---|---|---|---|
-| 1 | Q1 Idea (2–3 sentences) | Cover pictures for the topics of Learn-AI | [answers.json](hw1/runs/20261231T211131Z/answers.json), notes in [hw1](hw1/README.md) |
+| 1 | Q1 Idea (2–3 sentences) | Cover pictures for the topics of Learn-AI | [answers.json](hw1/runs/20270101T000815Z/answers.json), notes in [hw1](hw1/README.md) |
 | 1 | Q2 Model | Sana 1.6B | same file |
 | 1 | Q3 Modality | Image | same file |
 | 1 | Q4 How run (Endpoint / DevLab / Job) | Endpoint | same file |
 | 1 | Q5 GPU | L40S | same file |
-| 1 | Q6 Median generation time (s) | 1.86 | same file |
-| 1 | Q7 Projected cost per asset at N = 1000 (USD) | 0.000428 | same file |
+| 1 | Q6 Median generation time (s) | 1.84 | same file |
+| 1 | Q7 Projected cost per asset at N = 1000 (USD) | 0.000423 | same file |
 | 2 | Q1 Tool calls with an Endpoint | 3 | [answers.json](hw2/answers.json), notes in [hw2](hw2/README.md) |
 | 2 | Q2 Images from a Job | 4 | same file |
 | 2 | Q3 Cost per image with a Job | $0.03 (0.0303) | same file |
 | 2 | Q4 PASS count, shorter brief | 2 | same file |
 | 2 | Q5 Matching verdicts out of 15 | 15 | same file |
 | 2 | Q6 Reviews with one batch | 2, no video | same file |
-| 3 | Q1 Elapsed minutes | 20.62 | [summary.json](hw3/runs/hw3-course-1-f491fec28dde/summary.json), notes in [hw3](hw3/README.md) |
+| 3 | Q1 Elapsed minutes | 19.70 | [summary.json](hw3/runs/hw3-course-2-7469c71d0c3a/summary.json), notes in [hw3](hw3/README.md) |
 | 3 | Q2 Peak parallel Spot Jobs | 4 | same file |
-| 3 | Q3 Total cost incl. recovery + reviews (USD) | 1.5486 | same file |
+| 3 | Q3 Total cost incl. recovery + reviews (USD) | 1.5512 | same file |
 | 3 | Q4 Redrawn pictures | 0 | same file |
 
 ### Run everything again to verify it
@@ -493,8 +521,8 @@ Q6 is the **median** of your 10 generation times, in seconds.
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-22 | Sana, L40S, restarted (token `…X25W`) | not recorded | 54.51 s (wait in step 2) | **1.84** | First call 5.79 s (warm-up outlier), others 1.77–1.95 s. Stopped at step 5: no clock cell yet, so no Q7. Notebook replaced by run 2. |
 | 2 | 2026-12-22 | Sana, L40S, restarted | 19.37 s (wrong) | 7.32 s | 1.87 | The clock was started by hand, too late. |
-| 3 | 2027-01-01 | Sana, L40S, new, ordered by code | 150.95 s | 37.60 s | **1.86** | **Use these numbers.** Q7 = $0.000428. At most $0.064 for the run. |
-| 4 | 2027-01-01 | Sana, L40S, new, ordered by code | 156.65 s | 37.32 s | **1.84** | Run again to verify: 10 of 10 files identical, Q7 = $0.000423. At most $0.068. |
+| 3 | 2027-01-01 | Sana, L40S, new, ordered by code | 150.95 s | 37.60 s | **1.86** | Q7 = $0.000428. At most $0.064 for the run. |
+| 4 | 2027-01-01 | Sana, L40S, new, ordered by code | 156.65 s | 37.32 s | **1.84** | **Use these numbers.** Run again to verify: 10 of 10 files identical, Q7 = $0.000423. At most $0.068. |
 
 
 ---

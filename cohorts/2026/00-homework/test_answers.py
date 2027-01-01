@@ -13,7 +13,7 @@ import pytest
 HERE = Path(__file__).parent
 PAGE = (HERE / "ANSWERS.md").read_text("utf-8")
 PARTS = PAGE.split("\n## ")
-RUNS = ("hw3-course-1-f491fec28dde", "hw3-course-2-7469c71d0c3a")
+RUN = "hw3-course-2-7469c71d0c3a"  # the newest one
 
 
 def saved(name: str) -> dict:
@@ -36,7 +36,7 @@ def seconds(start: str, end: str) -> float:
 
 
 def test_homework_1():
-    answers = saved("hw1/runs/20261231T211131Z/answers.json")
+    answers = saved("hw1/runs/20270101T000815Z/answers.json")
     run = answers["run"]
     middle, start = median(run["latency_s"]), run["startup_s"] + run["ready_wait_s"]
     assert len(run["latency_s"]) == 10 and f"**{middle:.2f}**" in row(1, 6)
@@ -63,9 +63,8 @@ def test_homework_2():
     assert set(a["Q6 verdicts"].values()) == {"RETRY"}
 
 
-@pytest.mark.parametrize("name", RUNS)
-def test_homework_3(name):
-    told, proof = (saved(f"hw3/runs/{name}/{file}.json") for file in ("summary", "evidence"))
+def test_homework_3():
+    told, proof = (saved(f"hw3/runs/{RUN}/{file}.json") for file in ("summary", "evidence"))
     jobs, tokens = proof["jobs"], proof["usd_per_million_judge_tokens"]
 
     gpu = sum(seconds(j["created"], j["finished"]) for j in jobs.values())
@@ -101,17 +100,8 @@ def test_homework_3(name):
         told["accepted_illustrations"],
         told["reviewed_illustrations"],
     )
-    if name == RUNS[0]:
-        assert f"**{told['actual_wall_min']}**" in row(3, 1) and f"{last:.2f} minutes" in row(3, 1)
-        assert f"**{told['peak_parallel_jobs']}**" in row(3, 2)
-        assert f"**{told['total_cost_usd']}**" in row(3, 3) and f"{gpu:,.0f} s" in row(3, 3)
-        assert f"${judge / 1e6:.4f}" in row(3, 3)
-        assert f"**{told['regenerated_count']}**" in row(3, 4)
-
-
-def test_both_runs_drew_the_same_files():
-    one, two = (
-        {i: h for found in saved(f"hw3/runs/{n}/evidence.json")["pictures"].values() for i, h in found.items()}
-        for n in RUNS
-    )  # fmt: skip
-    assert one == two and len(one) == 200
+    assert f"**{told['actual_wall_min']}**" in row(3, 1) and f"{last:.2f} minutes" in row(3, 1)
+    assert f"**{told['peak_parallel_jobs']}**" in row(3, 2)
+    assert f"**{told['total_cost_usd']}**" in row(3, 3) and f"{gpu:,.0f} s" in row(3, 3)
+    assert f"${judge / 1e6:.4f}" in row(3, 3)
+    assert f"**{told['regenerated_count']}**" in row(3, 4)

@@ -4,7 +4,7 @@
 > are measured, and what the next projects can take. Written by an AI, checked on 1 January 2027. Every number has a link to its
 > proof, and [`test_start_here.py`](test_start_here.py) compares the numbers of section 3 with the files.
 
-| | |
+| Contents | |
 |---|---|
 | [1. What is true now](#1-what-is-true-now) | [5. Traps that we already paid for](#5-traps-that-we-already-paid-for) |
 | [2. What was decided, and why](#2-what-was-decided-and-why) | [6. What each project can take](#6-what-each-project-can-take) |
@@ -80,12 +80,12 @@ All are measured in our own runs. Costs are time multiplied by the price of that
 
 | What | Number | Proof |
 |---|---|---|
-| New Endpoint on a spot L40S, until the model answers | 150.95 s + 37.6 s | [answers.json](hw1/runs/20261231T211131Z/answers.json) |
-| One Sana picture, 512 x 512, L40S, median | 1.86 s | same file |
-| One picture, if one run makes 1000 | $0.000428 | same file |
+| New Endpoint on a spot L40S, until the model answers | 156.65 s + 37.32 s | [answers.json](hw1/runs/20270101T000815Z/answers.json) |
+| One Sana picture, 512 x 512, L40S, median | 1.84 s | same file |
+| One picture, if one run makes 1000 | $0.000423 | same file |
 | Job on a spot H100, from order to start | 208 to 219 s | [hw3](hw3/README.md#what-the-full-run-showed) |
-| 200 Sana pictures, 4 Jobs at once, one interrupted, with judge | 20.62 min, $1.5486, 0 drawn twice | [summary.json](hw3/runs/hw3-course-1-f491fec28dde/summary.json) |
-| 200 recordings with Kokoro, each one heard by Whisper | 18.24 min, $0.7341, 0 made twice. 4 of them were there from the small run before ($0.18) | [summary.json](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/summary.json) |
+| 200 Sana pictures, 4 Jobs at once, one interrupted, with judge | 19.7 min, $1.5512, 0 drawn twice | [summary.json](hw3/runs/hw3-course-2-7469c71d0c3a/summary.json) |
+| 200 recordings with Kokoro, each one heard by Whisper | 18.24 min, $0.7341, 0 made twice. 4 of them were there from a small run before ($0.1841) | [summary.json](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/summary.json) |
 | 4 new recordings with repaired texts, 196 used again | 4.74 min, $0.18, 0 made twice | [summary.json](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/summary.json) |
 | Good recordings | 196 at once, 3 after a repair, 1 open | same file |
 | One text, after the models are loaded, median | 0.12 s to speak, 0.44 s to listen | [metadata.csv](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/metadata.csv) |

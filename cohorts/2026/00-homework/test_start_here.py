@@ -41,7 +41,7 @@ def line(start: str) -> str:
 
 
 def test_homework_1():
-    answers = saved("hw1/runs/20261231T211131Z/answers.json")
+    answers = saved("hw1/runs/20270101T000815Z/answers.json")
     run = answers["run"]
     assert f"{run['startup_s']} s + {run['ready_wait_s']} s" in line("New Endpoint")
     assert f"{answers['Q6 median generation time (s)']} s" in line("One Sana picture")
@@ -58,7 +58,7 @@ def test_homework_2():
 @pytest.mark.parametrize(
     ("start", "run"),
     [
-        ("200 Sana pictures", "hw3/runs/hw3-course-1-f491fec28dde"),
+        ("200 Sana pictures", "hw3/runs/hw3-course-2-7469c71d0c3a"),
         ("200 recordings with Kokoro", FIRST),
         ("4 new recordings", VOICES),
         ("3 clips of 5 s", "hw3-learn-media/runs/hw3-films-small-2-aba2bd904b05"),
@@ -112,3 +112,36 @@ def test_every_link_to_a_file_works(path):
         assert target.exists(), link
         if jump and target.suffix == ".md":
             assert jump in anchors(target), link
+
+
+@pytest.mark.parametrize("path", NOTES, ids=lambda path: str(path.relative_to(HERE)))
+def test_the_contents_name_every_section(path):
+    """The list of contents forgets no section. Only the TL;DR may stand before it without a link."""
+    text = re.sub(r"```.*?```", "", path.read_text("utf-8"), flags=re.S)
+    linked = set(re.findall(r"\]\(#([^)\s]+)\)", text))
+    parts = re.split(r"^## ", text, flags=re.M)[1:]
+    for part, before in zip(parts, re.split(r"^## .+$", text, flags=re.M), strict=False):
+        head = part.splitlines()[0]
+        name = re.sub(r"[^\w\- ]", "", re.sub(r"[`*]", "", head).lower()).replace(" ", "-")
+        names = {name, *re.findall(r'<a id="([^"]+)"></a>\s*$', before)}
+        assert names & linked or "ontents" in head or head == "TL;DR", head
+
+
+def test_the_page_about_images_audio_and_video():
+    """The table of the TL;DR and the measured values come from the saved files."""
+    page = (HERE / "hw3-learn-media/README.md").read_text("utf-8")
+    first, last = saved(f"{FIRST}/summary.json"), saved(f"{VOICES}/summary.json")
+    assert f"{last['completed_recordings']} recordings, {last['verdicts']['PASS']} good" in page
+    for result in (first, last):
+        assert f"{result['actual_wall_min']} min" in page
+    look = 0.1841  # the first run with 5 recordings, now only in the history of Git
+    assert f"${look + first['total_cost_usd'] + last['total_cost_usd']:.2f} for three runs" in page
+    good = [r for r in table(f"{VOICES}/metadata.csv") if (r["counts"], r["verdict"]) == ("yes", "PASS")]
+    level, errors = ([float(r[name]) for r in good] for name in ("level", "word_errors"))
+    assert f"{min(level):.3f} to {max(level):.3f}" in page
+    assert f"{statistics.mean(errors):.1%} on average, {max(errors):.1%} at most" in page
+    films = table("hw3-learn-media/runs/hw3-videos-tall/films.csv")
+    seconds = [float(r["seconds"]) for r in films]
+    assert f"{min(seconds)} to {max(seconds)} seconds" in page
+    for name in ("short", "medium"):
+        assert f"{sum(r['length'] == name for r in films)} are `{name}`" in page

@@ -26,16 +26,16 @@
 ## TL;DR
 
 - **What:** an agent that rents a GPU, makes a picture and stops the GPU again. A second model, the judge, checks each picture before a video is made.
-- **All six answers are proven** by real runs on 31 December: **3, 4, $0.03, 2, 15 and 2**. A second run on 1 January 2027
-  gave [the same six](#verified-by-a-second-run).
+- **All six answers are proven** by real runs: **3, 4, $0.03, 2, 15 and 2**. The newest run is from 1 January 2027, and the one from
+  31 December gave [the same six](#verified-by-a-second-run).
 - **Question 5 changed.** The old result of 10 used the wrong brief. The right run gives 15.
 - **Main lesson:** the agent praised a "big bow" that is not in the picture. It never sees its own picture, so a judge must look.
 
-![The five pictures of the second run on 31 December](pictures-run2.jpg)
+![The five pictures of the newest run: one from the Endpoint, then four from the Job](pictures.jpg)
 
 ## My answers
 
-The numbers in this table are from 31 December. [`answers.json`](answers.json) holds the second run of 1 January 2027. Questions 1 to 3 come from
+The numbers are from the newest run, 1 January 2027: [`answers.json`](answers.json). Questions 1 to 3 come from
 [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb), questions 4 to 6 from [`04-judge-loop.ipynb`](04-judge-loop.ipynb).
 The judge was `zai-org/GLM-5.3-Flash`, the `MODEL_NAME` of the course.
 
@@ -43,7 +43,7 @@ The judge was `zai-org/GLM-5.3-Flash`, the `MODEL_NAME` of the course.
 |---|---|---|---|
 | 1 | Tool calls with an Endpoint | `start_endpoint`, `generate_image`, `stop_endpoint` | **3** |
 | 2 | Pictures from the Job | 4 (asked for 6, refused, then 4) | **4** |
-| 3 | Cost per picture | 213.1 s / 3600 x $2.07 / 4 = $0.0306 | **$0.03** |
+| 3 | Cost per picture | 210.8 s / 3600 x $2.07 / 4 = $0.0303 | **$0.03** |
 | 4 | `PASS` with the short brief | `PASS`, `RETRY`, `PASS` | **2** |
 | 5 | Matches out of 15, full brief | 5 + 5 + 5 = 15 | **15** |
 | 6 | Reviews with one batch | 2, both `RETRY`, and no video | **2** |
@@ -74,7 +74,7 @@ needed again: a model that does not answer cannot become the judge. The Endpoint
 |---|---|---|
 | 1 | One tool for each step: rent, draw, stop | `finally: stop_endpoints()` is code and not a tool call, so it does not count |
 | 2 | The limit `MAX_OPTIONS = 4` is in the code. The refused call started no Job | 10 would be 6 + 4, but the refused call made nothing |
-| 3 | About 142 of the 213 seconds passed before the Job was `RUNNING`. Four pictures share this start | $0.10 would need a Job of about 12 minutes |
+| 3 | About 142 of the 211 seconds passed before the Job was `RUNNING`. Four pictures share this start | $0.10 would need a Job of about 12 minutes |
 | 4 | Without the rule about text, the picture with the signature gets `PASS` | Emma's picture stays `RETRY`, because "people or faces" is still in the brief |
 | 5 | With the full brief the judge was right in all 15 calls | 10 was the result with the short brief, see below |
 | 6 | The first batch has two bad pictures. The second batch was refused, so nothing more could be reviewed | `card.clips` is `None`: without a `PASS` there is no video |
@@ -89,12 +89,12 @@ A signature was allowed there, which fits 5 + 5 + 0 = 10 exactly. The judge was 
 
 ### Which judge?
 
-One call per picture, with the full brief:
+One call per picture, with the full brief, in the newest run:
 
 | Model | Right | Wrong `PASS` | Tokens |
 |---|---|---|---|
-| `zai-org/GLM-5.3-Flash` (chosen) | 3 of 3 | 0 | 4604 |
-| `nvidia/Nemotron-3.5-Super-VL` | 3 of 3 | 0 | 5296 |
+| `zai-org/GLM-5.3-Flash` (chosen) | 3 of 3 | 0 | 4421 |
+| `nvidia/Nemotron-3.5-Super-VL` | 3 of 3 | 0 | 4840 |
 | `MiniMaxAI/MiniMax-M3.1-Flash` | no answer, only errors | 0 | 0 |
 
 ## Look at the pictures
@@ -104,37 +104,42 @@ The brief asks for a red bicycle **with a big bow on its handlebars**, a green l
 > [!IMPORTANT]
 > The remarks are an AI's opinion. Please look yourself.
 
-| Picture | [First run](pictures-run1.jpg) | [Second run](pictures-run2.jpg) |
-|---|---|---|
-| Endpoint | No bow, a basket with a bow pattern | Bow, a little below the handlebars |
-| Job, 1 | **Bow on the handlebars** | No bow |
-| Job, 2 | No bow | Big bow at the back wheel. A mark like a **signature** in the corner |
-| Job, 3 | No bow | No bow |
-| Job, 4 | No bow, a red basket | No bow |
+The newest run, [all five pictures](pictures.jpg):
 
-So 2 of 10 pictures have the bow where it belongs, or close to it. The mark in the corner also breaks "no text".
+| Picture | What you see |
+|---|---|
+| Endpoint | No bow |
+| Job, 1 | A small bow behind the saddle, not on the handlebars |
+| Job, 2 | **A big bow near the handlebars.** But the bicycle is cut off and looks broken |
+| Job, 3 | No bow. Marks like a **signature** in two corners |
+| Job, 4 | No bow |
+
+The two runs of 31 December were not better: 2 of their 10 pictures had the bow where it belongs, or close to it. So in all three runs together it is
+3 of 15. Marks like a signature also break "no text". The old pictures are in the history of Git: [first](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/blob/aa4a4d3/cohorts/2026/00-homework/hw2/pictures-run1.jpg),
+[second](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/blob/aa4a4d3/cohorts/2026/00-homework/hw2/pictures-run2.jpg).
 
 **The agents did not notice.** Their tools return only the path of a file, so they repeat their own prompt:
 
-- First run, Endpoint: "a big polka-dot bow on the handlebars"
+- Newest run, Endpoint: "Leo's red birthday bicycle with a big fluffy bow on its handlebars". The picture shows no bow.
+- First run of 31 December, Endpoint: "a big polka-dot bow on the handlebars"
   ([saved notebook](https://github.com/celik-muhammed/DataTalksClub-production-ai-agents-for-media-generation/blob/0fade15/00-homework/hw2/03-gpu-tools.ipynb)). The picture shows a basket.
-- Second run, Job 3: "Close-up on the oversized satin bow". The picture shows a whole bicycle without a bow.
+- Second run of 31 December, Job 3: "Close-up on the oversized satin bow". The picture shows a whole bicycle without a bow.
 
 > [!TIP]
-> The second Job agent also mixed sentences into its list of paths. Take the paths from the list `options`, which the code fills, never from the agent's answer.
+> The Job agent of the second run also mixed sentences into its list of paths. Take the paths from the list `options`, which the code fills, never from the agent's answer.
 
 ## Time and cost of the runs
 
-| Part | First run | Second run |
-|---|---|---|
-| Endpoint until `RUNNING` | 164.7 s | 154.3 s |
-| Endpoint, order to saved picture | 322 s | 363 s |
-| Endpoint, cost of 1 picture (estimate) | about $0.21 | about $0.23 |
-| Job until `RUNNING` | 142 s | 142.4 s |
-| Job, whole time for 4 pictures | 210 s | 213.1 s |
-| Job, cost of 4 pictures | $0.12 | $0.12 |
+| Part | 31 Dec, first | 31 Dec, second | **1 Jan, newest** |
+|---|---|---|---|
+| Endpoint until `RUNNING` | 164.7 s | 154.3 s | 154.6 s |
+| Endpoint, order to saved picture | 322 s | 363 s | 333 s |
+| Endpoint, cost of 1 picture (estimate) | about $0.21 | about $0.23 | about $0.22 |
+| Job until `RUNNING` | 142 s | 142.4 s | 142.1 s |
+| Job, whole time for 4 pictures | 210 s | 213.1 s | 210.8 s |
+| Job, cost of 4 pictures | $0.12 | $0.12 | $0.12 |
 
-The price is $2.07 per hour. The Endpoint estimate uses the times in the file names, plus 41 s to stop.
+The price is $2.07 per hour. The Endpoint estimate uses the times in the file names, plus 41 to 46 s to stop.
 The price is a snapshot from November. Only **Billing → Usage** shows what was really paid.
 
 ## How it works
@@ -149,6 +154,40 @@ flowchart TD
     T -->|"yes"| V["Make one video"]
     T -->|"no"| X["No video"]
 ```
+
+### Question 1 to 3: two ways to rent a GPU
+
+```mermaid
+sequenceDiagram
+    participant A as Agent
+    participant T as Tools (code)
+    participant G as GPU
+    Note over A,G: Question 1: an Endpoint for one picture
+    A->>T: start_endpoint
+    T->>G: rent, 155 s until RUNNING
+    A->>T: generate_image
+    T-->>A: only the path of the file, not the picture
+    A->>T: stop_endpoint
+    Note over T: finally: stop it also after an error
+    Note over A,G: Questions 2 and 3: a Job for four pictures
+    A->>T: 6 prompts
+    T-->>A: refused, at most 4. Nothing is paid
+    A->>T: 4 prompts
+    T->>G: one Job, 210.8 s, ends by itself
+    T-->>A: 4 paths, $0.0303 for each picture
+```
+
+### Question 4 and 5: the same picture, two briefs
+
+```mermaid
+flowchart LR
+    P["Picture with<br/>a signature"] --> S["Short brief:<br/>no people or faces"] --> A["PASS"]
+    P --> F["Full brief:<br/>also no text, no signature"] --> R["RETRY"]
+```
+
+The judge is the same in both ways. Only the rules are different, so the brief decides.
+
+### The decisions
 
 | Question | Decision | Why |
 |---|---|---|

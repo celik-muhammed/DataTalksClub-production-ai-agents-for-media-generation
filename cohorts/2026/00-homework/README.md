@@ -58,7 +58,7 @@
 | 3, lessons | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
 | **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
 | 3, extra sample | [same notes](hw3/README.md#our-own-project) | [06 factory, our own cards](hw3/06-factory-sample-project.ipynb): stopped by our quality limit | ✅ done |
-| 3, our project | [same notes](hw3/README.md#our-own-project-notebook-07) | [07 cards for the learn site](hw3/07-factory-project.ipynb): a drawn cover next to a true plot | ⏳ free check is next |
+| 3, our project | [same notes](hw3/README.md#our-own-project-notebook-07) | [07 spoken explanations](hw3/07-factory-project.ipynb): 200 true pictures, a voice for each one, every number checked ([all about it](hw3/studio/PROJECT.md)) | ⏳ free check is next |
 
 Each notebook has its contents at the top and "What this run showed" or "Our notes" at the end.
 
@@ -524,7 +524,8 @@ uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace c
 HW3_RUN=hw3-course-3 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
 ```
 
-The extra sample, 06, has the same two commands in its [notes](hw3/README.md#the-sample-notebook-06).
+The extra sample, 06, has the same two commands in its [notes](hw3/README.md#the-sample-notebook-06). The commands of our own
+project, 07, are [there too](hw3/README.md#our-own-project-notebook-07).
 
 **Watch the Jobs** in a second terminal, or on the [Jobs page](https://console.nebius.com/serverless/job):
 

@@ -55,7 +55,10 @@ POLL_S = 10
 
 
 def estimate(takes: Sequence[Take], policy: Policy, price: float) -> dict[str, float]:
-    """Estimate Jobs, minutes and dollars before anything is ordered, for a store that is empty."""
+    """Estimate Jobs, minutes and dollars before anything is ordered, for a store that is empty.
+
+    ``usd_with_repairs`` has one more Job, because nobody knows before how many recordings fail.
+    """
     jobs, work = policy.jobs, missing(takes, ())
     first = jobs.interrupt_after if 0 < jobs.interrupt_after < len(work) else 0
     groups = parts(work[first:], jobs)
@@ -66,6 +69,7 @@ def estimate(takes: Sequence[Take], policy: Policy, price: float) -> dict[str, f
         "jobs": len(groups) + bool(first),
         "minutes": round((before + longest) / 60, 1),
         "usd": round(seconds / 3600 * price, 2),
+        "usd_with_repairs": round((seconds + START_S * bool(policy.repairs)) / 3600 * price, 2),
     }
 
 
@@ -243,15 +247,14 @@ class Studio(Ledger):
         self.refresh()
         if reason := self._interrupt() or self._make("speak", self.takes):
             return f"stopped by the limit of {reason}"
-        for attempt in range(2, len(self.policy.repairs) + 2):
-            failed = [take for take in self.final().values() if not self.good(take)]
-            again = repair(failed, self.records, self.policy, attempt)
-            if not again:
-                continue
-            print(f"{attempt}. {len(again)} recordings are not good, try them in another way")
+        failed = [take for take in self.final().values() if not self.good(take)]
+        if failed and len(failed) < self.policy.jobs.repair_from:
+            print(f"2. {len(failed)} recordings are not good. That is too few for one more Job")
+        elif again := repair(failed, self.records, self.policy):
+            print(f"2. {len(failed)} recordings are not good, try each one in every other way")
             self.takes += again
             self.refresh()  # another run may have tried this already
-            if reason := self._make(f"repair-{attempt - 1}", again):
+            if reason := self._make("repair", again):
                 return f"stopped by the limit of {reason}"
         lost = [take for take in self.final().values() if self.verdict(take) is None]
         return f"{len(lost)} recordings are missing" if lost else "every text has a recording"

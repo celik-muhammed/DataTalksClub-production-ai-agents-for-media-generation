@@ -6,6 +6,8 @@
     python -m studio plan --policy course                  # what would it order and cost? free
     python -m studio run --policy course --name hw3-voice-1          # checks the account, free
     python -m studio run --policy course --name hw3-voice-1 --real   # orders the Jobs, paid
+    python -m studio answer out/studio/<run>               # what does the data set say? free
+    python -m studio trace runs/<run>                      # every step in MLflow, free
 
 Notes
 -----
@@ -21,49 +23,83 @@ import shutil
 from pathlib import Path
 
 from . import cloud, records
-from .draw import RECORDS, draw
+from .draw import RECORDS, draw, sheets
 from .policy import Policy, read
+from .study import agreement, read_rows, study
 
 OUT = cloud.ROOT / "out" / "studio"  # not in Git
 PROOF = ("summary.json", "evidence.json", "events.jsonl", "policy.json")
+TABLES = ("README.md", "metadata.csv", "labels.csv")
 
 
-def _show_plan(policy: Policy, price: float) -> None:
+def _show_plan(policy: Policy, texts: Path, price: float) -> None:
     cloud.use_course()
     from .plan import plan, summary
     from .run import estimate
 
-    takes = plan(records.load(RECORDS), policy)
+    takes = plan(records.load(texts), policy)
     print(json.dumps(summary(takes) | {"estimate": estimate(takes, policy, price)}, indent=2))
 
 
-def save_proof(batch_folder: Path, policy: Policy, folder: Path) -> Path:
-    """Copy the small files of a run into the repository."""
+def save_proof(batch_folder: Path, policy: Policy, folder: Path, data: Path | None = None) -> Path:
+    """Copy the small files of a run into the repository, for Git.
+
+    Parameters
+    ----------
+    batch_folder : Path
+        The folder of the run, with its summary.
+    policy : Policy
+    folder : Path
+        Where the files go.
+    data : Path, optional
+        The data set. Its tables and three recordings are copied too, but not all the sound.
+    """
     folder.mkdir(parents=True, exist_ok=True)
     (batch_folder / "policy.json").write_text(policy.model_dump_json(indent=2) + "\n", "utf-8")
     for name in PROOF:
         shutil.copyfile(batch_folder / name, folder / name)
+    if data:
+        for name in TABLES:
+            shutil.copyfile(data / name, folder / name)
+        (folder / "samples").mkdir(exist_ok=True)
+        lines = [x for x in read_rows(data / "metadata.csv") if x["verdict"] == "PASS"]
+        for line in sorted(lines, key=lambda x: float(x["seconds"]))[:3]:  # short ones, for Git
+            source = data / line["file_name"]
+            shutil.copyfile(source, folder / "samples" / source.name)
     return folder
 
 
-def _run(policy: Policy, name: str, real: bool) -> None:
+def _answer(data: Path) -> None:
+    """Print what the data set says, and how far the listener can be trusted."""
+    lines = read_rows(data / "metadata.csv")
+    if {line["writing"] for line in lines} == {"figures", "words"}:
+        print("Do words help?", json.dumps(study(lines), indent=2))
+    labels = read_rows(data / "labels.csv")
+    if any(label["every_number_right"] for label in labels):
+        print("The listener against a person:", json.dumps(agreement(lines, labels), indent=2))
+    else:
+        print(f"Nobody has listened yet. Write yes or no into {data / 'labels.csv'}")
+
+
+def _run(policy: Policy, texts: Path, name: str, real: bool) -> None:
     batch, price = cloud.connect(name, policy.jobs.platform)
-    _show_plan(policy, price)
+    _show_plan(policy, texts, price)
     if not real:
         print("Only a check, nothing was ordered. Add --real for the paid run.")
         return
     from .release import release
     from .run import Studio
 
-    studio = Studio(batch, records.load(RECORDS), policy, price=price)
+    studio = Studio(batch, records.load(texts), policy, price=price)
     result = studio.run()
-    save_proof(batch.folder, policy, cloud.HW3 / "runs" / batch.run_id)
     print(
         json.dumps(
             {k: v for k, v in result.items() if k != "completed_before_interruption"}, indent=2
         )
     )
-    print("Data set:", release(studio, result, OUT / batch.run_id))
+    data = release(studio, result, OUT / batch.run_id)
+    save_proof(batch.folder, policy, cloud.HW3 / "runs" / batch.run_id, data)
+    print("Data set:", data)
 
 
 def main() -> None:
@@ -78,18 +114,31 @@ def main() -> None:
         one.add_argument(
             "--policy", default="small", help="small, course, research or a .toml file"
         )
+        one.add_argument("--records", type=Path, default=RECORDS, help="your own texts")
         if name == "plan":
             one.add_argument("--price", type=float, default=2.5, help="US dollars per GPU hour")
         else:
             one.add_argument("--name", required=True, help="the name of the run")
             one.add_argument("--real", action="store_true", help="order the Jobs, this costs money")
+    one = commands.add_parser("answer", help="what does a data set say?")
+    one.add_argument("data", type=Path)
+    one = commands.add_parser("trace", help="load a run into MLflow, see lesson 4.3")
+    one.add_argument("run", type=Path)
     args = parser.parse_args()
     if args.command == "draw":
-        print(f"{len(draw(args.out, args.workers))} records in {RECORDS}, pictures in {args.out}")
+        texts = draw(args.out, args.workers)
+        sheets(texts, args.out)
+        print(f"{len(texts)} records in {RECORDS}, pictures in {args.out}")
+    elif args.command == "answer":
+        _answer(args.data)
+    elif args.command == "trace":
+        from .observe import traces
+
+        print(traces(args.run))
     elif args.command == "plan":
-        _show_plan(read(args.policy), args.price)
+        _show_plan(read(args.policy), args.records, args.price)
     else:
-        _run(read(args.policy), args.name, args.real)
+        _run(read(args.policy), args.records, args.name, args.real)
 
 
 if __name__ == "__main__":

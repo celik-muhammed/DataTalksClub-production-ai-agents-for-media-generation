@@ -1,5 +1,7 @@
 """Answer the research question: which numbers does an AI voice lose, and do words help?
 
+And a second one that every automatic check needs: how often is the listener itself wrong?
+
 Notes
 -----
 For users: give it ``metadata.csv`` of a run with the policy ``research``. It compares the same
@@ -26,7 +28,7 @@ import numpy as np
 
 from .speech import kind
 
-__all__ = ["Answer", "pairs", "read_rows", "study"]
+__all__ = ["Answer", "agreement", "pairs", "read_rows", "study"]
 
 Answer = dict[str, Any]
 MIN_TOPICS = 5  # an interval from fewer topics would look exact and would not be
@@ -131,3 +133,57 @@ def study(
         for value in sorted({pair[name] for pair in found}):
             groups[f"{name}: {value}"] = [pair for pair in found if pair[name] == value]
     return {name: _answer(group, draws, seed) for name, group in groups.items()}
+
+
+def agreement(
+    lines: Iterable[Mapping[str, str]], labels: Iterable[Mapping[str, str]]
+) -> dict[str, Any]:
+    """Compare the listener with a person, and correct the share of wrong recordings with it.
+
+    Parameters
+    ----------
+    lines : iterable of mapping
+        The lines of ``metadata.csv``.
+    labels : iterable of mapping
+        The lines of ``labels.csv``. Only lines with ``yes`` or ``no`` in `every_number_right` count.
+
+    Returns
+    -------
+    dict
+        ``both_right``, ``both_wrong``, ``false_alarm`` (only the listener found a mistake) and
+        ``missed`` (only the person found one). ``real_mistakes`` is the share for all recordings.
+        It weights the two groups, because failed recordings were drawn more often. It is None while
+        one of the groups has no label.
+
+    Raises
+    ------
+    ValueError
+        If no line is filled in, or an answer is not ``yes`` or ``no``.
+    """
+    by_name = {line["file_name"]: line for line in lines if line["file_name"]}
+    refused = {name: line["verdict"] == "RETRY" for name, line in by_name.items()}
+    count = dict.fromkeys(("both_right", "both_wrong", "false_alarm", "missed"), 0)
+    group: dict[bool, list[bool]] = {True: [], False: []}  # was it refused? -> is it really wrong?
+    for label in labels:
+        answer = label["every_number_right"].strip().lower()
+        if not answer:
+            continue
+        if answer not in ("yes", "no"):
+            raise ValueError(f"{label['file_name']}: write yes or no, not {answer!r}")
+        line = by_name[label["file_name"]]
+        heard_all = "0" not in line["numbers_right"] and not line["numbers_extra"]
+        right = answer == "yes"
+        count["both_right" if right and heard_all else "both_wrong" if not (right or heard_all)
+              else "false_alarm" if right else "missed"] += 1  # fmt: skip
+        group[refused[label["file_name"]]].append(not right)
+    total = sum(count.values())
+    if not total:
+        raise ValueError("labels.csv has no answers yet")
+    real = None
+    sizes = {value: sum(r is value for r in refused.values()) for value in group}
+    if all(group[value] or not sizes[value] for value in group):
+        real = sum(size * float(np.mean(group[v])) for v, size in sizes.items() if size) / len(
+            refused
+        )
+    same = (count["both_right"] + count["both_wrong"]) / total
+    return {**count, "labels": total, "agreement": same, "real_mistakes": real}

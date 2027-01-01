@@ -106,7 +106,11 @@ class Checks(_Rules):
 
 
 class Change(_Rules):
-    """What a repair does in another way. The same order again would give the same mistake."""
+    """What a repair does in another way. The same order again would give the same mistake.
+
+    All changes of a policy are ordered together, because the start of a GPU costs more than speaking
+    a few texts twice. The first good one counts, in the order of the policy.
+    """
 
     voice: str | None = None
     writing: Writing | None = None
@@ -133,6 +137,9 @@ class Jobs(_Rules):
         our real run, and it is paid each time.
     seconds_per_text : float
         The first guess for one recording with its check. It only decides how many Jobs start.
+    repair_from : int
+        Order repairs only if at least so many recordings failed. For fewer ones, a person who listens
+        is cheaper than one more start of a GPU.
     interrupt_after : int
         Cancel the first Job after so many recordings, to prove that the run can go on. 0: never.
     minutes : int
@@ -146,6 +153,7 @@ class Jobs(_Rules):
     parallel: int = Field(4, ge=1, le=8)
     worth_seconds: float = Field(600, gt=0)
     seconds_per_text: float = Field(1.5, gt=0)
+    repair_from: int = Field(1, ge=1)
     interrupt_after: int = Field(0, ge=0)
     minutes: int = Field(20, ge=5, le=240)
     extra_rounds: int = Field(1, ge=0, le=5)

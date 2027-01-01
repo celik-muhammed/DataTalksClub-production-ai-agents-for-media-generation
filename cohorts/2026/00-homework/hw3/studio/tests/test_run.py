@@ -16,13 +16,13 @@ from .conftest import record
 
 
 def make(cloud, records, name="hw3-test", price=2.5, **rules):
-    policy = read("course", **rules)
+    policy = read("course", **{"jobs": jobs()} | rules)
     clock = {"now": lambda: cloud.t, "sleep": cloud.move}
     return Studio(cloud.batch(name), records, policy, price=price, **clock)
 
 
 def jobs(**changes):
-    return read("course").jobs.model_dump() | changes
+    return read("course").jobs.model_dump() | {"repair_from": 1} | changes
 
 
 def test_a_stopped_run_goes_on_and_makes_nothing_twice(cloud, records):
@@ -96,8 +96,7 @@ def test_a_lost_gpu_costs_only_the_missing_texts(cloud, records):
 
 
 def test_gpus_that_are_always_lost_end_the_run_with_the_truth(cloud, records):
-    cloud.lose |= {"speak-1": 4, "speak-1-1": 0, "repair-1-1": 0, "repair-1-1-1": 0,
-                   "repair-2-1": 0, "repair-2-1-1": 0}  # fmt: skip
+    cloud.lose |= {"speak-1": 4, "speak-1-1": 0, "repair-1": 0, "repair-1-1": 0}  # fmt: skip
     result = make(cloud, records).run()
     assert result["outcome"] == "6 recordings are missing"
     assert result["verdicts"] == {"PASS": 24, "MISSING": 6}
@@ -126,11 +125,19 @@ def test_what_no_repair_can_help_stays_visible(cloud, records):
     result = made.run()
     assert result["needs_a_person"] == ["topic-5.af_bella.words"]
     assert [t.attempt for t in made.takes if t.record == "topic-5"] == [1, 2, 3]
+    assert len(cloud.jobs) == 3  # both repairs are in one Job
     lines = [
         json.loads(x) for x in (cloud.folder / "hw3-test/events.jsonl").read_text().splitlines()
     ]
     mine = [x for x in lines if x["record_id"] == "topic-5.af_bella.words"]
     assert [x.get("verdict") for x in mine if x["kind"] == "judge"] == ["RETRY"] * 3
+
+
+def test_a_few_failures_are_not_worth_a_job(cloud, records):
+    cloud.hears = lambda row: "Nothing" if "Number five" in row["text"] else row["text"]
+    result = make(cloud, records, jobs=jobs(repair_from=2)).run()
+    assert result["needs_a_person"] == ["topic-5.af_bella.words"]
+    assert len(cloud.jobs) == 2
 
 
 def test_a_bad_start_stops_the_run_early(cloud, records):

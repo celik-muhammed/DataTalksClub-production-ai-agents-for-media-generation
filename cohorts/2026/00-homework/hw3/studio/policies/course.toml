@@ -7,7 +7,8 @@ records = 0  # all
 names = ["af_bella"]  # the voice of the course
 writings = ["words"]
 
-# A repair never orders the same again: the same order would give the same mistake.
+# A repair never orders the same again: the same order would give the same mistake. All ways are tried
+# together in one Job, and the first good one counts.
 [[repairs]]
 speed = 0.85
 
@@ -17,6 +18,7 @@ speed = 0.9
 
 [jobs]
 interrupt_after = 20
+repair_from = 5  # one more start costs about $0.27, for fewer recordings a person listens
 
 [limits]
 budget_usd = 1.50

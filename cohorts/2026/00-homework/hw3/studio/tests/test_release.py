@@ -11,12 +11,15 @@ import pytest
 from ..policy import read
 from ..release import COLUMNS, people, release, rows
 from ..run import Studio
-from ..study import pairs, read_rows, study
+from ..study import agreement, pairs, read_rows, study
 from .conftest import record
 
 
-def finished(cloud, records, policy="course", name="hw3-test", **rules):
-    studio = Studio(cloud.batch(name), records, read(policy, **rules), price=2.5,
+def finished(cloud, records, policy="course", name="hw3-test", **changes):
+    rules = read(policy, **changes)
+    jobs = rules.jobs.model_copy(update={"repair_from": 1})
+    rules = rules.model_copy(update={"jobs": jobs})
+    studio = Studio(cloud.batch(name), records, rules, price=2.5,
                     now=lambda: cloud.t, sleep=cloud.move)  # fmt: skip
     return studio, studio.run()
 
@@ -127,3 +130,31 @@ def test_the_file_and_the_memory_give_the_same_answer(cloud, records, tmp_path):
     assert study(read_rows(folder / "metadata.csv")) == study(rows(studio))
     with (folder / "labels.csv").open() as file:
         assert len(list(csv.DictReader(file))) == 60
+
+
+def test_a_person_corrects_the_listener(cloud, records):
+    cloud.hears = lambda row: (
+        row["text"].replace("eight", "nine") if "Number five" in row["text"] else row["text"]
+    )
+    studio, _ = finished(cloud, records, repairs=())
+    lines = rows(studio)
+    wrong = next(line["file_name"] for line in lines if line["verdict"] == "RETRY")
+    good = [line["file_name"] for line in lines if line["verdict"] == "PASS"]
+    labels = [{"file_name": wrong, "every_number_right": "yes"}]  # the voice was right
+    labels += [{"file_name": n, "every_number_right": "yes"} for n in good[:8]]
+    labels += [{"file_name": good[8], "every_number_right": "No "}]  # the listener missed this one
+    labels += [{"file_name": good[9], "every_number_right": ""}]  # no answer yet
+    found = agreement(lines, labels)
+    assert (found["false_alarm"], found["missed"], found["both_right"], found["labels"]) == (
+        1,
+        1,
+        8,
+        10,
+    )
+    assert found["agreement"] == 0.8
+    assert found["real_mistakes"] == pytest.approx((29 * 1 / 9 + 1 * 0) / 30)
+    assert agreement(lines, labels[1:])["real_mistakes"] is None  # the refused group has no label
+    with pytest.raises(ValueError, match="no answers"):
+        agreement(lines, labels[-1:])
+    with pytest.raises(ValueError, match="yes or no"):
+        agreement(lines, [{"file_name": wrong, "every_number_right": "maybe"}])

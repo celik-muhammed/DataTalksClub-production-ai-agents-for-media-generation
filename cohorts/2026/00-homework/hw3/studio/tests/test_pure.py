@@ -127,8 +127,8 @@ def test_research_orders_each_text_in_two_writings_and_four_voices(records):
 def test_a_repair_that_changes_nothing_is_left_out(records):
     rules = read("course", repairs=[{"voice": "af_bella"}, {"writing": "figures"}])
     takes = plan(records[:2], rules)
-    assert repair(takes, records, rules, 2) == []
-    assert [t.piece.text for t in repair(takes, records, rules, 3)] == [r.text for r in records[:2]]
+    again = repair(takes, records, rules)
+    assert [(t.attempt, t.piece.text) for t in again] == [(3, r.text) for r in records[:2]]
 
 
 @pytest.mark.parametrize(("count", "sizes"), [(0, []), (1, [1]), (200, [200]), (401, [201, 200]),

@@ -68,7 +68,7 @@ class Record(BaseModel):
     field: str = Field(min_length=1)
     data: str = Field(min_length=1)
     page: str = Field(pattern=r"\.html$")
-    text: str = Field(min_length=1)
+    text: str = Field(min_length=1, max_length=3000)
 
 
 def _field(data: str) -> str:

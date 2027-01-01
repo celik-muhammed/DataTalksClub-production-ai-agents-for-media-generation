@@ -24,7 +24,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
-from .policy import Change, Jobs, Policy
+from .policy import Jobs, Policy
 from .records import Record, choose
 from .speech import spoken
 from .worker import VERSION
@@ -80,7 +80,7 @@ class Take(BaseModel):
         The name of the record.
     writing : {"figures", "words"}
     attempt : int
-        1 is the first try. Each repair counts one more.
+        1 is the first try. 2 is the first change of the policy, and so on.
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -122,35 +122,23 @@ def plan(records: Sequence[Record], policy: Policy) -> list[Take]:
     ]
 
 
-def repair(
-    failed: Iterable[Take], records: Sequence[Record], policy: Policy, attempt: int
-) -> list[Take]:
-    """Return the next try for each failed take, with the change of this attempt.
+def repair(failed: Iterable[Take], records: Sequence[Record], policy: Policy) -> list[Take]:
+    """Return every other way to speak the failed takes, one for each change of the policy.
 
     A change that changes nothing for a take (it already has this voice) is left out, because the
     same order gives the same mistake.
-
-    Parameters
-    ----------
-    attempt : int
-        2 for the first repair.
     """
-    by_name = {r.id: r for r in records}
-    change: Change = policy.repairs[attempt - 2]
+    by_name = {record.id: record for record in records}
     again = []
     for take in failed:
-        writing = change.writing or take.writing
         old = take.piece
-        piece = _piece(
-            by_name[take.record],
-            writing,
-            change.voice or old.voice,
-            change.speed or old.speed,
-            policy,
-        )
-        if piece != old:
-            new = {"writing": writing, "piece": piece, "attempt": attempt}
-            again.append(take.model_copy(update=new))
+        for attempt, change in enumerate(policy.repairs, 2):
+            writing = change.writing or take.writing
+            voice, speed = change.voice or old.voice, change.speed or old.speed
+            piece = _piece(by_name[take.record], writing, voice, speed, policy)
+            if piece != old:
+                new = {"writing": writing, "piece": piece, "attempt": attempt}
+                again.append(take.model_copy(update=new))
     return again
 
 

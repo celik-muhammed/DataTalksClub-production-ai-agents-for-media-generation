@@ -10,6 +10,7 @@ import pytest
 from .. import __main__ as commands
 from ..observe import numbers, targets
 from ..policy import read
+from ..release import release
 from ..run import Studio
 
 
@@ -59,3 +60,21 @@ def test_the_plan_of_every_policy_is_free_and_fits_to_its_limits(capsys, monkeyp
 def test_the_proof_of_a_run_is_copied(folder, tmp_path):
     out = commands.save_proof(folder, read("course"), tmp_path / "proof")
     assert {path.name for path in out.iterdir()} == set(commands.PROOF)
+
+
+def test_the_whole_way_from_the_run_to_the_answer(cloud, records, tmp_path, capsys):
+    rules = {"now": lambda: cloud.t, "sleep": cloud.move}
+    policy = read("research")
+    studio = Studio(cloud.batch("hw3-all"), records, policy, price=2.5, **rules)
+    data = release(studio, studio.run(), tmp_path / "set")
+    out = commands.save_proof(cloud.folder / "hw3-all", policy, tmp_path / "proof", data)
+    assert len(list((out / "samples").iterdir())) == 3
+    capsys.readouterr()
+    commands._answer(data)
+    said = capsys.readouterr().out
+    assert "no clear difference" in said and "Nobody has listened yet" in said
+    (data / "labels.csv").write_text(
+        (data / "labels.csv").read_text().replace(".wav,", ".wav,yes", 1)
+    )
+    commands._answer(data)
+    assert '"agreement": 1.0' in capsys.readouterr().out

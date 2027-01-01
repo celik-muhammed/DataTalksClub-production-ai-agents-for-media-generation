@@ -59,9 +59,9 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
-| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: cards for the 16 topics of the learn site | paid with `HW3_REAL=yes` | ⏳ built and tested without a cloud, the free check is next |
-| [`true_plots.py`](true_plots.py) | 16 plots from real data, computed by scikit-learn | | 17 tests in [`test_true_plots.py`](test_true_plots.py) |
-| [`covers.py`](covers.py) | the cover orders, the cards and the LinkedIn texts | | 10 tests in [`test_covers.py`](test_covers.py) |
+| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ⏳ tested with an imitated cloud, the free check is next |
+| [`studio/`](studio/PROJECT.md) | the code of 07: pictures, texts, voice, checks, data set | | tests in [`studio/tests`](studio/tests) |
+| [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05, 06 and 07 | | tested with both |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
 
@@ -271,29 +271,26 @@ HW3_RUN=hw3-covers-2 HW3_REAL=yes uv run --extra notebooks python -m nbconvert -
 
 ### Our own project, notebook 07
 
-One card for each of the 16 topics of the [learn site](https://github.com/scikit-plots/learn). On the left is a cover by Sana, one simple
-thing that helps to remember the topic. On the right is a **true plot**: scikit-learn computes it from real data, such as iris
-flowers, tumors or patients with diabetes, and each plot follows an [official example](https://scikit-learn.org/stable/auto_examples/index.html).
-Five cards are also saved as LinkedIn samples of 1200 x 627 pixels, each with a short text.
+Code draws 50 posters and 150 plots from real data. An AI voice explains each one, a second model listens, and every number is
+checked. The result is a data set for study and research projects. Everything about it, with the proof of each claim, is in
+[`PROJECT.md`](studio/PROJECT.md).
 
-It needs scikit-learn, so the command has one part more:
+![All 50 posters](studio/sheets/all-posters.jpg)
+
+It needs two packages more, so the command is a little longer:
 
 ```bash
 git pull
-# free check, shows all 16 plots
-uv run --extra notebooks --with "scikit-learn>=1.5,<2" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
-# real run, about $0.40 (estimate)
-HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
+# free check: draws the 200 pictures and shows an estimate
+uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
+# first a small real run: 5 recordings, about $0.28 (estimate)
+HW3_POLICY=small HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
+# then all 200, about $0.75 to $1.02 (estimate)
+HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/07-factory-project.ipynb
 nebius ai job list
 git add cohorts/2026/00-homework/hw3
-git commit -m "HW3: cards for the learn site"
+git commit -m "HW3: our own project, spoken explanations"
 git push origin homework
-```
-
-Only the plots, without any account:
-
-```bash
-uv run --extra notebooks --with "scikit-learn>=1.5,<2" python cohorts/2026/00-homework/hw3/true_plots.py --out plots.png
 ```
 
 ## What was repaired
@@ -331,7 +328,8 @@ uv run --extra notebooks --with "scikit-learn>=1.5,<2" python cohorts/2026/00-ho
 - [x] The same free check with trimmed pictures: 12 of 25 passed.
 - [x] The full run with all 200, and a second one to verify it.
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
-- [ ] Its free check and its real run.
+- [ ] Its free check, the small real run, and the run with all 200.
+- [ ] A person listens to the recordings in `labels.csv`.
 - [ ] A short text for a post.
 
 ## Sources

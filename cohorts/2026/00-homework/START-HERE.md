@@ -157,7 +157,9 @@ what the homeworks already answered, so that nobody builds it twice.
 **Against the course's criteria:** project 07 alone is no complete Standard project, because it has no agent and no pictures from a
 GPU. The check is in [PROJECT.md, section 11](hw3/studio/PROJECT.md#11-does-it-fit-the-courses-criteria).
 
-**Dates:** the attempts close on 11 January, 18 January and 1 February 2027, each at 23:00 UTC ([cohort.yaml](../cohort.yaml)).
+**Dates:** the attempts close on 11 January, 18 January and 1 February 2027, each at 23:00 UTC ([cohort.yaml](../cohort.yaml), the
+same as on the course platform on 30 December). The course's [capstone page](../projects/capstone.md) still names earlier days: 7, 15 and 29 January. Look at the
+platform before you plan.
 
 ## 7. The way into a scikit-plots site
 

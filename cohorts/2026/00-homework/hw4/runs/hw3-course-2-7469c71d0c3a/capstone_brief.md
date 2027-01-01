@@ -26,7 +26,7 @@ Run `hw3-course-2-7469c71d0c3a`, 200 orders, 2027-01-01, 5 Spot Jobs, whole cost
 | Model licences | green | For learning: yes. Sana (apache-2.0) says research only, so a commercial product needs another picture model. GLM-5.3-Flash is MIT. Read on 2027-01-01 |  |
 | AI-content marking | **red** | No mark in the files of this run (EU AI Act, Article 50) | owner of this repository 2027-01-18 |
 
-The judge and a person agreed on 9 of 10 pictures (90%). The judge passed 1 that the person refused, and refused 0 that the person passed. Ten pictures are few, so this is only a first look.
+The judge agreed with 9 of 10 labels (90%). It passed 1 that the labels refuse, and refused 0 that the labels pass. But a person wrote only 0 of these labels without seeing the answer of an AI first. So this mostly shows how two AIs agree, and not yet that a person can trust the judge. 10 pictures are few, so this is only a first look.
 
 ## Decision
 

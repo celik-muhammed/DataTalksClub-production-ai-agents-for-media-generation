@@ -1,0 +1,58 @@
+{
+  "name": "course",
+  "why": "One recording for each of the 200 pictures. A stopped run goes on without doing work twice.",
+  "records": 0,
+  "people": 20,
+  "seed": 0,
+  "voice": {
+    "names": [
+      "af_bella"
+    ],
+    "writings": [
+      "words"
+    ],
+    "speed": 1.0
+  },
+  "checks": {
+    "listen": true,
+    "listener": "openai/whisper-small.en",
+    "max_word_errors": 0.25,
+    "all_numbers": true,
+    "min_level": 0.01,
+    "max_clipped": 0.001,
+    "words_per_second": [
+      1.0,
+      6.0
+    ]
+  },
+  "repairs": [
+    {
+      "voice": null,
+      "writing": null,
+      "speed": 0.85
+    },
+    {
+      "voice": "af_heart",
+      "writing": null,
+      "speed": 0.9
+    }
+  ],
+  "jobs": {
+    "platform": "gpu-h100-sxm",
+    "preset": "1gpu-16vcpu-200gb",
+    "parallel": 4,
+    "worth_seconds": 600.0,
+    "seconds_per_text": 1.5,
+    "repair_from": 5,
+    "interrupt_after": 20,
+    "minutes": 20,
+    "extra_rounds": 1
+  },
+  "limits": {
+    "budget_usd": 1.5,
+    "minutes": 45.0,
+    "max_price": 3.0,
+    "min_pass": 0.5,
+    "sample": 10
+  }
+}

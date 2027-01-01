@@ -1,0 +1,59 @@
+{
+  "actual_wall_min": 18.24,
+  "completed_before_interruption": [
+    "097f759b35d0575c452615fd",
+    "0fe836d41753eb113f38466d",
+    "1444da38e08460556a44f823",
+    "17d777ae4777f78cb7292736",
+    "2a1cfef6b1152b5acd66fc02",
+    "324b86131f9352830b7f36f8",
+    "3636fdd75a5beaafe36297f4",
+    "41d5d638600aea8fe8fb2454",
+    "4d4b0034bad3f9ce9d7c7759",
+    "6f3989007d2271ed27684a85",
+    "6ffc90617072adfafe334a39",
+    "74a115c0d8a0617a65e4fe6c",
+    "7704ec060e35ec12fdcb6a33",
+    "c04f948f2b84a9f78e974eba",
+    "cb15ff5ec1892abb1a510b7d",
+    "cd9c7d8b9ea273ba0f06659e",
+    "da318b14f83c26fa6ff42dea",
+    "e04fc0a4a61a0cd287d2707f",
+    "f2450aa368abb4d77bb9f38b",
+    "fc856a6b2ef6f28a2efca493"
+  ],
+  "completed_recordings": 200,
+  "generated_on_resume": 190,
+  "good_after_a_repair": 4,
+  "good_at_once": 193,
+  "job_ids": [
+    "aijob-e00g9mhmywn90ehczd",
+    "aijob-e00g0jgwn0766p030e",
+    "aijob-e00d48me4tmyv2432s"
+  ],
+  "minutes_of_sound": 59.3,
+  "needs_a_person": [
+    "logistic-regression.af_bella.words",
+    "naive-bayes-3.af_bella.words",
+    "overfitting.af_bella.words"
+  ],
+  "outcome": "every text has a recording",
+  "peak_parallel_jobs": 1,
+  "pieces": 200,
+  "policy": "course",
+  "recordings": 200,
+  "records": 200,
+  "regenerated_count": 0,
+  "reused_from_earlier_runs": 4,
+  "total_cost_usd": 0.7341,
+  "verdicts": {
+    "PASS": 197,
+    "RETRY": 3
+  },
+  "voices": [
+    "af_bella"
+  ],
+  "writings": [
+    "words"
+  ]
+}

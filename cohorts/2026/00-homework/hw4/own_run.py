@@ -528,6 +528,29 @@ def decide(slo_passed: bool, checks: Mapping[str, Mapping[str, str]]) -> tuple[s
     return "no-go", "red rows without an owner or a date: " + ", ".join(red)
 
 
+def trust(evals: Mapping[str, Any]) -> str:
+    """Return what the agreement of labels and judge proves, and say who wrote the labels.
+
+    Parameters
+    ----------
+    evals : mapping
+        The saved ``evals.json`` of notebook 01.
+    """
+    same, by = evals["original_brief_agreement"], evals["labels_by"]
+    alone = by["person"]
+    text = (
+        f"The judge agreed with {same['matched']} of {same['paired']} labels ({same['agreement']:.0%}). "
+        f"It passed {same['human_retry_judge_pass']} that the labels refuse, and refused "
+        f"{same['human_pass_judge_retry']} that the labels pass. "
+    )
+    if alone < same["paired"]:
+        text += (
+            f"But a person wrote only {alone} of these labels without seeing the answer of an AI first. "
+            "So this mostly shows how two AIs agree, and not yet that a person can trust the judge. "
+        )
+    return text + f"{same['paired']} pictures are few, so this is only a first look."
+
+
 def readiness(
     run: str,
     checks: Mapping[str, Mapping[str, str]],

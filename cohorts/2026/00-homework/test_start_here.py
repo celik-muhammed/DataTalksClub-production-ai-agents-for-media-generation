@@ -147,3 +147,25 @@ def test_the_page_about_images_audio_and_video():
     assert f"{min(seconds)} to {max(seconds)} seconds" in page
     for name in ("short", "medium"):
         assert f"{sum(r['length'] == name for r in films)} are `{name}`" in page
+
+
+def test_module_4():
+    run = "hw4/runs/hw3-course-2-7469c71d0c3a"
+    numbers, evals, gifts = saved(f"{run}/trace_metrics.json"), saved(f"{run}/evals.json"), saved(f"{run}/gifts.json")
+    notes = (HERE / "hw4/README.md").read_text("utf-8")
+    accepted, cost = numbers["records"]["accepted"], numbers["totals"]["total_cost_usd"]
+    same = evals["consistency"]
+    always = sum(x["passed"] == x["judged"] for x in gifts)
+    never = sum(not x["passed"] for x in gifts)
+    for text in (
+        f"{numbers['success_rate']}, {accepted} of 200",
+        f"{numbers['p95_time_per_asset_s']} s",
+        f"${numbers['cost_per_accepted_asset_usd']}",
+        f"${cost}",
+        f"{same['judged_more_than_once']} pictures more than once, and {same['with_different_verdicts']} of them",
+        f"{len(gifts)} gifts. {always} gifts always passed, {never} never passed, and {len(gifts) - always - never} passed",
+        f"{numbers['fixed_cost_share']:.1%} of the cost",
+        f"cost ${cost / 180:.4f} each".replace("cost $", "$"),
+    ):
+        assert text in " ".join(notes.split()), text
+    assert cost / 140 <= 0.012 < cost / 139

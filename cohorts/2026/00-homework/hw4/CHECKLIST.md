@@ -31,7 +31,7 @@ First a person labels some pictures, then the judge looks at all. Each picture g
 - **Purpose:** Until now the judge decided, and nobody has judged the judge. ([lesson](../../../../04-evaluation-observability-production/01-evaluating-media-quality.md), [our notebook](01-media-quality.ipynb))
 - **You learn:** to label pictures yourself, to compare your labels with the judge, and to measure the pictures with *other* pictures.
 - **Remember:** Your labels come first. After you have seen the answer of the judge, they are worth nothing.
-- **In our run:** the 10 pictures are chosen and shown. The labels are the next step.
+- **In our run:** labels and judge agree on 9 of 10. But all 10 labels came after the proposal of an AI, so a real check by a person is still open.
 
 <details>
 <summary><b>Question:</b> The judge refuses every picture. Is it a bad judge?</summary>
@@ -59,7 +59,7 @@ No, if the rule from before says that the details must be right and the cost mus
 - **Purpose:** Files and logs are in many places. A trace shows the whole life of one picture on one page. ([lesson](../../../../04-evaluation-observability-production/03-tracing-mlflow.md), [our notebook](02-tracing-mlflow.ipynb))
 - **You learn:** to see what happened, where the time went and where the money went, and to calculate three numbers from it.
 - **Remember:** Success rate, p95 and cost for each accepted piece. A picture that nobody has checked is not a success.
-- **In our run:** built and tested with imitated pictures. The real one comes after the labels.
+- **In our run:** 200 traces, $1.6711 together. 84.3% of it is the start and the waiting, and only 7.3% is drawing.
 
 <details>
 <summary><b>Question:</b> What does "p95 is 2 seconds" mean?</summary>
@@ -73,7 +73,7 @@ No, if the rule from before says that the details must be right and the cost mus
 - **Purpose:** "It looks good" is no decision. Here goals and proofs decide. ([lesson](../../../../04-evaluation-observability-production/04-production-readiness.md), [our notebook](03-production-readiness.ipynb))
 - **You learn:** to set goals with a reason, and to check five things: goes on after a stop, safety, permissions, licences, and the mark "made by AI".
 - **Remember:** Goals missed: no-go. Goals reached and something open: only with an owner and a date.
-- **In our run:** we expect a no-go, because 11 of the first 20 judged pictures passed and the goal is 90%. This is a guess until the run is done.
+- **In our run:** no-go. 102 of 200 pictures passed (51%) and the goal is 90%.
 
 <details>
 <summary><b>Question:</b> You miss the goal by a little. May you change the goal?</summary>
@@ -124,7 +124,7 @@ Own code: [`own_run.py`](own_run.py). All measuring is done by the course's file
 - [ ] **M2 · 🤖 AI** Choose the pictures for the person by chance, and take no picture twice. *Done when:* the same start number chooses the same pictures again.
 - [ ] **M3 · 🤖 AI** Show picture and brief, and **not** the verdict: `bash cohorts/2026/00-homework/rerun.sh hw4/01`. *Done when:* the page with the pictures has no answer of the judge.
 - [ ] **M4 · 👤 person** Write `PASS` or `RETRY` for each picture, with a reason: `bash cohorts/2026/00-homework/rerun.sh label`. *Done when:* all ten are saved in `labels.csv`.
-- [ ] **M5 · 👤 person** Start the judge for all others: `bash cohorts/2026/00-homework/rerun.sh hw4/01 real`. *Done when:* each picture has a verdict. Expected cost: about $0.13 (estimate), and it stops at $0.50.
+- [ ] **M5 · 👤 person** Start the judge for all others: `bash cohorts/2026/00-homework/rerun.sh hw4/01 real`. *Done when:* each picture has a verdict. Our cost: $0.12, and it stops at $0.50.
 - [ ] **M6 · 🤖 AI** Write one trace for each picture: text, drawing, judging, each with time and cost: `bash cohorts/2026/00-homework/rerun.sh hw4/02`. *Done when:* the sum of all traces is the cost of the run.
 - [ ] **M7 · 🤖 AI** Fill in the five rows: goes on after a stop, safety, permissions, licences, AI mark: `bash cohorts/2026/00-homework/rerun.sh hw4/03`. *Done when:* each row has a proof, and each red row an owner and a date.
 

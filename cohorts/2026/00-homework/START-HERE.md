@@ -31,7 +31,7 @@ flowchart LR
 | Part | State | Details |
 |---|---|---|
 | Homework 1, 2, 3 | ✅ done, and run a second time to verify | [all 17 answers](ANSWERS.md), [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
-| Module 4, lessons only, with our pictures of homework 3 | 🟡 the pictures are loaded and shown. 10 labels by the owner are next, and then the judge | [hw4](hw4/README.md) |
+| Module 4, lessons only, with our pictures of homework 3 | ✅ done, result **no-go**: 102 of 200 passed, $0.016383 for each accepted picture. 14 of 52 pictures got different verdicts from the same judge | [hw4](hw4/README.md#what-the-run-showed) |
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
 | Project 07.1: 200 spoken explanations | ✅ 200 good: 199 by the listener, 1 by a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
 | Project 07.2: 199 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
@@ -43,8 +43,8 @@ Only `hw2-learn-media` needs the private repository.
 
 **Still open**
 
-- Module 4: the owner labels 10 pictures, and then the judge looks at all ([steps](hw4/README.md#run-it)). **A chat never tells the owner what
-  the judge said about these 10 pictures before the labels are written.** After that, the same steps for our 200 recordings.
+- Labels by a person. The 10 labels of module 4 are an AI's answers that the owner took over. So the owner labels the 20 judged pictures of homework 3: `rerun.sh label hw3`
+  ([why](hw3/README.md)). **A chat never tells the owner what the judge said about these 20 pictures before the labels are written.** After that, the steps of module 4 for our 200 recordings.
 - The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
   ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
 - A person listens to the other recordings in

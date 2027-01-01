@@ -52,7 +52,7 @@ Each one adds the steps of its own topic:
 | [hw1](hw1/CHECKLIST.md) | one GPU, ten pictures, real time and real cost | about $0.07 |
 | [hw2](hw2/CHECKLIST.md) | an agent with tools, and a judge that can say no | about $0.35 |
 | [hw3](hw3/CHECKLIST.md) | 200 pictures in Spot Jobs, stop and go on, limits | about $1.55 |
-| [hw4](hw4/CHECKLIST.md) | labels, traces, go or no-go | about $0.13 (estimate) |
+| [hw4](hw4/CHECKLIST.md) | labels, traces, go or no-go | $0.12 |
 | [hw2-learn-media](hw2-learn-media/CHECKLIST.md), optional | a judge for exact pictures of machine learning | about $0.30 (estimate) |
 | [hw3-learn-media](hw3-learn-media/CHECKLIST.md), optional | pictures by code, a voice with a second listener, videos | $0.73 for 200 recordings, the rest is free |
 

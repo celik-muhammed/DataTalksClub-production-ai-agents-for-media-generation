@@ -76,7 +76,7 @@
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
 | 3, lessons | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
 | **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
-| 4, lessons, no homework | [hw4/README.md](hw4/README.md) | [01 quality](hw4/01-media-quality.ipynb), [02 traces](hw4/02-tracing-mlflow.ipynb), [03 go or no-go](hw4/03-production-readiness.ipynb) | 🟡 step 1 is done, 10 labels are next |
+| 4, lessons, no homework | [hw4/README.md](hw4/README.md) | [01 quality](hw4/01-media-quality.ipynb), [02 traces](hw4/02-tracing-mlflow.ipynb), [03 go or no-go](hw4/03-production-readiness.ipynb) | ✅ done: [no-go](hw4/README.md#what-the-run-showed), 102 of 200 passed |
 
 **All answers on one page:** [ANSWERS.md](ANSWERS.md).
 
@@ -838,8 +838,8 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 ## What comes next
 
 - **The three projects:** what each one can take from here is in [START-HERE.md](START-HERE.md#6-what-each-project-can-take).
-- **Module 4:** [evaluation, observability, production](../../../04-evaluation-observability-production/README.md). Our copy is in [hw4](hw4/README.md) and waits for
-  10 labels. The course's files still name the removed judge `google/gemma-3-27b-it`, ours use its replacement.
+- **Module 4:** [evaluation, observability, production](../../../04-evaluation-observability-production/README.md). Our copy is in [hw4](hw4/README.md) and is
+  done. The course's files still name the removed judge `google/gemma-3-27b-it`, ours use its replacement.
 - **Capstone**: [projects/README.md](../../../projects/README.md) · [ideas](../../../projects/ideas.md) ·
   [proposal template](../../../projects/proposal-template.md). The attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC ([cohort.yaml](../cohort.yaml)).
 

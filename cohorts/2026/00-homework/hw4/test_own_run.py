@@ -112,6 +112,15 @@ def few(place, count=12):
     return orders
 
 
+def test_the_sentence_about_trust_says_who_wrote_the_labels():
+    same = {"matched": 9, "paired": 10, "agreement": 0.9, "human_pass_judge_retry": 0, "human_retry_judge_pass": 1}
+    by = {"person": 0, "person_after_the_ai": 10, "ai": 0}
+    text = own.trust({"original_brief_agreement": same, "labels_by": by})
+    assert "9 of 10" in text and "only 0 of these labels" in text and "two AIs" in text
+    text = own.trust({"original_brief_agreement": same, "labels_by": {**by, "person": 10}})
+    assert "AI" not in text
+
+
 def test_the_folder_has_the_pictures_that_the_judge_saw(place):
     orders = few(place)
     assert own.collect(lambda: place.bucket, place.evidence, orders, place.folder) == 12

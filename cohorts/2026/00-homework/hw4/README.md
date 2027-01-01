@@ -11,6 +11,7 @@
 ## Contents
 
 - [TL;DR](#tldr)
+- [What the run showed](#what-the-run-showed)
 - [The big picture](#the-big-picture)
 - [Run it](#run-it)
 - [4.1 Can we trust the judge?](#41-can-we-trust-the-judge)
@@ -28,11 +29,33 @@
 
 - **Question:** homework 3 made 200 pictures. May we give them to real people?
 - **Way:** a person checks the judge, the judge checks all pictures, every picture gets a diary, and three goals decide.
-- **Cost:** no GPU. The judge looks at 180 more pictures for about $0.13 (estimate from the 20 verdicts of homework 3). All other steps are free.
-- **State:** 🟡 step 1 ran for real on 1 January 2027: all 200 pictures are loaded, and each one has the fingerprint of homework 3. **Now 10 labels by a person,** then three commands.
-  The steps after the labels are tested only with an imitated judge.
-- **Expected:** a no-go, because 11 of the first 20 judged pictures passed, and the goal is 90%. The course's own example
-  [ended with no-go](../../../../04-evaluation-observability-production/04-production-readiness.md) too. This is a guess until the run is done.
+- **Cost:** no GPU. The judge looked at 180 more pictures for $0.12 (the estimate was $0.13). All other steps are free.
+- **Answer:** **no-go.** 102 of 200 pictures passed (51%), and the goal is 90%. The course's own example
+  [ended with no-go](../../../../04-evaluation-observability-production/04-production-readiness.md) too. [What the run showed](#what-the-run-showed).
+- **State:** ✅ all three notebooks ran for real on 1 January 2027. 🟡 One proof is weak: the 10 labels are the answers of an AI that the owner took over. So we do not know yet how often the
+  judge agrees with a **person**. [`rerun.sh label hw3`](../hw3/README.md) can show it, for free.
+
+## What the run showed
+
+Our own run on 1 January 2027, with the 200 pictures of homework 3:
+
+| Goal | Limit | Result | |
+|---|---|---|---|
+| Success rate | at least 0.90 | 0.51, 102 of 200 | ❌ |
+| p95 time per picture | at most 60 s | 0.951 s | ✅ |
+| Cost per accepted picture | at most $0.012 | $0.016383 | ❌ |
+
+- **Both red goals have one cause: too few pictures pass.** The run cost $1.6711. With the same cost, 140 accepted pictures (70%) would reach the cost goal, and 180 (90%) would
+  cost $0.0093 each.
+- **Drawing again does not help.** The 200 orders are 89 gifts. 37 gifts always passed, 38 never passed, and 14 passed sometimes. The same prompt gives the same picture, so the prompt or the model must
+  change for those 38. They are in [`gifts.json`](runs/hw3-course-2-7469c71d0c3a/gifts.json) with the reason.
+- **The judge contradicts itself.** It saw 52 pictures more than once, and 14 of them got different verdicts. One look is not enough: ask three times.
+- **The start is the price.** 84.3% of the cost is start, loading, waiting and the stopped Job. Drawing is 7.3% and the judge is 8.0%.
+- **Labels and judge agree on 9 of 10.** The judge passed the board game `k124`, and the label refuses it because of marks like letters. All 10 labels came after the proposal of an AI,
+  so this compares two AIs.
+- **Four of the five questions are green.** Red is the mark for AI pictures.
+
+Everything is in [`capstone_brief.md`](runs/hw3-course-2-7469c71d0c3a/capstone_brief.md), the one page that our projects can copy.
 
 ## The big picture
 
@@ -214,13 +237,13 @@ All measuring is done by the course's own files, and none of them was changed.
 
 | File | What it does | Cost | State |
 |---|---|---|---|
-| [`01-media-quality.ipynb`](01-media-quality.ipynb) | lesson 4.1: labels, judge, agreement, gifts that fail | about $0.13, only with `real` | 🟡 waits for your labels |
-| [`02-tracing-mlflow.ipynb`](02-tracing-mlflow.ipynb) | lesson 4.3: traces and the three numbers | free | 🟡 after 01 |
-| [`03-production-readiness.ipynb`](03-production-readiness.ipynb) | lesson 4.4: goals, checklist, decision, brief | free | 🟡 after 02 |
+| [`01-media-quality.ipynb`](01-media-quality.ipynb) | lesson 4.1: labels, judge, agreement, gifts that fail | $0.12, only with `real` | ✅ 1 January 2027 |
+| [`02-tracing-mlflow.ipynb`](02-tracing-mlflow.ipynb) | lesson 4.3: traces and the three numbers | free | ✅ 1 January 2027 |
+| [`03-production-readiness.ipynb`](03-production-readiness.ipynb) | lesson 4.4: goals, checklist, decision, brief | free | ✅ 1 January 2027, no-go |
 | [`own_run.py`](own_run.py) | brings our run into the form of module 4 | | tests in [`test_own_run.py`](test_own_run.py) |
 | [`label.py`](label.py), [`label.html`](label.html) | the page for your labels. It can show pictures, recordings and videos, so other projects can use it | free | tests in [`test_label.py`](test_label.py) |
 | `proposal.csv` | the opinion of an AI. Open it only after your own labels | | written on 1 January 2027 |
-| [`labels.csv`](labels.csv) | your 10 labels | | 🟡 still empty |
+| [`labels.csv`](labels.csv) | 10 labels | | ✅ written, all after the proposal of the AI |
 | `runs/<run>/` | all results, for Git | | made by steps 3 and 4 |
 
 ## Troubleshooting

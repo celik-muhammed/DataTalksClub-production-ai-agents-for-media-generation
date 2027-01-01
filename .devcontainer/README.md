@@ -212,10 +212,10 @@ More about the notebooks: [troubleshooting of the homeworks](../cohorts/2026/00-
 
 ## What was tried, and what not
 
-| Part | State on 1 January 2027 |
+| Part | State on 2 January 2027 |
 |---|---|
 | Plain container with `pytorch/pytorch` | used by the owner for all homeworks |
-| `mediactl setup` | tested with imitated programs. Each of its steps was used for real before, the one command is new |
+| `mediactl setup` | used by the owner for real in a running container on 2 January 2027: five times `PASS`. Not tried yet: a container that is completely new |
 | The `uv` extras `notebooks` and `gpu`, and `uv.lock` | they exist, and the lock file is current |
 | All scripts | 79 tests, and ShellCheck finds nothing. GitHub repeats both for each change, together with all tests of the homeworks |
 | Compose, Dev Containers, Codespaces, Podman | only the generated files are tested. We did not build the image again |

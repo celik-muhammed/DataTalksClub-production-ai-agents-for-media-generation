@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 from collections import Counter
 from collections.abc import Callable, Sequence
@@ -52,6 +53,7 @@ __all__ = ["Studio", "estimate"]
 WORKER = Path(__file__).with_name("worker.py")
 START_S = 392  # homework 3: from the order of a Job to its first saved file
 POLL_S = 10
+LOG_LINES = 60  # of a failed Job, without progress bars
 
 
 def estimate(
@@ -135,6 +137,7 @@ class Studio(Ledger):
         self.takes = self._plan()
         self.results: dict[str, Result] = {}
         self._verdicts: dict[str, Verdict] = {}
+        self.logs: dict[str, list[str]] = {}  # label of a broken Job -> the end of its log
         known = read_json(batch.folder / "order.json")
         if known and known["order"] != self.order:
             raise ValueError(f"{batch.run_id!r} has other rules or texts. Choose a new run name.")
@@ -231,7 +234,35 @@ class Studio(Ledger):
 
         reason = self.watch(labels, enough, POLL_S)
         self.refresh()
-        return reason or self.broken_limit()
+        if reason := reason or self.broken_limit():
+            return f"stopped by the limit of {reason}"
+        return self._broken(labels)
+
+    def _broken(self, labels: Sequence[str]) -> str | None:
+        """Name the Jobs whose program failed, and show their logs.
+
+        A Job that lost its GPU can also be ``FAILED``, and a new one helps. But a Job that ran and
+        saved nothing at all would fail again and cost money again, as in lesson 2.3.
+        """
+        made = {result.job for result in self.results.values()}
+        for label in labels:
+            job = self.look(label)
+            ran = job["started"] != job["created"]
+            if job["state"] == "FAILED" and ran and f"{self.batch.run_id}/{label}" not in made:
+                self.logs[label] = self.log(label)
+                print(f"\nThe end of the log of {label}:\n" + "\n".join(self.logs[label]) + "\n")
+        if self.logs:
+            return f"stopped, because a program failed: {', '.join(self.logs)}. Its log says why"
+        return None
+
+    def log(self, label: str) -> list[str]:
+        """Return the last lines that a Job has printed."""
+        command = ("ai", "job", "logs", self.jobs[label], "--since", "24h", "--tail", "500")
+        try:
+            lines = re.split(r"[\r\n]+", batch_jobs.cli(*command))
+        except RuntimeError as error:  # without its log the run still has to end well
+            return [f"Nebius gave no log: {error}"]
+        return [line for line in lines if line.strip() and "%|" not in line][-LOG_LINES:]
 
     def _interrupt(self) -> str | None:
         """Let the first Job make a few recordings, then cancel it and keep a picture of them."""
@@ -271,7 +302,7 @@ class Studio(Ledger):
     def _steps(self) -> str:
         self.refresh()
         if reason := self._interrupt() or self._make(self.STEP, self.takes):
-            return f"stopped by the limit of {reason}"
+            return reason
         failed = [take for take in self.final().values() if not self.good(take)]
         if failed and len(failed) < self.policy.jobs.repair_from:
             print(f"2. {len(failed)} {self.UNIT} are not good. That is too few for one more Job")
@@ -280,7 +311,7 @@ class Studio(Ledger):
             self.takes += again
             self.refresh()  # another run may have tried this already
             if reason := self._make("repair", again):
-                return f"stopped by the limit of {reason}"
+                return reason
         lost = [take for take in self.final().values() if self.verdict(take) is None]
         return f"{len(lost)} {self.UNIT} are missing" if lost else self.DONE
 
@@ -400,6 +431,7 @@ class Studio(Ledger):
             "fingerprint": self.policy.fingerprint(),
             "usd_per_gpu_hour": self.price,
             "jobs": {label: self.look(label) for label in self.jobs},
+            "logs": self.logs,
             "made": made,
             "made_again": again,
             "takes": takes,

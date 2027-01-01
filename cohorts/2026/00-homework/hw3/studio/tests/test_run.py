@@ -103,6 +103,18 @@ def test_gpus_that_are_always_lost_end_the_run_with_the_truth(cloud, records):
     assert len(result["needs_a_person"]) == 6
 
 
+def test_a_program_that_fails_is_not_ordered_again_and_shows_its_log(cloud, records, capsys):
+    bar = "Loading:  50%|#####     | 1/2\rLoading: 100%|##########| 2/2"
+    cloud.crash["first-1"] = f"start\n{bar}\ntorch.OutOfMemoryError: no memory"
+    result = make(cloud, records).run()
+    assert result["outcome"].startswith("stopped, because a program failed: first-1")
+    assert [job["label"] for job in cloud.jobs.values()] == ["first-1"]
+    shown = capsys.readouterr().out
+    assert "torch.OutOfMemoryError" in shown and "%|" not in shown
+    proof = json.loads((cloud.folder / "hw3-test" / "evidence.json").read_text())
+    assert proof["logs"] == {"first-1": ["start", "torch.OutOfMemoryError: no memory"]}
+
+
 def test_a_wrong_number_is_repaired_in_another_way(cloud, records):
     def hears(row):
         wrong = "Number five" in row["text"] and row["speed"] == 1.0

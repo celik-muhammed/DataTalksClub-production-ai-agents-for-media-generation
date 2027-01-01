@@ -45,6 +45,7 @@ class Cloud:
         self.t, self.folder = datetime(2027, 1, 1, tzinfo=UTC), folder
         self.jobs, self.files, self.cancelled = {}, {}, []
         self.lose = {}  # label -> recordings before Nebius takes the GPU back
+        self.crash = {}  # label -> the log of a program that fails after the start
         self.hears = lambda row: row["text"]  # the answer of the imitated listener
         self.clip = None  # a real film file, if a test needs one
 
@@ -118,6 +119,10 @@ class Cloud:
         for job in self.jobs.values():
             if job["state"] != "RUNNING":
                 continue
+            if job["label"] in self.crash:
+                if (self.t - job["created"]).total_seconds() > START_S:
+                    job |= {"state": "FAILED", "finished": self.t, "started": self.t}
+                continue
             pause = int(job["option"]["--pause-after"]) or None
             lost = self.lose.get(job["label"])
             last = min(x for x in (len(job["rows"]), pause, lost) if x is not None)
@@ -137,12 +142,16 @@ class Cloud:
             return "{}"
         if args[:3] == ("ai", "job", "operation"):
             return "{}"
+        if args[:3] == ("ai", "job", "logs"):
+            return self.crash[self.jobs[args[3]]["label"]]
         assert args[:3] == ("ai", "job", "get"), args
         self.move(3)
         job = self.jobs[args[3]]
         status = {"state": job["state"]}
         if job["finished"]:
             status["finished_at"] = job["finished"].isoformat()
+        if "started" in job:
+            status["started_at"] = job["started"].isoformat()
         meta = {"id": args[3], "created_at": job["created"].isoformat()}
         return json.dumps({"metadata": meta, "status": status})
 

@@ -1,0 +1,45 @@
+{
+  "run_id": "hw3-course-2-7469c71d0c3a",
+  "judge_model": "zai-org/GLM-5.3-Flash",
+  "golden_ids": [
+    "k23",
+    "k35",
+    "k58",
+    "k81",
+    "k104",
+    "k124",
+    "k135",
+    "k139",
+    "k162",
+    "k190"
+  ],
+  "labels_are_blind": "written before the judge saw these pictures",
+  "labels_by": {
+    "person": 0,
+    "person_after_the_ai": 10,
+    "ai": 0
+  },
+  "original_brief_agreement": {
+    "golden_size": 10,
+    "paired": 10,
+    "matched": 9,
+    "agreement": 0.9,
+    "human_pass_judge_retry": 0,
+    "human_retry_judge_pass": 1
+  },
+  "sample_baseline": {
+    "sample_size": 182,
+    "reviewed": 182,
+    "passed": 90,
+    "pass_rate": 0.4945054945054945
+  },
+  "consistency": {
+    "different_pictures": 89,
+    "judged_more_than_once": 52,
+    "with_different_verdicts": 14
+  },
+  "judge_cost_usd": {
+    "homework_3": 0.0146,
+    "now": 0.1199
+  }
+}

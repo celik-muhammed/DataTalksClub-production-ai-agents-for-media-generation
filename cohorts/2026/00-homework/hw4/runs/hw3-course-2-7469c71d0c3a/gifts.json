@@ -1,0 +1,536 @@
+[
+  {
+    "gift": "a glow-in-the-dark star chart",
+    "judged": 6,
+    "passed": 0,
+    "reason": "Missing hero object: no glow-in-the-dark star chart is visible. The image shows a decorative golden star on top of the Christmas tree and a blank open book on the snow, but there is no chart/map of stars or constellations as required."
+  },
+  {
+    "gift": "a stack of storybooks",
+    "judged": 6,
+    "passed": 0,
+    "reason": "The book spines in the hero stack display visible lettering/nonsense words (e.g. 'StoryBookes', 'Lilacness', 'Christmas'), which violates the 'no text, no letters' and 'must not show lettering' rule."
+  },
+  {
+    "gift": "a dollhouse",
+    "judged": 5,
+    "passed": 0,
+    "reason": "Lettering is present: the words 'Ho Ho Ho!' are clearly visible in the bottom-left corner, violating 'no text / no lettering'."
+  },
+  {
+    "gift": "a sewing kit",
+    "judged": 4,
+    "passed": 0,
+    "reason": "Hero object is wrong: the image shows a sewing MACHINE sitting on a large book, not a sewing kit (must show: a sewing kit)."
+  },
+  {
+    "gift": "a box of art supplies",
+    "judged": 3,
+    "passed": 0,
+    "reason": "Must not show violated: clear fake lettering/text appears on the front panels of the central box (e.g. 'Ostember', 'AOU', 'Driged'-style gibberish), and the brief explicitly forbids any text or letters."
+  },
+  {
+    "gift": "a jewelry making kit",
+    "judged": 3,
+    "passed": 0,
+    "reason": "Must show FAILS: the hero object does not read as a jewelry making kit — the central item looks like a generic decorated gift chest/cake box with round containers, with no identifiable jewelry components (beads, threads, chains, charms, tools) visible; it is also small and dominated by the Christmas tree."
+  },
+  {
+    "gift": "a magic kit",
+    "judged": 3,
+    "passed": 0,
+    "reason": "Missing must-show element: the magic kit. The image shows an open storybook, a Christmas tree, and presents, but no magic kit (box with wand, top hat, or magician's props) anywhere in the scene — the required hero object is absent."
+  },
+  {
+    "gift": "a paint set",
+    "judged": 3,
+    "passed": 0,
+    "reason": "Missing must-show element: there is no paint set anywhere in the illustration. The scene shows a storybook, a decorated Christmas tree, presents, snow and lights, but no watercolor palette, paint pans, or brushes."
+  },
+  {
+    "gift": "a pair of ballet slippers",
+    "judged": 3,
+    "passed": 0,
+    "reason": "The footwear does not read as ballet slippers: the two shoes in the foreground are clearly heeled pumps/party shoes with raised heels, not flat ballet slippers (must-show item not satisfied)."
+  },
+  {
+    "gift": "a pair of tap shoes",
+    "judged": 3,
+    "passed": 0,
+    "reason": "The hero footwear does not clearly read as tap shoes: the pair shown looks like brown lace-up ankle boots / dress boots, with no visible metal tap plates on the toe or heel and no shiny tap-shoe styling, so the required hero object 'a pair of tap shoes' is ambiguous."
+  },
+  {
+    "gift": "a toy robot",
+    "judged": 3,
+    "passed": 0,
+    "reason": "Lettering is visible on the robot's chest panel (looks like 'OITGT'), violating the 'no text/letters' rule and risk reading as a brand name."
+  },
+  {
+    "gift": "a children's cookbook",
+    "judged": 2,
+    "passed": 0,
+    "reason": "The hero object does not read as a children's cookbook: it is a generic open book with a Christmas tree growing out of the pages, with no cookbook cues (no food, recipe or kitchen imagery on the cover or pages)."
+  },
+  {
+    "gift": "a coding robot kit",
+    "judged": 2,
+    "passed": 0,
+    "reason": "Lettering violation: the robot's head screen displays rows of code-like text/characters (a glowing purple terminal-style readout), which breaches the brief's 'no text, no letters' and the 'Must not show: lettering' rule."
+  },
+  {
+    "gift": "a craft kit",
+    "judged": 2,
+    "passed": 0,
+    "reason": "Missing hero object: the craft kit is not shown. The image instead depicts an open storybook with a Christmas tree standing on it, surrounded by wrapped presents — no craft kit, craft box, or art-supply items are visible."
+  },
+  {
+    "gift": "a dinosaur fossil dig kit",
+    "judged": 2,
+    "passed": 0,
+    "reason": "Hero object missing: the image shows a living, standing dinosaur instead of a dinosaur fossil dig kit — the kit (excavation block, tools, kit box) is not clearly visible, only a small fossil-shaped rock in the corner."
+  },
+  {
+    "gift": "a handheld game console",
+    "judged": 2,
+    "passed": 0,
+    "reason": "Lettering is visible on the handheld game console: small text-like marks such as 'IR' on the side edge and other printed letters/labels on the console body violate the 'no text, no letters' requirement."
+  },
+  {
+    "gift": "a karaoke machine",
+    "judged": 2,
+    "passed": 0,
+    "reason": "Hero object is not clearly a karaoke machine: it reads as a slot machine / arcade cabinet (rows of colorful buttons, marquee-style screen), with no microphone, speakers, or music-related cues visible."
+  },
+  {
+    "gift": "a toy rocket",
+    "judged": 2,
+    "passed": 0,
+    "reason": "A small white handwritten-style signature/lettering (reads like 'Liv'/'Lia') is visible on the snow in the bottom-left corner — violates 'no lettering, no signatures'."
+  },
+  {
+    "gift": "a toy tool bench",
+    "judged": 2,
+    "passed": 0,
+    "reason": "Hero object mismatch: the central wooden piece reads as a plain table/bench, not a toy tool bench — no toy tools (hammer, wrench, saw), pegboard, or workbench features are visible; the items on top look like ornaments, not tools."
+  },
+  {
+    "gift": "a children's baking set",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Hero object is not clearly shown: the glowing item under the tree reads as a stack of books with a couple of cupcakes/cookies on top, not a children's baking set. Recognizable baking-set components (mixing bowl, whisk, rolling pin, cookie cutters, muffin tin, etc.) are missing, so 'Must show: a children's baking set' is not satisfied."
+  },
+  {
+    "gift": "a flashlight",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Missing must-show element: the hero flashlight is not visible anywhere in the scene. The glowing object on the tree is a star/topper, and the small red object on the snow is unidentifiable and not clearly a flashlight."
+  },
+  {
+    "gift": "a jump rope",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Lettering risk: the small pale gift box at the lower left carries dark scribble-like marks that read as handwriting/letters, violating 'no text, no letters'."
+  },
+  {
+    "gift": "a kite",
+    "judged": 1,
+    "passed": 0,
+    "reason": "A tiny red figure with what appears to be eyes/limbs sits at the bottom center of the snow — it reads as a small character with a face, violating 'no people, no faces, no characters'."
+  },
+  {
+    "gift": "a pair of headphones",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Hero object is split/duplicated: a bare headphone headband floats in the night sky with a dangling cable while a separate pair of ear cups sits on the snow, so there is no single coherent 'pair of headphones placed on snow'."
+  },
+  {
+    "gift": "a photo album",
+    "judged": 1,
+    "passed": 0,
+    "reason": "The hero object is not clearly shown: the open book at the bottom reads as a plain storybook with blank pages, not a recognizable photo album."
+  },
+  {
+    "gift": "a reading lamp",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Missing hero object: the required reading lamp is not visible anywhere in the illustration."
+  },
+  {
+    "gift": "a robot kit",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Hero object mismatch: the image shows a fully assembled, standing toy robot instead of a 'robot kit' — there is no unassembled kit, box, parts, or packaging, so the must-show item is not clearly present."
+  },
+  {
+    "gift": "a science kit",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Missing hero object: the science kit is not shown anywhere in the illustration. The centerpiece is instead a Christmas tree standing on an open storybook."
+  },
+  {
+    "gift": "a sketchbook with colored pencils",
+    "judged": 1,
+    "passed": 0,
+    "reason": "The open sketchbook pages contain scribbles and red handwriting-like marks that can be read as lettering, violating 'no lettering / no text'."
+  },
+  {
+    "gift": "a stack of comic books",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Visible lettering/text appears on multiple book spines in the stack (e.g., 'GRATIS OF XTRAVAGANZA', 'LovE', and other garbled pseudo-words), directly violating 'no text, no letters' and the 'Must not show: lettering' rule."
+  },
+  {
+    "gift": "a storybook",
+    "judged": 1,
+    "passed": 0,
+    "reason": "A signature/lettering-like scribble is visible in the bottom-left corner of the image, violating the 'no text, no letters, no signatures' requirement."
+  },
+  {
+    "gift": "a toy camping set",
+    "judged": 1,
+    "passed": 0,
+    "reason": "A small human-like child character with visible face and dark hair is sitting among the presents in the lower-right area, violating 'no people, no faces, no characters'."
+  },
+  {
+    "gift": "a toy cooking set",
+    "judged": 1,
+    "passed": 0,
+    "reason": "A red cartoon creature/character with a visible face (eyes, body, arms and legs) appears in the bottom-left corner, directly violating 'no people, no faces, no characters' and the 'Must not show: people, faces' rule."
+  },
+  {
+    "gift": "a toy kitchen",
+    "judged": 1,
+    "passed": 0,
+    "reason": "The hero object is not clearly a toy kitchen: the central red object reads as a small ambiguous stove/box perched on top of an open storybook, and its kitchen features (burners, oven, sink) are hard to make out under the glowing tree."
+  },
+  {
+    "gift": "a toy piano",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Hero object mismatch: the image shows a full-size concert grand piano (with lid raised, pedals and a music score on the stand), not the specified TOY piano — a small, child-sized miniature instrument."
+  },
+  {
+    "gift": "a toy stable playset",
+    "judged": 1,
+    "passed": 0,
+    "reason": "A small character-like figure with a face (purple/white) is riding a sled at the lower right of the stable, and a small animal sits on the snow at the lower left — the brief forbids people, faces and characters."
+  },
+  {
+    "gift": "a wooden train set",
+    "judged": 1,
+    "passed": 0,
+    "reason": "The front of the locomotive is arranged like a cartoon face: two small round lamps sit like eyes above a large glowing round headlight that reads as a nose. The brief explicitly forbids faces and characters, so this anthropomorphic look violates 'Must not show: faces'."
+  },
+  {
+    "gift": "art supplies",
+    "judged": 1,
+    "passed": 0,
+    "reason": "Missing hero object: the required 'art supplies' do not appear anywhere in the illustration — no pencils, crayons, markers, paints, or brushes are visible."
+  },
+  {
+    "gift": "a sparkly tiara",
+    "judged": 6,
+    "passed": 1,
+    "reason": "Hero object mismatch: the image shows a large golden royal crown (conical shape with three points, orbs, and a star on top) rising from an open book, not the sparkly tiara required by the brief."
+  },
+  {
+    "gift": "a guitar",
+    "judged": 3,
+    "passed": 1,
+    "reason": "The guitar's headstock shows lettering that reads as a brand name/logo, violating the 'no text, no letters, no brand names' rule."
+  },
+  {
+    "gift": "a plush unicorn",
+    "judged": 3,
+    "passed": 1,
+    "reason": "The unicorn has a clearly visible face: a large cartoon eye with eyelashes and a snout, which violates the 'Must not show: faces' requirement."
+  },
+  {
+    "gift": "a remote-control car",
+    "judged": 3,
+    "passed": 1,
+    "reason": "The car is present but does not clearly read as a remote-control car: there is no antenna, and no controller or other toy cue is visible, so it looks like an ordinary car."
+  },
+  {
+    "gift": "a bead jewelry kit",
+    "judged": 2,
+    "passed": 1,
+    "reason": "The must-show hero object is not clearly a 'bead jewelry kit' — only a single strand of colorful beads lies on the snow in front of the tree, which reads as a finished necklace or bead garland rather than a jewelry-making kit (no loose beads, string/spool, bead box or other kit components are visible)."
+  },
+  {
+    "gift": "a box of building bricks",
+    "judged": 2,
+    "passed": 1,
+    "reason": "Hero object mismatch: the image shows a tall tower/stack of assembled bricks, not 'a box of building bricks' — no box/container is visible, so the required hero object is missing."
+  },
+  {
+    "gift": "a hula hoop",
+    "judged": 2,
+    "passed": 1,
+    "reason": "The hero object does not clearly read as a hula hoop: the gold-rimmed oval under the tree, with its flat light-colored interior and a center crease, looks like an open book or a picture frame rather than a round tubular hoop, so the required hula hoop is not clearly visible."
+  },
+  {
+    "gift": "a remote-control helicopter",
+    "judged": 2,
+    "passed": 1,
+    "reason": "The helicopter appears anthropomorphized: the front of the fuselage shows a large blue mouth-like oval and a round eye-like circle with a pupil, giving it a cartoon face. This violates the brief's explicit 'no faces, no characters' requirement."
+  },
+  {
+    "gift": "an art set",
+    "judged": 2,
+    "passed": 1,
+    "reason": "Must show — art set: not clearly visible. The central focus is a large decorated Christmas tree, not an art set. The only candidate is a small open book in the foreground with a few scattered colorful items that could be crayons/pencils, but this does not read unmistakably as an art set."
+  },
+  {
+    "gift": "a toy xylophone",
+    "judged": 3,
+    "passed": 2,
+    "reason": "Hero object is unrecognizable as a toy xylophone: the large centered object reads as a piano/keyboard, with equal-length dark-and-light keys in a dark frame, instead of a toy xylophone's colorful, graduated bars, wooden frame, and mallets."
+  },
+  {
+    "gift": "a fishing rod",
+    "judged": 4,
+    "passed": 3,
+    "reason": "Lettering: several faint glowing yellow shapes in the night sky (e.g., around the upper-left and upper-center) look like lowercase letters/glyphs rather than plain sparkles, which conflicts with the requirement of no text/letters."
+  },
+  {
+    "gift": "a play tent",
+    "judged": 5,
+    "passed": 4,
+    "reason": "A signature/handwriting-like scribble is visible in the bottom-right corner next to the gift, violating 'no lettering, no signatures'."
+  },
+  {
+    "gift": "a sparkly fairy wand",
+    "judged": 5,
+    "passed": 4,
+    "reason": "The hero object does not read as a fairy wand: it is a long, thin staff planted upright in the snow with a plain glowing orb at the tip, whereas a fairy wand should be short and typically star-tipped. The brief also says it is 'placed on snow', but here it stands vertically stuck into the snow."
+  },
+  {
+    "gift": "a wooden train track set",
+    "judged": 6,
+    "passed": 5,
+    "reason": "The toy train is anthropomorphized: the engine front reads as a face — two eye-like spots above the big glowing round lamp (nose) with a grinning, slatted red cowcatcher below (mouth). This violates the brief's 'no faces, no characters' rule."
+  },
+  {
+    "gift": "a box of building blocks",
+    "judged": 4,
+    "passed": 4,
+    "reason": ""
+  },
+  {
+    "gift": "a chess set",
+    "judged": 4,
+    "passed": 4,
+    "reason": ""
+  },
+  {
+    "gift": "a pair of roller skates",
+    "judged": 4,
+    "passed": 4,
+    "reason": ""
+  },
+  {
+    "gift": "a telescope",
+    "judged": 4,
+    "passed": 4,
+    "reason": ""
+  },
+  {
+    "gift": "a toy construction crane",
+    "judged": 4,
+    "passed": 4,
+    "reason": ""
+  },
+  {
+    "gift": "a basketball",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a bicycle",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a home planetarium projector",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a jigsaw puzzle",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a microscope",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a sleeping bag",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a soccer ball",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a toy microphone",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a train set",
+    "judged": 3,
+    "passed": 3,
+    "reason": ""
+  },
+  {
+    "gift": "a mini trampoline",
+    "judged": 2,
+    "passed": 2,
+    "reason": ""
+  },
+  {
+    "gift": "a pair of binoculars",
+    "judged": 2,
+    "passed": 2,
+    "reason": ""
+  },
+  {
+    "gift": "a pair of riding boots",
+    "judged": 2,
+    "passed": 2,
+    "reason": ""
+  },
+  {
+    "gift": "a science experiment kit",
+    "judged": 2,
+    "passed": 2,
+    "reason": ""
+  },
+  {
+    "gift": "a scrapbook",
+    "judged": 2,
+    "passed": 2,
+    "reason": ""
+  },
+  {
+    "gift": "a board game",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a camera",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a diary",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a drum",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a model car kit",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a music box",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a painting easel",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a plush reindeer",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a puzzle",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a sled",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a small 3D printer",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a stuffed fox",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a toy drone",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a toy racing track",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a toy tea set",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "a wooden rocking horse",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "building blocks",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  },
+  {
+    "gift": "ice skates",
+    "judged": 1,
+    "passed": 1,
+    "reason": ""
+  }
+]

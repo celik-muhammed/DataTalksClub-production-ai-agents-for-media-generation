@@ -4,6 +4,59 @@ Fixes the three Docker errors in Modules 1/2 (`No project`, `'nebius'` not found
 This is the notebook environment. The Job worker image (`01-.../code/docker/Dockerfile`) is separate and unchanged.
 Everything lives under `.devcontainer/`; the only files outside it are an optional CI workflow and the merged `.gitignore`/`.gitattributes` lines.
 
+## Quick start
+
+One block to copy, for every new plain container and after every pause. This is the way of our homeworks, with the image
+`pytorch/pytorch` as root. You can run it again at any time.
+
+**1. On your computer,** in the main folder of the repository. PowerShell:
+
+```powershell
+docker run -it --gpus all `
+  -p 127.0.0.1:8888:8888 `
+  --mount "type=bind,source=$((Get-Location).Path),target=/work" `
+  --mount "type=volume,source=media-agents-nebius,target=/root/.nebius" `
+  --mount "type=volume,source=media-agents-aws,target=/root/.aws" `
+  --workdir /work --entrypoint /bin/bash `
+  pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime
+```
+
+Linux or macOS: the same with `\` at the end of each line and `$PWD`, see [below](#plain-docker-run-no-dev-containers). No NVIDIA GPU:
+leave out `--gpus all`.
+
+**2. In the container.** It installs the programs, asks for the login only if it is gone, and checks everything:
+
+```bash
+cd /work
+bash .devcontainer/scripts/bootstrap-plain-docker.sh
+command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH" AWS_PROFILE=nebius
+uv sync --extra gpu --extra notebooks
+nebius iam whoami --no-browser
+bash .devcontainer/mediactl init
+bash .devcontainer/mediactl doctor
+```
+
+**3. Run a notebook.** One line for each one is in [Quick rerun](../cohorts/2026/00-homework/README.md#quick-rerun), for example:
+
+```bash
+bash 00-homework/rerun.sh hw3/07.2
+```
+
+**Or open Jupyter** in the browser, with the address that it prints:
+
+```bash
+uv run python -m jupyterlab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+```
+
+**4. At the end,** nothing may be `RUNNING`, because it costs money:
+
+```bash
+nebius ai endpoint list && nebius ai job list
+```
+
+The very first time you also need `.env`, a bucket and a storage key: [Part 0](../cohorts/2026/00-homework/README.md#part-0--one-time-setup).
+
 ## Install into the repo
 ```bash
 unzip -o media-agents-devcontainer-kit.zip      # at the repo root

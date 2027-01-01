@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Run one homework notebook again and save the result on GitHub.
+#
+#   bash 00-homework/rerun.sh                 show the list
+#   bash 00-homework/rerun.sh hw3/07.2        run it. Nothing is paid without the word "real"
+#   bash 00-homework/rerun.sh hw3/07.1 real   run it for real, this may cost money
+#   NO_PUSH=1 bash 00-homework/rerun.sh ...   run it, but save nothing on GitHub
+#
+# Settings of a notebook go before the command, for example HW3_VIDEOS=all.
+#
+# For developers: each name has one line in LIST. "paid" in the second column means that the notebook
+# always uses a GPU, so the script refuses it without "real". "check" means that it checks for free, and
+# "real" sets the variable that makes it pay. The last column has the packages that it needs more.
+# Everything is in functions, so that bash has read the whole file before `git pull` may change it.
+
+set -euo pipefail
+
+BRANCH=homework
+PLOTS='scikit-learn>=1.5,<2|vega_datasets>=0.9,<1'
+LIST="
+hw1          paid   -         hw1/hw1-gpu-media-worker.ipynb
+hw2/03       paid   -         hw2/03-gpu-tools.ipynb
+hw2/04       free   -         hw2/04-judge-loop.ipynb
+hw2/03p      check  HW2_REAL  hw2/03-gpu-tools-project.ipynb        LEARN_MEDIA
+hw2/04p      free   -         hw2/04-judge-loop-project.ipynb       LEARN_MEDIA
+hw3/01       paid   -         hw3/01-batch-jobs.ipynb
+hw3/02       paid   -         hw3/02-spot-resume.ipynb
+hw3/03       free   -         hw3/03-batch-costs.ipynb
+hw3/04       free   -         hw3/04-run-limits.ipynb
+hw3/05       check  HW3_REAL  hw3/05-factory-course.ipynb
+hw3/06       check  HW3_REAL  hw3/06-factory-sample-project.ipynb
+hw3/07       free   -         hw3/07-factory-project.ipynb          $PLOTS
+hw3/07.1     check  HW3_REAL  hw3/07.1-audio-generation.ipynb       $PLOTS
+hw3/07.2     free   -         hw3/07.2-video-generation.ipynb       $PLOTS|imageio-ffmpeg>=0.5,<1
+hw3/08       check  HW3_REAL  hw3/08-films-project.ipynb            $PLOTS|imageio-ffmpeg>=0.5,<1
+"
+
+show() {
+    sed -n '4,9s/^# \{0,1\}//p' "$1"
+    echo
+    printf '%-10s %-28s %s\n' "Name" "Cost" "Notebook"
+    local name cost _ file _more
+    while read -r name cost _ file _more; do
+        case "$cost" in
+            free) cost='no GPU' ;;
+            paid) cost='paid, only with "real"' ;;
+            check) cost='free check, paid with "real"' ;;
+        esac
+        [ -z "$name" ] || printf '%-10s %-28s %s\n' "$name" "$cost" "$file"
+    done <<<"$LIST"
+}
+
+save() {
+    local folder=$1 name=$2
+    git add "$folder"
+    if git diff --cached --quiet; then
+        echo "Nothing has changed, so there is nothing to save"
+        return
+    fi
+    git commit -m "Run again: $name"
+    if ! { git pull --no-rebase --no-edit origin "$BRANCH" && git push origin "$BRANCH"; }; then
+        echo "The result is saved in a commit on this computer, but it is not on GitHub yet." >&2
+        echo "Later, or where your GitHub login works: git push origin $BRANCH" >&2
+        return 1
+    fi
+}
+
+main() {
+    local wanted=${1:-} real=${2:-} self folder line name cost variable file more part
+    self=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/rerun.sh
+    if [ -z "$wanted" ]; then
+        show "$self"
+        return
+    fi
+    if [ $# -gt 2 ] || { [ -n "$real" ] && [ "$real" != real ]; }; then
+        echo "After the name only the word \"real\" is allowed" >&2
+        return 2
+    fi
+    line=$(awk -v wanted="$wanted" '$1 == wanted' <<<"$LIST")
+    if [ -z "$line" ]; then
+        echo "There is no notebook with the name $wanted. The list:" >&2
+        show "$self" >&2
+        return 2
+    fi
+    read -r name cost variable file more <<<"$line"
+    if [ "$cost" = paid ] && [ "$real" != real ]; then
+        echo "$name always uses a GPU and costs money. If you want that, add the word real:" >&2
+        echo "  bash 00-homework/rerun.sh $name real" >&2
+        return 2
+    fi
+    if [ "$variable" != - ]; then
+        unset "$variable" # only the word "real" may order something
+        [ "$real" != real ] || export "$variable=yes"
+    fi
+
+    cd "$(dirname "$self")"
+    folder=$PWD
+    cd "$(git rev-parse --show-toplevel)"
+    if [ "$(git branch --show-current)" != "$BRANCH" ]; then
+        echo "You are on the branch $(git branch --show-current). First: git switch $BRANCH" >&2
+        return 2
+    fi
+    git pull --no-rebase --no-edit origin "$BRANCH"
+
+    local packages=()
+    if [ "$more" = LEARN_MEDIA ]; then
+        if [ ! -d out/learn-media ]; then
+            echo "out/learn-media is missing. How to get it: hw2/README.md, \"Our own project\"" >&2
+            return 2
+        fi
+        packages=(--with-editable "out/learn-media[data-science,nebius]")
+    elif [ -n "$more" ]; then
+        while read -r part; do packages+=(--with "$part"); done < <(tr '|' '\n' <<<"$more")
+    fi
+
+    export AWS_PROFILE=${AWS_PROFILE:-nebius}
+    uv run --extra notebooks ${packages[@]+"${packages[@]}"} \
+        python -m nbconvert --to notebook --execute --inplace "$folder/$file"
+    if [ "$real" = real ]; then
+        nebius ai endpoint list || echo "Look at the Endpoints page, none may be RUNNING"
+        nebius ai job list || echo "Look at the Jobs page, none may be open"
+    fi
+    [ -n "${NO_PUSH:-}" ] || save "$folder/${file%%/*}" "$name"
+}
+
+main "$@"
+exit

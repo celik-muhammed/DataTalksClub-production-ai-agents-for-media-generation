@@ -223,6 +223,22 @@ learn-media is a private repository, so clone it once, on your computer, in the 
 git clone --branch claude/nebius-pilot https://github.com/celik-muhammed/learn-media out/learn-media
 ```
 
+Then the [helper](../README.md#quick-rerun) has one line for each step: the dry run, the real run, and the judge.
+
+```bash
+bash 00-homework/rerun.sh hw2/03p
+```
+
+```bash
+bash 00-homework/rerun.sh hw2/03p real
+```
+
+```bash
+bash 00-homework/rerun.sh hw2/04p
+```
+
+The same without the helper, and what it means:
+
 **Dry run.** No GPU, no money, only some calls to the language model:
 
 ```bash
@@ -343,7 +359,14 @@ a full run adds 30:
 
 ## Run it
 
-Both notebooks are done and [verified by a second run](#verified-by-a-second-run). Run them again only if you want new results:
+Both notebooks are done and [verified by a second run](#verified-by-a-second-run). Run them again only if you want new results.
+The [helper](../README.md#quick-rerun) gets the newest files, runs the notebook, shows what is still running, and saves the result on GitHub:
+
+```bash
+bash 00-homework/rerun.sh hw2/03 real && bash 00-homework/rerun.sh hw2/04
+```
+
+The same without the helper:
 
 ```bash
 git pull

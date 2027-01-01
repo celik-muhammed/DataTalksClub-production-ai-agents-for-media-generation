@@ -1,0 +1,181 @@
+"""Tests of ``rerun.sh`` with imitated programs: no GPU, no network, and no real repository."""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).parent
+PLACE = "cohorts/2026/00-homework"
+LINES = re.search(r'LIST="\n(.*?)\n"', (HERE / "rerun.sh").read_text("utf-8"), re.S)[1].splitlines()
+NOTEBOOKS = {line.split()[0]: line.split()[1:4] for line in LINES}
+UV = """#!/bin/bash
+printf '%s\\n' "$@" > "$LOG"
+echo "HW2=${HW2_REAL:-} HW3=${HW3_REAL:-} VIDEOS=${HW3_VIDEOS:-} AWS=$AWS_PROFILE" >> "$LOG"
+[ -z "${BREAK:-}" ] || exit 1
+echo "a result" >> "${!#}"
+"""
+
+
+@pytest.fixture
+def repo(tmp_path):
+    """Return a copy of the folder in a repository of its own, and a function that runs the script."""
+    tools, work = tmp_path / "bin", tmp_path / "work"
+    tools.mkdir()
+    for name, text in {"uv": UV, "nebius": "#!/bin/bash\necho nebius $*\n"}.items():
+        (tools / name).write_text(text)
+        (tools / name).chmod(0o755)
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("HW", "AWS", "GIT"))} | {
+        "PATH": f"{tools}:{os.environ['PATH']}",
+        "LOG": str(tmp_path / "log"),
+        "GIT_CONFIG_GLOBAL": str(tmp_path / "config"),
+    }
+
+    def git(*args, at=work):
+        return subprocess.run(
+            ["git", *args], cwd=at, env=env, check=True, capture_output=True, text=True
+        ).stdout
+
+    git("config", "--global", "user.name", "test", at=tmp_path)
+    git("config", "--global", "user.email", "test@example.com", at=tmp_path)
+    git("init", "-q", "--bare", "-b", "homework", "origin", at=tmp_path)
+    git("clone", "-q", "origin", "work", at=tmp_path)
+    for _, _, file in NOTEBOOKS.values():
+        path = work / PLACE / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{}\n")
+    shutil.copy(HERE / "rerun.sh", work / PLACE)
+    (work / "00-homework").symlink_to(PLACE)
+    git("checkout", "-q", "-B", "homework")
+    git("add", "-A")
+    git("commit", "-qm", "start")
+    git("push", "-q", "origin", "homework")
+
+    def run(*args, at=work, **more):
+        (tmp_path / "log").unlink(missing_ok=True)
+        done = subprocess.run(
+            ["bash", str(work / "00-homework/rerun.sh"), *args],
+            cwd=at, env=env | more, capture_output=True, text=True,
+        )  # fmt: skip
+        log = tmp_path / "log"
+        return done, log.read_text().splitlines() if log.exists() else []
+
+    run.git, run.work = git, work
+    return run
+
+
+def test_every_notebook_is_there():
+    assert len(NOTEBOOKS) == 15
+    for _, _, file in NOTEBOOKS.values():
+        assert (HERE / file).is_file()
+    listed = {HERE / file for _, _, file in NOTEBOOKS.values()}
+    assert listed == set(HERE.glob("hw*/*.ipynb"))
+
+
+def test_without_a_name_it_only_shows_the_list(repo):
+    done, log = repo()
+    assert done.returncode == 0 and not log
+    assert all(name in done.stdout for name in NOTEBOOKS)
+
+
+@pytest.mark.parametrize("name", [n for n, (cost, *_) in NOTEBOOKS.items() if cost == "paid"])
+def test_a_paid_notebook_needs_the_word_real(repo, name):
+    done, log = repo(name)
+    assert done.returncode == 2 and not log
+    assert f"rerun.sh {name} real" in done.stderr
+    done, log = repo(name, "real")
+    assert done.returncode == 0 and log
+    assert "nebius ai endpoint list" in done.stdout and "nebius ai job list" in done.stdout
+
+
+def test_only_the_word_real_may_order(repo):
+    _, log = repo("hw3/07.1", HW3_REAL="yes")  # left over from an earlier command
+    assert "HW3= " in log[-1]
+    _, log = repo("hw3/07.1", "real")
+    assert "HW3=yes" in log[-1]
+
+
+def test_it_runs_saves_and_pushes(repo):
+    done, log = repo("hw3/07.2", at=repo.work / PLACE / "hw3", HW3_VIDEOS="all")
+    assert done.returncode == 0, done.stderr
+    assert log[:9] == [
+        "run", "--extra", "notebooks", "--with", "scikit-learn>=1.5,<2", "--with", "vega_datasets>=0.9,<1",
+        "--with", "imageio-ffmpeg>=0.5,<1",
+    ]  # fmt: skip
+    assert log[-2].endswith(f"{PLACE}/hw3/07.2-video-generation.ipynb")
+    assert "VIDEOS=all AWS=nebius" in log[-1]
+    assert repo.git("log", "-1", "--format=%s", "origin/homework").strip() == "Run again: hw3/07.2"
+    assert repo.git("status", "--porcelain") == ""
+
+
+def test_a_newer_commit_on_github_is_no_problem(repo, tmp_path):
+    repo.git("clone", "-q", "origin", "other", at=tmp_path)
+    other = tmp_path / "other"
+    (other / "new.txt").write_text("new")
+    repo.git("add", "-A", at=other)
+    repo.git("commit", "-qm", "somebody else", at=other)
+    repo.git("push", "-q", "origin", "homework", at=other)
+    done, _ = repo("hw3/03")
+    assert done.returncode == 0, done.stderr
+    assert (repo.work / "new.txt").exists()
+    assert repo.git("rev-parse", "HEAD") == repo.git("rev-parse", "origin/homework")
+
+
+def test_a_broken_notebook_saves_nothing(repo):
+    before = repo.git("rev-parse", "origin/homework")
+    done, _ = repo("hw3/03", BREAK="yes")
+    assert done.returncode != 0
+    assert repo.git("rev-parse", "origin/homework") == before == repo.git("rev-parse", "HEAD")
+
+
+def test_without_a_github_login_the_result_stays_in_a_commit(repo):
+    repo.git("remote", "set-url", "--push", "origin", "/nowhere")
+    done, _ = repo("hw3/03")
+    assert done.returncode == 1 and "git push origin homework" in done.stderr
+    assert repo.git("log", "-1", "--format=%s").strip() == "Run again: hw3/03"
+
+
+def test_every_line_in_the_notes_is_right():
+    for path in [
+        *HERE.glob("*.md"),
+        *HERE.glob("hw*/README.md"),
+        HERE / "../../../.devcontainer/README.md",
+    ]:
+        for words in re.findall(r"00-homework/rerun\.sh ([^`&\n]+)", path.read_text("utf-8")):
+            name, *real = words.split()
+            assert name in NOTEBOOKS and real in ([], ["real"]), (path.name, words)
+            assert NOTEBOOKS[name][0] != "paid" or real, (path.name, words)
+
+
+def test_it_can_leave_github_alone(repo):
+    before = repo.git("rev-parse", "HEAD")
+    done, _ = repo("hw3/03", NO_PUSH="1")
+    assert done.returncode == 0
+    assert repo.git("rev-parse", "HEAD") == before
+
+
+@pytest.mark.parametrize("args", [("hw3/7",), ("hw3/07", "yes"), ("hw3/07", "real", "more")])
+def test_a_wrong_word_is_refused(repo, args):
+    done, log = repo(*args)
+    assert done.returncode == 2 and not log
+
+
+def test_another_branch_is_refused(repo):
+    repo.git("switch", "-qc", "other")
+    done, log = repo("hw3/03")
+    assert done.returncode == 2 and not log and "git switch homework" in done.stderr
+
+
+def test_our_homework_2_project_needs_the_engine(repo):
+    done, log = repo("hw2/03p")
+    assert done.returncode == 2 and not log and "hw2/README.md" in done.stderr
+    (repo.work / "out/learn-media").mkdir(parents=True)
+    done, log = repo("hw2/03p", "real", NO_PUSH="1")
+    assert done.returncode == 0, done.stderr
+    assert log[3:5] == ["--with-editable", "out/learn-media[data-science,nebius]"]
+    assert "HW2=yes" in log[-1]

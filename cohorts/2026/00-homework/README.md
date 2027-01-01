@@ -26,6 +26,7 @@
 | | Section | What's inside |
 |---|---|---|
 | 🗂️ | [Where everything is](#where-everything-is) | notes and notebooks of each homework |
+| ⚡ | [Quick rerun](#quick-rerun) | one line to copy for each notebook |
 | 📋 | [Status tracker](#status-tracker) | all 17 answers in one table |
 | 📖 | [Glossary for beginners](#glossary-for-beginners) | Endpoint, Job, Spot, F/N + c |
 | 🛠️ | [Part 0 — One-time setup](#part-0--one-time-setup) | container, CLIs, login, bucket, keys |
@@ -74,6 +75,67 @@ flowchart LR
 
 ---
 
+## Quick rerun
+
+One line for each notebook. Copy it into a terminal in the main folder of the repository. [`rerun.sh`](rerun.sh) gets the newest files,
+runs the notebook, and saves the result on GitHub. If the notebook stops with an error, nothing is saved.
+
+> [!TIP]
+> **Nothing orders a GPU without the word `real`.** New container or login gone? First the
+> [start block](../../../.devcontainer/README.md#quick-start).
+
+**Our own project: pictures, audio, video**
+
+```bash
+bash 00-homework/rerun.sh hw3/07
+```
+
+```bash
+bash 00-homework/rerun.sh hw3/07.1
+```
+
+```bash
+bash 00-homework/rerun.sh hw3/07.2
+```
+
+```bash
+HW3_VIDEOS=all bash 00-homework/rerun.sh hw3/07.2
+```
+
+```bash
+bash 00-homework/rerun.sh hw3/08
+```
+
+**All notebooks**
+
+| Copy this line | Notebook | Cost |
+|---|---|---|
+| `bash 00-homework/rerun.sh hw1 real` | homework 1, ten pictures | about $0.07, 5 minutes |
+| `bash 00-homework/rerun.sh hw2/03 real` | homework 2, GPU tools | about $0.35 |
+| `bash 00-homework/rerun.sh hw2/04` | homework 2, judge | no GPU, a few calls to a language model |
+| `bash 00-homework/rerun.sh hw2/03p` | homework 2, our pictures ([needs one more folder](hw2/README.md#our-own-project)) | dry run. With `real` about $0.18 |
+| `bash 00-homework/rerun.sh hw2/04p` | homework 2, our decision (the same folder) | no GPU, about 30 calls to language models |
+| `bash 00-homework/rerun.sh hw3/01 real` | lesson: one Job, then two | paid |
+| `bash 00-homework/rerun.sh hw3/02 real` | lesson: cancel and go on | paid |
+| `bash 00-homework/rerun.sh hw3/03` | lesson: orders per Job | $0 |
+| `bash 00-homework/rerun.sh hw3/04` | lesson: limits | $0 |
+| `bash 00-homework/rerun.sh hw3/05` | **homework 3**, free check | no GPU, a few calls to the judge |
+| `HW3_RUN=hw3-course-3 bash 00-homework/rerun.sh hw3/05 real` | **homework 3**, a new full run | about $1.55, 20 minutes |
+| `bash 00-homework/rerun.sh hw3/06` | extra sample, free check | no GPU, a few calls to the judge |
+| `bash 00-homework/rerun.sh hw3/07` | our 200 pictures | $0, about 1 minute |
+| `bash 00-homework/rerun.sh hw3/07.1` | our audio, free check | $0 |
+| `bash 00-homework/rerun.sh hw3/07.1 real` | our audio. The run with 200 is over, so it only shows it | $0 now, about $1 in an empty bucket |
+| `bash 00-homework/rerun.sh hw3/07.2` | one video | $0 |
+| `HW3_VIDEOS=all bash 00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0, we guess 15 to 30 minutes |
+| `bash 00-homework/rerun.sh hw3/08` | one film with its own rules | $0 |
+
+- **Show this list in the terminal:** `bash 00-homework/rerun.sh`
+- **Only run, save nothing on GitHub:** put `NO_PUSH=1` before the line.
+- **Another setting of a notebook** also goes before the line, for example `HW3_SHAPE=wide`.
+- The costs are from our own runs or are estimates. The price of today is on the [price page](https://nebius.com/spot-prices).
+
+---
+
 ## Status tracker
 
 Fill this in as you go. Write down **your own measured values**: the homeworks say
@@ -112,36 +174,19 @@ One homework at a time. Start the next one only when the last one is pushed and 
 **Homework 1,** about 5 minutes, at most $0.07:
 
 ```bash
-git pull
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw1/hw1-gpu-media-worker.ipynb
-nebius ai endpoint list
-git add cohorts/2026/00-homework/hw1
-git commit -m "HW1: run again to verify"
-git push origin homework
+bash 00-homework/rerun.sh hw1 real
 ```
 
 **Homework 2,** about $0.35. The second notebook needs no GPU:
 
 ```bash
-git pull
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
-nebius ai endpoint list
-nebius ai job list
-git add cohorts/2026/00-homework/hw2
-git commit -m "HW2: run again to verify"
-git push origin homework
+bash 00-homework/rerun.sh hw2/03 real && bash 00-homework/rerun.sh hw2/04
 ```
 
 **Homework 3,** about 20 minutes and $1.55. It needs a new name. With the old name it only shows the finished run:
 
 ```bash
-git pull
-HW3_RUN=hw3-course-3 HW3_REAL=yes uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/05-factory-course.ipynb
-nebius ai job list
-git add cohorts/2026/00-homework/hw3
-git commit -m "HW3: run again to verify"
-git push origin homework
+HW3_RUN=hw3-course-3 bash 00-homework/rerun.sh hw3/05 real
 ```
 
 After each run the lists must show nothing that is `RUNNING`.

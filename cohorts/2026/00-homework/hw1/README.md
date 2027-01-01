@@ -55,6 +55,14 @@ A second run on the same day [verified them](#verified-by-a-second-run).
 The [notebook](hw1-gpu-media-worker.ipynb) orders the GPU, measures, and deletes the GPU by itself. The real run of 1 January 2027
 took about 5 minutes and cost at most $0.064.
 
+The [helper](../README.md#quick-rerun) gets the newest files, runs the notebook, shows what is still running, and saves the result on GitHub:
+
+```bash
+bash 00-homework/rerun.sh hw1 real
+```
+
+The same without the helper:
+
 ```bash
 git pull
 uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw1/hw1-gpu-media-worker.ipynb

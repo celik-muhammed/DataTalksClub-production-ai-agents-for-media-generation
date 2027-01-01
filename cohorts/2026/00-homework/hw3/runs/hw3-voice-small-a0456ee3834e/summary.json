@@ -1,0 +1,31 @@
+{
+  "actual_wall_min": 4.76,
+  "completed_before_interruption": [],
+  "completed_recordings": 5,
+  "generated_on_resume": 5,
+  "good_after_a_repair": 0,
+  "good_at_once": 5,
+  "job_ids": [
+    "aijob-e00da1xnvg5c6xsdva"
+  ],
+  "minutes_of_sound": 2.1,
+  "needs_a_person": [],
+  "outcome": "every text has a recording",
+  "peak_parallel_jobs": 1,
+  "pieces": 5,
+  "policy": "small",
+  "recordings": 5,
+  "records": 5,
+  "regenerated_count": 0,
+  "reused_from_earlier_runs": 0,
+  "total_cost_usd": 0.1841,
+  "verdicts": {
+    "PASS": 5
+  },
+  "voices": [
+    "af_bella"
+  ],
+  "writings": [
+    "words"
+  ]
+}

@@ -1,0 +1,91 @@
+---
+license: mit
+language: en
+task_categories: [text-to-speech, automatic-speech-recognition]
+size_categories: [n<1K]
+tags: [numbers, synthetic-speech, scikit-learn]
+---
+# Spoken numbers from real data plots
+
+5 recordings by an AI voice. Each text explains one picture about machine learning, and its
+numbers are calculated by scikit-learn from real data. A second model wrote down what it heard.
+
+**This is synthetic speech. No person speaks here.**
+
+| Verdict | Recordings |
+|---|---|
+| PASS | 5 |
+
+| Field of life | Texts |
+|---|---|
+| handwriting | 1 |
+| weather | 1 |
+| economy | 1 |
+| places | 1 |
+| cars | 1 |
+
+## How it was made
+
+- Run `hw3-voice-small-a0456ee3834e` with the rules `small` (fingerprint `48e3920540cf`).
+  Try the whole way once, as cheap as possible.
+- Estimated cost $0.18 on gpu-h100-sxm, Spot.
+- Models: `hexgrad/Kokoro-82M@f3ff3571791e39611d31c381e3a41a3af07b4987`; `openai/whisper-small.en@e8727524f962ee844a7319d92be39ac1bd25655a`.
+
+## What it cannot show
+
+- The listener makes mistakes too. A `RETRY` says that voice and listener together lost a number. Who
+  of them did it, only a person can hear. `labels.csv` has recordings for this, drawn by chance with
+  seed 0. At most half of them come from the failed ones, so **do not** read an error rate
+  for the whole set from it without weighting.
+- Texts of the same topic are alike. Count topics and not recordings when you calculate an interval.
+- One speech model and English only. The fields of life are not equal in size, see the table.
+
+## Columns of `metadata.csv`
+
+| Column | Meaning |
+|---|---|
+| file_name | the sound file, empty if there is none |
+| slot | the name of the order: record, voice and way of writing |
+| attempt | 1 is the first try, more are repairs |
+| counts | yes: this try is the result of its slot |
+| record | the picture that the text explains |
+| topic | the method of scikit-learn |
+| field | the field of life of the data |
+| question | the question that the picture answers |
+| voice | the voice of Kokoro; a is American, b is British, f is female, m is male |
+| writing | figures: the voice got 91%; words: it got ninety-one percent |
+| speed | 1 is normal |
+| text | exactly what the voice got |
+| sounds | the signs for the sounds that the voice was asked to say |
+| heard | what the listener wrote down, it never saw the text |
+| numbers | the numbers of the text, each one in words |
+| numbers_right | for each number: 1 was heard, 0 was not |
+| numbers_extra | numbers that were heard but are not in the text |
+| word_errors | wrong, lost and added words for each word of the text |
+| verdict | PASS, RETRY, UNCHECKED (nobody listened) or MISSING (no recording) |
+| problems | why it is not good |
+| seconds | length of the sound |
+| level | loudness, root mean square |
+| speak_s | seconds that the GPU needed to speak |
+| listen_s | seconds that the GPU needed to listen |
+| voice_model | the speech model and its exact version |
+| listener | the listening model and its exact version |
+| data | the real data behind the picture |
+| page | the official example of scikit-learn for this method |
+| sha256 | fingerprint of the sound file |
+
+## Where the data come from
+
+- 1461 days in Seattle, 2012 to 2015
+- 1797 digits, written by 13 people
+- 3069 airports of the United States, without Alaska and the islands
+- 398 cars from 1970 to 1982
+- jobs in 15 industries of the United States, 2006 to 2015
+
+The first ones are from `sklearn.datasets`, the cars, jobs, stocks, airports, harvests and the weather
+from `vega_datasets`. Each line of `metadata.csv` names its data and the official example.
+
+## Check it and cite it
+
+`sha256sum -c checksums.txt` proves that no file has changed. Please cite this data set together with
+scikit-learn (Pedregosa et al., JMLR 12, 2011) and the speech model Kokoro-82M (Apache 2.0).

@@ -60,7 +60,7 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
-| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ✅ small real run: 5 of 5 good, $0.18. ⏳ all 200 are next |
+| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
 | [`08-films-project.ipynb`](08-films-project.ipynb) | **our own project goes on**: 10 films, true plots with an AI opening | paid with `HW3_REAL=yes` | ⏳ tested with an imitated cloud |
 | [`studio/`](studio/PROJECT.md) | the code of 07 and 08: pictures, texts, voice, checks, data set, films | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
@@ -372,9 +372,10 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [x] The full run with all 200, and a second one to verify it.
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
 - [x] Its free check and the small real run.
-- [ ] The run with all 200.
+- [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
 - [ ] `08-films-project.ipynb`: one film, then ten.
-- [ ] A person listens to the recordings in `labels.csv`.
+- [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
+- [ ] Before the research run: the check learns `½` and words that sound the same.
 - [ ] A short text for a post.
 
 ## Sources

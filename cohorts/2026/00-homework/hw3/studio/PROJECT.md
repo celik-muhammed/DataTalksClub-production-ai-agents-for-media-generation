@@ -3,8 +3,9 @@
 > A small factory: code draws 200 true pictures about machine learning, an AI voice explains each one, and a second model
 > listens if every number is right. Our own project next to [homework 3](../README.md).
 
-**Status on 1 January 2027:** built, and tested with an imitated cloud. The paid run has not happened yet. So this page has
-no result of the voice. Every place that waits for the run says so.
+**Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73. 197 of them are good, 3 need the ear of
+a person ([section 7](#7-what-it-can-prove)). The research run and the films have not happened yet. Every place that waits for a
+run says so.
 
 | | |
 |---|---|
@@ -171,6 +172,32 @@ well Whisper listens.
 Five texts are too few to say how often the voice is wrong. They prove that the whole way works with the real models. The run
 also drew all pictures on another computer, and every number in `records.jsonl` stayed the same.
 
+**The run with all 200** (`course`, 1 January 2027, [all files](../runs/hw3-voice-course-b7f38ec2977e)):
+
+| | Estimate | Real |
+|---|---|---|
+| Recordings | 200 | 200: 193 good at once, 4 after a repair, 3 need a person |
+| Numbers heard right | | 916 of 918 |
+| Time | 18.1 minutes | 18.2 minutes |
+| Cost | $0.75, or $1.02 with repairs | $0.73 with repairs, $0.0037 for each good recording |
+| Made twice | 0 | 0. The first Job was cancelled after 20 recordings, and 4 more were there from the small run |
+
+**The seven recordings that failed at first:** in all seven the text that the listener wrote sounds like the text that was ordered.
+
+| Picture | Ordered | The listener wrote | Now |
+|---|---|---|---|
+| `hierarchical-clustering-3` | one is perfect | won is perfect | good at the 2nd try |
+| `gaussian-mixture` | one is perfect | when is perfect | good at the 2nd try |
+| `feature-selection-2` | all thirty: ninety-eight percent | all 30 98% | good at the 2nd try |
+| `confusion-matrix-2` | answer eight, seventy-five percent | answer? 875 percent | good at the 2nd try |
+| `naive-bayes-3` | Clue two | Clutu | needs a person |
+| `overfitting` | Too simple, Too flexible | Two simple, Two flexible | needs a person |
+| `logistic-regression` | a chance of one half | a chance of ½ | needs a person. Our check does not know the sign `½` |
+
+So the voice is probably right in the last three. This is the opinion of an AI that read the texts and heard nothing. **Their
+verdict stays as it was measured.** Before the research run the check has to learn `½` and words that sound the same, such as
+"too" and "two", and this rule has to be written down before the run begins.
+
 ## 8. The research question
 
 **Does it help to write a number as words before an AI voice reads it?**
@@ -238,7 +265,7 @@ The [Standard criteria](../../../review_criteria/mediagen-capstone.yaml) and the
 | Agent with two tools | no, the steps are fixed on purpose |
 | Image | no, code draws the pictures |
 | Video | 10 films with an AI opening, after the run of [notebook 08](../08-films-project.ipynb) |
-| Audio | yes, after the run |
+| Audio | yes, 200 recordings, [section 7](#7-what-it-can-prove) |
 | Cost for each recording | yes: `targets`, and each step in `events.jsonl` |
 | Reliability | yes, section 7. The real proof comes with the run. |
 | Observability | yes, section 6 |

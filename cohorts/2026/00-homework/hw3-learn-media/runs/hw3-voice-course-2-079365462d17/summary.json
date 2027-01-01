@@ -1,0 +1,34 @@
+{
+  "actual_wall_min": 4.74,
+  "completed_before_interruption": [],
+  "completed_recordings": 200,
+  "generated_on_resume": 4,
+  "good_after_a_repair": 3,
+  "good_at_once": 196,
+  "job_ids": [
+    "aijob-e00ay6ypjrk97q0b32"
+  ],
+  "minutes_of_sound": 1.3,
+  "needs_a_person": [
+    "naive-bayes-3.af_bella.words"
+  ],
+  "outcome": "every text has a recording",
+  "peak_parallel_jobs": 1,
+  "pieces": 200,
+  "policy": "course",
+  "recordings": 200,
+  "records": 200,
+  "regenerated_count": 0,
+  "reused_from_earlier_runs": 196,
+  "total_cost_usd": 0.18,
+  "verdicts": {
+    "PASS": 199,
+    "RETRY": 1
+  },
+  "voices": [
+    "af_bella"
+  ],
+  "writings": [
+    "words"
+  ]
+}

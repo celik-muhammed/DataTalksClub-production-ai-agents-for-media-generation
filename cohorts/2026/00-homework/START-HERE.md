@@ -18,7 +18,9 @@ them and the reader.**
 flowchart LR
     H1["HW1<br/>fast and cheap pictures,<br/>but none was right"] --> H2["HW2<br/>a tested judge looks,<br/>code decides"]
     H2 --> H3["HW3<br/>200 in Spot Jobs,<br/>nothing paid twice"]
+    H3 --> M["Module 4<br/>is the judge right,<br/>go or no-go?"]
     H3 --> P["Our project 07<br/>code draws, AI speaks,<br/>code makes the video"]
+    M --> N
     P --> N["The three projects<br/>and scikit-plots sites"]
 ```
 
@@ -27,17 +29,20 @@ flowchart LR
 | Part | State | Details |
 |---|---|---|
 | Homework 1, 2, 3 | ✅ done, and run a second time to verify | [all 17 answers](ANSWERS.md), [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
+| Module 4, lessons only, with our pictures of homework 3 | 🟡 built, tested only with imitated pictures. The real run waits for 10 labels | [hw4](hw4/README.md) |
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
 | Project 07.1: 200 spoken explanations | ✅ 200 good: 199 by the listener, 1 by a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
 | Project 07.2: 199 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
 | Notebook 08: one film with its own rules | ✅ done, 26.2 seconds, $0 | [08](hw3-learn-media/08-films-project.ipynb), [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4) |
 | Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2-learn-media/result-svm.json) |
 
-**Folders:** `hw1`, `hw2` and `hw3` hold only what the course asks for. `hw2-learn-media` and `hw3-learn-media` hold our own tests, and no homework needs them.
+**Folders:** `hw1`, `hw2`, `hw3` and `hw4` hold only what the course asks for. `hw2-learn-media` and `hw3-learn-media` hold our own tests, and no homework needs them.
 Only `hw2-learn-media` needs the private repository.
 
 **Still open**
 
+- Module 4: the owner labels 10 pictures, and then the judge looks at all ([steps](hw4/README.md#run-it)). **A chat never tells the owner what
+  the judge said about these 10 pictures before the labels are written.** After that, the same steps for our 200 recordings.
 - The video of `naive-bayes-3`, the only plot without one. The listener wrote only "2. 2. 2. …", and the owner heard that the recording is right
   ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). The program must first learn to accept this answer. It costs $0.
 - A person listens to the other recordings in
@@ -122,6 +127,7 @@ Everything here has tests that need no GPU and no account. Run them all with one
 | Test a judge on pictures with known answers, then ask yes or no questions | [`judge_tools.py`](hw2-learn-media/judge_tools.py) | the questions belong to one idea |
 | Measure an Endpoint and always delete it | [`gpu_run.py`](hw1/gpu_run.py) | yes |
 | Cut off painted signatures, find the live price | [`factory.py`](hw3/factory.py) | yes |
+| Write labels, traces, goals and a go or no-go for a finished run | [`own_run.py`](hw4/own_run.py) with the files of module 4 | pictures, one judge |
 | Run any notebook again | [`rerun.sh`](rerun.sh), [list](README.md#quick-rerun) | |
 
 The design and its reasons are in [PROJECT.md](hw3-learn-media/studio/PROJECT.md), section 3.

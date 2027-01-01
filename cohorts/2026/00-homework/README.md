@@ -1,6 +1,6 @@
 # My Homework Guide — Production AI Agents for Generative Media (2026)
 
-> Personal, step-by-step guide for Homeworks 1–3, written for beginners.
+> Personal, step-by-step guide for Homeworks 1–3 and the lessons of Module 4, written for beginners.
 > Every step links to the course page it comes from. **The official homework pages always win**
 > if anything here disagrees: [HW1](../homework/01-consistent-media-generation-on-serverless-gpus/homework.md) ·
 > [HW2](../homework/02-multi-agent-media-workflows/homework.md) ·
@@ -14,7 +14,8 @@
 2. **HW1**: generate 10 assets in one GPU run, time them, compute cost per asset at N = 1000 → [Part 1](#part-1--homework-1-gpu-media-worker).
 3. **HW2**: run the 2.3 and 2.4 notebooks with *Leo's bicycle* idea, answer 6 multiple-choice questions → [Part 2](#part-2--homework-2-media-agent).
 4. **HW3**: 200 illustrations as Spot Jobs, interrupt one, prove nothing was redrawn, fill `summary.json` → [Part 3](#part-3--homework-3-factory-scale-challenge).
-5. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
+5. **Module 4** has no homework. We repeat its lessons with our 200 pictures of HW3: is the judge right, where did the time go, go or no-go → [hw4](hw4/README.md).
+6. **After every run**: stop/delete Endpoints, Jobs, DevLabs → [Clean up](#clean-up-after-every-session). Running resources bill even when idle.
 
 **State on 1 January 2027:** all three homeworks are done and run a second time to verify. Our own project has 200 pictures, 200 good recordings
 (one of them judged by a person) and 199 videos → [Where everything is](#where-everything-is).
@@ -60,6 +61,7 @@
 | Folder | What is in it | Needed for the homework? |
 |---|---|---|
 | `hw1`, `hw2`, `hw3` | only the course: its lessons, the homeworks and our answers | **yes** |
+| [`hw4`](hw4/README.md) | only the course: the lessons of module 4, with our run of homework 3 | no, module 4 has none. The projects need it |
 | [`hw2-learn-media`](hw2-learn-media/README.md) | homework 2 tried with the engine of `learn-media`. It needs that private repository | no |
 | [`hw3-learn-media`](hw3-learn-media/README.md) | our own project: pictures, voices and videos about machine learning. It needs no private repository | no |
 
@@ -73,6 +75,7 @@
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
 | 3, lessons | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
 | **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
+| 4, lessons, no homework | [hw4/README.md](hw4/README.md) | [01 quality](hw4/01-media-quality.ipynb), [02 traces](hw4/02-tracing-mlflow.ipynb), [03 go or no-go](hw4/03-production-readiness.ipynb) | 🟡 built, the real run waits for 10 labels |
 
 **All answers on one page:** [ANSWERS.md](ANSWERS.md).
 
@@ -93,7 +96,8 @@ Each notebook has its contents at the top and "What this run showed" or "Our not
 flowchart LR
     A["HW1<br/>the start costs more<br/>than the pictures"] --> B["HW2<br/>one Job for many,<br/>a judge looks"]
     B --> C["HW3<br/>big Jobs, samples,<br/>limits in code"]
-    C --> D["The three<br/>course projects"]
+    C --> M["Module 4<br/>labels, traces,<br/>go or no-go"]
+    M --> D["The three<br/>course projects"]
 ```
 
 ---
@@ -135,6 +139,10 @@ a real judge works today.
 | `bash cohorts/2026/00-homework/rerun.sh hw3/04` | lesson: limits | $0 |
 | `bash cohorts/2026/00-homework/rerun.sh hw3/05` | **homework 3**, free check. It also shows the finished run again | no GPU, a few calls to the judge |
 | `HW3_RUN=hw3-course-3 bash cohorts/2026/00-homework/rerun.sh hw3/05 real` | **homework 3**, a new full run | about $1.55, 20 minutes |
+| `bash cohorts/2026/00-homework/rerun.sh hw4/01` | module 4: shows 10 pictures for [your labels](hw4/README.md#run-it) | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw4/01 real` | module 4: the judge looks at all pictures. It needs your 10 labels first | no GPU, about $0.13 (estimate), at most $0.50 |
+| `bash cohorts/2026/00-homework/rerun.sh hw4/02` | module 4: time and cost of each picture | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw4/03` | module 4: go or no-go | $0 |
 
 **Optional: our own project, in `hw3-learn-media`**
 
@@ -783,8 +791,8 @@ Submit: [module1](https://datatalks.club/courses/production-ai-agents-generative
 ## What comes next
 
 - **The three projects:** what each one can take from here is in [START-HERE.md](START-HERE.md#6-what-each-project-can-take).
-- **Module 4** (21–27 Dec): [evaluation, observability, production](../../../04-evaluation-observability-production/README.md). Its files
-  still name the removed judge `google/gemma-3-27b-it`, so they need the replacement first.
+- **Module 4:** [evaluation, observability, production](../../../04-evaluation-observability-production/README.md). Our copy is in [hw4](hw4/README.md) and waits for
+  10 labels. The course's files still name the removed judge `google/gemma-3-27b-it`, ours use its replacement.
 - **Capstone**: [projects/README.md](../../../projects/README.md) · [ideas](../../../projects/ideas.md) ·
   [proposal template](../../../projects/proposal-template.md). The attempts close on **11 January, 18 January and 1 February 2027**, each at 23:00 UTC ([cohort.yaml](../cohort.yaml)).
 

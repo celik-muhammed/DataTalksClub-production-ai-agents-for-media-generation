@@ -18,6 +18,7 @@ set -euo pipefail
 
 BRANCH=homework
 PLOTS='scikit-learn>=1.5,<2|vega_datasets>=0.9,<1'
+TRACES='mlflow>=3.18,<3.19' # as in uv.lock of the course
 LIST="
 hw1                  paid   -         hw1/hw1-gpu-media-worker.ipynb
 hw2/03               paid   -         hw2/03-gpu-tools.ipynb
@@ -27,6 +28,9 @@ hw3/02               paid   -         hw3/02-spot-resume.ipynb
 hw3/03               free   -         hw3/03-batch-costs.ipynb
 hw3/04               free   -         hw3/04-run-limits.ipynb
 hw3/05               check  HW3_REAL  hw3/05-factory-course.ipynb
+hw4/01               check  HW4_REAL  hw4/01-media-quality.ipynb
+hw4/02               free   -         hw4/02-tracing-mlflow.ipynb                     $TRACES
+hw4/03               free   -         hw4/03-production-readiness.ipynb
 hw2-learn-media/03   check  HW2_REAL  hw2-learn-media/03-gpu-tools-project.ipynb      LEARN_MEDIA
 hw2-learn-media/04   free   -         hw2-learn-media/04-judge-loop-project.ipynb     LEARN_MEDIA
 hw3-learn-media/06   check  HW3_REAL  hw3-learn-media/06-factory-sample-project.ipynb
@@ -74,7 +78,7 @@ save() {
 
 check() {
     local part packages=(--with pytest --with pytest-xdist)
-    while read -r part; do packages+=(--with "$part"); done < <(tr '|' '\n' <<<"$PLOTS|imageio-ffmpeg>=0.5,<1")
+    while read -r part; do packages+=(--with "$part"); done < <(tr '|' '\n' <<<"$PLOTS|$TRACES|imageio-ffmpeg>=0.5,<1")
     uv run --extra notebooks "${packages[@]}" python -m pytest "$1" -q -n auto -p no:cacheprovider
 }
 

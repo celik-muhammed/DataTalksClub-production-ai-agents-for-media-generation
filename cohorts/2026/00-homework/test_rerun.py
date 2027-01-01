@@ -16,7 +16,7 @@ LINES = re.search(r'LIST="\n(.*?)\n"', (HERE / "rerun.sh").read_text("utf-8"), r
 NOTEBOOKS = {line.split()[0]: line.split()[1:4] for line in LINES}
 UV = """#!/bin/bash
 printf '%s\\n' "$@" > "$LOG"
-echo "HW2=${HW2_REAL:-} HW3=${HW3_REAL:-} VIDEOS=${HW3_VIDEOS:-} AWS=$AWS_PROFILE" >> "$LOG"
+echo "HW2=${HW2_REAL:-} HW3=${HW3_REAL:-} HW4=${HW4_REAL:-} VIDEOS=${HW3_VIDEOS:-} AWS=$AWS_PROFILE" >> "$LOG"
 [ -z "${BREAK:-}" ] || exit 1
 echo "a result" >> "${!#}"
 """
@@ -70,7 +70,7 @@ def repo(tmp_path):
 
 
 def test_every_notebook_is_there():
-    assert len(NOTEBOOKS) == 15
+    assert len(NOTEBOOKS) == 18
     for _, _, file in NOTEBOOKS.values():
         assert (HERE / file).is_file()
     listed = {HERE / file for _, _, file in NOTEBOOKS.values()}
@@ -96,8 +96,12 @@ def test_a_paid_notebook_needs_the_word_real(repo, name):
 def test_only_the_word_real_may_order(repo):
     _, log = repo("hw3-learn-media/07.1", HW3_REAL="yes")  # left over from an earlier command
     assert "HW3= " in log[-1]
+    _, log = repo("hw4/01", HW4_REAL="yes")
+    assert "HW4= " in log[-1]
     _, log = repo("hw3-learn-media/07.1", "real")
     assert "HW3=yes" in log[-1]
+    _, log = repo("hw4/01", "real")
+    assert "HW4=yes" in log[-1]
 
 
 def test_it_runs_saves_and_pushes(repo):
@@ -224,4 +228,5 @@ def test_the_course_folders_hold_only_course_notebooks():
     own = {name for name in NOTEBOOKS if "-learn-media/" in name}
     assert {n for n in NOTEBOOKS if n not in own} == {
         "hw1", "hw2/03", "hw2/04", "hw3/01", "hw3/02", "hw3/03", "hw3/04", "hw3/05",
+        "hw4/01", "hw4/02", "hw4/03",
     }  # fmt: skip

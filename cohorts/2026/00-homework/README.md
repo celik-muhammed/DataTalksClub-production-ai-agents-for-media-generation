@@ -103,8 +103,8 @@ One homework at a time. Start the next one only when the last one is pushed and 
 | Homework | Must be the same | May change | Verified |
 |---|---|---|---|
 | 1 | the 10 pictures | times and cost a little | ✅ [1 January 2027](hw1/README.md#verified-by-a-second-run) |
-| 2 | Q1, Q2 and Q5 | the pictures, and some verdicts, because an AI writes the prompts and judges | ⏳ next |
-| 3 | Q2, Q4 and the 200 pictures | minutes and cost a little, and some verdicts | ⏳ |
+| 2 | Q1, Q2 and Q5 | the pictures, and some verdicts, because an AI writes the prompts and judges | ✅ [1 January 2027](hw2/README.md#verified-by-a-second-run), all six answers equal |
+| 3 | Q2, Q4 and the 200 pictures | minutes and cost a little, and some verdicts | ⏳ next |
 
 **Homework 1,** about 5 minutes, at most $0.07:
 
@@ -141,7 +141,8 @@ git commit -m "HW3: run again to verify"
 git push origin homework
 ```
 
-After each run the lists must show nothing that is `RUNNING`.
+After each run the lists must show nothing that is `RUNNING`. Look also for **old** Endpoints that you made by hand. On
+1 January 2027 one from December was still running, and a running GPU costs money all the time.
 
 ---
 

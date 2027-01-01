@@ -22,7 +22,8 @@
 ## TL;DR
 
 - **What:** an agent that rents a GPU, makes a picture and stops the GPU again. A second model, the judge, checks each picture before a video is made.
-- **All six answers are proven** by real runs on 31 December: **3, 4, $0.03, 2, 15 and 2**.
+- **All six answers are proven** by real runs on 31 December: **3, 4, $0.03, 2, 15 and 2**. A second run on 1 January 2027
+  gave [the same six](#verified-by-a-second-run).
 - **Question 5 changed.** The old result of 10 used the wrong brief. The right run gives 15.
 - **Main lesson:** the agent praised a "big bow" that is not in the picture. It never sees its own picture, so a judge must look.
 
@@ -30,7 +31,7 @@
 
 ## My answers
 
-All numbers are from 31 December and stand in [`answers.json`](answers.json). Questions 1 to 3 come from
+The numbers in this table are from 31 December. [`answers.json`](answers.json) holds the second run of 1 January 2027. Questions 1 to 3 come from
 [`03-gpu-tools.ipynb`](03-gpu-tools.ipynb), questions 4 to 6 from [`04-judge-loop.ipynb`](04-judge-loop.ipynb).
 The judge was `zai-org/GLM-5.3-Flash`, the `MODEL_NAME` of the course.
 
@@ -42,6 +43,22 @@ The judge was `zai-org/GLM-5.3-Flash`, the `MODEL_NAME` of the course.
 | 4 | `PASS` with the short brief | `PASS`, `RETRY`, `PASS` | **2** |
 | 5 | Matches out of 15, full brief | 5 + 5 + 5 = 15 | **15** |
 | 6 | Reviews with one batch | 2, both `RETRY`, and no video | **2** |
+
+### Verified by a second run
+
+Both notebooks ran again on 1 January 2027, with a new Endpoint and a new Job:
+
+| # | 31 December | 1 January | Result |
+|---|---|---|---|
+| 1 | 3 calls | the same 3 calls | ✅ equal |
+| 2 | 4 pictures | 4 pictures | ✅ equal |
+| 3 | 213.1 s, $0.0306 | 210.8 s, $0.0303 | ✅ 1% less, still $0.03 |
+| 4 | `PASS`, `RETRY`, `PASS` | `PASS`, `RETRY`, `PASS` | ✅ equal |
+| 5 | 15 of 15 | 15 of 15 | ✅ equal |
+| 6 | 2 reviews, both `RETRY`, no video | 2 reviews, both `RETRY`, no video | ✅ equal |
+
+The prompts are new each time, because an AI writes them. The third model, MiniMax-M3.1-Flash, gave only errors. So our repair was
+needed again: a model that does not answer cannot become the judge. The Endpoint was deleted and the Job ended by itself.
 
 > [!NOTE]
 > The form definition gives every question `answer_type: any`, so it accepts any option. A score of 7 shows that the form
@@ -197,30 +214,7 @@ flowchart LR
 A second engine would repeat all of that. This way we also compare "words alone" with "words and exact plot", which is the
 question of the research project, and the pilot of learn-media can take these pictures over.
 
-### Run it
-
-```bash
-uv run --extra notebooks \
-  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
-```
-
-```bash
-uv run --extra notebooks \
-  python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
-```
-
-```bash
-git pull
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
-uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
-nebius ai endpoint list
-nebius ai job list
-git add cohorts/2026/00-homework/hw2
-git commit -m "HW2: run again to verify"
-git push origin homework
-```
-
-### Run it again as own project
+### Run our own project
 
 learn-media is a private repository, so clone it once, on your computer, in the main folder of this repository. `out/` is ignored by git:
 
@@ -348,7 +342,19 @@ a full run adds 30:
 
 ## Run it
 
-Both notebooks are done. Run them again only if you want new results.
+Both notebooks are done and [verified by a second run](#verified-by-a-second-run). Run them again only if you want new results:
+
+```bash
+git pull
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/03-gpu-tools.ipynb
+uv run --extra notebooks python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw2/04-judge-loop.ipynb
+nebius ai endpoint list    # nothing may be RUNNING
+nebius ai job list
+git add cohorts/2026/00-homework/hw2
+git commit -m "HW2: run again to verify"
+git push origin homework
+```
+
 The steps are in the [guide](../README.md#part-2--homework-2-media-agent).
 
 | Notebook | GPU | Costs |

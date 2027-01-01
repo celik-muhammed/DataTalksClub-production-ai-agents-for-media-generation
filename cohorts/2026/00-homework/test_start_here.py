@@ -12,7 +12,8 @@ import pytest
 
 HERE = Path(__file__).parent
 PAGE = (HERE / "START-HERE.md").read_text("utf-8")
-VOICES = "hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e"
+FIRST = "hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e"
+VOICES = "hw3-learn-media/runs/hw3-voice-course-2-079365462d17"
 NOTES = [
     HERE / "START-HERE.md",
     HERE / "README.md",
@@ -58,7 +59,8 @@ def test_homework_2():
     ("start", "run"),
     [
         ("200 Sana pictures", "hw3/runs/hw3-course-1-f491fec28dde"),
-        ("200 recordings with Kokoro", VOICES),
+        ("200 recordings with Kokoro", FIRST),
+        ("4 new recordings", VOICES),
         ("3 clips of 5 s", "hw3-learn-media/runs/hw3-films-small-2-aba2bd904b05"),
     ],
 )

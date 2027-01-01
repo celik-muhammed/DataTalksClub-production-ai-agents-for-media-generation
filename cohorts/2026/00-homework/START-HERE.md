@@ -28,8 +28,8 @@ flowchart LR
 |---|---|---|
 | Homework 1, 2, 3 | ✅ done, and run a second time to verify | [all 17 answers](ANSWERS.md), [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
-| Project 07.1: 200 spoken explanations | ✅ 197 good, 3 need a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/README.md) |
-| Project 07.2: 197 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
+| Project 07.1: 200 spoken explanations | 🟡 199 good, 1 needs a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
+| Project 07.2: 199 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
 | Notebook 08: one film with its own rules | ✅ done, 26.2 seconds, $0 | [08](hw3-learn-media/08-films-project.ipynb), [its film](hw3-learn-media/runs/hw3-film-9d2f19987979/example.mp4) |
 | Optional, needs the private `learn-media`: pictures of one idea, judged | ✅ 1 of 4 accepted | [result](hw2-learn-media/result-svm.json) |
 
@@ -38,10 +38,10 @@ Only `hw2-learn-media` needs the private repository.
 
 **Still open**
 
+- A person listens to `naive-bayes-3`, 13 seconds: `out/studio/hw3-voice-course-2-079365462d17/audio/naive-bayes-3.af_bella.words.1.wav`. The listener
+  wrote only "2. 2. 2. …", so this plot is the only one without a video ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)). No new Job is needed for it.
 - A person listens to the list in
-  [`labels.csv`](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/labels.csv). Until then nobody knows how often the listener itself is wrong.
-- One paid Job for four new recordings, about $0.28 (estimate): `rerun.sh hw3-learn-media/07.1 real`. Pictures, texts and check are repaired already ([why](hw3-learn-media/studio/PROJECT.md#the-second-run)).
-  Until then the videos of `time-series` and `k-means` still have the old sentences, and `logistic-regression`, `naive-bayes-3` and `overfitting` have no video.
+  [`labels.csv`](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/labels.csv). Until then nobody knows how often the listener itself is wrong.
 - The research run with 1,600 recordings, about $2.75 (estimate).
 - A short public post, which is optional for the homeworks.
 
@@ -52,7 +52,7 @@ Only `hw2-learn-media` needs the private repository.
 | Texts and facts of the 200 records | [`hw3-learn-media/studio/records.jsonl`](hw3-learn-media/studio/records.jsonl) | yes |
 | The 200 pictures | `out/studio/posters`, `out/studio/plots` | no, [07](hw3-learn-media/07-factory-project.ipynb) draws them again in 1 minute |
 | The recordings | the owner's bucket, and `out/studio/<run>/audio` | only some samples |
-| The 197 videos with subtitle files | `out/studio/hw3-videos-tall/films` on the owner's computer | one example, and the table |
+| The 199 videos with subtitle files | `out/studio/hw3-videos-tall/films` on the owner's computer | one example, and the table |
 | Proof of each run | `hw1/runs`, `hw3/runs`, `hw3-learn-media/runs` | yes |
 
 ## 2. What was decided, and why
@@ -86,9 +86,10 @@ All are measured in our own runs. Costs are time multiplied by the price of that
 | Job on a spot H100, from order to start | 208 to 219 s | [hw3](hw3/README.md#what-the-full-run-showed) |
 | 200 Sana pictures, 4 Jobs at once, one interrupted, with judge | 20.62 min, $1.5486, 0 drawn twice | [summary.json](hw3/runs/hw3-course-1-f491fec28dde/summary.json) |
 | 200 recordings with Kokoro, each one heard by Whisper | 18.24 min, $0.7341, 0 made twice. 4 of them were there from the small run before ($0.18) | [summary.json](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/summary.json) |
-| Good recordings | 193 at once, 4 after a repair, 3 open | same file |
+| 4 new recordings with repaired texts, 196 used again | 4.74 min, $0.18, 0 made twice | [summary.json](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/summary.json) |
+| Good recordings | 196 at once, 3 after a repair, 1 open | same file |
 | One text, after the models are loaded, median | 0.12 s to speak, 0.44 s to listen | [metadata.csv](hw3-learn-media/runs/hw3-voice-course-b7f38ec2977e/metadata.csv) |
-| 197 videos by code, without a GPU | 60 min on the owner's computer, $0 | [notebook 07.2](hw3-learn-media/07.2-video-generation.ipynb) |
+| 199 videos by code, without a GPU | 60 min for the first 197 on the owner's computer, 4.4 min for 9 new or changed ones, $0 | [notebook 07.2](hw3-learn-media/07.2-video-generation.ipynb) |
 | Length of a video | 9.9 to 30.7 s | [films.csv](hw3-learn-media/runs/hw3-videos-tall/films.csv) |
 | 3 clips of 5 s with Wan2.2-TI2V-5B, spot L40S | 36.86 min, $0.5013 | [summary.json](hw3-learn-media/runs/hw3-films-small-2-aba2bd904b05/summary.json) |
 | of this: download and load the model, and then one clip | about 580 s, and 172 s | [PROJECT.md](hw3-learn-media/studio/PROJECT.md#films) |

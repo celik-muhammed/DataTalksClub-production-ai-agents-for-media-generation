@@ -18,8 +18,8 @@
 
 ## TL;DR
 
-- **Our own project** ([07, 07.1, 07.2](#our-own-project-notebook-07)): 200 pictures from real data, 197 good recordings, 197 videos.
-  The run with all 200 cost $0.73, the small one before it $0.18, and pictures and videos $0.
+- **Our own project** ([07, 07.1, 07.2](#our-own-project-notebook-07)): 200 pictures from real data, 199 good recordings, 199 videos.
+  The run with all 200 cost $0.73, the small one before it $0.18, the repair of four texts $0.18, and pictures and videos $0.
 - **The extra sample** ([06](#what-the-sample-showed-notebook-06)): our own study cards were stopped by our quality limit after 10 pictures, for $0.34.
 - **All design, proofs and sources** of 07 and 08 are in [`PROJECT.md`](studio/PROJECT.md).
 
@@ -33,8 +33,8 @@
 |---|---|---|---|
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**, step 1: 200 true pictures | free | ✅ all 200 |
-| [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
-| [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ [197 videos](runs/hw3-videos-tall/films.csv), 60 minutes on our computer, $0 |
+| [`07.1-audio-generation.ipynb`](07.1-audio-generation.ipynb) | step 2: a spoken explanation for each picture | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 199 good, $0.73 and $0.18 for a repair |
+| [`07.2-video-generation.ipynb`](07.2-video-generation.ipynb) | step 3: a video from picture and voice | free | ✅ [199 videos](runs/hw3-videos-tall/films.csv), about 60 minutes on our computer, $0 |
 | [`08-films-project.ipynb`](08-films-project.ipynb) | one film with its own rules, an AI scene is an option | free, AI scene paid with `HW3_REAL=yes` | ✅ [one film](runs/hw3-film-9d2f19987979/example.mp4), 26.2 seconds, $0. AI scene: an experiment that is over |
 | [`studio/`](studio/PROJECT.md) | the code of 07, 07.1, 07.2 and 08: pictures, texts, voice, checks, data set, videos | | tests in [`studio/tests`](studio/tests) |
 | [`runs/`](runs) | the proof of each run | | |
@@ -132,8 +132,8 @@ git pull --no-rebase --no-edit origin homework
 git push origin homework
 ```
 
-**07.1, the audio, for real.** The first 200 recordings are in the bucket and are used again. So this orders only the
-[four new ones](studio/PROJECT.md#the-second-run), about $0.28 (estimate). After that it orders nothing and only shows the run. In an
+**07.1, the audio, for real.** All 200 recordings are in the bucket, also the
+[four repaired ones](studio/PROJECT.md#the-second-run). So this orders nothing now and only shows the run. In an
 empty bucket all 200 cost about $0.75 to $1.02 (estimate). `HW3_POLICY=small` before `HW3_REAL=yes` orders only 5, about $0.28:
 
 ```bash
@@ -159,7 +159,7 @@ git pull --no-rebase --no-edit origin homework
 git push origin homework
 ```
 
-**07.2, all videos.** One for every good recording, 197. Our run took 60 minutes. Finished videos are not made again. For a few write their names, for example
+**07.2, all videos.** One for every good recording, 199. All of them take about 60 minutes the first time. Finished videos are not made again. For a few write their names, for example
 `HW3_VIDEOS=k-means-1,hierarchical-clustering`:
 
 ```bash
@@ -245,7 +245,8 @@ These messages belong to our own notebooks:
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
 - [x] `08-films-project.ipynb` with the recommended settings: [one film of 26.2 seconds](runs/hw3-film-9d2f19987979/example.mp4), $0.
 - [x] Notebook 07 in three steps: pictures, audio, video.
-- [x] 07.2 with the real bucket: 197 videos, one for every good recording.
+- [x] 07.2 with the real bucket: 199 videos, one for every good recording.
 - [x] Two sentences that were not exact are repaired in the pictures and texts, and the check knows `½` and words that sound the same.
-- [ ] Their recordings: one Job for four texts, `rerun.sh hw3-learn-media/07.1 real` ([the second run](studio/PROJECT.md#the-second-run)). Then the videos again, free.
+- [x] Their recordings: one Job for four texts, $0.18 ([the second run](studio/PROJECT.md#the-second-run)). Then the changed videos again, $0.
+- [ ] A person listens to `naive-bayes-3`, the only plot without a video. The listener wrote only "2. 2. 2. …".
 - [ ] A person listens to the 20 recordings in `labels.csv`.

@@ -3,8 +3,8 @@
 > A small factory: code draws 200 true pictures about machine learning, an AI voice explains each one, and a second model
 > listens if every number is right. Then code makes videos from both. Our own project next to [homework 3](../../hw3/README.md).
 
-**Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73. 197 of them are good and have a video, 3 need the ear of
-a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet. Every place that waits for a
+**Status on 1 January 2027:** all 200 recordings are made, in 18.2 minutes and for $0.73, and four of them again with better texts for $0.18. 199 are good
+and have a video, 1 needs the ear of a person ([section 7](#7-what-it-can-prove)). The research run has not happened yet. Every place that waits for a
 run says so.
 
 | | |
@@ -77,7 +77,7 @@ alias studio='uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "veg
 | **5 recordings**, to try it | `studio run --policy small --name first-look --real` | $0.28 |
 | **200 recordings**, with a planned interruption | `studio run --policy course --name hw3-voice-course --real` | $0.75, or $1.02 with repairs |
 | **1,600 recordings**, the experiment | `studio run --policy research --name hw3-voice-research --real` | $2.75 |
-| videos from the good recordings | [notebook 07.2](../07.2-video-generation.ipynb) | free, 60 minutes for 197 |
+| videos from the good recordings | [notebook 07.2](../07.2-video-generation.ipynb) | free, about 60 minutes for 199 |
 | the answer of a data set | `studio answer ../../../../out/studio/<run>` | free |
 
 The estimates use $2.50 for one GPU hour, our price of 1 January 2027. Each policy has its own limit for cost and time, and the
@@ -175,7 +175,7 @@ something out. Picture and text are repaired. **The new recordings need one smal
 
 ### The second run
 
-It is called `hw3-voice-course-2`. It uses 196 recordings that are there and orders **only four new ones**, in one Job:
+It is called `hw3-voice-course-2`. It used 196 recordings that were there and ordered **only four new ones**, in one Job:
 
 | Recording | Why it is new |
 |---|---|
@@ -193,6 +193,20 @@ before the second run, in `by_sound` of [`checks.py`](checks.py):
 With these rules 7 of the 214 old tries change from `RETRY` to `PASS`, and none changes the other way. The files of the first run stay as they were
 measured. An imitated second run with everything that the listener really wrote in the first one orders exactly four texts
 (`test_the_real_run_again_orders_only_the_four_new_texts`).
+
+**Its result** (1 January 2027, [all files](../runs/hw3-voice-course-2-079365462d17)):
+
+| | Estimate | Real |
+|---|---|---|
+| New recordings | 4 | 4, and 196 used again |
+| Time | 6.6 minutes | 4.7 minutes |
+| Cost | $0.28 | $0.18 |
+| Good, of all 200 | | 199: 196 at once, 3 after a repair |
+
+`time-series`, `k-means` and `naive-bayes-2` are good at once. For `naive-bayes-3` the listener wrote only numbers in a row
+("2. 2. 2. 2. 3. 4. …") and nothing of the text. The sound lasts 13.3 seconds and is as loud as `naive-bayes-2`, which has nearly the same text, so
+it is probably a mistake of the listener. Nobody has listened yet, so it counts as not good and has no video. One recording alone
+is not worth a new Job.
 
 **The first real run** (`small`, 1 January 2027, [all files](../runs/hw3-voice-small-a0456ee3834e)):
 
@@ -364,10 +378,10 @@ GPU is ordered. All 50 recordings of the posters give films of `medium` length, 
 `test_a_video_is_made_only_once` counts. `test_clips.py` tests the order, the repairs and the judge
 with an imitated cloud.
 
-**All videos, 1 January 2027** ([table](../runs/hw3-videos-tall/films.csv)): 197 videos, one for every good recording: 48 posters and
-149 single plots. They last 9.9 to 30.7 seconds, 58 minutes together: 89 are `short` and 108 are `medium`. Making them took 60 minutes on a
-normal computer, without a GPU, for $0. No video was made for `logistic-regression`, `naive-bayes-3` and `overfitting`, because a
-person has to listen to these three first.
+**All videos, 1 January 2027** ([table](../runs/hw3-videos-tall/films.csv)): 199 videos, one for every good recording: 50 posters and
+149 single plots. They last 9.9 to 30.7 seconds, 59 minutes together: 89 are `short` and 110 are `medium`. The first 197 took 60 minutes on a
+normal computer, without a GPU, for $0. After the second run only 9 were made, in 4.4 minutes: 2 new ones and 7 with a changed picture or voice.
+No video was made for `naive-bayes-3`, because a person has to listen to it first.
 
 **The AI scene, first try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. While the program loaded the model, Nebius
 took the machine away (`state_details.code` is `Preempted`). So 16 minutes were lost, and the program had made no mistake. The run

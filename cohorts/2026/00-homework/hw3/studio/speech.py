@@ -41,7 +41,7 @@ _DAYS = (
 # Names and signs that a voice cannot read, longest first. The words are what a person would say.
 _SIGNS = {
     "R²": "R squared", "°C": " degrees Celsius", "m/s": " meters per second", "±": "plus or minus ",
-    "=": " is ", "mpg": " miles per gallon", "BMI": "body mass index",
+    "=": " is ", "1/2": "one half", "mpg": " miles per gallon", "BMI": "body mass index",
 }  # fmt: skip
 _UNITS = {"kg": "kilograms", "km": "kilometers", "mm": "millimeters", "hp": "horsepower"}
 _NUMBER_WORDS = {
@@ -49,6 +49,12 @@ _NUMBER_WORDS = {
     "minus", "plus", "point", "percent",
 }  # fmt: skip
 
+_MONTH = "|".join(_MONTHS)
+_MONTH_DAY = re.compile(
+    rf"\b({_MONTH}) (\d{{1,2}})(?![\d%.]|st|nd|rd|th)|\b(\d{{1,2}})(?= (?:{_MONTH})\b)"
+)
+_RANGE = re.compile(r"(?<=\d)(?:[-–]| [-–] )(?=\d)")  # 2012-2015, but not 5 -3
+_BARE_POINT = re.compile(r"(?<![\w.])\.(?=\d)")  # .5
 _DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 _YEAR = re.compile(r"(?<![\d.,])(19\d\d|20\d\d)(?![\d%]|[.,]\d)")
 _ORDER = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)\b")
@@ -117,6 +123,15 @@ def _day(day: int) -> str:
     return {30: "thirtieth"}.get(day) or f"{_TENS[day // 10 - 2]}-{_DAYS[day % 10 - 1]}"
 
 
+def _month_day(match: re.Match[str]) -> str:
+    """Return ``July 4`` as "July fourth". People say it in this way, and a listener writes 4."""
+    month, after, before = match.groups()
+    day = int(after or before)
+    if not 0 < day < 32:
+        return match[0]
+    return f"{month} {_day(day)}" if month else _day(day)
+
+
 def _number(match: re.Match[str]) -> str:
     sign, whole, part = match.groups()
     said = {"−": "minus ", "-": "minus ", "+": "plus ", None: ""}[sign]
@@ -135,6 +150,8 @@ def spoken(text: str) -> str:
     text = _DATE.sub(
         lambda m: f"{_MONTHS[int(m[2]) - 1]} {_day(int(m[3]))}, {_year(int(m[1]))}", text
     )
+    text = _BARE_POINT.sub("0.", _RANGE.sub(" to ", text))
+    text = _MONTH_DAY.sub(_month_day, text)
     for sign, said in _SIGNS.items():
         text = text.replace(sign, said)
     text = _UNIT.sub(lambda m: f" {_UNITS[m[1]]}", text)

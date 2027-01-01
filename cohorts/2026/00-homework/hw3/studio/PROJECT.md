@@ -148,6 +148,7 @@ uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "veg
 | A limit really cancels the Jobs | `test_a_limit_cancels_the_jobs` |
 | A wrong number is found | `test_compare_names_each_wrong_number`, `test_each_fault_is_found_and_named` |
 | "91%" and "ninety-one percent" count as the same | `test_all_ways_to_write_a_number_are_equal` |
+| "January 18" and "January eighteenth" count as the same, in all 200 texts | `test_what_a_listener_writes_is_the_same_number`, `test_all_200_texts_survive_the_way_a_listener_writes` |
 | Nobody listened, so nothing passes | `test_without_a_listener_nothing_passes` |
 | The data set is complete and unchanged | `test_the_data_set_is_complete_and_keeps_the_failures`, and `sha256sum -c checksums.txt` in the folder |
 | The study finds an effect that is there, and none where none is | `test_the_study_finds_an_effect_that_is_there`, `test_the_study_finds_nothing_where_nothing_is` |

@@ -579,7 +579,7 @@ LINES: dict[str, Topic] = {
          Plot("With 30 patients the penalty helps", ridge_error,
               lambda f: f"error {f['plain']:.0f} without, {f['ridge']:.0f} with the best penalty"),
          Plot("Linked values calm down", ridge_weights, "all 442 patients")),
-        lambda f: ((f"{f[0]['zeros']}", "weights become exactly zero"),
+        lambda f: ((f"{f[0]['zeros']}", "of the weights become exactly zero"),
                    (f"{f[1]['plain'] - f[1]['ridge']:.0f}", "points less error with 30 patients"),
                    (f"{f[2]['plain']:.0f} to {f[2]['ridge']:.0f}", "size of the largest blood fat weight")),
         ("Most features matter a little.", "The effect of each feature is a straight line."),

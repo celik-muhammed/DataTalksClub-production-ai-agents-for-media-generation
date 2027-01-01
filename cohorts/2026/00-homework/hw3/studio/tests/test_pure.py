@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import doctest
+import re
 
 import pytest
 from pydantic import ValidationError
@@ -10,6 +11,7 @@ from pydantic import ValidationError
 from .. import records as records_module
 from .. import speech
 from ..checks import Result, check
+from ..draw import RECORDS
 from ..plan import missing, parts, plan, repair
 from ..policy import POLICIES, Checks, Jobs, read
 from ..records import Record, choose, diversity, load, save
@@ -35,6 +37,46 @@ def test_the_examples_in_the_texts_are_true():
 )
 def test_numbers_become_words(figures, said):
     assert speech.spoken(figures) == said
+
+
+@pytest.mark.parametrize(
+    ("ordered", "heard"),
+    [
+        ("January eighteenth, twenty twelve", "January 18, 2012"),
+        ("eighteenth January twenty twelve", "18 January 2012"),
+        ("twenty twelve to twenty fifteen", "2012-2015"),
+        ("thirteen to two values", "13–2 values"),
+        ("zero point five", ".5"),
+        ("a chance of one half", "a chance of 1/2"),
+        ("minus eighteen percent", "-18%"),
+        ("plus or minus seven", "±7"),
+        ("two thousand four hundred ten numbers", "2,410 numbers"),
+        ("twenty millimeters", "20 mm"),
+    ],
+)
+def test_what_a_listener_writes_is_the_same_number(ordered, heard):
+    found = speech.compare(ordered, heard)
+    assert found.word_errors == 0 and all(found.right) and not found.extra
+
+
+def test_all_200_texts_survive_the_way_a_listener_writes():
+    """Whisper writes figures, commas and names of months. That must never look like a mistake."""
+    months = "January February March April May June July August September October November December"
+
+    def date(found):
+        return f"{months.split()[int(found[2]) - 1]} {int(found[3])}, {found[1]}"
+
+    for one in load(RECORDS):
+        heard = re.sub(r"(\d{4})-(\d\d)-(\d\d)", date, one.text)
+        heard = re.sub(r"(?<![\d.,])(?!19|20)(\d)(\d{3})(?![\d.,%])", r"\1,\2", heard)
+        heard = (
+            heard.replace("−", "minus ").replace("± ", "plus or minus ").replace("R²", "R-squared")
+        )
+        heard = re.sub(r"(\d) to (\d)", r"\1-\2", heard)
+        heard = re.sub(r" 0\.(?=\d)", " .", heard)
+        found = speech.compare(speech.spoken(one.text), heard)
+        assert not found.missing and not found.extra, one.id
+        assert found.word_errors < 0.02, one.id
 
 
 @pytest.mark.parametrize(

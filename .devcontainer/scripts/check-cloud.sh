@@ -23,7 +23,8 @@ record() {
     if [[ "$1" == "FAIL" ]]; then FAILS=$((FAILS + 1)); fi
     return 0
 }
-first_line() { printf '%s' "$1" | head -n 1 | cut -c1-200; }
+# The first line with text: `aws` begins its errors with an empty line.
+first_line() { printf '%s\n' "$1" | grep -m 1 '[^[:space:]]' | cut -c1-200; }
 
 if ! command -v nebius >/dev/null 2>&1 || ! command -v aws >/dev/null 2>&1; then
     record FAIL tools "nebius and aws must both be on PATH"
@@ -59,7 +60,7 @@ else
             tmo aws s3 rm "s3://${BUCKET}/${key}" --endpoint-url "$S3_ENDPOINT" >/dev/null 2>&1 || true
         fi
     else
-        record FAIL s3 "$(first_line "$out")"
+        record FAIL s3 "bucket '${BUCKET}': $(first_line "$out")"
     fi
 fi
 
@@ -73,7 +74,7 @@ if [[ -d "${REPO_DIR}/${NOTEBOOK_ENV%/*}" ]]; then
     elif [[ -n "$bucket" && "$bucket" == "${BUCKET:-}" ]]; then
         record PASS notebooks "the same BUCKET is in ${NOTEBOOK_ENV}"
     else
-        record WARN notebooks "BUCKET in ${NOTEBOOK_ENV} is '${bucket}', but checked was '${BUCKET:-}'"
+        record WARN notebooks "BUCKET in ${NOTEBOOK_ENV} is '${bucket}', but checked was '${BUCKET:-}'. Write the right one into both .env files"
     fi
     # Only if there is one. The key itself is never printed and never sent anywhere.
     if [[ -n "$(from_notebooks NEBIUS_API_KEY)" ]]; then

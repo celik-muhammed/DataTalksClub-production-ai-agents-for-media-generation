@@ -165,7 +165,7 @@ Check anything with `docker compose -f .devcontainer/compose.yaml run --rm dev b
 ## Settings
 
 Change `.devcontainer/policy.json`, then run `bash .devcontainer/mediactl gen`. The first place with a value wins: environment, `.env` files, policy, default.
-An empty line in a `.env` file counts as not set.
+An empty line or an example value in a `.env` file counts as not set.
 
 - **Two `.env` files.** `mediactl` reads `.env` in the main folder, and then the one beside the code of each module. The notebooks of modules 2 to 4 read only
   `02-multi-agent-media-workflows/code/.env`. So `BUCKET` and `NEBIUS_API_KEY` have to be there.
@@ -200,6 +200,7 @@ runs, so in a container the last page may not open. The port is another one each
 | `Set NEBIUS_PROJECT_ID (environment or .env)` | The line in `.env` is missing or empty. | Fill it in. `.env` is in the main folder of the repository. |
 | `was created for a different project` | Only with a service account key: the profile and `.env` name two projects. | Put another name into `NEBIUS_PROFILE`, then `bash .devcontainer/mediactl init`. |
 | `No S3 credentials`, or `aws`: `Unable to locate credentials` | The storage key is missing, or `aws` looks in the wrong profile. | `aws configure --profile nebius` once, then `export AWS_PROFILE=nebius`. |
+| `FAIL` beside `s3` with a bucket that is not yours | An old `BUCKET` in the main `.env`, in the `.env` of module 1 or in your terminal. | Write the name from `nebius storage bucket list` into all `.env` files, then `unset BUCKET`. |
 | `BUCKET must be a bare bucket name` | There is `s3://` or a `/` in it. | Write only the name. |
 | `FAIL` beside `tools`, or `'nebius'` / `'aws'` / `uv` not found | A new plain container has no programs yet. | `bash .devcontainer/mediactl setup` |
 | `WARN` beside `notebooks` or `api-key` | The notebooks of modules 2 to 4 read only `02-multi-agent-media-workflows/code/.env`. A value there is missing or different. | Write `BUCKET` and `NEBIUS_API_KEY` into that file. |
@@ -216,7 +217,7 @@ More about the notebooks: [troubleshooting of the homeworks](../cohorts/2026/00-
 | Plain container with `pytorch/pytorch` | used by the owner for all homeworks |
 | `mediactl setup` | tested with imitated programs. Each of its steps was used for real before, the one command is new |
 | The `uv` extras `notebooks` and `gpu`, and `uv.lock` | they exist, and the lock file is current |
-| All scripts | 77 tests, and ShellCheck finds nothing. GitHub repeats both for each change, together with all tests of the homeworks |
+| All scripts | 79 tests, and ShellCheck finds nothing. GitHub repeats both for each change, together with all tests of the homeworks |
 | Compose, Dev Containers, Codespaces, Podman | only the generated files are tested. We did not build the image again |
 
 ## Other systems

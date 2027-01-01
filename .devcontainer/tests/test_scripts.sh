@@ -30,7 +30,7 @@ cat > "$STUBS/aws" <<'S'
 #!/usr/bin/env bash
 st="${STUB_STATE:?}"; echo "aws $*" >> "$st/calls"
 if [[ "$1 $2" == "configure get" ]]; then [[ "${STUB_AWS_HAS_CREDS:-0}" == 1 ]]; exit; fi
-if [[ "$1 $2" == "s3 ls" && "${STUB_S3_FAIL:-0}" == 1 ]]; then echo "NoSuchBucket" >&2; exit 1; fi
+if [[ "$1 $2" == "s3 ls" && "${STUB_S3_FAIL:-0}" == 1 ]]; then printf "\nNoSuchBucket\n" >&2; exit 1; fi
 exit 0
 S
 cat > "$STUBS/uv" <<'S'
@@ -121,6 +121,7 @@ NEBIUS_AUTH_MODE=service-account run "$INIT" >/dev/null 2>&1; nz "service-accoun
 new_env; echo course > "$T/state/profiles"
 BUCKET=my-bucket run "$CLOUD" >/dev/null 2>&1; eq "cloud: all pass" 0 $?
 BUCKET=my-bucket STUB_S3_FAIL=1 run "$CLOUD" >"$T/o" 2>&1; nz "cloud: bucket failure exits non-zero" $?
+has "cloud: names the bucket and the reason" "FAIL  s3 .*my-bucket.*NoSuchBucket" "$(cat "$T/o")"
 has "cloud: still reports nebius check after s3 failure" "PASS  nebius" "$(cat "$T/o")"
 BUCKET=my-bucket STUB_NEBIUS_FAIL=1 run "$CLOUD" >"$T/o" 2>&1; has "cloud: nebius failure reported" "FAIL  nebius" "$(cat "$T/o")"
 BUCKET=s3://x run "$CLOUD" >/dev/null 2>&1; nz "cloud: s3:// bucket rejected" $?
@@ -141,6 +142,8 @@ has "notebooks: the same bucket passes" "PASS  notebooks" "$out"
 has "notebooks: the key is found" "PASS  api-key" "$out"
 if grep -q sk-secret <<< "$out"; then bad "notebooks: the key was printed"; else ok "notebooks: the key is never printed"; fi
 has "notebooks: another bucket is named" "WARN  notebooks .*'good'.*'other'" "$(BUCKET=other run "$CLOUD")"
+mkdir -p "$T/ws/01-gpu/code"; printf 'BUCKET=your-existing-bucket\n' > "$T/ws/01-gpu/code/.env"
+has "notebooks: the example bucket of module 1 hides nothing" "PASS  notebooks" "$(run "$CLOUD")"
 printf 'BUCKET=...\nNEBIUS_API_KEY=...\n' > "$T/ws/$M/.env"
 out="$(BUCKET=good NEBIUS_API_KEY=x run "$CLOUD")"
 has "notebooks: a placeholder is no bucket" "WARN  notebooks" "$out"

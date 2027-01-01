@@ -33,7 +33,7 @@ tmo() {
 # Load KEY=VALUE lines from a .env file WITHOUT executing it.
 # Handles: comments, `export `, CRLF, quoted values, inline " # comment" on unquoted values.
 # Existing environment variables always win (Codespaces secrets, shell exports).
-# An empty value or the placeholder `...` counts as not set, so it never hides the value of a later file.
+# An empty value or a placeholder of the course's .env.example files counts as not set, so it never hides the value of a later file.
 load_dotenv() {
     local file="$1" line key value
     [[ -f "$file" ]] || return 0
@@ -52,7 +52,7 @@ load_dotenv() {
             value="${value%%[[:space:]]#*}"
             value="${value%"${value##*[![:space:]]}"}"
         fi
-        [[ "$value" != "..." ]] || value=""
+        case "$value" in ... | https://... | your-existing-bucket) value="" ;; esac
         if [[ -z "${!key:-}" && -n "$value" ]]; then
             export "$key=$value"
         fi

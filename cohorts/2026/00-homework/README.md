@@ -30,6 +30,7 @@
 | | Section | What's inside |
 |---|---|---|
 | 🧭 | [START-HERE.md](START-HERE.md) | one page for a new chat: results, decisions, numbers, traps |
+| ☑️ | [CHECKLIST.md](CHECKLIST.md) | how to make and review media, step by step, for people and AIs. Each homework has its own list |
 | 🗂️ | [Where everything is](#where-everything-is) | notes and notebooks of each homework |
 | ⚡ | [Quick rerun](#quick-rerun) | one line to copy for each notebook, and [one to check the logic](#check-the-logic-without-an-account) |
 | 📋 | [ANSWERS.md](ANSWERS.md), [Status tracker](#status-tracker) | all 17 answers, with their proof |
@@ -75,7 +76,7 @@
 | 2, course | [hw2/README.md](hw2/README.md) | [03 GPU tools](hw2/03-gpu-tools.ipynb), [04 judge](hw2/04-judge-loop.ipynb) | ✅ done |
 | 3, lessons | [hw3/README.md](hw3/README.md) | [01](hw3/01-batch-jobs.ipynb), [02](hw3/02-spot-resume.ipynb), [03](hw3/03-batch-costs.ipynb), [04](hw3/04-run-limits.ipynb) | ✅ done |
 | **3, the homework** | [answers](hw3/README.md#my-answers) | [**05 factory, course orders**](hw3/05-factory-course.ipynb): 200 pictures, run two times | ✅ done |
-| 4, lessons, no homework | [hw4/README.md](hw4/README.md) | [01 quality](hw4/01-media-quality.ipynb), [02 traces](hw4/02-tracing-mlflow.ipynb), [03 go or no-go](hw4/03-production-readiness.ipynb) | 🟡 built, the real run waits for 10 labels |
+| 4, lessons, no homework | [hw4/README.md](hw4/README.md) | [01 quality](hw4/01-media-quality.ipynb), [02 traces](hw4/02-tracing-mlflow.ipynb), [03 go or no-go](hw4/03-production-readiness.ipynb) | 🟡 step 1 is done, 10 labels are next |
 
 **All answers on one page:** [ANSWERS.md](ANSWERS.md).
 

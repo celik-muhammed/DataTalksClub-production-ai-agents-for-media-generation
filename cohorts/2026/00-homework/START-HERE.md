@@ -11,6 +11,8 @@
 | [3. Numbers to plan with](#3-numbers-to-plan-with) | [7. The way into a scikit-plots site](#7-the-way-into-a-scikit-plots-site) |
 | [4. Code that works](#4-code-that-works) | [8. Rules for every chat](#8-rules-for-every-chat) |
 
+**You want to make or review media yourself?** [CHECKLIST.md](CHECKLIST.md) has the steps to tick, for people and for AIs, and one more list for each homework.
+
 **The one idea behind everything: code owns the facts, a model owns only looks and voice, and a check that can fail stands between
 them and the reader.**
 
@@ -29,7 +31,7 @@ flowchart LR
 | Part | State | Details |
 |---|---|---|
 | Homework 1, 2, 3 | ✅ done, and run a second time to verify | [all 17 answers](ANSWERS.md), [hw1](hw1/README.md), [hw2](hw2/README.md), [hw3](hw3/README.md) |
-| Module 4, lessons only, with our pictures of homework 3 | 🟡 built, tested only with imitated pictures. The real run waits for 10 labels | [hw4](hw4/README.md) |
+| Module 4, lessons only, with our pictures of homework 3 | 🟡 the pictures are loaded and shown. 10 labels by the owner are next, and then the judge | [hw4](hw4/README.md) |
 | Project 07: 200 pictures from real data | ✅ done, $0 | [07](hw3-learn-media/07-factory-project.ipynb) |
 | Project 07.1: 200 spoken explanations | ✅ 200 good: 199 by the listener, 1 by a person | [07.1](hw3-learn-media/07.1-audio-generation.ipynb), [result](hw3-learn-media/runs/hw3-voice-course-2-079365462d17/README.md) |
 | Project 07.2: 199 videos | ✅ done, $0 | [07.2](hw3-learn-media/07.2-video-generation.ipynb), [table](hw3-learn-media/runs/hw3-videos-tall/films.csv) |

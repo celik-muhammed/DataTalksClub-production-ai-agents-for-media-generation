@@ -17,7 +17,9 @@ VOICES = "hw3-learn-media/runs/hw3-voice-course-2-079365462d17"
 NOTES = [
     HERE / "START-HERE.md",
     HERE / "README.md",
+    HERE / "CHECKLIST.md",
     *HERE.glob("hw*/README.md"),
+    *HERE.glob("hw*/CHECKLIST.md"),
     HERE / "hw3-learn-media/studio/PROJECT.md",
 ]
 

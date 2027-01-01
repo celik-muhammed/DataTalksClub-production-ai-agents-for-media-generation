@@ -6,6 +6,8 @@
 
 > **New here, or a new chat?** [START-HERE.md](../START-HERE.md) has the results of all homeworks, the decisions with their reasons, and what the next projects can take.
 
+> **Step by step:** [CHECKLIST.md](CHECKLIST.md) has the same as boxes to tick: how to make it, how to review it, and who does what, a person or an AI.
+
 ## Contents
 
 - [TL;DR](#tldr)
@@ -27,7 +29,8 @@
 - **Question:** homework 3 made 200 pictures. May we give them to real people?
 - **Way:** a person checks the judge, the judge checks all pictures, every picture gets a diary, and three goals decide.
 - **Cost:** no GPU. The judge looks at 180 more pictures for about $0.13 (estimate from the 20 verdicts of homework 3). All other steps are free.
-- **State:** 🟡 built and tested with imitated pictures. **The real run waits for you:** first 10 labels, then three commands.
+- **State:** 🟡 step 1 ran for real on 1 January 2027: all 200 pictures are loaded, and each one has the fingerprint of homework 3. **Now 10 labels by a person,** then three commands.
+  The steps after the labels are tested only with an imitated judge.
 - **Expected:** a no-go, because 11 of the first 20 judged pictures passed, and the goal is 90%. The course's own example
   [ended with no-go](../../../../04-evaluation-observability-production/04-production-readiness.md) too. This is a guess until the run is done.
 

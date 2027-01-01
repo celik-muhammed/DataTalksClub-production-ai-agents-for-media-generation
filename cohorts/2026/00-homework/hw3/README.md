@@ -7,6 +7,8 @@
 
 > **New here, or a new chat?** [START-HERE.md](../START-HERE.md) has the results, the decisions with their reasons, and what the next projects can take.
 
+> **Step by step:** [CHECKLIST.md](CHECKLIST.md) has the same as boxes to tick: how to make it, how to review it, and who does what, a person or an AI.
+
 ## Contents
 
 - [TL;DR](#tldr)

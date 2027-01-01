@@ -6,6 +6,8 @@
 > **New here, or a new chat?** This page explains everything about our images, audio and video. [START-HERE.md](../START-HERE.md) has the results of all homeworks
 > and the decisions with their reasons. [PROJECT.md](studio/PROJECT.md) goes deeper: every test, the research question, and the data.
 
+> **Step by step:** [CHECKLIST.md](CHECKLIST.md) has the same as boxes to tick: how to make it, how to review it, and who does what, a person or an AI.
+
 ## Contents
 
 - [TL;DR](#tldr)

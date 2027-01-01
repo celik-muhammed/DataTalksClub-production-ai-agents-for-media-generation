@@ -146,7 +146,7 @@ Own code: [`factory.py`](factory.py), [`ledger.py`](ledger.py), [`orders.py`](or
 
 - [ ] **R1 · 🤖 AI** Count the pictures in the bucket. *Done when:* every order has one complete picture.
 - [ ] **R2 · 🤖 AI** Compare the fingerprints of the pictures from before the stop. *Done when:* `regenerated_count` is 0 **after a real stop**. Without a stop the 0 proves nothing.
-- [ ] **R3 · 👤 person** Look at the sheet with all pictures, and at the corners in full size. *Done when:* you have looked for signatures, letters and missing things.
+- [ ] **R3 · 👤 person** Look at the sheet with all pictures, and at the corners in full size. To compare yourself with the judge: `bash cohorts/2026/00-homework/rerun.sh label hw3`. *Done when:* you have looked for signatures, letters and missing things.
 - [ ] **R4 · 🤖 AI** Judge a sample from the beginning and one from later. *Done when:* the page says how many were **not** judged. In our run it was 180.
 - [ ] **R5 · 🤖 AI** Compare verdicts of identical files. *Done when:* you know how often the judge contradicts itself.
 - [ ] **R6 · 👥 both** All fail for the same reason? Repair the step that makes it, and keep the rule. *Done when:* a free check with the saved pictures shows the effect.

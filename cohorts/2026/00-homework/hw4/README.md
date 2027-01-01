@@ -95,7 +95,7 @@ You can stop after some pictures and start the same command again later.
 | Folder | Is a person's decision needed? |
 |---|---|
 | `hw2` | No. The course gives the right answers for its pictures |
-| `hw3` | Already here: these 10 pictures come from its run of 200 |
+| `hw3` | **Useful.** These 10 pictures come from its run, but its judge has never seen them. [The same page](../hw3/README.md) shows the 20 pictures that it has judged, so you can test the judge |
 | `hw2-learn-media` | Done for its 4 pictures, but not blind. An AI proposed the answers and the owner confirmed them |
 | `hw3-learn-media` | **Yes.** 20 recordings measure how often the listening model is wrong: [the same page with sound](../hw3-learn-media/README.md) |
 

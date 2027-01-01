@@ -7,8 +7,9 @@ The big picture::
 Notes
 -----
 For users: ``bash cohorts/2026/00-homework/rerun.sh label`` starts it and saves your labels on GitHub
-at the end. Each answer is saved at once, so you can stop and go on later. With ``hw3-learn-media``
-behind it, the page plays the recordings of our own project.
+at the end. Each answer is saved at once, so you can stop and go on later. With ``hw3`` behind
+it, you see the 20 pictures that the judge of homework 3 has judged. With ``hw3-learn-media`` the page
+plays the recordings of our own project.
 
 For developers: `Sheet` and `serve` know nothing about our run. They take pictures, recordings or
 videos, so another project can use them with its own `Item` list and its own way to save. Three rules
@@ -46,6 +47,7 @@ from urllib.parse import parse_qs, urlsplit
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / "label.html"
 PROPOSAL = HERE / "proposal.csv"
+JUDGED = HERE.with_name("hw3") / "labels.csv"
 VERDICTS = ("PASS", "RETRY")
 REASONS = (
     "the thing is missing",
@@ -312,8 +314,8 @@ def serve(sheet: Sheet, host: str = "127.0.0.1", port: int = 8765) -> ThreadingH
     return server
 
 
-def our_sheet() -> Sheet:
-    """Return the ten pictures of homework 3 that hw4/01 has chosen and loaded."""
+def _pictures(path: Path, judged: bool, **more: Any) -> Sheet:
+    """Return pictures of homework 3: those that its judge has seen, or the ten for the golden set."""
     sys.path.insert(0, str(HERE))
     import own_run  # noqa: I001  (it adds the folders of the course)
     import media_quality as quality
@@ -322,24 +324,60 @@ def our_sheet() -> Sheet:
 
     evidence, _ = own_run.proof()
     course = orders.course()
-    folder = own_run.OUT / own_run.RUN
-    chosen = own_run.choose(course, evidence)
-    golden = [
-        line
-        for line in own_run.rows(course, evidence, chosen, picture_brief, folder)
-        if line["split"] == "golden"
-    ]
-    if missing := [line["id"] for line in golden if not line["image"].is_file()]:
+    chosen = list(evidence["reviews"]) if judged else own_run.choose(course, evidence)
+    lines = own_run.rows(course, evidence, chosen, picture_brief, own_run.OUT / own_run.RUN)
+    lines = [line for line in lines if line["split"] == "golden"]
+    if missing := [line["id"] for line in lines if not line["image"].is_file()]:
         raise SystemExit(
             f"These pictures are not on this computer yet: {', '.join(missing)}\n"
             "First, free: bash cohorts/2026/00-homework/rerun.sh hw4/01"
         )
     return Sheet(
-        [Item(line["id"], line["image"], line["gift"]) for line in golden],
-        quality.read_labels(own_run.LABELS, golden, own_run.REFERENCE),
-        lambda labels: quality.write_labels(own_run.LABELS, labels),
-        must_not=golden[0]["brief"].split("Must not show: ")[1].rstrip("."),
-        proposals=read_proposals(PROPOSAL),
+        [Item(line["id"], line["image"], line["gift"]) for line in lines],
+        quality.read_labels(path, lines, own_run.REFERENCE),
+        lambda labels: quality.write_labels(path, labels),
+        must_not=lines[0]["brief"].split("Must not show: ")[1].rstrip("."),
+        **more,
+    )
+
+
+def our_sheet() -> Sheet:
+    """Return the ten pictures of homework 3 that hw4/01 has chosen and loaded."""
+    return _pictures(HERE / "labels.csv", judged=False, proposals=read_proposals(PROPOSAL))
+
+
+def judged_sheet(path: Path = JUDGED) -> Sheet:
+    """Return the 20 pictures that the judge of homework 3 has seen.
+
+    The labels measure this judge, so its verdict is shown only after the answer of the person.
+    """
+    sys.path.insert(0, str(HERE))
+    import own_run
+
+    verdicts = {
+        name: {
+            "original_brief": review["verdict"],
+            "note": " ".join(review["reasons"]) or "no mistake found",
+        }
+        for name, review in own_run.proof()[0]["reviews"].items()
+    }
+    return _pictures(path, judged=True, proposals=verdicts, early=False, who="the judge")
+
+
+def compare(sheet: Sheet) -> str:
+    """Return how often the person and the AI agree, or what is still open."""
+    if still := sum(not sheet.by_a_person(item.id) for item in sheet.items):
+        return f"{still} are still open. The comparison comes when all are labeled."
+    pairs = [
+        (sheet.labels[item.id]["original_brief"], sheet.proposals[item.id]["original_brief"])
+        for item in sheet.items
+    ]
+    changed = sum(label["note"].startswith(AFTER) for label in sheet.labels.values())
+    return (
+        f"You and {sheet.who} said the same for {sum(a == b for a, b in pairs)} of {len(pairs)}.\n"
+        f"Only you said PASS: {pairs.count(('PASS', 'RETRY'))}. "
+        f"Only {sheet.who} said PASS: {pairs.count(('RETRY', 'PASS'))}.\n"
+        f"Changed after you saw the other answer: {changed}"
     )
 
 
@@ -350,8 +388,8 @@ def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> 
         "what",
         nargs="?",
         default="hw4",
-        choices=("hw4", "hw3-learn-media"),
-        help="the 10 pictures of hw4, or the recordings of our own project",
+        choices=("hw4", "hw3", "hw3-learn-media"),
+        help="the 10 pictures of hw4, the 20 judged pictures of hw3, or the recordings of our own project",
     )
     parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 inside plain Docker")
     parser.add_argument("--port", type=int, default=8765, help="8888 inside plain Docker")
@@ -366,6 +404,11 @@ def main(arguments: Sequence[str] | None = None, sheet: Sheet | None = None) -> 
         from studio.listen import recordings, report
 
         sheet = recordings()
+    elif sheet is None and options.what == "hw3":
+        sheet = judged_sheet()
+
+        def report() -> str:
+            return compare(sheet)
     else:
         sheet, report = sheet or our_sheet(), None
     if options.take_proposal:

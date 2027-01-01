@@ -189,6 +189,29 @@ def test_our_proposal_fits_to_our_labels():
     assert list(found) == names
 
 
+def test_the_judged_pictures_are_shown_without_the_judge(monkeypatch, tmp_path):
+    import own_run
+
+    evidence, _ = own_run.proof()
+    monkeypatch.setattr(own_run, "OUT", tmp_path)
+    for name in evidence["reviews"]:
+        image = tmp_path / own_run.RUN / own_run._places(evidence)[name][0] / f"cards/{name}/illustration.png"
+        image.parent.mkdir(parents=True)
+        image.write_bytes(b"x")
+    sheet = page.judged_sheet(tmp_path / "labels.csv")
+    shown = sheet.view()["items"]
+    assert {x["id"] for x in shown} == set(evidence["reviews"]) and len(shown) == 20
+    assert not any("ai" in x or x["has_ai"] for x in shown)
+    for item in sheet.items[1:]:
+        sheet.answer(item.id, "PASS")
+    assert page.compare(sheet).startswith("1 are still open")
+    sheet.answer(sheet.items[0].id, "PASS")
+    passed = sum(x["verdict"] == "PASS" for x in evidence["reviews"].values())
+    assert f"said the same for {passed} of 20" in page.compare(sheet)
+    again = page.judged_sheet(tmp_path / "labels.csv")
+    assert all(again.by_a_person(item.id) for item in again.items)
+
+
 def test_missing_pictures_name_the_command(monkeypatch, tmp_path):
     import own_run
 

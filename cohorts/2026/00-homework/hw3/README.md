@@ -165,6 +165,17 @@ Between 8:10 and 9:51 no GPU runs: the judge looks at the first 10 pictures.
 - **Nearly half of the GPU cost was waiting:** 1,066 of 2,213 seconds passed before a Job started.
 - **The interruption worked.** 10 pictures were saved, the next Job drew only the other 40, and the 10 files are unchanged.
 - **11 of 20 judged pictures passed** (55%): 6 of the first 10, and 5 of the second 10. The other 180 were not judged.
+
+**Is the judge right?** Look at the same 20 pictures yourself. The page shows the judge's answer and reason only after yours, and at the
+end the terminal shows how often you agree. It costs $0. The first line loads the pictures from your bucket, and the second one opens the page:
+
+```bash
+bash cohorts/2026/00-homework/rerun.sh hw4/01
+bash cohorts/2026/00-homework/rerun.sh label hw3
+```
+
+Your answers are saved in [`labels.csv`](labels.csv). An empty `original_brief` means that nobody has looked yet.
+
 - **200 orders are only 89 different pictures.** The course's list has 89 different gifts. Orders with the same gift have the
   same prompt, and Sana drew exactly the same file for them.
 - **The judge contradicted itself.** `k74` and `k179` are the same file with the same checklist. One got `RETRY` and the other

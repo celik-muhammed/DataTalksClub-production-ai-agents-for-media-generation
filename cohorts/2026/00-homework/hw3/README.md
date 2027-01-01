@@ -290,15 +290,15 @@ Everything about it, with the proof of each claim, is in [`PROJECT.md`](studio/P
 The short way, one line for each step, with the [helper](../README.md#quick-rerun):
 
 ```bash
-bash 00-homework/rerun.sh hw3/07
+bash cohorts/2026/00-homework/rerun.sh hw3/07
 ```
 
 ```bash
-bash 00-homework/rerun.sh hw3/07.1
+bash cohorts/2026/00-homework/rerun.sh hw3/07.1
 ```
 
 ```bash
-HW3_VIDEOS=all bash 00-homework/rerun.sh hw3/07.2
+HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3/07.2
 ```
 
 The long way, without the helper. Each block is complete: it gets the newest files, runs the notebook, and saves the result on GitHub. Copy the whole block into a

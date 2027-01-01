@@ -91,49 +91,49 @@ runs the notebook, and saves the result on GitHub. If the notebook stops with an
 **Our own project: pictures, audio, video**
 
 ```bash
-bash 00-homework/rerun.sh hw3/07
+bash cohorts/2026/00-homework/rerun.sh hw3/07
 ```
 
 ```bash
-bash 00-homework/rerun.sh hw3/07.1
+bash cohorts/2026/00-homework/rerun.sh hw3/07.1
 ```
 
 ```bash
-bash 00-homework/rerun.sh hw3/07.2
+bash cohorts/2026/00-homework/rerun.sh hw3/07.2
 ```
 
 ```bash
-HW3_VIDEOS=all bash 00-homework/rerun.sh hw3/07.2
+HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3/07.2
 ```
 
 ```bash
-bash 00-homework/rerun.sh hw3/08
+bash cohorts/2026/00-homework/rerun.sh hw3/08
 ```
 
 **All notebooks**
 
 | Copy this line | Notebook | Cost |
 |---|---|---|
-| `bash 00-homework/rerun.sh hw1 real` | homework 1, ten pictures | about $0.07, 5 minutes |
-| `bash 00-homework/rerun.sh hw2/03 real` | homework 2, GPU tools | about $0.35 |
-| `bash 00-homework/rerun.sh hw2/04` | homework 2, judge | no GPU, a few calls to a language model |
-| `bash 00-homework/rerun.sh hw2/03p` | homework 2, our pictures ([needs one more folder](hw2/README.md#our-own-project)) | dry run. With `real` about $0.18 |
-| `bash 00-homework/rerun.sh hw2/04p` | homework 2, our decision (the same folder) | no GPU, about 30 calls to language models |
-| `bash 00-homework/rerun.sh hw3/01 real` | lesson: one Job, then two | paid |
-| `bash 00-homework/rerun.sh hw3/02 real` | lesson: cancel and go on | paid |
-| `bash 00-homework/rerun.sh hw3/03` | lesson: orders per Job | $0 |
-| `bash 00-homework/rerun.sh hw3/04` | lesson: limits | $0 |
-| `bash 00-homework/rerun.sh hw3/05` | **homework 3**, free check | no GPU, a few calls to the judge |
-| `HW3_RUN=hw3-course-3 bash 00-homework/rerun.sh hw3/05 real` | **homework 3**, a new full run | about $1.55, 20 minutes |
-| `bash 00-homework/rerun.sh hw3/06` | extra sample, free check | no GPU, a few calls to the judge |
-| `bash 00-homework/rerun.sh hw3/07` | our 200 pictures | $0, about 1 minute |
-| `bash 00-homework/rerun.sh hw3/07.1` | our audio, free check | $0 |
-| `bash 00-homework/rerun.sh hw3/07.1 real` | our audio. The run with 200 is over, so it only shows it | $0 now, about $1 in an empty bucket |
-| `bash 00-homework/rerun.sh hw3/07.2` | one video | $0 |
-| `HW3_VIDEOS=all bash 00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0. It took 60 minutes for 197 videos, 58 minutes of film. Finished videos are not made again |
-| `bash 00-homework/rerun.sh hw3/08` | one film with its own rules | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw1 real` | homework 1, ten pictures | about $0.07, 5 minutes |
+| `bash cohorts/2026/00-homework/rerun.sh hw2/03 real` | homework 2, GPU tools | about $0.35 |
+| `bash cohorts/2026/00-homework/rerun.sh hw2/04` | homework 2, judge | no GPU, a few calls to a language model |
+| `bash cohorts/2026/00-homework/rerun.sh hw2/03p` | homework 2, our pictures ([needs one more folder](hw2/README.md#our-own-project)) | dry run. With `real` about $0.18 |
+| `bash cohorts/2026/00-homework/rerun.sh hw2/04p` | homework 2, our decision (the same folder) | no GPU, about 30 calls to language models |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/01 real` | lesson: one Job, then two | paid |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/02 real` | lesson: cancel and go on | paid |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/03` | lesson: orders per Job | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/04` | lesson: limits | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/05` | **homework 3**, free check | no GPU, a few calls to the judge |
+| `HW3_RUN=hw3-course-3 bash cohorts/2026/00-homework/rerun.sh hw3/05 real` | **homework 3**, a new full run | about $1.55, 20 minutes |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/06` | extra sample, free check | no GPU, a few calls to the judge |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/07` | our 200 pictures | $0, about 1 minute |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1` | our audio, free check | $0 |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real` | our audio. The run with 200 is over, so it only shows it | $0 now, about $1 in an empty bucket |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | one video | $0 |
+| `HW3_VIDEOS=all bash cohorts/2026/00-homework/rerun.sh hw3/07.2` | a video for every good recording | $0. It took 60 minutes for 197 videos, 58 minutes of film. Finished videos are not made again |
+| `bash cohorts/2026/00-homework/rerun.sh hw3/08` | one film with its own rules | $0 |
 
-- **Show this list in the terminal:** `bash 00-homework/rerun.sh`
+- **Show this list in the terminal:** `bash cohorts/2026/00-homework/rerun.sh`
 - **Only run, save nothing on GitHub:** put `NO_PUSH=1` before the line.
 - **Delete an old run that you do not need any more.** Look at its name in `hw1/runs` or `hw3/runs`, then:
   `git rm -r cohorts/2026/00-homework/hw3/runs/<name> && git commit -m "Delete an old run" && git push origin homework`. Git still has it in its
@@ -181,19 +181,19 @@ One homework at a time. Start the next one only when the last one is pushed and 
 **Homework 1,** about 5 minutes, at most $0.07:
 
 ```bash
-bash 00-homework/rerun.sh hw1 real
+bash cohorts/2026/00-homework/rerun.sh hw1 real
 ```
 
 **Homework 2,** about $0.35. The second notebook needs no GPU:
 
 ```bash
-bash 00-homework/rerun.sh hw2/03 real && bash 00-homework/rerun.sh hw2/04
+bash cohorts/2026/00-homework/rerun.sh hw2/03 real && bash cohorts/2026/00-homework/rerun.sh hw2/04
 ```
 
 **Homework 3,** about 20 minutes and $1.55. It needs a new name. With the old name it only shows the finished run:
 
 ```bash
-HW3_RUN=hw3-course-3 bash 00-homework/rerun.sh hw3/05 real
+HW3_RUN=hw3-course-3 bash cohorts/2026/00-homework/rerun.sh hw3/05 real
 ```
 
 After each run the lists must show nothing that is `RUNNING`.

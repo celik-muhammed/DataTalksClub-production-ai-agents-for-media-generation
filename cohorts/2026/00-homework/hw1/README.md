@@ -60,7 +60,7 @@ took about 5 minutes and cost at most $0.064.
 The [helper](../README.md#quick-rerun) gets the newest files, runs the notebook, shows what is still running, and saves the result on GitHub:
 
 ```bash
-bash 00-homework/rerun.sh hw1 real
+bash cohorts/2026/00-homework/rerun.sh hw1 real
 ```
 
 The same without the helper:

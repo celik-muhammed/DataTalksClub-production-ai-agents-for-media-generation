@@ -228,15 +228,15 @@ git clone --branch claude/nebius-pilot https://github.com/celik-muhammed/learn-m
 Then the [helper](../README.md#quick-rerun) has one line for each step: the dry run, the real run, and the judge.
 
 ```bash
-bash 00-homework/rerun.sh hw2/03p
+bash cohorts/2026/00-homework/rerun.sh hw2/03p
 ```
 
 ```bash
-bash 00-homework/rerun.sh hw2/03p real
+bash cohorts/2026/00-homework/rerun.sh hw2/03p real
 ```
 
 ```bash
-bash 00-homework/rerun.sh hw2/04p
+bash cohorts/2026/00-homework/rerun.sh hw2/04p
 ```
 
 The same without the helper, and what it means:
@@ -365,7 +365,7 @@ Both notebooks are done and [verified by a second run](#verified-by-a-second-run
 The [helper](../README.md#quick-rerun) gets the newest files, runs the notebook, shows what is still running, and saves the result on GitHub:
 
 ```bash
-bash 00-homework/rerun.sh hw2/03 real && bash 00-homework/rerun.sh hw2/04
+bash cohorts/2026/00-homework/rerun.sh hw2/03 real && bash cohorts/2026/00-homework/rerun.sh hw2/04
 ```
 
 The same without the helper:

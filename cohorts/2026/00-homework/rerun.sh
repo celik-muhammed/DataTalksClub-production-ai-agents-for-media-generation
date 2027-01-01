@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Run one homework notebook again and save the result on GitHub.
 #
-#   bash 00-homework/rerun.sh                 show the list
-#   bash 00-homework/rerun.sh hw3/07.2        run it. Nothing is paid without the word "real"
-#   bash 00-homework/rerun.sh hw3/07.1 real   run it for real, this may cost money
-#   NO_PUSH=1 bash 00-homework/rerun.sh ...   run it, but save nothing on GitHub
+#   bash cohorts/2026/00-homework/rerun.sh                 show the list
+#   bash cohorts/2026/00-homework/rerun.sh hw3/07.2        run it. Nothing is paid without the word "real"
+#   bash cohorts/2026/00-homework/rerun.sh hw3/07.1 real   run it for real, this may cost money
+#   NO_PUSH=1 bash cohorts/2026/00-homework/rerun.sh ...   run it, but save nothing on GitHub
 #
 # Settings of a notebook go before the command, for example HW3_VIDEOS=all.
 #
@@ -91,7 +91,7 @@ main() {
     read -r name cost variable file more <<<"$line"
     if [ "$cost" = paid ] && [ "$real" != real ]; then
         echo "$name always uses a GPU and costs money. If you want that, add the word real:" >&2
-        echo "  bash 00-homework/rerun.sh $name real" >&2
+        echo "  bash cohorts/2026/00-homework/rerun.sh $name real" >&2
         return 2
     fi
     if [ "$variable" != - ]; then

@@ -59,7 +59,7 @@ def repo(tmp_path):
     def run(*args, at=work, **more):
         (tmp_path / "log").unlink(missing_ok=True)
         done = subprocess.run(
-            ["bash", str(work / "00-homework/rerun.sh"), *args],
+            ["bash", str(work / PLACE / "rerun.sh"), *args],
             cwd=at, env=env | more, capture_output=True, text=True,
         )  # fmt: skip
         log = tmp_path / "log"

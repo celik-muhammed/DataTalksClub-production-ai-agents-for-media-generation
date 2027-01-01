@@ -15,6 +15,7 @@ speech.py : Writes the numbers as words.
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
@@ -36,6 +37,7 @@ _FIELDS = (
     ("stock", "economy"), ("barley", "farming"), ("photo", "photos"), ("fitness", "sport"),
 )  # fmt: skip
 
+_CHANGE = re.compile(r"[\d.,%]+ to [\d.,%]+")
 # After a number, these words go on with the sentence.
 _GOES_ON = {"of", "with", "at", "after", "for", "from", "only"}
 
@@ -92,7 +94,11 @@ def _fact(value: str, words: str) -> str:
     --------
     >>> _fact("95%", "of the airports are in no group"), _fact("34,503", "colors in the photo")
     ('95% of the airports are in no group', 'colors in the photo: 34,503')
+    >>> _fact("192 to 1", "wrong answers")  # without "from" it would sound like a bet
+    'wrong answers: from 192 to 1'
     """
+    if _CHANGE.fullmatch(value):
+        value = f"from {value}"
     return f"{value} {words}" if words.split()[0] in _GOES_ON else f"{words}: {value}"
 
 

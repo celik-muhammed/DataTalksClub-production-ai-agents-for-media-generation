@@ -159,6 +159,18 @@ uv run --extra notebooks --with pytest --with "scikit-learn>=1.5,<2" --with "veg
 **What the tests do not prove:** the cloud and both models are imitated in them. Only a real run shows how well Kokoro speaks and how
 well Whisper listens.
 
+**The first real run** (`small`, 1 January 2027, [all files](../runs/hw3-voice-small-a0456ee3834e)):
+
+| | Estimate | Real |
+|---|---|---|
+| Recordings | 5 | 5, all good at once, and all 42 numbers were heard right |
+| Time | 6.7 minutes | 4.8 minutes, and 3.6 of them passed before the Job started |
+| Cost | $0.28 | $0.18 |
+| One text, after the first one | 1.5 seconds | about 0.2 seconds to speak and 1 second to listen |
+
+Five texts are too few to say how often the voice is wrong. They prove that the whole way works with the real models. The run
+also drew all pictures on another computer, and every number in `records.jsonl` stayed the same.
+
 ## 8. The research question
 
 **Does it help to write a number as words before an AI voice reads it?**

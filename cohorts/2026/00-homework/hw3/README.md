@@ -59,7 +59,7 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`04-run-limits.ipynb`](04-run-limits.ipynb) | the course: stop when too few pictures pass | free | ✅ recorded example |
 | [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
-| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ⏳ tested with an imitated cloud, the free check is next |
+| [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ✅ small real run: 5 of 5 good, $0.18. ⏳ all 200 are next |
 | [`studio/`](studio/PROJECT.md) | the code of 07: pictures, texts, voice, checks, data set | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05, 06 and 07 | | tested with both |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |

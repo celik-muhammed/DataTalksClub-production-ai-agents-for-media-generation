@@ -54,7 +54,9 @@ START_S = 392  # homework 3: from the order of a Job to its first saved file
 POLL_S = 10
 
 
-def estimate(takes: Sequence[Take], policy: Policy, price: float) -> dict[str, float]:
+def estimate(
+    takes: Sequence[Take], policy: Policy, price: float, start_s: float = START_S
+) -> dict[str, float]:
     """Estimate Jobs, minutes and dollars before anything is ordered, for a store that is empty.
 
     ``usd_with_repairs`` has one more Job, because nobody knows before how many recordings fail.
@@ -62,19 +64,22 @@ def estimate(takes: Sequence[Take], policy: Policy, price: float) -> dict[str, f
     jobs, work = policy.jobs, missing(takes, ())
     first = jobs.interrupt_after if 0 < jobs.interrupt_after < len(work) else 0
     groups = parts(work[first:], jobs)
-    longest = START_S + max(map(len, groups), default=0) * jobs.seconds_per_text
-    before = (START_S + first * jobs.seconds_per_text) if first else 0
-    seconds = before + len(groups) * START_S + len(work[first:]) * jobs.seconds_per_text
+    longest = start_s + max(map(len, groups), default=0) * jobs.seconds_per_text
+    before = (start_s + first * jobs.seconds_per_text) if first else 0
+    seconds = before + len(groups) * start_s + len(work[first:]) * jobs.seconds_per_text
     return {
         "jobs": len(groups) + bool(first),
         "minutes": round((before + longest) / 60, 1),
         "usd": round(seconds / 3600 * price, 2),
-        "usd_with_repairs": round((seconds + START_S * bool(policy.repairs)) / 3600 * price, 2),
+        "usd_with_repairs": round((seconds + start_s * bool(policy.repairs)) / 3600 * price, 2),
     }
 
 
 class Studio(Ledger):
     """One run of one policy over the records.
+
+    The steps are the same for every kind of media. Another kind changes the class attributes and the
+    four small methods below them, see `clips.Clips`.
 
     Parameters
     ----------
@@ -93,6 +98,27 @@ class Studio(Ledger):
         If this run name already has another policy or other records.
     """
 
+    FILES: tuple[tuple[Path, str], ...] = ((WORKER, "/inputs/worker.py"),)  # the first one starts
+    FOLDER, MEDIA, FORM, ORDER = STORE, "voice.wav", Result, Take
+    UNIT, STEP, TOOL, JUDGE = "recordings", "speak", "voice", "listen"
+    LENGTH, DONE = "sound", "every text has a recording"
+
+    def _plan(self) -> list[Take]:
+        """Return the first try of every order."""
+        return plan(self.records, self.policy)
+
+    def _again(self, failed: Sequence[Take]) -> list[Take]:
+        """Return every other way to make what failed."""
+        return repair(failed, self.records, self.policy)
+
+    def _check(self, take: Take, result: Any) -> Verdict:
+        """Decide about one finished piece."""
+        return check(take.piece.text, result, self.policy.checks)
+
+    def _count(self) -> dict[str, Any]:
+        """Count what was ordered."""
+        return summary(self._plan())
+
     def __init__(
         self,
         batch: SpotBatch,
@@ -104,8 +130,9 @@ class Studio(Ledger):
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         super().__init__(batch, policy.limits, price, now=now, sleep=sleep)
-        self.records, self.policy, self.store = list(records), policy, Store(batch)
-        self.takes = plan(self.records, policy)
+        self.records, self.policy = list(records), policy
+        self.store = Store(batch, self.FOLDER, self.MEDIA, self.FORM)
+        self.takes = self._plan()
         self.results: dict[str, Result] = {}
         self._verdicts: dict[str, Verdict] = {}
         known = read_json(batch.folder / "order.json")
@@ -115,7 +142,7 @@ class Studio(Ledger):
     @cached_property
     def order(self) -> str:
         """Return the fingerprint of the rules and of every text."""
-        keys = [take.piece.key for take in plan(self.records, self.policy)]
+        keys = [take.piece.key for take in self._plan()]
         return hashlib.sha256(json.dumps([self.policy.fingerprint(), keys]).encode()).hexdigest()
 
     # --- what is there ----------------------------------------------------------------------
@@ -130,8 +157,7 @@ class Studio(Ledger):
         if key not in self._verdicts:
             if key not in self.results:
                 return None
-            result = self.results[key]
-            self._verdicts[key] = check(take.piece.text, result, self.policy.checks)
+            self._verdicts[key] = self._check(take, self.results[key])
         return self._verdicts[key]
 
     def good(self, take: Take) -> bool:
@@ -157,7 +183,7 @@ class Studio(Ledger):
         sample = first[: limits.sample]
         good = sum(map(self.good, sample))
         if len(sample) == limits.sample and good < limits.min_pass * len(sample):
-            return f"quality: {good} of the first {len(sample)} recordings are good"
+            return f"quality: {good} of the first {len(sample)} {self.UNIT} are good"
         return None
 
     # --- the steps --------------------------------------------------------------------------
@@ -173,11 +199,10 @@ class Studio(Ledger):
         }
         self.batch.s3.put_object(Bucket=self.batch.bucket, Key=ticket["orders"], Body=lines)
         command = (
-            f"/inputs/worker.py /inputs/kids.csv --store {STORE} --out {folder} "
+            f"{self.FILES[0][1]} /inputs/kids.csv --store {self.FOLDER} --out {folder} "
             f"--job {self.batch.run_id}/{label} --pause-after {pause}"
         )
-        files = ((WORKER, "/inputs/worker.py"),)
-        return self.batch.submit(label, [ticket], worker_command=command, extra_files=files)
+        return self.batch.submit(label, [ticket], worker_command=command, extra_files=self.FILES)
 
     def _wave(self, name: str, pieces: Sequence[Piece], pause: int = 0) -> list[str]:
         """Order the Jobs of one wave. After a restart it is the same wave, with the same Jobs."""
@@ -238,26 +263,26 @@ class Studio(Ledger):
             wave, gap = f"{name}-{n}" if n else name, missing(takes, self.results)
             if not gap and not self._ordered(wave):
                 return None
-            print(f"   {wave}: {len(gap)} recordings are missing")
+            print(f"   {wave}: {len(gap)} {self.UNIT} are missing")
             if reason := self._wait(self._wave(wave, gap)):
                 return reason
         return None
 
     def _steps(self) -> str:
         self.refresh()
-        if reason := self._interrupt() or self._make("speak", self.takes):
+        if reason := self._interrupt() or self._make(self.STEP, self.takes):
             return f"stopped by the limit of {reason}"
         failed = [take for take in self.final().values() if not self.good(take)]
         if failed and len(failed) < self.policy.jobs.repair_from:
-            print(f"2. {len(failed)} recordings are not good. That is too few for one more Job")
-        elif again := repair(failed, self.records, self.policy):
-            print(f"2. {len(failed)} recordings are not good, try each one in every other way")
+            print(f"2. {len(failed)} {self.UNIT} are not good. That is too few for one more Job")
+        elif again := self._again(failed):
+            print(f"2. {len(failed)} {self.UNIT} are not good, try each one in every other way")
             self.takes += again
             self.refresh()  # another run may have tried this already
             if reason := self._make("repair", again):
                 return f"stopped by the limit of {reason}"
         lost = [take for take in self.final().values() if self.verdict(take) is None]
-        return f"{len(lost)} recordings are missing" if lost else "every text has a recording"
+        return f"{len(lost)} {self.UNIT} are missing" if lost else self.DONE
 
     def run(self) -> dict[str, Any]:
         """Do all steps and return the summary. After any error all open Jobs are cancelled.
@@ -273,7 +298,7 @@ class Studio(Ledger):
             print("This run is over, nothing is ordered. For a new run choose a new name.")
             proof = read_json(self.batch.folder / "evidence.json")
             self.jobs = {label: job["id"] for label, job in proof["jobs"].items()}
-            self.takes = [Take.model_validate(t["take"]) for t in proof["takes"]]
+            self.takes = [self.ORDER.model_validate(t["take"]) for t in proof["takes"]]
             self.refresh()
             return finished
         if self.price_now > self.policy.limits.max_price:
@@ -311,8 +336,8 @@ class Studio(Ledger):
             if found is None:
                 at = self.now().isoformat()
                 lines.append(base | {"event_id": f"{key[:12]}-{take.attempt}-v", "timestamp": at,
-                    "kind": "gpu_tool", "name": "voice", "status": "failed", "cost_usd": 0.0,
-                    "reasons": ["no recording"]})  # fmt: skip
+                    "kind": "gpu_tool", "name": self.TOOL, "status": "failed", "cost_usd": 0.0,
+                    "reasons": ["nothing was made"]})  # fmt: skip
                 continue
             result = self.results[key]
             end = datetime.fromisoformat(result.made_at)
@@ -320,11 +345,11 @@ class Studio(Ledger):
             voice = datetime.fromtimestamp(end.timestamp() - result.listen_s, UTC).isoformat()
             rate = self.price / 3600 if paid else 0.0
             lines.append(base | {"event_id": f"{key[:12]}-{take.attempt}-v", "timestamp": voice,
-                "kind": "gpu_tool", "name": "voice", "t_gen_s": result.speak_s,
+                "kind": "gpu_tool", "name": self.TOOL, "t_gen_s": result.speak_s,
                 "status": "ok" if paid else "cache_hit", "workload_id": result.job,
                 "cost_usd": round(result.speak_s * rate, 8)})  # fmt: skip
             lines.append(base | {"event_id": f"{key[:12]}-{take.attempt}-j", "timestamp": result.made_at,
-                "kind": "judge", "name": "listen", "t_gen_s": result.listen_s,
+                "kind": "judge", "name": self.JUDGE, "t_gen_s": result.listen_s,
                 "status": "retry" if found.verdict == "RETRY" else "ok", "workload_id": result.job,
                 "verdict": {"UNCHECKED": None}.get(found.verdict, found.verdict),
                 "judge_model": take.piece.listener or None, "reasons": list(found.problems),
@@ -346,16 +371,16 @@ class Studio(Ledger):
         from_before = set(read_json(self.batch.folder / "order.json")["from_before"])
         resumed = made.keys() - before.keys()
         result = {
-            **summary(plan(self.records, self.policy)),
+            **self._count(),
             "policy": self.policy.name,
             "outcome": outcome,
-            "completed_recordings": sum(v for k, v in verdicts.items() if k != "MISSING"),
+            f"completed_{self.UNIT}": sum(v for k, v in verdicts.items() if k != "MISSING"),
             "verdicts": dict(verdicts),
             "good_at_once": sum(t.attempt == 1 and self.good(t) for t in final.values()),
             "good_after_a_repair": sum(t.attempt > 1 and self.good(t) for t in final.values()),
             "needs_a_person": sorted(slot for slot, take in final.items() if not self.good(take)),
             "reused_from_earlier_runs": len(from_before & pieces),
-            "minutes_of_sound": round(sum(self.results[k].seconds for k in made) / 60, 1),
+            f"minutes_of_{self.LENGTH}": round(sum(self.results[k].seconds for k in made) / 60, 1),
             "job_ids": list(self.jobs.values()),
             "peak_parallel_jobs": peak(self.windows()),
             "actual_wall_min": round(self.minutes(), 2),

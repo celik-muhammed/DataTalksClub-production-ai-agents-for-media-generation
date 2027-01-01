@@ -126,10 +126,14 @@ def test_choose_takes_different_ones_and_always_the_same():
 
 
 def test_the_ready_policies_are_valid_and_different():
-    ready = {path.stem: read(path.stem) for path in POLICIES.glob("*.toml")}
+    ready = {
+        path.stem: read(path.stem) for path in POLICIES.glob("*.toml") if "films" not in path.stem
+    }
     assert set(ready) == {"small", "course", "research"}
     assert len({p.fingerprint() for p in ready.values()}) == 3
-    with pytest.raises(FileNotFoundError, match="Ready ones: course, research, small"):
+    with pytest.raises(
+        FileNotFoundError, match="Ready ones: course, films, films-small, research, small"
+    ):
         read("big")
 
 

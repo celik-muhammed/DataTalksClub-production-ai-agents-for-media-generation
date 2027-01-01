@@ -1,0 +1,164 @@
+"""The openings: the same steps as the recordings, with a judge that looks."""
+
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+import subprocess
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from .. import clip_worker, film, films, worker
+from ..clips import SCENES, Clips, brief
+from ..draw import RECORDS
+from ..pictures.posters import POSTERS
+from ..policy import POLICIES, FilmPolicy, read
+from ..records import load
+from .conftest import camera
+
+ALL = load(RECORDS)
+
+
+class Judge:
+    """Say PASS, or RETRY for the words in `bad`. It counts how often it was asked."""
+
+    def __init__(self, *bad):
+        self.bad, self.asked = bad, 0
+
+    async def run(self, parts, usage):
+        self.asked += 1
+        usage.input_tokens, usage.output_tokens = 1000, 100
+        wrong = any(word in parts[0] for word in self.bad)
+        answer = {"verdict": "RETRY", "problems": ["a broken wing"], "fix": "again"}
+        good = {"verdict": "PASS", "problems": [], "fix": ""}
+        return SimpleNamespace(output=SimpleNamespace(**(answer if wrong else good)))
+
+
+def studio(cloud, judge, run="films", **changes):
+    policy = read("films", FilmPolicy, **changes)
+    chosen = films.pick(ALL, policy.films)
+    return Clips(
+        cloud.batch(run), chosen, policy, judge, price=0.8, now=lambda: cloud.t, sleep=cloud.move
+    )
+
+
+def test_every_policy_for_films_is_valid():
+    for path in POLICIES.glob("films*.toml"):
+        policy = read(path, FilmPolicy)
+        assert policy.name == path.stem
+        fields = [record.field for record in films.pick(ALL, policy.films)]
+        assert len(set(fields)) == len(fields), "each film comes from another field of life"
+
+
+def test_each_field_of_life_has_a_scene():
+    assert set(SCENES) == {record.field for record in ALL}
+
+
+def test_a_typing_error_in_a_name_is_named():
+    with pytest.raises(KeyError, match="explain-a-modell"):
+        films.pick(ALL, ["explain-a-modell"])
+
+
+def test_ten_films_get_their_openings_in_one_job_and_one_for_repairs(cloud):
+    judge = Judge("propeller")  # this scene is never good
+    made = studio(cloud, judge)
+    result = made.run()
+    assert result["outcome"] == "every film has an opening"
+    assert result["completed_clips"] == 10 and result["good_at_once"] == 8
+    assert result["good_after_a_repair"] == 1  # it stood still, and the judge never saw it
+    assert result["needs_a_person"] == ["dbscan"]
+    assert len(result["job_ids"]) == 2
+    assert judge.asked == 3 * (9 + 1 + 1 + 2), "three looks for each clip that moves"
+    assert made.opening("dbscan") is None and made.opening("k-means") == b"film"
+    assert made.other_costs() == pytest.approx(judge.asked * (1000 * 0.15 + 100 * 0.50) / 1e6)
+
+
+def test_a_second_run_orders_and_asks_nothing(cloud):
+    studio(cloud, Judge()).run()
+    jobs, judge = len(cloud.jobs), Judge()
+    assert studio(cloud, judge).run()["outcome"] == "every film has an opening"
+    again = studio(cloud, judge, run="another").run()
+    assert len(cloud.jobs) == jobs and again["reused_from_earlier_runs"] == 10
+
+
+def test_bad_scenes_stop_the_run_before_the_repairs(cloud):
+    result = studio(cloud, Judge("Must show")).run()
+    assert result["outcome"].startswith("stopped by the limit of quality")
+    assert len(result["job_ids"]) == 1
+
+
+def test_the_judge_gets_the_form_of_the_course():
+    text = brief("a red car")
+    assert "Must show: a red car." in text and "Must not show:" in text
+
+
+def test_the_worker_measures_light_and_movement(tmp_path):
+    row = {"prompt": "a car", "seed": 1, "fps": 24}
+    files, known = clip_worker.filming(camera, lambda *_: b"film")(row)
+    assert set(files) == {"clip.mp4", "moments.png"}
+    assert known["light"] == 0.45 and known["movement"] == pytest.approx(0.1)
+    with pytest.raises(ValueError, match="no numbers"):
+        clip_worker.measure(np.full((3, 4, 4, 3), np.nan), 24)
+
+
+def test_the_worker_runs_without_the_package(tmp_path):
+    """In a Job the two files lie alone in one folder."""
+    for file in ("worker.py", "clip_worker.py"):
+        shutil.copyfile(worker.__file__.replace("worker.py", file), tmp_path / file)
+    import sys
+
+    done = subprocess.run(
+        [sys.executable, "-c", "import clip_worker; print(clip_worker.worker.VERSION)"],
+        cwd=tmp_path, capture_output=True, text=True, check=True,
+    )  # fmt: skip
+    assert done.stdout.strip() == worker.VERSION
+
+
+@pytest.mark.parametrize("frames", [120, 4])
+def test_a_wrong_number_of_pictures_is_refused(frames):
+    with pytest.raises(ValueError, match=r"frames"):
+        read("films", FilmPolicy, video={"frames": frames})
+
+
+def test_no_film_without_a_recording(cloud):
+    chosen = films.pick(ALL, ["ridge"])
+    with pytest.raises(LookupError, match="notebook 07"):
+        films.voices(cloud.batch(), chosen, read("course"))
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch):
+    from PIL import Image
+
+    clip = tmp_path / "clip.mp4"
+    subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=red:size=832x480:rate=24:duration=1",
+         "-pix_fmt", "yuv420p", str(clip)], check=True,
+    )  # fmt: skip
+    cloud.clip = clip.read_bytes()
+    names = ("dbscan", "ridge")
+    made = studio(cloud, Judge("propeller"), films=names)
+    result = made.run()
+    for name in names:
+        Image.new("RGB", (1080, 1350), "white").save(tmp_path / f"{name}.png")
+    sound = worker.wav(np.zeros(worker.RATE, dtype="float32"))
+    monkeypatch.setattr(
+        film, "align", lambda said, *_: [(n / 10, n / 10 + 0.1) for n in range(len(said))]
+    )
+    lines = films.build(made, dict.fromkeys(names, sound), tmp_path, tmp_path / "out")
+    assert [line["opening"] for line in lines] == ["no", "yes"]
+    with (tmp_path / "out" / "films.csv").open() as file:
+        assert [row["tries"] for row in csv.DictReader(file)] == ["3", "2"]
+    folder = films.keep(made, tmp_path / "out", tmp_path / "proof")
+    assert json.loads((folder / "summary.json").read_text()) == result
+    assert {"scenes.jpg", "films.csv", "policy.json"} <= {path.name for path in folder.iterdir()}
+    first = next(film.scene(tmp_path / "out" / "films" / "ridge.mp4"))
+    red, green, _ = np.frombuffer(first, "uint8").reshape(-1, film.WIDE, 3)[100, 100]
+    assert red > 200 and green < 60
+
+
+def test_all_films_are_posters():
+    assert set(read("films", FilmPolicy).films) <= set(POSTERS)

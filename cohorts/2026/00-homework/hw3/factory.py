@@ -60,6 +60,7 @@ __all__ = [
     "check_judge",
     "judge_saved",
     "make_judge",
+    "patiently",
     "peak",
     "sheet",
     "prices_from_cli",
@@ -207,7 +208,7 @@ def make_judge(model: str = JUDGE) -> Any:
     )
 
 
-async def _patiently(ask: Callable[[], Awaitable[Any]], sleep: Callable[[float], None]) -> Any:
+async def patiently(ask: Callable[[], Awaitable[Any]], sleep: Callable[[float], None]) -> Any:
     """Ask the judge. If it is busy, wait and ask the same judge again."""
     from pydantic_ai.exceptions import ModelHTTPError
 
@@ -241,7 +242,7 @@ async def check_judge(
     seen = BinaryContent(data=picture.read_bytes(), media_type="image/png")
     for scene, right in answers.items():
         text = brief({"wishlist": scene})
-        answer = (await _patiently(lambda text=text: judge.run([text, seen]), sleep)).output
+        answer = (await patiently(lambda text=text: judge.run([text, seen]), sleep)).output
         if answer.verdict != right:
             raise RuntimeError(
                 f"The judge said {answer.verdict} and not {right} for '{scene}': {answer.problems}"
@@ -309,7 +310,7 @@ async def judge_saved(
     reviews = {}
     for label, (job, orders) in jobs.items():
         for order in orders:
-            reviews[order["id"]] = await _patiently(
+            reviews[order["id"]] = await patiently(
                 lambda label=label, job=job, order=order: review_picture(
                     batch, label, job, order, judge, brief=brief(order)
                 ),
@@ -410,7 +411,7 @@ class Factory(Ledger):
     async def _review(self, order: Order) -> None:
         """Judge one saved picture."""
         label = next(x for x, ids in self.saved().items() if order["id"] in ids)
-        self.reviews[order["id"]] = await _patiently(
+        self.reviews[order["id"]] = await patiently(
             lambda: review_picture(
                 self.seen, label, self.jobs[label], order, self.judge, brief=self.brief(order)
             ),

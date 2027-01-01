@@ -19,7 +19,7 @@ sys.path[:0] = [str(HW3), str(HW3.parents[3] / "03-batch-media-generation-at-sca
 
 import batch_jobs  # noqa: E402
 import spot_resume  # noqa: E402
-from studio import worker  # noqa: E402
+from studio import clip_worker, worker  # noqa: E402
 from studio.records import Record  # noqa: E402
 
 START_S, TEXT_S = 390, 2
@@ -32,6 +32,12 @@ def speak(row):
     return 0.3 * np.sin(2 * np.pi * (200 + zlib.crc32(row["voice"].encode()) % 90) * steps), "hm"
 
 
+def camera(row):
+    """Return two grey pictures of a tiny film. One scene stands still at its first try."""
+    still = "microscope" in row["prompt"] and row["seed"] == 1
+    return np.stack([np.full((4, 8, 3), value) for value in (0.4, 0.4 if still else 0.5)])
+
+
 class Cloud:
     """Jobs, a bucket and a clock. Looking at a Job takes 3 seconds of its time."""
 
@@ -40,6 +46,7 @@ class Cloud:
         self.jobs, self.files, self.cancelled = {}, {}, []
         self.lose = {}  # label -> recordings before Nebius takes the GPU back
         self.hears = lambda row: row["text"]  # the answer of the imitated listener
+        self.clip = None  # a real film file, if a test needs one
 
     # the bucket
     def put_object(self, Key, Body, **_):
@@ -83,15 +90,18 @@ class Cloud:
         store = option["--store"]
         disk = self.folder / "disk"
         for row in rows:
-            for name in ("result.json", "voice.wav"):
+            for name in ("result.json", "voice.wav", "clip.mp4", "moments.png"):
                 if old := self.files.get(f"{store}/{row['key']}/{name}"):
                     path = disk / store / row["key"] / name
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(old[0])
         for row in rows:
             known = f"{store}/{row['key']}/result.json" in self.files
-            ears = (lambda _, row=row: self.hears(row)) if row["listener"] else None
-            worker.make([row], disk / store, option["--job"], speak, ears, wait=lambda _: None)
+            ears = (lambda _, row=row: self.hears(row)) if row.get("listener") else None
+            work = worker.recording(speak, ears)
+            if "prompt" in row:
+                work = clip_worker.filming(camera, lambda film, fps: self.clip or b"film")
+            worker.make([row], disk / store, option["--job"], work, wait=lambda _: None)
             if not known:
                 job["done"].append(row["key"])
                 for file in (disk / store / row["key"]).iterdir():

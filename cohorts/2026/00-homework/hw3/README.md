@@ -60,8 +60,9 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ✅ small real run: 5 of 5 good, $0.18. ⏳ all 200 are next |
-| [`studio/`](studio/PROJECT.md) | the code of 07: pictures, texts, voice, checks, data set | | tests in [`studio/tests`](studio/tests) |
-| [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05, 06 and 07 | | tested with both |
+| [`08-films-project.ipynb`](08-films-project.ipynb) | **our own project goes on**: 10 films, true plots with an AI opening | paid with `HW3_REAL=yes` | ⏳ tested with an imitated cloud |
+| [`studio/`](studio/PROJECT.md) | the code of 07 and 08: pictures, texts, voice, checks, data set, films | | tests in [`studio/tests`](studio/tests) |
+| [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
 | [`orders.py`](orders.py), [`orders.csv`](orders.csv) | the 200 orders | | 9 tests in [`test_orders.py`](test_orders.py) |
 
@@ -293,6 +294,23 @@ git commit -m "HW3: our own project, spoken explanations"
 git push origin homework
 ```
 
+### The films, notebook 08
+
+Each film starts with 5 seconds of an AI scene. Then the camera goes over the true poster, and the voice explains it. The
+recordings of notebook 07 have to be there first.
+
+```bash
+git pull
+# one film to try it, about $0.20 to $0.35 (estimate)
+HW3_POLICY=films-small HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
+# then all ten, after all 200 recordings are there, about $0.50 to $0.70 (estimate)
+HW3_REAL=yes uv run --extra notebooks --with "scikit-learn>=1.5,<2" --with "vega_datasets>=0.9,<1" --with "imageio-ffmpeg>=0.5,<1" python -m nbconvert --to notebook --execute --inplace cohorts/2026/00-homework/hw3/08-films-project.ipynb
+nebius ai job list
+git add cohorts/2026/00-homework/hw3
+git commit -m "HW3: films from true plots"
+git push origin homework
+```
+
 ## What was repaired
 
 | Problem | Repair | Checked how |
@@ -328,7 +346,9 @@ git push origin homework
 - [x] The same free check with trimmed pictures: 12 of 25 passed.
 - [x] The full run with all 200, and a second one to verify it.
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
-- [ ] Its free check, the small real run, and the run with all 200.
+- [x] Its free check and the small real run.
+- [ ] The run with all 200.
+- [ ] `08-films-project.ipynb`: one film, then ten.
 - [ ] A person listens to the recordings in `labels.csv`.
 - [ ] A short text for a post.
 

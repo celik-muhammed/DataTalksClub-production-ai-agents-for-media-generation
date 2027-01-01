@@ -47,6 +47,7 @@ WAIT_S = 600  # a paused Job ends by itself after this time
 ERRORS_IN_A_ROW = 3
 
 Row = Mapping[str, Any]
+Work = Callable[[Row], "tuple[dict[str, bytes], dict[str, Any]]"]  # its files, and what is known
 
 
 def measure(sound: np.ndarray) -> dict[str, float]:
@@ -88,11 +89,11 @@ def for_ears(sound: np.ndarray) -> np.ndarray:
     return np.convolve(double, low_pass, mode="same")[::3].astype(np.float32)
 
 
-def revision(model: str) -> str:
+def revision(model: str, file: str = "config.json") -> str:
     """Return the exact version of a downloaded model, so that others can repeat this."""
     from huggingface_hub import try_to_load_from_cache
 
-    path = try_to_load_from_cache(model, "config.json")
+    path = try_to_load_from_cache(model, file)
     return Path(path).parent.name if isinstance(path, str) else "unknown"
 
 
@@ -160,30 +161,62 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()  # noqa: UP017 - also for an older Python
 
 
+def recording(
+    speak: Callable[[Row], tuple[np.ndarray, str]], listen: Callable[[np.ndarray], str] | None
+) -> Work:
+    """Return the work of this file: speak one text, listen to it, and measure.
+
+    Parameters
+    ----------
+    speak, listen : callable
+        The two models. `listen` may be None.
+    """
+
+    def work(row: Row) -> tuple[dict[str, bytes], dict[str, Any]]:
+        start = time.perf_counter()
+        sound, sounds = speak(row)
+        middle = time.perf_counter()
+        heard = listen(sound) if listen else None
+        end = time.perf_counter()
+        data = wav(sound)
+        return {"voice.wav": data}, {
+            **measure(sound),
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "sounds": sounds,
+            "heard": heard,
+            "speak_s": round(middle - start, 3),
+            "listen_s": round(end - middle, 3),
+            "voice_revision": getattr(speak, "revision", "unknown"),
+            "ears_revision": getattr(listen, "revision", "unknown") if listen else "",
+        }
+
+    return work
+
+
 def make(
     rows: Iterable[Row],
     store: Path,
     job: str,
-    speak: Callable[[Row], tuple[np.ndarray, str]],
-    listen: Callable[[np.ndarray], str] | None,
+    work: Work,
     *,
     pause_after: int = 0,
     wait: Callable[[float], None] = time.sleep,
 ) -> dict[str, int]:
-    """Make every recording that is not complete yet.
+    """Make every piece that is not complete yet. Also `clip_worker.py` uses this loop.
 
     Parameters
     ----------
     rows : iterable of mapping
         The order file.
     store : Path
-        One folder for each recording, with its key as the name.
+        One folder for each piece, with its key as the name.
     job : str
         Saved in each result. It proves who made it.
-    speak, listen : callable
-        The two models. `listen` may be None.
+    work : callable
+        Gets one row, and returns the files and what is known about them.
     pause_after : int, optional
-        Wait after so many new recordings, for the planned interruption. 0: never.
+        Wait after so many new pieces, for the planned interruption. 0: never.
     wait : callable, optional
         Replaced in the tests.
 
@@ -205,26 +238,8 @@ def make(
             continue
         folder.mkdir(parents=True, exist_ok=True)
         try:
-            start = time.perf_counter()
-            sound, sounds = speak(row)
-            middle = time.perf_counter()
-            heard = listen(sound) if listen else None
-            end = time.perf_counter()
-            data = wav(sound)
-            result = {
-                "key": row["key"],
-                "job": job,
-                "made_at": _now(),
-                **measure(sound),
-                "bytes": len(data),
-                "sha256": hashlib.sha256(data).hexdigest(),
-                "sounds": sounds,
-                "heard": heard,
-                "speak_s": round(middle - start, 3),
-                "listen_s": round(end - middle, 3),
-                "voice_revision": getattr(speak, "revision", "unknown"),
-                "ears_revision": getattr(listen, "revision", "unknown") if listen else "",
-            }
+            files, known = work(row)
+            result = {"key": row["key"], "job": job, "made_at": _now(), **known}
         except Exception as error:  # noqa: BLE001 - one bad text must not stop the others
             count["failed"] += 1
             in_a_row += 1
@@ -237,7 +252,8 @@ def make(
                 ) from error
             continue
         in_a_row = 0
-        (folder / "voice.wav").write_bytes(data)
+        for name, data in files.items():
+            (folder / name).write_bytes(data)
         (folder / "result.json").write_text(json.dumps(result, ensure_ascii=False), "utf-8")  # last
         count["made"] += 1
         print(f"Saved {count['made']}: {row['key']}  {result['seconds']} s", flush=True)
@@ -248,24 +264,32 @@ def make(
     return count
 
 
-def orders(ticket: Path, bucket: Path) -> list[Row]:
-    """Read the order file that the ticket names, and check that it is the right one."""
+def orders(
+    ticket: Path,
+    bucket: Path,
+    same: Iterable[str] = ("model", "listener", "version"),
+    version: str = VERSION,
+) -> list[Row]:
+    """Read the order file that the ticket names, and check that it is the right one.
+
+    All rows need the same value in the columns `same`, because the models are loaded only once.
+    """
     with ticket.open(newline="", encoding="utf-8") as file:
         (named,) = csv.DictReader(file)
     data = (bucket / named["orders"]).read_bytes()
     if hashlib.sha256(data).hexdigest() != named["sha256"]:
         raise SystemExit("The order file is not the one of the ticket")
     rows = [json.loads(line) for line in data.decode("utf-8").splitlines()]
-    for column in ("model", "listener", "version"):
+    for column in same:
         if len({row[column] for row in rows}) != 1:
             raise SystemExit(f"One Job needs exactly one {column}")
-    if rows[0]["version"] != VERSION:
-        raise SystemExit(f"The order is for worker {rows[0]['version']}, this is {VERSION}")
+    if rows[0]["version"] != version:
+        raise SystemExit(f"The order is for worker {rows[0]['version']}, this is {version}")
     return rows
 
 
-def main() -> None:
-    """Read the order file, load the models once, and make the recordings."""
+def arguments() -> argparse.Namespace:
+    """Read the command of a Job."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("ticket", type=Path, help="a CSV file with the path of the order file")
     parser.add_argument("--bucket", type=Path, default=Path("/data"))
@@ -273,20 +297,31 @@ def main() -> None:
     parser.add_argument("--out", required=True, help="the folder of this Job")
     parser.add_argument("--job", required=True)
     parser.add_argument("--pause-after", type=int, default=0)
-    args = parser.parse_args()
+    return parser.parse_args()
 
-    rows = orders(args.ticket, args.bucket)
+
+def serve(args: argparse.Namespace, rows: list[Row], load: Callable[[], Work]) -> None:
+    """Load the models once, make everything, and say when it started and ended."""
     store, out = args.bucket / args.store, args.bucket / args.out
     started, clock = _now(), time.perf_counter()
-    voice = Voice(rows[0]["model"])
-    ears = Ears(rows[0]["listener"]) if rows[0]["listener"] else None
+    work = load()
     job = {"job": args.job, "started_at": started, "load_s": round(time.perf_counter() - clock, 2)}
     out.mkdir(parents=True, exist_ok=True)
     (out / "job.json").write_text(json.dumps(job), "utf-8")  # also if the Job is stopped
-    count = make(rows, store, args.job, voice, ears, pause_after=args.pause_after)
+    count = make(rows, store, args.job, work, pause_after=args.pause_after)
     job |= {"finished_at": _now(), **count}
     (out / "job.json").write_text(json.dumps(job), "utf-8")
     print(job, flush=True)
+
+
+def main() -> None:
+    """Speak every text of the order file."""
+    args = arguments()
+    rows = orders(args.ticket, args.bucket)
+    listener = rows[0]["listener"]
+    serve(
+        args, rows, lambda: recording(Voice(rows[0]["model"]), Ears(listener) if listener else None)
+    )
 
 
 if __name__ == "__main__":

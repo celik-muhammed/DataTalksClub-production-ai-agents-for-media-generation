@@ -5,7 +5,7 @@ the plots comes from the poster, so a film can never show another number than th
 
 Notes
 -----
-For users: ``python -m studio film --run <data set>`` makes the films. It needs the program ``ffmpeg``.
+For users: notebook 08 makes the films. It needs the program ``ffmpeg`` or the package imageio-ffmpeg.
 
 For developers: the steps are pure functions, and only `save` writes files.
 
@@ -27,7 +27,7 @@ import re
 import shutil
 import subprocess
 import wave
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from itertools import pairwise
 from pathlib import Path
@@ -47,6 +47,7 @@ __all__ = [
     "frames",
     "pauses",
     "save",
+    "scene",
     "sentences",
     "storyboard",
     "subtitles",
@@ -56,6 +57,7 @@ WIDE, HIGH, STRIP = 1920, 1080, 150  # pixels; the strip at the bottom has the s
 FPS = 25
 MOVE_S = 0.8  # the camera needs this time from one place to the next
 WIPE_S = 1.2  # a plot needs this time to appear
+OPENING_S, FADE_S = 5.0, 0.6  # the AI scene at the start, and its end
 END_S = 1.0  # the whole poster stays this long after the last word
 
 
@@ -235,19 +237,23 @@ def _ease(share: float) -> float:
     return share * share * (3 - 2 * share)
 
 
+def _font(name: str, size: int) -> Any:
+    """Return the font of the course, or the one of Pillow if it is not there."""
+    from PIL import ImageFont
+
+    file = next(iter(sorted(FONTS.glob(f"*{name}*"))), None)
+    return ImageFont.truetype(str(file), size) if file else ImageFont.load_default(size)
+
+
 def _strip(text: str, note: str) -> Any:
     """Draw the subtitle below the picture. The letters get smaller until the text fits."""
-    from PIL import Image, ImageDraw, ImageFont
-
-    def font(name: str, size: int) -> Any:
-        file = next(iter(sorted(FONTS.glob(name))), None)
-        return ImageFont.truetype(str(file), size) if file else ImageFont.load_default(size)
+    from PIL import Image, ImageDraw
 
     strip = Image.new("RGB", (WIDE, STRIP), INK)
     pen = ImageDraw.Draw(strip)
-    pen.text((WIDE - 24, STRIP - 12), note, fill="#aeb7c6", font=font("*Regular*", 20), anchor="rb")
+    pen.text((WIDE - 24, STRIP - 12), note, fill="#aeb7c6", font=_font("Regular", 20), anchor="rb")
     for size in range(46, 27, -2):
-        face, rows = font("*Medium*", size), [""]
+        face, rows = _font("Medium", size), [""]
         for word in text.split():
             longer = f"{rows[-1]} {word}".strip()
             if pen.textlength(longer, font=face) > WIDE - 200 and rows[-1]:
@@ -308,6 +314,67 @@ def frames(
             film.paste(strips[text], (0, HIGH - STRIP))
             raw = film.tobytes()
         yield raw
+
+
+def with_opening(film: Iterable[bytes], scene: Iterable[bytes], title: str) -> Iterator[bytes]:
+    """Show a scene over the first seconds of a film. The subtitles stay as they are.
+
+    Parameters
+    ----------
+    film : iterable of bytes
+        From `frames`.
+    scene : iterable of bytes
+        Raw RGB pictures in the size of the film without its subtitles, for example from `scene`.
+    title : str
+        Written over the scene, together with a note that an AI made it.
+    """
+    from PIL import Image, ImageDraw
+
+    high, last = HIGH - STRIP, round(OPENING_S * FPS)
+    words = Image.new("RGBA", (WIDE, high), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(words)
+    for y in range(high // 2, high):  # darker below, so that white letters can be read
+        pen.line((0, y, WIDE, y), fill=(0, 0, 0, round(170 * (2 * y / high - 1))))
+    size = next(
+        s for s in range(110, 20, -5) if pen.textlength(title, font=_font("Bold", s)) < WIDE - 160
+    )
+    pen.text((80, high - 70), title, fill="white", font=_font("Bold", size), anchor="ls")
+    note, face = "This scene is made by AI", _font("Medium", 26)
+    pen.rounded_rectangle(
+        (WIDE - 60 - pen.textlength(note, font=face), 24, WIDE - 24, 72), 12, fill=(0, 0, 0, 150)
+    )
+    pen.text((WIDE - 42, 48), note, fill="white", font=face, anchor="rm")
+
+    pictures, cover = iter(scene), None
+    for count, raw in enumerate(film):
+        if count >= last:
+            yield raw
+            continue
+        new = next(pictures, None)  # a scene that is too short stays at its last picture
+        if new is not None:
+            cover = Image.frombytes("RGB", (WIDE, high), new).convert("RGBA")
+            cover = Image.alpha_composite(cover, words).convert("RGB")
+        if cover is None:
+            raise ValueError("the scene has no picture")
+        under = Image.frombytes("RGB", (WIDE, HIGH), raw)
+        away = _ease((count / FPS - OPENING_S + FADE_S) / FADE_S)
+        top = Image.blend(cover, under.crop((0, 0, WIDE, high)), away) if away else cover
+        under.paste(top, (0, 0))
+        yield under.tobytes()
+
+
+def scene(clip: Path) -> Iterator[bytes]:
+    """Yield the pictures of a clip in the size and the speed of the film."""
+    high = HIGH - STRIP
+    size = f"fps={FPS},scale={WIDE}:{high}:force_original_aspect_ratio=increase,crop={WIDE}:{high}"
+    command = [_program(), "-loglevel", "error", "-i", str(clip), "-vf", size,
+               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]  # fmt: skip
+    with subprocess.Popen(command, stdout=subprocess.PIPE) as reader:  # noqa: S603
+        try:
+            while len(raw := reader.stdout.read(WIDE * high * 3)) == WIDE * high * 3:  # type: ignore[union-attr]
+                yield raw
+        finally:
+            reader.kill()
 
 
 def _look(
@@ -382,8 +449,9 @@ def _program() -> str:
 
 
 def save(
-    poster: Topic | Comparison, picture: Path, voice: Path, text: str, spoken: str, out: Path
-) -> list[Line]:
+    poster: Topic | Comparison, picture: Path, voice: Path, text: str, spoken: str, out: Path,
+    opening: Path | None = None,
+) -> list[Line]:  # fmt: skip
     """Make one film, and its subtitles next to it. An unfinished film never has the final name.
 
     Parameters
@@ -395,6 +463,8 @@ def save(
         What people read, and what the voice got.
     out : Path
         The MP4 file.
+    opening : Path, optional
+        A short clip for the first seconds.
     """
     from PIL import Image
 
@@ -417,7 +487,8 @@ def save(
         "-movflags", "+faststart", str(half),
     ]  # fmt: skip
     with Image.open(picture) as page, subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:  # noqa: S603
-        for raw in frames(page.convert("RGB"), shots, lines, seconds, "Real data, AI voice"):
+        film = frames(page.convert("RGB"), shots, lines, seconds, "Real data, AI voice")
+        for raw in with_opening(film, scene(opening), poster.title) if opening else film:
             encoder.stdin.write(raw)  # type: ignore[union-attr]
     if encoder.returncode:
         half.unlink(missing_ok=True)

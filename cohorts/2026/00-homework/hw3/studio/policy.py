@@ -22,7 +22,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__all__ = ["POLICIES", "Change", "Checks", "Jobs", "Limits", "Policy", "Voice", "read"]
+__all__ = [
+    "POLICIES", "Change", "Checks", "FilmPolicy", "Jobs", "Limits", "Policy", "Video", "Voice", "read",
+]  # fmt: skip
 
 POLICIES = Path(__file__).with_name("policies")
 type Writing = Literal["figures", "words"]
@@ -218,13 +220,90 @@ class Policy(_Rules):
         return hashlib.sha256(self.model_dump_json().encode()).hexdigest()[:12]
 
 
-def read(name: str | Path, **changes: Any) -> Policy:
+class Video(_Rules):
+    """The model for the openings, with the settings that the course measured in lesson 1.1.
+
+    Attributes
+    ----------
+    model : str
+    width, height, frames, fps : int
+        121 pictures with 24 per second are 5 seconds.
+    steps : int
+        How often the model goes over the film. The time grows with it.
+    guidance : float
+        How strictly the model follows the sentence.
+    """
+
+    model: str = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+    width: int = Field(832, ge=256, multiple_of=32)
+    height: int = Field(480, ge=256, multiple_of=32)
+    frames: int = Field(121, ge=5)
+    fps: int = Field(24, ge=8, le=30)
+    steps: int = Field(50, ge=1, le=100)
+    guidance: float = Field(5.0, ge=1)
+
+    @field_validator("frames")
+    @classmethod
+    def _four_and_one(cls, value: int) -> int:
+        if value % 4 != 1:
+            raise ValueError("the model makes 4 pictures at once and one more: 81, 121, ...")
+        return value
+
+
+class FilmPolicy(_Rules):
+    """All rules for the films.
+
+    Attributes
+    ----------
+    name, why : str
+        See `Policy`.
+    films : tuple of str
+        The posters that become films.
+    voices : str
+        The policy of the recordings that the films use. They are not made again.
+    seeds : tuple of int
+        The first one is for the first try. The others are ordered together if it is not good.
+    min_light, min_movement : float
+        Below these values a film is black, or it stands still.
+    """
+
+    name: str = Field(pattern=r"^[a-z][a-z0-9-]{1,20}$")
+    why: str = Field(min_length=10)
+    films: tuple[str, ...] = Field(min_length=1)
+    voices: str = "course"
+    seeds: tuple[int, ...] = Field((1, 2, 3), min_length=1)
+    min_light: float = Field(0.02, ge=0, lt=1)
+    min_movement: float = Field(0.0005, ge=0, lt=1)
+    video: Video = Video()
+    jobs: Jobs = Jobs()
+    limits: Limits = Limits()
+
+    @field_validator("films", "seeds")
+    @classmethod
+    def _no_twins(cls, value: tuple[Any, ...]) -> tuple[Any, ...]:
+        if len(set(value)) != len(value):
+            raise ValueError("no entry may be there twice")
+        return value
+
+    @property
+    def repairs(self) -> tuple[int, ...]:
+        """Return the seeds of the other tries."""
+        return self.seeds[1:]
+
+    def fingerprint(self) -> str:
+        """Return a short name that changes with every rule."""
+        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()[:12]
+
+
+def read(name: str | Path, form: type[Any] = Policy, **changes: Any) -> Any:
     """Read a ready policy by its name, or a file by its path.
 
     Parameters
     ----------
     name : str or Path
         ``"small"``, ``"course"``, ``"research"``, or a path that ends with ``.toml``.
+    form : type, optional
+        `Policy`, or `FilmPolicy` for ``"films"`` and ``"films-small"``.
     **changes
         Values that replace the ones of the file, for example ``records=5``.
 
@@ -244,4 +323,4 @@ def read(name: str | Path, **changes: Any) -> Policy:
             f"no policy {str(name)!r}. Ready ones: {ready}. Or give a .toml file."
         )
     with path.open("rb") as file:
-        return Policy.model_validate(tomllib.load(file) | changes)
+        return form.model_validate(tomllib.load(file) | changes)

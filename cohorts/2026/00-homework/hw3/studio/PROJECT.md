@@ -13,7 +13,7 @@ no result of the voice. Every place that waits for the run says so.
 | [3. How it works](#3-how-it-works) | [9. Where the data come from](#9-where-the-data-come-from) |
 | [4. Guide: from one text to thousands](#4-guide-from-one-text-to-thousands) | [10. What it cannot do](#10-what-it-cannot-do) |
 | [5. Make it your own](#5-make-it-your-own) | [11. Does it fit the course's criteria?](#11-does-it-fit-the-courses-criteria) |
-| [6. Look inside](#look-inside) | [12. Sources](#12-sources) |
+| [6. Look inside](#look-inside) | [12. The films](#films), [13. Sources](#13-sources) |
 
 ![All 50 posters](sheets/all-posters.jpg)
 
@@ -236,7 +236,8 @@ The [Standard criteria](../../../review_criteria/mediagen-capstone.yaml) and the
 | Problem | yes, section 1 |
 | System, 100 image **and** audio records | only audio comes from a GPU |
 | Agent with two tools | no, the steps are fixed on purpose |
-| Image, video | no, code draws the pictures |
+| Image | no, code draws the pictures |
+| Video | 10 films with an AI opening, after the run of [notebook 08](../08-films-project.ipynb) |
 | Audio | yes, after the run |
 | Cost for each recording | yes: `targets`, and each step in `events.jsonl` |
 | Reliability | yes, section 7. The real proof comes with the run. |
@@ -244,8 +245,8 @@ The [Standard criteria](../../../review_criteria/mediagen-capstone.yaml) and the
 | Reproducibility | yes: inputs, rules, and the exact versions of both models are saved. The Python packages have ranges, not fixed versions. |
 | Sharing | your post |
 
-So this is **no complete Standard project**. Our project `learn-media` adds the agent, the images and the video, and can use these 200
-records and recordings.
+So this is **no complete Standard project**. Our project `learn-media` adds the agent and the images, and can use these 200
+records, the recordings and the films.
 
 | Research, 24 points | Here |
 |---|---|
@@ -256,7 +257,48 @@ records and recordings.
 
 **It fits the Research track much better.** It already has the question, the comparison, and the rule for the answer.
 
-## 12. Sources
+<a id="films"></a>
+## 12. The films
+
+[Notebook 08](../08-films-project.ipynb) makes 10 films, one for each field of life.
+
+```mermaid
+flowchart LR
+    S["A sentence<br/>about a scene"] --> W["Wan makes 5 seconds<br/>on a Spot Job"] --> J{"Good?"}
+    J -- yes --> F["Film"]
+    J -- no --> R["Two other tries<br/>in one Job"] --> J
+    P["True poster"] --> C["Camera follows the voice"] --> F
+    V["Recording of<br/>notebook 07"] --> C
+```
+
+| Decision | Why |
+|---|---|
+| The plots are cut out of the finished poster | A video model changes letters and numbers. Here every pixel of a plot comes from the poster. |
+| AI makes only the opening, and the film says so | It shows where the data come from. It explains nothing, so it cannot explain anything wrong. |
+| The scenes have no faces, letters or numbers | These are the things that the picture models of the homeworks got wrong. |
+| The camera finds the sentences by the pauses | The voice stops between two sentences. So no second paid Job is needed for the times. |
+| Code looks first, then a judge, three times | A black or frozen clip needs no judge. In homework 3 one look was sometimes luck. |
+| Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. |
+| A clip that is not good never costs a film | Then the film has only its true part, and `films.csv` says `opening: no`. |
+
+| File | What it does |
+|---|---|
+| [`film.py`](film.py) | the true part: times, camera, subtitles |
+| [`clips.py`](clips.py) | the scenes, the order, the judge. It uses the steps and the limits of [`run.py`](run.py) |
+| [`clip_worker.py`](clip_worker.py) | runs in the Job |
+| [`films.py`](films.py) | puts everything together |
+| [`films.toml`](policies/films.toml), [`films-small.toml`](policies/films-small.toml) | the rules |
+
+**Proofs:** `test_the_last_picture_is_the_untouched_poster` compares a film with its poster, pixel by pixel before the compression.
+`test_the_camera_finds_its_way_over_every_poster` goes over all 50 posters. `test_clips.py` tests the order, the repairs and the judge
+with an imitated cloud.
+
+**Not tested yet:** the real Wan on the L40S. The time to load it is a guess. The small run with one film measures it.
+
+**What we look at for the next version:** can a video model move a real plot without changing its numbers? That would be a second
+research question with the same data.
+
+## 13. Sources
 
 - Course: [Spot and interruption](../../../../../03-batch-media-generation-at-scale/02-spot-and-interruption.md),
   [cost](../../../../../03-batch-media-generation-at-scale/03-optimizing-cost.md), [limits](../../../../../03-batch-media-generation-at-scale/04-run-limits.md),
@@ -264,5 +306,6 @@ records and recordings.
 - Nebius: [64 KiB limit for files, timeout of a Job](https://docs.nebius.com/serverless/jobs/manage)
 - Voice: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0
 - Listener: [Whisper small.en](https://huggingface.co/openai/whisper-small.en), Apache 2.0. Its page says that it can write words that nobody spoke.
+- Video: [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers), Apache 2.0
 - Pictures: [examples of scikit-learn](https://scikit-learn.org/stable/auto_examples/index.html)
 - Form of the data set: [AudioFolder of Hugging Face](https://huggingface.co/docs/datasets/audio_dataset)

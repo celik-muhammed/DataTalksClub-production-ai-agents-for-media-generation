@@ -23,11 +23,20 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 __all__ = [
-    "POLICIES", "Change", "Checks", "FilmPolicy", "Jobs", "Limits", "Policy", "Video", "Voice", "read",
+    "LENGTHS", "POLICIES", "Change", "Checks", "FilmPolicy", "Jobs", "Limits", "Policy", "Video", "Voice", "read",
 ]  # fmt: skip
 
 POLICIES = Path(__file__).with_name("policies")
 type Writing = Literal["figures", "words"]
+
+# The lengths of a film in seconds, both ends count. The sources are in PROJECT.md, section 12.
+LENGTHS = {
+    "very short": (5, 6),  # a bumper on YouTube
+    "short": (7, 15),  # LinkedIn: most often watched to the end
+    "medium": (16, 34),  # TikTok: 21 to 34 works best
+    "long": (35, 60),  # YouTube Shorts: an ad should stay below 60
+    "very long": (61, 180),  # the most for YouTube Shorts and for the recommendations of Instagram
+}
 
 
 class _Rules(BaseModel):
@@ -227,7 +236,8 @@ class Video(_Rules):
     ----------
     model : str
     width, height, frames, fps : int
-        121 pictures with 24 per second are 5 seconds.
+        121 pictures with 24 per second are 5 seconds. The form fits to an upright film, with as many
+        points as the 832 x 480 that the course measured, so it takes the same time.
     steps : int
         How often the model goes over the film. The time grows with it.
     guidance : float
@@ -235,8 +245,8 @@ class Video(_Rules):
     """
 
     model: str = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
-    width: int = Field(832, ge=256, multiple_of=32)
-    height: int = Field(480, ge=256, multiple_of=32)
+    width: int = Field(544, ge=256, multiple_of=32)
+    height: int = Field(736, ge=256, multiple_of=32)
     frames: int = Field(121, ge=5)
     fps: int = Field(24, ge=8, le=30)
     steps: int = Field(50, ge=1, le=100)
@@ -263,6 +273,11 @@ class FilmPolicy(_Rules):
         The policy of the recordings that the films use. They are not made again.
     seeds : tuple of int
         The first one is for the first try. The others are ordered together if it is not good.
+    shape : str
+        ``"tall"`` (9:16) for phones and social media, ``"wide"`` (16:9) for a website. The form of the
+        scene has to fit to it.
+    length : str
+        One of `LENGTHS`. It is checked before a GPU is ordered.
     min_light, min_movement : float
         Below these values a film is black, or it stands still.
     """
@@ -272,6 +287,8 @@ class FilmPolicy(_Rules):
     films: tuple[str, ...] = Field(min_length=1)
     voices: str = "course"
     seeds: tuple[int, ...] = Field((1, 2, 3), min_length=1)
+    shape: Literal["tall", "wide"] = "tall"
+    length: Literal["very short", "short", "medium", "long", "very long"] = "medium"
     min_light: float = Field(0.02, ge=0, lt=1)
     min_movement: float = Field(0.0005, ge=0, lt=1)
     video: Video = Video()
@@ -284,6 +301,15 @@ class FilmPolicy(_Rules):
         if len(set(value)) != len(value):
             raise ValueError("no entry may be there twice")
         return value
+
+    @model_validator(mode="after")
+    def _one_form(self) -> FilmPolicy:
+        if (self.video.height > self.video.width) != (self.shape == "tall"):
+            raise ValueError(
+                f"a {self.shape} film needs a {self.shape} scene, "
+                f"not {self.video.width} x {self.video.height}"
+            )
+        return self
 
     @property
     def repairs(self) -> tuple[int, ...]:

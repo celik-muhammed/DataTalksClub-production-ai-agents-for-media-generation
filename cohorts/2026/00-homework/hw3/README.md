@@ -61,7 +61,7 @@ proof is in [`evidence.json`](runs/hw3-course-1-f491fec28dde/evidence.json). The
 | [`05-factory-course.ipynb`](05-factory-course.ipynb) | **the homework**: the 200 orders of the course | paid with `HW3_REAL=yes` | ✅ two full runs, all 200 pictures |
 | [`06-factory-sample-project.ipynb`](06-factory-sample-project.ipynb) | an extra sample: 200 study cards of our own | paid with `HW3_REAL=yes` | ✅ stopped by the quality limit after 10 pictures |
 | [`07-factory-project.ipynb`](07-factory-project.ipynb) | **our own project**: 200 true pictures, each with a spoken explanation | paid with `HW3_REAL=yes` | ✅ all 200 recordings, 197 good, 18.2 minutes, $0.73 |
-| [`08-films-project.ipynb`](08-films-project.ipynb) | **our own project goes on**: one film of 25.6 seconds, true plots with an AI opening | paid with `HW3_REAL=yes` | ⏳ the true part is done, the AI opening is missing |
+| [`08-films-project.ipynb`](08-films-project.ipynb) | **our own project goes on**: one upright film of 26 seconds, true plots with an AI opening | paid with `HW3_REAL=yes` | ⏳ the true part is done, the AI opening is missing |
 | [`studio/`](studio/PROJECT.md) | the code of 07 and 08: pictures, texts, voice, checks, data set, films | | tests in [`studio/tests`](studio/tests) |
 | [`ledger.py`](ledger.py) | time, cost and limits of a run, for 05 to 08 | | tested with all |
 | [`factory.py`](factory.py) | the steps, the limits, the judge and the proof | | 29 tests in [`test_factory.py`](test_factory.py) |
@@ -290,8 +290,9 @@ git push origin homework
 
 ### The films, notebook 08
 
-One film of 20 to 30 seconds. It starts with 5 seconds of an AI scene. Then the camera goes over the true poster, and the voice
-explains it. The recordings of notebook 07 have to be there first.
+One upright film for social media, about 26 seconds long. It starts with 5 seconds of an AI scene. Then the camera goes over the true poster, and the voice
+explains it. The recordings of notebook 07 have to be there first. Other lengths and a wide form are
+[settings](studio/PROJECT.md#films).
 
 ```bash
 git pull
@@ -377,7 +378,7 @@ Problems with the setup, the bucket or Git: [troubleshooting of all homeworks](.
 - [x] `07-factory-project.ipynb`, our own project for machine learning, is built.
 - [x] Its free check and the small real run.
 - [x] The run with all 200: 197 good, 3 need a person ([result](studio/PROJECT.md#7-what-it-can-prove)).
-- [x] `08-films-project.ipynb`: the true part of the film, 25.6 seconds.
+- [x] `08-films-project.ipynb`: the true part of the film, 26 seconds.
 - [ ] The AI opening of this film.
 - [ ] A person listens to the 3 open recordings, and to the 20 in `labels.csv`.
 - [ ] Before the research run: the check learns `½` and words that sound the same.

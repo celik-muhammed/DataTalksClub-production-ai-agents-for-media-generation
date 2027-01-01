@@ -287,7 +287,7 @@ records, the recordings and the films.
 <a id="films"></a>
 ## 12. The films
 
-[Notebook 08](../08-films-project.ipynb) makes one film of 20 to 30 seconds. [`films.toml`](policies/films.toml) has the rules for ten, one for
+[Notebook 08](../08-films-project.ipynb) makes one upright film of about 26 seconds. [`films.toml`](policies/films.toml) has the rules for ten, one for
 each field of life.
 
 ```mermaid
@@ -301,6 +301,9 @@ flowchart LR
 
 | Decision | Why |
 |---|---|
+| Upright, 1080 x 1920 | [YouTube](https://support.google.com/google-ads/answer/16041697?hl=en-AU) and [Meta](https://www.facebook.com/business/ads-guide/update/image/instagram-reels) want this form. `shape = "wide"` gives 1920 x 1080 for a website, and then the scene has to be wide too. |
+| Nothing that counts is at the top or at the bottom | The apps lay their buttons there. [Meta](https://www.facebook.com/business/ads-guide/update/image/instagram-reels) wants 14% at the top, 35% at the bottom and 6% at each side free. Only the last picture, the whole poster, goes lower. |
+| The question stands over the first scene | [Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators) and [TikTok](https://ads.tiktok.com/business/en/guides/video-advertising-guide) want the reader in the first 3 seconds. |
 | The plots are cut out of the finished poster | A video model changes letters and numbers. Here every pixel of a plot comes from the poster. |
 | AI makes only the opening, and the film says so | It shows where the data come from. It explains nothing, so it cannot explain anything wrong. |
 | The scenes have no faces, letters or numbers | These are the things that the picture models of the homeworks got wrong. |
@@ -308,6 +311,20 @@ flowchart LR
 | Code looks first, then a judge, three times | A black or frozen clip needs no judge. In homework 3 one look was sometimes luck. |
 | Wan2.2-TI2V-5B on an L40S | The course measured it: 27.9 GB and 157 s for 5 seconds ([lesson 1.1](../../../../../01-consistent-media-generation-on-serverless-gpus/01-landscape.md#what-to-measure)). It is the cheaper one of the two GPUs. Its spot price is [fixed](https://nebius.com/preemptible-vms): $0.8484 per hour for this machine ([price list](https://docs.nebius.com/compute/resources/pricing)). |
 | A clip that is not good never costs a film | Then the film has only its true part, and `films.csv` says `opening: no`. |
+
+**Five lengths.** `length` in the policy has one of these names. A film that does not fit is refused before a GPU is ordered. The
+names and the borders between them are our choice. The values come from the platforms, and most of them are written for ads
+(read on 1 January 2027).
+
+| Name | Seconds | Where the value comes from | What fits in |
+|---|---|---|---|
+| `very short` | 5-6 | YouTube [bumper ads](https://support.google.com/youtube/answer/2375464?hl=en): at most 6 s | one sentence |
+| `short` | 7-15 | LinkedIn: [7 to 15 s are most often watched to the end](https://business.linkedin.com/marketing-solutions/success/best-practices/video-ad-tips) | one plot |
+| **`medium`** | **16-34** | TikTok: [21 to 34 s work best](https://ads.tiktok.com/business/en/guides/video-advertising-guide). LinkedIn: about 30 s | one poster, **our film** |
+| `long` | 35-60 | YouTube Shorts ads: [below 60 s](https://support.google.com/google-ads/answer/16041697?hl=en-AU) | two posters |
+| `very long` | 61-180 | the most for [YouTube Shorts](https://support.google.com/youtube/answer/15424877?hl=en) and for the [recommendations of Instagram](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators) | a small lesson |
+
+All 50 recordings of the posters give films of `medium` length. The name only checks a film, it does not cut or stretch it.
 
 | File | What it does |
 |---|---|
@@ -318,7 +335,8 @@ flowchart LR
 | [`films.toml`](policies/films.toml), [`films-small.toml`](policies/films-small.toml) | the rules |
 
 **Proofs:** `test_the_last_picture_is_the_untouched_poster` compares a film with its poster, pixel by pixel before the compression.
-`test_the_camera_finds_its_way_over_every_poster` goes over all 50 posters. `test_clips.py` tests the order, the repairs and the judge
+`test_the_camera_finds_its_way_over_every_poster` and
+`test_nothing_that_counts_is_below_the_buttons_of_the_apps` go over all 50 posters. `test_clips.py` tests the order, the repairs and the judge
 with an imitated cloud.
 
 **First try, 1 January 2027:** the start took 212 s and the download of 34 GB about 850 s. Then the program ended without a message while

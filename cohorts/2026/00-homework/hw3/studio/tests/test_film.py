@@ -65,9 +65,10 @@ def test_people_read_as_many_sentences_as_they_hear():
         assert len(read) == len(said), record.id
 
 
+@pytest.mark.parametrize("close", [False, True])
 @pytest.mark.parametrize("name", TEXTS)
-def test_the_camera_finds_its_way_over_every_poster(name):
-    shots = film.storyboard(POSTERS[name], lines(TEXTS[name]))
+def test_the_camera_finds_its_way_over_every_poster(name, close):
+    shots = film.storyboard(POSTERS[name], lines(TEXTS[name]), close)
     assert shots[0].start == 0
     assert all(a.start < b.start for a, b in pairwise(shots))
     assert shots[-1].view == (0, 0, 1, 1)
@@ -76,11 +77,27 @@ def test_the_camera_finds_its_way_over_every_poster(name):
     for shot in shots:
         a, b, c, d = shot.view
         assert 0 <= a < c <= 1 and 0 <= b < d <= 1
-        for x0, y0, x1, y1 in (*shot.wipe, *([shot.mark] if shot.mark else [])):
+        boxes = [*([] if close else shot.wipe), *([shot.mark] if shot.mark else [])]
+        for x0, y0, x1, y1 in boxes:
             assert a <= x0 and b <= y0 and x1 <= c and y1 <= d
 
 
-def test_the_last_picture_is_the_untouched_poster():
+@pytest.mark.parametrize("name", TEXTS)
+def test_nothing_that_counts_is_below_the_buttons_of_the_apps(name):
+    tall, high = film.SHAPES["tall"], 1350
+    assert tall.words[0] >= 0.14 * tall.high and tall.safe <= 0.65 * tall.high
+    assert tall.side >= 0.06 * tall.wide
+    *shots, last = film.storyboard(POSTERS[name], lines(TEXTS[name]), close=True)
+    assert last.view == film.EVERYTHING
+    for shot in shots:
+        left, top, right, _ = film._window(shot.view, 1080, high, tall)
+        scale = tall.wide / (right - left)
+        assert ((1 - shot.view[3]) * high - top) * scale > -1
+        assert ((1 - shot.view[1]) * high - top) * scale + tall.page[0] < tall.safe + 1
+
+
+@pytest.mark.parametrize("shape", film.SHAPES.values(), ids=film.SHAPES)
+def test_the_last_picture_is_the_untouched_poster(shape):
     """The proof that a film shows the same plots as the poster."""
     from PIL import Image
 
@@ -88,13 +105,14 @@ def test_the_last_picture_is_the_untouched_poster():
     poster = Image.fromarray(rng.integers(0, 256, (1350, 1080, 3), "uint8"))
     said = lines(TEXTS["ridge"])
     shots = film.storyboard(POSTERS["ridge"], said)
-    *_, last = film.frames(poster, shots, said, said[-1].end + 3, "AI voice")
-    last = np.frombuffer(last, "uint8").reshape(film.HIGH, film.WIDE, 3)
-    high = film.HIGH - film.STRIP
-    wide = round(high * 1080 / 1350)
-    left = (film.WIDE - wide) // 2
+    *_, last = film.frames(poster, shots, said, said[-1].end + 3, "Ridge", "AI voice", shape)
+    last = np.frombuffer(last, "uint8").reshape(shape.high, shape.wide, 3)
+    last = last[shape.page[0] : shape.page[1]]
+    scale = min(shape.wide / 1080, shape.deep / 1350)
+    wide, high = round(1080 * scale), round(1350 * scale)
+    left, top = (shape.wide - wide) // 2, (shape.deep - high) // 2
     wanted = poster.resize((wide, high), Image.Resampling.BICUBIC, reducing_gap=2.0)
-    assert np.array_equal(last[:high, left : left + wide], np.asarray(wanted))
+    assert np.array_equal(last[top : top + high, left : left + wide], np.asarray(wanted))
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")

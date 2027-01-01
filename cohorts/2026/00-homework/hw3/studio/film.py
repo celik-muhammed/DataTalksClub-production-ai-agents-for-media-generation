@@ -41,10 +41,13 @@ if TYPE_CHECKING:
     from .pictures.poster_types import Comparison, Topic
 
 __all__ = [
+    "SHAPES",
     "Line",
+    "Shape",
     "Shot",
     "align",
     "frames",
+    "length",
     "pauses",
     "save",
     "scene",
@@ -53,12 +56,53 @@ __all__ = [
     "subtitles",
 ]
 
-WIDE, HIGH, STRIP = 1920, 1080, 150  # pixels; the strip at the bottom has the subtitles
 FPS = 25
 MOVE_S = 0.8  # the camera needs this time from one place to the next
 WIPE_S = 1.2  # a plot needs this time to appear
 OPENING_S, FADE_S = 5.0, 0.6  # the AI scene at the start, and its end
 END_S = 1.0  # the whole poster stays this long after the last word
+EVERYTHING: View = (0.0, 0.0, 1.0, 1.0)
+
+
+@dataclass(frozen=True)
+class Shape:
+    """The places in a film, in pixels from the top.
+
+    Attributes
+    ----------
+    wide, high : int
+        The size of the film.
+    strip, words, page : tuple of int
+        Top and bottom of the dark strip, of the subtitles in it, and of the part with the poster.
+    safe : int
+        The apps lay their buttons over everything below. So the camera puts what counts above it.
+    side : int
+        Free of letters on the left and on the right.
+    size : int
+        The biggest letters of the subtitles.
+    """
+
+    wide: int
+    high: int
+    strip: tuple[int, int]
+    words: tuple[int, int]
+    page: tuple[int, int]
+    safe: int
+    side: int
+    size: int
+
+    @property
+    def deep(self) -> int:
+        """Return the height of the part with the poster."""
+        return self.page[1] - self.page[0]
+
+
+# Meta wants 14% at the top, 35% at the bottom and 6% at each side of an upright film free of letters:
+# https://www.facebook.com/business/ads-guide/update/image/instagram-reels
+SHAPES = {
+    "tall": Shape(1080, 1920, (0, 470), (270, 456), (470, 1920), 1248, 65, 52),
+    "wide": Shape(1920, 1080, (930, 1080), (930, 1056), (0, 930), 930, 100, 46),
+}
 
 
 @dataclass(frozen=True)
@@ -182,9 +226,21 @@ def _around(*boxes: View) -> View:
     return (max(0, left - 0.03), max(0, low - 0.012), min(1, right + 0.03), min(1, high + 0.012))
 
 
-def storyboard(poster: Topic | Comparison, lines: Sequence[Line]) -> list[Shot]:
+def storyboard(
+    poster: Topic | Comparison, lines: Sequence[Line], close: bool = False
+) -> list[Shot]:
     """Return what the camera shows during each sentence of the text of a poster.
 
+    Parameters
+    ----------
+    poster : Topic or Comparison
+    lines : sequence of Line
+        All sentences of its text.
+    close : bool, optional
+        Go near to the second number and to the warning. An upright film needs it, because a phone is small.
+
+    Notes
+    -----
     The order of the sentences is the one of `records.describe`: title, tagline, question, then the three
     numbers, the warning and the data. A comparison has its lesson in the place of numbers and warning.
     """
@@ -195,41 +251,52 @@ def storyboard(poster: Topic | Comparison, lines: Sequence[Line]) -> list[Shot]:
     first = 1 + len(sentences(poster.tagline)) + 1
     shots = [Shot(0, _around(box["head"]))]
     rest = list(lines[first:])
-    everything = (0.0, 0.0, 1.0, 1.0)
     if isinstance(poster, Topic):
         cards = box["cards"]
         for n, line in enumerate(rest[:3]):
             if n < 2:
                 view, wipe = _around(box["main"], *cards), (box["main"],) if n == 0 else ()
+                if close and n == 1:  # the small plots are in sight now, so they appear now
+                    view, wipe = _around(cards[1]), tuple(small)
             else:
-                view, wipe = _around(*cards, *small), tuple(small)
+                view, wipe = _around(*cards, *small), () if close else tuple(small)
             shots.append(Shot(line.start, view, cards[n], wipe))
-        shots.append(Shot(rest[3].start, _around(*box["advice"]), box["advice"][2]))
+        careful = box["advice"][2]
+        shots.append(
+            Shot(rest[3].start, _around(*([careful] if close else box["advice"])), careful)
+        )
     else:
         # Three rows of plots while the voice reads the question and the lesson.
         begin, end = lines[first - 1].start, lines[-1].start
         rows = [box["cells"][n : n + 3] for n in range(0, 9, 3)]
         for n, row in enumerate(rows):
             shots.append(Shot(begin + (end - begin) * n / 4, _around(*row), None, tuple(row)))
-        shots.append(Shot(begin + (end - begin) * 3 / 4, everything, box["lesson"]))
-    shots.append(Shot(lines[-1].start, everything))
+        view = _around(box["lesson"]) if close else EVERYTHING
+        shots.append(Shot(begin + (end - begin) * 3 / 4, view, box["lesson"]))
+    shots.append(Shot(lines[-1].start, EVERYTHING))
     return [replace(shot, title=box["title"]) for shot in shots]
 
 
-def _window(view: View, width: int, height: int) -> np.ndarray:
+def _window(view: View, width: int, height: int, shape: Shape) -> np.ndarray:
     """Return left, top, right and bottom in pixels of the poster, in the shape of the film.
 
-    The window stays on the poster where this is possible, so there is no empty place around it.
+    The window stays on the poster where this is possible, so there is no empty place around it. A part of
+    the poster lies above the buttons of the apps. Only the whole poster uses all the place.
     """
     x0, y0, x1, y1 = (
         view[0] * width, (1 - view[3]) * height, view[2] * width, (1 - view[1]) * height
     )  # fmt: skip
-    shape = WIDE / (HIGH - STRIP)
-    wide, high = max(x1 - x0, (y1 - y0) * shape), max(y1 - y0, (x1 - x0) / shape)
+    free = shape.deep if view == EVERYTHING else shape.safe - shape.page[0]
+    ratio = shape.wide / free
+    wide, high = max(x1 - x0, (y1 - y0) * ratio), max(y1 - y0, (x1 - x0) / ratio)
     x, y = (x0 + x1) / 2, (y0 + y1) / 2
     if high <= height:
         y = min(max(y, high / 2), height - high / 2)
-    return np.array([x - wide / 2, y - high / 2, x + wide / 2, y + high / 2])
+    full = high * shape.deep / free
+    top = y - high / 2
+    if free < shape.deep:  # rather show more of the poster above than empty paper below
+        top = max(0, y1 - high, min(top, height - full))
+    return np.array([x - wide / 2, top, x + wide / 2, top + full])
 
 
 def _ease(share: float) -> float:
@@ -245,34 +312,52 @@ def _font(name: str, size: int) -> Any:
     return ImageFont.truetype(str(file), size) if file else ImageFont.load_default(size)
 
 
-def _strip(text: str, note: str) -> Any:
-    """Draw the subtitle below the picture. The letters get smaller until the text fits."""
+def _rows(pen: Any, text: str, face: Any, wide: float) -> list[str]:
+    """Break a text into rows that are not wider than this."""
+    rows = [""]
+    for word in text.split():
+        longer = f"{rows[-1]} {word}".strip()
+        if pen.textlength(longer, font=face) > wide and rows[-1]:
+            rows.append(word)
+        else:
+            rows[-1] = longer
+    return rows
+
+
+def _strip(text: str, title: str, note: str, shape: Shape) -> Any:
+    """Draw the strip with one subtitle. The letters get smaller until the text fits.
+
+    The title stands above it if there is a place. There the apps may cover it, and the poster says it too.
+    """
     from PIL import Image, ImageDraw
 
-    strip = Image.new("RGB", (WIDE, STRIP), INK)
+    (top, low), (first, last) = shape.strip, shape.words
+    strip = Image.new("RGB", (shape.wide, low - top), INK)
     pen = ImageDraw.Draw(strip)
-    pen.text((WIDE - 24, STRIP - 12), note, fill="#aeb7c6", font=_font("Regular", 20), anchor="rb")
-    for size in range(46, 27, -2):
-        face, rows = _font("Medium", size), [""]
-        for word in text.split():
-            longer = f"{rows[-1]} {word}".strip()
-            if pen.textlength(longer, font=face) > WIDE - 200 and rows[-1]:
-                rows.append(word)
-            else:
-                rows[-1] = longer
-        if len(rows) * size * 1.3 <= STRIP - 34:
+    place = (shape.wide - min(shape.side, 65), low - top - 8)
+    pen.text(place, note, fill="#aeb7c6", font=_font("Regular", 22), anchor="rb")
+    if first - top > 100:
+        place = (shape.wide / 2, (first - top) * 0.62)
+        pen.text(place, title, fill="#aeb7c6", font=_font("Bold", 58), anchor="mm")
+    for size in range(shape.size, 27, -2):
+        face = _font("Medium", size)
+        rows = _rows(pen, text, face, shape.wide - 2 * shape.side)
+        if len(rows) * size * 1.3 <= last - first - 10:
             break
     else:
         raise ValueError(f"the subtitle does not fit: {text!r}")
-    top = (STRIP - 24 - len(rows) * size * 1.3) / 2
+    begin = (first + last) / 2 - top - len(rows) * size * 1.3 / 2
     for n, row in enumerate(rows):
-        pen.text((WIDE / 2, top + n * size * 1.3), row, fill="white", font=face, anchor="ma")
+        pen.text(
+            (shape.wide / 2, begin + n * size * 1.3), row, fill="white", font=face, anchor="ma"
+        )
     return strip
 
 
 def frames(
-    picture: Any, shots: Sequence[Shot], lines: Sequence[Line], seconds: float, note: str
-) -> Iterator[bytes]:
+    picture: Any, shots: Sequence[Shot], lines: Sequence[Line], seconds: float, title: str,
+    note: str, shape: Shape,
+) -> Iterator[bytes]:  # fmt: skip
     """Yield every picture of the film as raw RGB bytes.
 
     Parameters
@@ -283,15 +368,19 @@ def frames(
         From `storyboard` and `align`.
     seconds : float
         The length of the film.
+    title : str
+        The topic. It stands in the strip of an upright film.
     note : str
         One short line below the subtitles, for example that the voice is an AI.
+    shape : Shape
+        One of `SHAPES`.
     """
     from PIL import Image, ImageDraw
 
     width, height = picture.size
-    windows = [_window(shot.view, width, height) for shot in shots]
-    strips = {line.text: _strip(line.text, note) for line in lines}
-    film = Image.new("RGB", (WIDE, HIGH), PAPER)
+    windows = [_window(shot.view, width, height, shape) for shot in shots]
+    strips = {line.text: _strip(line.text, title, note, shape) for line in lines}
+    film = Image.new("RGB", (shape.wide, shape.high), PAPER)
     key, now, text = None, 0, lines[0].text
     for count in range(round(seconds * FPS)):
         time = count / FPS
@@ -310,13 +399,16 @@ def frames(
         new = (now, *np.round(window, 2), text, covered)
         if new != key:  # nothing moves most of the time, and then the last picture is used again
             key = new
-            film.paste(_look(picture, window, shot, covered, Image, ImageDraw), (0, 0))
-            film.paste(strips[text], (0, HIGH - STRIP))
+            look = _look(picture, window, shot, covered, shape, Image, ImageDraw)
+            film.paste(look, (0, shape.page[0]))
+            film.paste(strips[text], (0, shape.strip[0]))
             raw = film.tobytes()
         yield raw
 
 
-def with_opening(film: Iterable[bytes], scene: Iterable[bytes], title: str) -> Iterator[bytes]:
+def with_opening(
+    film: Iterable[bytes], scene: Iterable[bytes], words: str, shape: Shape
+) -> Iterator[bytes]:
     """Show a scene over the first seconds of a film. The subtitles stay as they are.
 
     Parameters
@@ -325,25 +417,27 @@ def with_opening(film: Iterable[bytes], scene: Iterable[bytes], title: str) -> I
         From `frames`.
     scene : iterable of bytes
         Raw RGB pictures in the size of the film without its subtitles, for example from `scene`.
-    title : str
-        Written over the scene, together with a note that an AI made it.
+    words : str
+        Written over the scene, for example the question of the film, together with a note that an AI made it.
+    shape : Shape
+        One of `SHAPES`.
     """
     from PIL import Image, ImageDraw
 
-    high, last = HIGH - STRIP, round(OPENING_S * FPS)
-    words = Image.new("RGBA", (WIDE, high), (0, 0, 0, 0))
-    pen = ImageDraw.Draw(words)
-    for y in range(high // 2, high):  # darker below, so that white letters can be read
-        pen.line((0, y, WIDE, y), fill=(0, 0, 0, round(170 * (2 * y / high - 1))))
-    size = next(
-        s for s in range(110, 20, -5) if pen.textlength(title, font=_font("Bold", s)) < WIDE - 160
-    )
-    pen.text((80, high - 70), title, fill="white", font=_font("Bold", size), anchor="ls")
+    wide, high, last = shape.wide, shape.deep, round(OPENING_S * FPS)
+    seen = shape.safe - shape.page[0]
+    front = Image.new("RGBA", (wide, high), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(front)
+    for y in range(seen // 2, high):  # darker below, so that white letters can be read
+        pen.line((0, y, wide, y), fill=(0, 0, 0, round(170 * min(1, 2 * y / seen - 1))))
+    face = _font("Bold", 80)
+    for n, row in enumerate(reversed(_rows(pen, words, face, wide - 2 * shape.side))):
+        pen.text((shape.side, seen - 50 - n * 96), row, fill="white", font=face, anchor="ls")
     note, face = "This scene is made by AI", _font("Medium", 26)
     pen.rounded_rectangle(
-        (WIDE - 60 - pen.textlength(note, font=face), 24, WIDE - 24, 72), 12, fill=(0, 0, 0, 150)
+        (wide - 101 - pen.textlength(note, font=face), 24, wide - 65, 72), 12, fill=(0, 0, 0, 150)
     )
-    pen.text((WIDE - 42, 48), note, fill="white", font=face, anchor="rm")
+    pen.text((wide - 83, 48), note, fill="white", font=face, anchor="rm")
 
     pictures, cover = iter(scene), None
     for count, raw in enumerate(film):
@@ -352,26 +446,27 @@ def with_opening(film: Iterable[bytes], scene: Iterable[bytes], title: str) -> I
             continue
         new = next(pictures, None)  # a scene that is too short stays at its last picture
         if new is not None:
-            cover = Image.frombytes("RGB", (WIDE, high), new).convert("RGBA")
-            cover = Image.alpha_composite(cover, words).convert("RGB")
+            cover = Image.frombytes("RGB", (wide, high), new).convert("RGBA")
+            cover = Image.alpha_composite(cover, front).convert("RGB")
         if cover is None:
             raise ValueError("the scene has no picture")
-        under = Image.frombytes("RGB", (WIDE, HIGH), raw)
+        under = Image.frombytes("RGB", (wide, shape.high), raw)
         away = _ease((count / FPS - OPENING_S + FADE_S) / FADE_S)
-        top = Image.blend(cover, under.crop((0, 0, WIDE, high)), away) if away else cover
-        under.paste(top, (0, 0))
+        page = (0, shape.page[0], wide, shape.page[1])
+        top = Image.blend(cover, under.crop(page), away) if away else cover
+        under.paste(top, page)
         yield under.tobytes()
 
 
-def scene(clip: Path) -> Iterator[bytes]:
+def scene(clip: Path, shape: Shape) -> Iterator[bytes]:
     """Yield the pictures of a clip in the size and the speed of the film."""
-    high = HIGH - STRIP
-    size = f"fps={FPS},scale={WIDE}:{high}:force_original_aspect_ratio=increase,crop={WIDE}:{high}"
+    wide, high = shape.wide, shape.deep
+    size = f"fps={FPS},scale={wide}:{high}:force_original_aspect_ratio=increase,crop={wide}:{high}"
     command = [_program(), "-loglevel", "error", "-i", str(clip), "-vf", size,
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]  # fmt: skip
     with subprocess.Popen(command, stdout=subprocess.PIPE) as reader:  # noqa: S603
         try:
-            while len(raw := reader.stdout.read(WIDE * high * 3)) == WIDE * high * 3:  # type: ignore[union-attr]
+            while len(raw := reader.stdout.read(wide * high * 3)) == wide * high * 3:  # type: ignore[union-attr]
                 yield raw
         finally:
             reader.kill()
@@ -379,15 +474,14 @@ def scene(clip: Path) -> Iterator[bytes]:
 
 def _look(
     picture: Any, window: np.ndarray, shot: Shot, covered: Sequence[tuple[View, float]],
-    image: Any, draw: Any,
+    shape: Shape, image: Any, draw: Any,
 ) -> Any:  # fmt: skip
     """Cut one window out of the poster. Plots that are not there yet are covered from the right."""
     width, height = picture.size
-    high = HIGH - STRIP
-    scale = WIDE / (window[2] - window[0])
+    scale = shape.wide / (window[2] - window[0])
     inside = np.clip(window, 0, [width, height, width, height])
     place = np.round((inside - window[[0, 1, 0, 1]]) * scale).astype(int)
-    page = image.new("RGB", (WIDE, high), PAPER)
+    page = image.new("RGB", (shape.wide, shape.deep), PAPER)
     size = (int(place[2] - place[0]), int(place[3] - place[1]))
     page.paste(
         picture.resize(size, image.Resampling.BICUBIC, box=tuple(inside), reducing_gap=2.0),
@@ -435,6 +529,18 @@ def subtitles(lines: Sequence[Line]) -> str:
     )
 
 
+def length(voice: Any) -> float:
+    """Return how many seconds a film with this recording takes.
+
+    Parameters
+    ----------
+    voice : Path or file object
+        The WAV file.
+    """
+    with wave.open(str(voice) if isinstance(voice, Path) else voice) as file:
+        return file.getnframes() / file.getframerate() + END_S
+
+
 def _program() -> str:
     """Return the path of ``ffmpeg``: the one of the system, or the one of the package imageio-ffmpeg."""
     if found := shutil.which("ffmpeg"):
@@ -450,7 +556,7 @@ def _program() -> str:
 
 def save(
     poster: Topic | Comparison, picture: Path, voice: Path, text: str, spoken: str, out: Path,
-    opening: Path | None = None,
+    opening: Path | None = None, shape: Shape = SHAPES["tall"],
 ) -> list[Line]:  # fmt: skip
     """Make one film, and its subtitles next to it. An unfinished film never has the final name.
 
@@ -465,6 +571,8 @@ def save(
         The MP4 file.
     opening : Path, optional
         A short clip for the first seconds.
+    shape : Shape, optional
+        One of `SHAPES`: upright for phones, or wide for a website.
     """
     from PIL import Image
 
@@ -475,20 +583,23 @@ def save(
     if len(read) != len(said):
         raise ValueError(f"{len(read)} sentences to read, but {len(said)} to hear")
     lines = [Line(a, *b) for a, b in zip(read, align(said, sound, rate), strict=True)]
-    seconds = len(sound) / rate + END_S
-    shots = storyboard(poster, lines)
+    shots = storyboard(poster, lines, close=shape.high > shape.wide)
     assert all(a.start <= b.start for a, b in pairwise(shots)), "the camera goes back in time"
     out.parent.mkdir(parents=True, exist_ok=True)
     half = out.with_suffix(".part.mp4")
     command = [
-        _program(), "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{WIDE}x{HIGH}",
-        "-r", str(FPS), "-i", "-", "-i", str(voice), "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+        _program(), "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", f"{shape.wide}x{shape.high}", "-r", str(FPS), "-i", "-", "-i", str(voice), "-c:v", "libx264", "-preset", "fast", "-crf", "20",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-af", "apad", "-shortest",
         "-movflags", "+faststart", str(half),
     ]  # fmt: skip
     with Image.open(picture) as page, subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:  # noqa: S603
-        film = frames(page.convert("RGB"), shots, lines, seconds, "Real data, AI voice")
-        for raw in with_opening(film, scene(opening), poster.title) if opening else film:
+        note, question = "Real data, AI voice", read[1 + len(sentences(poster.tagline))]
+        page = page.convert("RGB")
+        film = frames(page, shots, lines, length(voice), poster.title, note, shape)
+        if opening:
+            film = with_opening(film, scene(opening, shape), question, shape)
+        for raw in film:
             encoder.stdin.write(raw)  # type: ignore[union-attr]
     if encoder.returncode:
         half.unlink(missing_ok=True)

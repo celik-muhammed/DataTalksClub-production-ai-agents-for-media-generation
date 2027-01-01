@@ -7,6 +7,7 @@ import json
 import shutil
 import subprocess
 import time
+from itertools import pairwise
 from types import SimpleNamespace
 
 import numpy as np
@@ -16,7 +17,7 @@ from .. import clip_worker, film, films, worker
 from ..clips import SCENES, Clips, brief
 from ..draw import RECORDS
 from ..pictures.posters import POSTERS
-from ..policy import POLICIES, FilmPolicy, read
+from ..policy import LENGTHS, POLICIES, FilmPolicy, read
 from ..records import load
 from .conftest import camera
 
@@ -137,6 +138,37 @@ def test_a_wrong_number_of_pictures_is_refused(frames):
         read("films", FilmPolicy, video={"frames": frames})
 
 
+def test_an_upright_film_needs_an_upright_scene():
+    wide = {"width": 832, "height": 480}
+    with pytest.raises(ValueError, match="tall film needs a tall scene, not 832 x 480"):
+        read("films", FilmPolicy, video=wide)
+    assert read("films", FilmPolicy, video=wide, shape="wide").video.width == 832
+
+
+def silence(seconds: float) -> dict[str, bytes]:
+    """Return a recording for a film of this length. The film is one second longer."""
+    return {"ridge": worker.wav(np.zeros(round(worker.RATE * (seconds - 1)), dtype="float32"))}
+
+
+@pytest.mark.parametrize(
+    ("seconds", "length"), [(16, "medium"), (34, "medium"), (5.6, "very short")]
+)
+def test_a_film_fits_to_its_length(seconds, length):
+    policy = read("films", FilmPolicy, length=length)
+    assert films.fits(silence(seconds), policy) == {"ridge": seconds}
+
+
+@pytest.mark.parametrize("seconds", [15, 35])
+def test_a_wrong_length_is_refused_before_a_gpu_is_ordered(seconds):
+    with pytest.raises(ValueError, match=rf"not medium \(16 to 34 s\): ridge \({seconds}.0 s\)"):
+        films.fits(silence(seconds), read("films", FilmPolicy))
+
+
+def test_the_five_lengths_leave_no_gap():
+    ends = list(LENGTHS.values())
+    assert all(a[1] + 1 == b[0] for a, b in pairwise(ends))
+
+
 def test_no_film_without_a_recording(cloud):
     chosen = films.pick(ALL, ["ridge"])
     with pytest.raises(LookupError, match="notebook 07"):
@@ -169,8 +201,8 @@ def test_the_whole_way_gives_films_with_an_opening(cloud, tmp_path, monkeypatch)
     folder = films.keep(made, tmp_path / "out", tmp_path / "proof")
     assert json.loads((folder / "summary.json").read_text()) == result
     assert {"scenes.jpg", "films.csv", "policy.json"} <= {path.name for path in folder.iterdir()}
-    first = next(film.scene(tmp_path / "out" / "films" / "ridge.mp4"))
-    red, green, _ = np.frombuffer(first, "uint8").reshape(-1, film.WIDE, 3)[100, 100]
+    first = next(film.scene(tmp_path / "out" / "films" / "ridge.mp4", film.SHAPES["tall"]))
+    red, green, _ = np.frombuffer(first, "uint8").reshape(-1, 1080, 3)[400, 30]
     assert red > 200 and green < 60
 
 

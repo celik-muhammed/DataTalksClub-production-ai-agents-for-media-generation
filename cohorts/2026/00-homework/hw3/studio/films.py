@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import shutil
 import tempfile
 from collections.abc import Sequence
@@ -28,7 +29,7 @@ from . import film, speech
 from .checks import check
 from .pictures.posters import POSTERS
 from .plan import plan, repair
-from .policy import Policy
+from .policy import LENGTHS, FilmPolicy, Policy
 from .records import Record
 from .store import Store
 
@@ -37,7 +38,7 @@ if TYPE_CHECKING:
 
     from .clips import Clips
 
-__all__ = ["build", "keep", "pick", "voices"]
+__all__ = ["build", "fits", "keep", "pick", "voices"]
 
 AT_ONCE = 3  # films at the same time; each one uses more than one processor
 
@@ -82,6 +83,25 @@ def voices(batch: SpotBatch, records: Sequence[Record], policy: Policy) -> dict[
     return found
 
 
+def fits(sounds: dict[str, bytes], policy: FilmPolicy) -> dict[str, float]:
+    """Return the seconds of each film, before anything is ordered.
+
+    Raises
+    ------
+    ValueError
+        If a film is shorter or longer than the policy wants.
+    """
+    low, high = LENGTHS[policy.length]
+    found = {name: round(film.length(io.BytesIO(sound)), 1) for name, sound in sounds.items()}
+    if wrong := [f"{name} ({s} s)" for name, s in found.items() if not low <= round(s) <= high]:
+        ranges = ", ".join(f"{name} {a}-{b}" for name, (a, b) in LENGTHS.items())
+        raise ValueError(
+            f"not {policy.length} ({low} to {high} s): {', '.join(wrong)}. "
+            f"Change length in the policy. Ready ones: {ranges}"
+        )
+    return found
+
+
 def build(
     clips: Clips, sounds: dict[str, bytes], pictures: Path, out: Path
 ) -> list[dict[str, Any]]:
@@ -99,7 +119,7 @@ def build(
         Gets ``films`` with one MP4 and one VTT file for each record.
     """
     out.mkdir(parents=True, exist_ok=True)
-    takes = clips.final()
+    takes, shape = clips.final(), clips.policy.shape
 
     def one(record: Record) -> dict[str, Any]:
         take, path = takes[record.id], out / "films" / f"{record.id}.mp4"
@@ -109,9 +129,10 @@ def build(
             voice.write_bytes(sounds[record.id])
             if clip:
                 scene.write_bytes(clip)
-            lines = film.save(
+            film.save(
                 POSTERS[record.id], pictures / f"{record.id}.png", voice, record.text,
                 speech.spoken(record.text), path, scene if clip else None,
+                film.SHAPES[shape],
             )  # fmt: skip
         found = clips.verdict(take)
         return {
@@ -119,7 +140,8 @@ def build(
             "topic": record.topic,
             "field": record.field,
             "question": record.question,
-            "seconds": round(lines[-1].end + film.END_S, 1),
+            "seconds": round(film.length(io.BytesIO(sounds[record.id])), 1),
+            "shape": shape,
             "opening": "yes" if clip else "no",
             "tries": take.attempt,
             "problems": "; ".join(found.problems) if found else "nothing was made",
@@ -142,8 +164,6 @@ def build(
 
 def keep(clips: Clips, out: Path, folder: Path) -> Path:
     """Copy the small files of a run into the repository: the proof, the moments and one film."""
-    import io
-
     from PIL import Image
 
     folder.mkdir(parents=True, exist_ok=True)
